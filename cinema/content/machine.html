@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machine de démonstration</title>
+<script type="importmap">{"imports":{"three":"../../vendor/three-r187/three.module.js","three/addons/":"../../vendor/"}}</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#18202b;color:#f3f6fb;font:15px/1.4 system-ui,sans-serif}body{display:grid;grid-template-rows:minmax(100px,1fr) auto;overflow:hidden}.stage{position:relative;min-height:0}.stage canvas{width:100%;height:100%;display:block;touch-action:none}.stage canvas:focus-visible{outline:2px solid #ffcf8c;outline-offset:-3px}.stage p{background:#18202b;position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem}.stage p[hidden]{display:none}footer{padding:.5em .4em 1em;display:grid;gap:.5em;justify-items:center}.legend{font:12px/1.4 system-ui;color:#b9c7d7;margin:0;text-align:center}.fault{margin:1rem auto;max-width:75ch;color:#fce6c4}
+</style>
+</head><body><div class="stage"><canvas tabindex="0" aria-label="Machine 3D. Flèches pour tourner et incliner la vue."></canvas><p id="status" role="status">Ouverture de la machine…</p></div>
+<footer><p class="legend">Démonstration sur données fictives · Vue orientable au toucher, à la souris ou avec les flèches</p><div id="controls"></div></footer>
+<script type="module" src="./machine.js"></script></body></html>
