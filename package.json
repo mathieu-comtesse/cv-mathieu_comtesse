@@ -1,0 +1,21 @@
+{
+  "name": "comtesse-me",
+  "private": true,
+  "description": "Portfolio de Mathieu Comtesse : BUILD.md, film interactif, et ses démonstrateurs.",
+  "type": "module",
+  "scripts": {
+    "build:md": "node tools/build-md/build.mjs",
+    "check:md": "node tools/build-md/build.mjs --check",
+    "test:md": "node tools/build-md/test-build-md.mjs",
+    "serve": "node tools/build-md/serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource/cutive-mono": "5.3.0",
+    "@fontsource/instrument-serif": "5.3.0",
+    "axe-core": "^4.10.3",
+    "gsap": "3.15.1",
+    "matter-js": "0.20.0",
+    "playwright": "1.65.1"
+  }
+}

@@ -27,3 +27,16 @@ Le jeu « La Ville pliée » (`jeux/ligne-papier/`) s'appuie sur le kit du skill
 `jeux/thaleolithic-papier/` rejoue la campagne ISO 45001 de THALEOLITHIC avec un rendu en papier découpé. Les contenus (quêtes, activités, dialogues, Duel des menhirs) sont lus tels quels dans `thaleolithic/Source/Resources/` ; la logique de jeu est portée en JavaScript depuis `thaleolithic/Source/Runtime/` (`campaign.js`). Le rendu s'appuie sur le kit du skill « papercraft » (`jeux/thaleolithic-papier/papercraft/lib/`, `harness.js`), Copyright (c) 2026 Shikhar, licence MIT, <https://github.com/xikhar/papercraft>.
 
 Polices de l'interface (`thaleolithic/fonts/`), SIL Open Font License 1.1 (texte et mentions dans `fonts/OFL.txt`), fichiers WOFF2 de Fontsource : Henny Penny, Copyright (c) 2012 Brownfox ; Chicle, Copyright (c) 2007 Angel Koziupa et Alejandro Paul ; Shantell Sans, Copyright 2022 The Shantell Sans Project Authors ; Kavoon, Copyright (c) 2011-2012 Sorkin Type Co ; Caveat Brush, Copyright 2015 Google Inc.
+
+## BUILD.md (accueil)
+
+| Composant | Rôle | Licence |
+|---|---|---|
+| GSAP 3.15.1 et ScrollTrigger (`bmd/vendor/gsap.min.js`, `bmd/vendor/ScrollTrigger.min.js`) | timeline du film, défilement lié | licence standard « no charge » de GreenSock, <https://gsap.com/standard-license> |
+| Lenis 1.3.27 (`bmd/vendor/lenis.js`) | défilement doux | MIT, `bmd/vendor/LENIS-LICENSE.txt` |
+| Matter.js 0.20.0 (`bmd/vendor/matter.min.js`) | physique des cartes du chapitre 10 | MIT, `bmd/vendor/MATTER-LICENSE.txt` |
+| axe-core (développement uniquement) | tests d'accessibilité | MPL-2.0, non distribué |
+
+Polices (`bmd/fonts/`), SIL Open Font License 1.1 (textes dans `bmd/fonts/OFL.txt`), fichiers WOFF2 de Fontsource : Bricolage Grotesque, Copyright 2022 The Bricolage Grotesque Project Authors ; Cutive Mono, Copyright 2012 The Cutive Project Authors ; Instrument Serif, Copyright 2022 The Instrument Serif Project Authors.
+
+La mécanique de défilement (timeline pilotée par le défilement, pauses, beats réversibles, point qui ponctue, index des pièces, mode lecture) s'inspire du site HUMAN.md (human-md.ai). Son fonctionnement a été mesuré pour en reprendre les paramètres. Aucun code, aucun texte ni aucune image n'en est repris : le moteur, les scènes et le manifeste sont écrits pour ce dépôt, et les visuels sont ceux du portfolio.
