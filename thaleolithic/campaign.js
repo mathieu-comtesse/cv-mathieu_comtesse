@@ -44,8 +44,27 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   if (!characters.some((c) => c.id === 'alban')) characters.push({ id: 'alban', name: 'Alban', role: 'Ancien du conseil' });
   // the team's feedback (Google Sheets, « Remontées jeu ») : the game of answers to the director needs a timer long enough
   // to read everything : 30 s per proposal of the chief (6 proposals), the progress kept if it runs out
-  const TIMERS = { V17_SCOPE: 180 };
-  const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}) }]));
+  // the risk analyses (6.1) opened on the worker's quip alone, which said nothing of what is seen: the scene comes
+  // first, then the quip in the worker's mouth, then the question
+  const SCENE_Q = {
+    V17_RISK_SILEX: 'À l’atelier, Georges taille un silex sans protection ; les éclats volent vers lui et vers les passants. Il plaisante : « Les éclats partent parfois dans les yeux. Depuis que je les ferme, je ne les vois plus arriver. »\nQuel danger observes-tu ?',
+    V17_RISK_QUARRY: 'À la carrière, un petit caillou vient de rouler du haut de la paroi, juste au-dessus des tailleurs. Georges rit : « Ce petit caillou ? Il annonce parfois son grand frère. » Autrement dit, un gros bloc peut suivre.\nQuel danger observes-tu ?',
+    V17_RISK_FIRE: 'Orok allume le feu dans la hutte, sous les peaux, le bois sec empilé contre la paroi ; la fumée remplit tout. Il tousse : « La fumée m’indique toujours où je suis : juste dedans. »\nQuel danger observes-tu ?',
+    V17_RISK_STORAGE: 'Au stockage, Neila a empilé les réserves jusqu’au toit ; la pile penche au-dessus du passage des porteurs. Elle hausse les épaules : « La pile tient depuis hier. C’est presque une tradition. »\nQuel danger observes-tu ?',
+    V17_RISK_HUNT: 'Eliott lance la chasse sans répartir les rôles, avec des chasseurs déjà épuisés. Il crie : « On court d’abord. On discute des rôles après, si on revient. »\nQuel danger observes-tu ?',
+  };
+  // the 15 differences (8.1) were all real changes: five purely decorative ones are mixed in, to be told apart
+  const DECOR = (id, question, before, after, at) => ({ id, question, before, after, at, decoy: true, choices: ['Une mesure réelle ou un changement à maîtriser', 'Un simple changement décoratif'], correct: 1, concept: null, critical: false, requiredEvidence: '', clause: '8.1', explanation: 'Pure décoration : aucun danger supprimé, aucune mesure à maîtriser. Inutile de le porter au registre.' });
+  const DECOYS = [
+    DECOR('decoy_paint', 'Spirales sur la hutte du chef', 'Peaux unies', 'Spirales ocre peintes sur les peaux', 3),
+    DECOR('decoy_feathers', 'Plumes sur le transat d’Aurélien', 'Transat nu', 'Transat orné de plumes de gastornis', 7),
+    DECOR('decoy_braids', 'Coiffure de Mathilde', 'Cheveux lâchés', 'Tresses à perles d’os', 10),
+    DECOR('decoy_flowers', 'Fleurs devant l’infirmerie', 'Terre battue', 'Pots de fleurs alignés', 13),
+    DECOR('decoy_name', 'Nom du mammouth apprivoisé', 'Sans nom', 'Il s’appelle Gérard', 17),
+  ];
+  const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
+  const TIMERS = { V17_SCOPE: 180, V17_BRIEFING: 30 };   // the safety briefing under the stones: 30 s, not a minute
+  const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === 'V17_DIFFERENCES' ? { cards: withDecoys(a.cards) } : {}) }]));
   const menhirQuest = legacy.quests.find((q) => q.id === MENHIR_QUEST);
   // actions et dialogues génériques du jeu (l'abri) : leurs effets s'appliquent comme dans CampaignRuntime
   const actions = new Map(base.actions.map((a) => [a.id, a])), dialogues = new Map(base.dialogues.map((d) => [d.id, d]));
@@ -163,7 +182,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     setEvidence(a, 1, p.answers.join(', '));
     if (a.mode === 'differences') {
       p.observed = false; const k = 'difference:' + card.id;
-      if (!state.evidence.some((e) => e.id === k)) state.evidence.push({ id: k, name: card.question, clause: card.clause, source: card.source, activity: a.id, stage: 3, result: `${card.before}\n→ ${card.after}\n\n${card.dialogue || ''}\n\n${card.explanation}`, verification: 'Localisation et explication contrôlées' });
+      if (!card.decoy && !state.evidence.some((e) => e.id === k)) state.evidence.push({ id: k, name: card.question, clause: card.clause, source: card.source, activity: a.id, stage: 3, result: `${card.before}\n→ ${card.after}\n\n${card.dialogue || ''}\n\n${card.explanation}`, verification: 'Localisation et explication contrôlées' });
     }
     // Finish → ValidateDifferencesInternal : les différences ne se valident que si le minimum, les critiques et les notions y sont
     const ready = a.mode !== 'differences' || (() => { const st = differencesStatus(); return st.found >= st.minimum && st.critical && st.concepts; })();
@@ -202,7 +221,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   }
   function differencesStatus() {
     const a = current, p = cur();
-    return { found: p.answers.length, minimum: a.minimum, critical: a.cards.filter((x) => x.critical).every((x) => p.answers.includes(x.id)),
+    return { found: a.cards.filter((x) => !x.decoy && p.answers.includes(x.id)).length, real: a.cards.filter((x) => !x.decoy).length, minimum: a.minimum, critical: a.cards.filter((x) => x.critical).every((x) => p.answers.includes(x.id)),
       concepts: (a.requiredConcepts || []).every((c) => a.cards.some((card) => card.concept === c && p.answers.includes(card.id))) };
   }
   function validateDifferences() {
@@ -244,7 +263,11 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     const p = cur(); p.seconds += dt; if (workReady() && p.worked) p.workSeconds += dt;
     if (current.duration > 0 && p.seconds >= current.duration && !(current.mode === 'assemble' && p.card >= current.cards.length)) {
       if (current.mode === 'briefing' && p.card >= current.cards.length) { finish(); return; }
-      if (current.mode !== 'runner') { timedOut = true; feedback = 'Temps écoulé. Les acquis sont conservés ; reprends l’essai pour compléter la maîtrise.'; emit(); }
+      // no second try: when the time is up the activity closes on what was done; every decision not taken counts as
+      // missed against the village (the evacuation: an incomplete gathering counts as one)
+      const a = current, need = a.mode === 'differences' ? (a.minimum || a.cards.length) : a.cards.length, missed = Math.max(0, need - (a.mode === 'differences' ? differencesStatus().found : p.answers.length)) + (a.mode === 'runner' && p.card >= a.cards.length ? 1 : 0);
+      state.tally.wrong += missed; p.mistakes += missed; wrongLast = missed > 0;
+      finish(missed ? `Temps écoulé : ${a.mode === 'runner' && p.card >= a.cards.length ? 'le rassemblement n’était pas complet à la fin du décompte' : missed + (missed > 1 ? ' décisions non prises, comptées comme manquées' : ' décision non prise, comptée comme manquée')}.` : '');
     }
   }
 
@@ -424,7 +447,8 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     get s() { return state.menhir; },
     start() { state.menhir = state.menhir && state.menhir.phase !== 'victory' ? { ...state.menhir, phase: 'choose' } : duelFresh(); emit(); },
     choose(mode) { const s = state.menhir; if (s?.phase !== 'choose') return; s.mode = mode; this.round(); },
-    round() { const s = state.menhir; s.phase = 'combat'; s.combat = 0; s.cooldown = 0; s.bossAt = s.t + 5; s.question = s.cleared.findIndex((c) => !c); s.banner = `ÉPREUVE ${s.question + 1} : ${Q[s.question].title}`; s.caption = 'Mathieu : « Cinq décisions. Les coups seuls ne valident aucune épreuve. »'; emit(); },
+    // each trial opens on its question at once (players hit the chief without seeing the trial button below)
+    round() { const s = state.menhir; s.phase = 'question'; s.combat = 0; s.cooldown = 0; s.bossAt = s.t + 5; s.question = s.cleared.findIndex((c) => !c); s.banner = `ÉPREUVE ${s.question + 1} : ${Q[s.question].title}`; s.caption = 'Mathieu : « Cinq décisions. Les coups seuls ne valident aucune épreuve. »'; emit(); },
     get canQuestion() { const s = state.menhir; return s?.phase === 'combat' && s.combat >= 4; },
     get stage() { const c = state.menhir?.chief ?? 100; return c < 30 ? 3 : c < 65 ? 2 : 1; },
     openQuestion() { if (this.canQuestion) { state.menhir.phase = 'question'; emit(); } },
@@ -454,13 +478,14 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     next() {
       const s = state.menhir; if (s?.phase !== 'verdict') return;
       if (s.cleared.every(Boolean)) { s.phase = 'victory'; const k = s.points / (Q.length * 2); s.grade = k >= 0.8 ? 2 : k >= 0.5 ? 1 : 0; s.banner = ['LE MENHIR PENCHE, LA POLITIQUE EST BANCALE', 'LA POLITIQUE DU MENHIR EST GRAVÉE, AVEC DES RATURES', 'LA POLITIQUE DU MENHIR EST GRAVÉE'][s.grade]; completeAction(MENHIR_ACTION); save(); emit(); return; }
-      this.round(); save();
+      s.phase = 'carve'; s.carveT = 0; save(); emit();   // a short shot of the stone being cut, then the next question
     },
     defeat() { const s = state.menhir; s.phase = 'defeat'; s.banner = 'DYLAN À TERRE, LES ACQUIS RESTENT'; s.caption = 'Reprends l’épreuve en cours avec ta vie et ton énergie restaurées. Les réponses déjà comprises sont conservées.'; },
     retry() { const s = state.menhir; if (s?.phase !== 'defeat') return; s.dylan = s.energy = 100; this.round(); },
     close() { const s = state.menhir; if (s && s.phase !== 'victory') s.phase = 'paused'; save(); emit(); },
     tick(dt) {
-      const s = state.menhir; if (!s || s.phase !== 'combat') return;
+      const s = state.menhir; if (s?.phase === 'carve') { if ((s.carveT = (s.carveT || 0) + dt) > 2.8) this.round(); return; }
+      if (!s || s.phase !== 'combat') return;
       s.t += dt; s.combat += dt; s.cooldown = Math.max(0, s.cooldown - dt);
       if (s.mode === 0 && s.t >= s.bossAt) {   // Arcade : le chef attaque toutes les 5 s ; sauter évite, la garde réduit
         s.bossAt = s.t + 5; const avoided = s.t < s.jumpUntil, guarded = s.t < s.guardUntil, damage = avoided ? 0 : guarded ? 2 : 8;
