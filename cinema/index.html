@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101516">
+<meta name="description" content="Les travaux de Mathieu Comtesse en maintenance, prévention, qualité, data et conception numérique.">
+<title>Mathieu Comtesse · Travaux et parcours</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./screen.css">
+<link rel="stylesheet" href="./navigation.css">
+</head>
+<body>
+<a class="skip" href="#reading">Aller au contenu</a>
+<header class="mast">
+  <a href="#accueil" class="signature">Mathieu Comtesse</a>
+  <span class="role">Ingénieur maintenance et qualité en alternance <br>SNCF Gares &amp; Connexions</span>
+  <a class="cv" href="../assets/cv-ats-mathieu-comtesse.pdf" download>CV <span>PDF</span></a>
+  <button id="menu-toggle" aria-controls="index-panel" aria-expanded="false">Chapitres</button>
+</header>
+<div class="layout">
+  <aside id="index-panel" aria-label="Sommaire">
+    <div class="index-head"><span>Index des chapitres</span><button id="index-close" aria-label="Fermer le sommaire">Fermer</button></div>
+    <nav class="branch-nav" aria-label="Chapitres">
+      <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1 1"><path d="M1 0.0455C1 0.5030 0.6103 0.9545 0 0.9545" fill="none" stroke="currentColor" stroke-width=".4" vector-effect="non-scaling-stroke"/></svg>
+      <ol id="chapters"></ol>
+    </nav>
+    <a class="external" href="https://www.linkedin.com/in/mathieu-comtesse-a226a1433/">LinkedIn ↗</a>
+  </aside>
+  <main id="main">
+    <div class="projection">
+      <canvas id="cinema" aria-hidden="true"></canvas>
+      <img id="still" alt="">
+      <button id="read-now" type="button" hidden>Passer l’ouverture</button>
+    </div>
+    <div class="film-strip">
+      <span id="counter">Chapitre 01 / 11</span>
+      <div class="paging"><a id="prev" aria-label="Chapitre précédent">←</a><a id="next" aria-label="Chapitre suivant">→</a></div>
+    </div>
+    <article id="reading" tabindex="-1">
+      <div id="copy"><h1>Mathieu Comtesse</h1><p>Ingénieur maintenance et qualité en alternance chez SNCF Gares &amp; Connexions.</p></div>
+      <div id="extras"></div><div id="projects"></div><div id="details"></div>
+    </article>
+  </main>
+</div>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <header><h2 id="viewer-title"></h2><button type="button" id="exit-viewer">Quitter</button></header><div id="player"></div>
+</dialog>
+<noscript><p>Tu peux consulter mon parcours dans le <a href="../assets/cv-ats-mathieu-comtesse.pdf">CV téléchargeable</a>.</p></noscript>
+<script type="module" src="./app.js"></script>
+</body></html>

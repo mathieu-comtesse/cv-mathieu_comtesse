@@ -8,7 +8,7 @@ import { clamp, seg, ease, easeOut } from './nisaru-geometry.js';
 export const AGENT = { w: 360, h: 192, tip: [0, 91], k: 0.17, tilt: 0.44 };      // valeurs de l'original
 
 /** construit la main et son étincelle ; renvoie { group, spark, setTip(x, y, z), flash(press, kind) } en repère de figure */
-export function makeHand(src = 'assets/figures/main-agent.webp') {
+export function makeHand(src = new URL('../../assets/figures/main-agent.webp', import.meta.url).href) {
   const group = new THREE.Group();
   const tex = new THREE.TextureLoader().load(src); tex.colorSpace = THREE.SRGBColorSpace;
   const { w, h: hh, tip, k } = AGENT, g = new THREE.PlaneGeometry(w * k, hh * k);
