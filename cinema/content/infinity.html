@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infini en particules</title>
+<style>*{box-sizing:border-box}html,body,canvas{margin:0;height:100%;width:100%;display:block;background:#000;color:#fff}body{display:grid;place-items:center}p{font:4rem/1 Georgia,serif}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three-r187/three.module.js"}}</script></head><body><canvas aria-label="Infini en particules"></canvas>
+<script type="module">
+import {initInfinity} from '../../refonte/infinity.js';
+const canvas=document.querySelector('canvas');
+try {initInfinity(canvas);} catch {const text=document.createElement('p');text.textContent='∞';canvas.replaceWith(text);}
+</script></body></html>

@@ -112,6 +112,14 @@ function mountDetail(project, chapter, token) {
   keep(attachPreview(media, project.id, project.title),token);
   if(project.demo) {
     const button = el('button',project.kind === 'professional' ? 'Manipuler la machine' : 'Ouvrir la réalisation','action');
+    if(project.machine && project.poster && !project.poster.includes('/assets/figures/')) {
+      const label = el('span','Manipuler la machine');
+      const poster = el('img');
+      poster.src = project.poster;
+      poster.alt = '';
+      button.classList.add('machine-preview');
+      button.replaceChildren(poster,label);
+    }
     button.onclick = () => openDemo(project,button);
     detail.append(button);
   }
@@ -131,7 +139,12 @@ function render({initial = false} = {}) {
   const c = chapters[index];
   selectChapter(home ? -1 : index);
   const representative = project || projects[c.projects[0]];
-  $('#still').src = representative?.poster || new URL('../assets/hublot/paysage-poster.webp',import.meta.url).href;
+  const still = $('#still');
+  const image = representative?.poster || new URL('../assets/hublot/paysage-poster.webp',import.meta.url).href;
+  still.hidden = image.includes('/assets/figures/');
+  if(!still.hidden) still.src = image;
+  else still.removeAttribute('src');
+  still.classList.toggle('machine-still',Boolean(representative?.machine));
   $('#counter').textContent = 'Chapitre ' + number(index) + ' / ' + chapters.length;
   $('#prev').href = '#' + chapters[(index+chapters.length-1)%chapters.length].id;
   $('#next').href = '#' + chapters[(index+1)%chapters.length].id;
