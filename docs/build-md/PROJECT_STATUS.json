@@ -1,0 +1,49 @@
+{
+ "project": "BUILD.md",
+ "branch": "redesign/build-md",
+ "updated": "2026-11-29",
+ "version": "1.0.0",
+ "overall": "fonctionnel et testé ; personnage photographique bloqué par des dépendances externes",
+ "definition_of_done": {
+  "scenes_functional": true,
+  "content_adapted": true,
+  "character_is_mathieu": "partiel : portrait déjà publié, aucune photographie en pyjama (B1, B2, B3)",
+  "original_pajama_and_poses_preserved": "bloqué : aucune ressource éditée autorisée (B1, B2)",
+  "animations_reversible": true,
+  "projects_accessible": true,
+  "demonstrators_tested": true,
+  "manifesto_available": true,
+  "navigation_complete": true,
+  "responsive_validated": "émulé sur 4 formats et téléphone couché ; appareils réels à faire",
+  "tests_pass": true,
+  "assets_consistent": true,
+  "performance_measured": true,
+  "rights_documented": true,
+  "no_hidden_blocker": true,
+  "branch_clean": true,
+  "preview_available": "locale : node tools/build-md/serve.mjs 4173",
+  "pull_request_ready": "brouillon"
+ },
+ "evidence": {
+  "build": "node tools/build-md/build.mjs --check → OK (19 modules, 44 ressources, 1 123 mots)",
+  "tests": "docs/build-md/test-results.json → 592/592",
+  "repository_tests": ["seo-build --check", "test-site-consistency", "test-annual-gains", "test-project-metadata", "test-indicators"],
+  "performance": "docs/build-md/perf.json",
+  "scene_map": "docs/build-md/SCENE_MAP.json",
+  "parity": "docs/build-md/PARITY_REPORT.md"
+ },
+ "blockers": [
+  {"id": "B1", "what": "droits des ressources de la référence", "owner": "titulaire des droits", "status": "ouvert"},
+  {"id": "B2", "what": "consentement de la personne représentée", "owner": "personne représentée", "status": "ouvert"},
+  {"id": "B3", "what": "budget et clé de génération d'images", "owner": "Mathieu", "status": "ouvert"},
+  {"id": "B4", "what": "paramètres et tarif du modèle d'image à vérifier", "owner": "production photographique", "status": "ouvert"},
+  {"id": "B5", "what": "projets non retrouvés dans le dépôt (QR codes, stocks, Power Apps, articles)", "owner": "Mathieu", "status": "ouvert"}
+ ],
+ "photographic_production": {"jobs": 66, "pilot": 10, "status": "RIGHTS_PENDING", "validated": 0, "paid_calls": 0},
+ "next": [
+  "relecture du manifeste par Mathieu (et décision D10)",
+  "choix de la voie photographique : séance réelle recommandée",
+  "tests sur appareils réels",
+  "fusion de la pull request après validation"
+ ]
+}

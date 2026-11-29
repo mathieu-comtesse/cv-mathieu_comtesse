@@ -1,0 +1,5338 @@
+{
+ "date": "2026-11-29",
+ "origin": "local",
+ "viewports": {
+  "1920x1080": {
+   "boot": 1068,
+   "duration": 242.23,
+   "length": 397.93,
+   "scrollHeight": 336313,
+   "labels": [
+    {
+     "name": "open",
+     "at": 0,
+     "crumb": null
+    },
+    {
+     "name": "file",
+     "at": 0.6,
+     "crumb": "## ce que ce fichier est"
+    },
+    {
+     "name": "job",
+     "at": 23.69,
+     "crumb": "## le vrai travail"
+    },
+    {
+     "name": "ch1",
+     "at": 27.71,
+     "crumb": "### 01. observer avant de résoudre"
+    },
+    {
+     "name": "ch2",
+     "at": 47.67,
+     "crumb": "### 02. relier les informations"
+    },
+    {
+     "name": "ch3",
+     "at": 65.28,
+     "crumb": "### 03. maintenir autrement"
+    },
+    {
+     "name": "ch4",
+     "at": 80.99,
+     "crumb": "### 04. construire la qualité"
+    },
+    {
+     "name": "ch5",
+     "at": 100.4,
+     "crumb": "### 05. construire ce qui manque"
+    },
+    {
+     "name": "ch6",
+     "at": 118.63,
+     "crumb": "### 06. structurer avant d’automatiser"
+    },
+    {
+     "name": "ch7",
+     "at": 139.95,
+     "crumb": "### 07. voir le risque avant l’événement"
+    },
+    {
+     "name": "ch8",
+     "at": 157.3,
+     "crumb": "### 08. interroger l’immobilisme"
+    },
+    {
+     "name": "ch9",
+     "at": 175.44,
+     "crumb": "### 09. transmettre ce qui fonctionne"
+    },
+    {
+     "name": "ch10",
+     "at": 193.91,
+     "crumb": "### 10. expérimenter"
+    },
+    {
+     "name": "stop",
+     "at": 209.11,
+     "crumb": "## ce que j’essaie d’arrêter"
+    },
+    {
+     "name": "more",
+     "at": 220.83,
+     "crumb": "## ce que j’essaie de faire plus"
+    },
+    {
+     "name": "outro",
+     "at": 232.21,
+     "crumb": "— m."
+    },
+    {
+     "name": "md",
+     "at": 240.23,
+     "crumb": "— m."
+    }
+   ],
+   "chapters": {
+    "open-a": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "open-m": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "file-a": {
+     "vis": [
+      "open",
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "file-m": {
+     "vis": [
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "job-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "job-m": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "ch1-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch1-m": {
+     "vis": [
+      "job",
+      "ch1"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch2-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch2-m": {
+     "vis": [
+      "job",
+      "ch2"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch3-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch3-m": {
+     "vis": [
+      "job",
+      "ch3"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch4-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch4-m": {
+     "vis": [
+      "job",
+      "ch4"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch5-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch5-m": {
+     "vis": [
+      "job",
+      "ch5"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch6-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch6-m": {
+     "vis": [
+      "job",
+      "ch6"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch7-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch7-m": {
+     "vis": [
+      "job",
+      "ch7"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch8-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch8-m": {
+     "vis": [
+      "job",
+      "ch8"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch9-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch9-m": {
+     "vis": [
+      "job",
+      "ch9"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch10-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "ch10-m": {
+     "vis": [
+      "job",
+      "ch10"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "stop-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "stop-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "more-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "more-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "outro-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "outro-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "md-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    },
+    "md-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    }
+   },
+   "axeRead": [],
+   "axeFilm": [],
+   "perf": {
+    "dcl": 212,
+    "load": 218,
+    "resources": 172,
+    "bytes": 8030879,
+    "byType": {
+     "woff2": 120840,
+     "css": 50188,
+     "js": 398283,
+     "webp": 5747642,
+     "jpg": 26701,
+     "svg": 1000,
+     "mp4": 1682689,
+     "mp3": 3536
+    },
+    "heap": 33,
+    "domNodes": 1912,
+    "bootMs": 1068,
+    "fpsWatch": 180
+   },
+   "errors": []
+  },
+  "1440x900": {
+   "boot": 1053,
+   "duration": 242.23,
+   "length": 397.93,
+   "scrollHeight": 280264,
+   "labels": [
+    {
+     "name": "open",
+     "at": 0,
+     "crumb": null
+    },
+    {
+     "name": "file",
+     "at": 0.6,
+     "crumb": "## ce que ce fichier est"
+    },
+    {
+     "name": "job",
+     "at": 23.69,
+     "crumb": "## le vrai travail"
+    },
+    {
+     "name": "ch1",
+     "at": 27.71,
+     "crumb": "### 01. observer avant de résoudre"
+    },
+    {
+     "name": "ch2",
+     "at": 47.67,
+     "crumb": "### 02. relier les informations"
+    },
+    {
+     "name": "ch3",
+     "at": 65.28,
+     "crumb": "### 03. maintenir autrement"
+    },
+    {
+     "name": "ch4",
+     "at": 80.99,
+     "crumb": "### 04. construire la qualité"
+    },
+    {
+     "name": "ch5",
+     "at": 100.4,
+     "crumb": "### 05. construire ce qui manque"
+    },
+    {
+     "name": "ch6",
+     "at": 118.63,
+     "crumb": "### 06. structurer avant d’automatiser"
+    },
+    {
+     "name": "ch7",
+     "at": 139.95,
+     "crumb": "### 07. voir le risque avant l’événement"
+    },
+    {
+     "name": "ch8",
+     "at": 157.3,
+     "crumb": "### 08. interroger l’immobilisme"
+    },
+    {
+     "name": "ch9",
+     "at": 175.44,
+     "crumb": "### 09. transmettre ce qui fonctionne"
+    },
+    {
+     "name": "ch10",
+     "at": 193.91,
+     "crumb": "### 10. expérimenter"
+    },
+    {
+     "name": "stop",
+     "at": 209.11,
+     "crumb": "## ce que j’essaie d’arrêter"
+    },
+    {
+     "name": "more",
+     "at": 220.83,
+     "crumb": "## ce que j’essaie de faire plus"
+    },
+    {
+     "name": "outro",
+     "at": 232.21,
+     "crumb": "— m."
+    },
+    {
+     "name": "md",
+     "at": 240.23,
+     "crumb": "— m."
+    }
+   ],
+   "chapters": {
+    "open-a": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "open-m": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "file-a": {
+     "vis": [
+      "open",
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "file-m": {
+     "vis": [
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "job-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "job-m": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "ch1-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch1-m": {
+     "vis": [
+      "job",
+      "ch1"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch2-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch2-m": {
+     "vis": [
+      "job",
+      "ch2"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch3-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch3-m": {
+     "vis": [
+      "job",
+      "ch3"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch4-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch4-m": {
+     "vis": [
+      "job",
+      "ch4"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch5-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch5-m": {
+     "vis": [
+      "job",
+      "ch5"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch6-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch6-m": {
+     "vis": [
+      "job",
+      "ch6"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch7-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch7-m": {
+     "vis": [
+      "job",
+      "ch7"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch8-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch8-m": {
+     "vis": [
+      "job",
+      "ch8"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch9-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch9-m": {
+     "vis": [
+      "job",
+      "ch9"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch10-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "ch10-m": {
+     "vis": [
+      "job",
+      "ch10"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "stop-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "stop-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "more-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "more-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "outro-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "outro-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "md-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    },
+    "md-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    }
+   },
+   "axeRead": [],
+   "axeFilm": [],
+   "perf": {
+    "dcl": 215,
+    "load": 231,
+    "resources": 164,
+    "bytes": 7872990,
+    "byType": {
+     "woff2": 120840,
+     "css": 50188,
+     "js": 398318,
+     "webp": 5589718,
+     "jpg": 26701,
+     "svg": 1000,
+     "mp4": 1682689,
+     "mp3": 3536
+    },
+    "heap": 30,
+    "domNodes": 1912,
+    "bootMs": 1053,
+    "fpsWatch": 180
+   },
+   "errors": []
+  },
+  "1280x720": {
+   "boot": 1035,
+   "duration": 242.23,
+   "length": 397.93,
+   "scrollHeight": 224214,
+   "labels": [
+    {
+     "name": "open",
+     "at": 0,
+     "crumb": null
+    },
+    {
+     "name": "file",
+     "at": 0.6,
+     "crumb": "## ce que ce fichier est"
+    },
+    {
+     "name": "job",
+     "at": 23.69,
+     "crumb": "## le vrai travail"
+    },
+    {
+     "name": "ch1",
+     "at": 27.71,
+     "crumb": "### 01. observer avant de résoudre"
+    },
+    {
+     "name": "ch2",
+     "at": 47.67,
+     "crumb": "### 02. relier les informations"
+    },
+    {
+     "name": "ch3",
+     "at": 65.28,
+     "crumb": "### 03. maintenir autrement"
+    },
+    {
+     "name": "ch4",
+     "at": 80.99,
+     "crumb": "### 04. construire la qualité"
+    },
+    {
+     "name": "ch5",
+     "at": 100.4,
+     "crumb": "### 05. construire ce qui manque"
+    },
+    {
+     "name": "ch6",
+     "at": 118.63,
+     "crumb": "### 06. structurer avant d’automatiser"
+    },
+    {
+     "name": "ch7",
+     "at": 139.95,
+     "crumb": "### 07. voir le risque avant l’événement"
+    },
+    {
+     "name": "ch8",
+     "at": 157.3,
+     "crumb": "### 08. interroger l’immobilisme"
+    },
+    {
+     "name": "ch9",
+     "at": 175.44,
+     "crumb": "### 09. transmettre ce qui fonctionne"
+    },
+    {
+     "name": "ch10",
+     "at": 193.91,
+     "crumb": "### 10. expérimenter"
+    },
+    {
+     "name": "stop",
+     "at": 209.11,
+     "crumb": "## ce que j’essaie d’arrêter"
+    },
+    {
+     "name": "more",
+     "at": 220.83,
+     "crumb": "## ce que j’essaie de faire plus"
+    },
+    {
+     "name": "outro",
+     "at": 232.21,
+     "crumb": "— m."
+    },
+    {
+     "name": "md",
+     "at": 240.23,
+     "crumb": "— m."
+    }
+   ],
+   "chapters": {
+    "open-a": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "open-m": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "file-a": {
+     "vis": [
+      "open",
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "file-m": {
+     "vis": [
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "job-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "job-m": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "ch1-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch1-m": {
+     "vis": [
+      "job",
+      "ch1"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch2-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch2-m": {
+     "vis": [
+      "job",
+      "ch2"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch3-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch3-m": {
+     "vis": [
+      "job",
+      "ch3"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch4-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch4-m": {
+     "vis": [
+      "job",
+      "ch4"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch5-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch5-m": {
+     "vis": [
+      "job",
+      "ch5"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch6-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch6-m": {
+     "vis": [
+      "job",
+      "ch6"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch7-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch7-m": {
+     "vis": [
+      "job",
+      "ch7"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch8-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch8-m": {
+     "vis": [
+      "job",
+      "ch8"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch9-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch9-m": {
+     "vis": [
+      "job",
+      "ch9"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch10-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "ch10-m": {
+     "vis": [
+      "job",
+      "ch10"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "stop-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "stop-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "more-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "more-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "outro-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "outro-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "md-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    },
+    "md-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    }
+   },
+   "axeRead": [],
+   "axeFilm": [],
+   "perf": {
+    "dcl": 200,
+    "load": 211,
+    "resources": 170,
+    "bytes": 7995866,
+    "byType": {
+     "woff2": 120840,
+     "css": 50188,
+     "js": 398318,
+     "webp": 5712594,
+     "jpg": 26701,
+     "svg": 1000,
+     "mp4": 1682689,
+     "mp3": 3536
+    },
+    "heap": 30,
+    "domNodes": 1912,
+    "bootMs": 1035,
+    "fpsWatch": 179
+   },
+   "errors": []
+  },
+  "390x844": {
+   "boot": 1037,
+   "duration": 242.23,
+   "length": 397.93,
+   "scrollHeight": 209090,
+   "labels": [
+    {
+     "name": "open",
+     "at": 0,
+     "crumb": null
+    },
+    {
+     "name": "file",
+     "at": 0.6,
+     "crumb": "## ce que ce fichier est"
+    },
+    {
+     "name": "job",
+     "at": 23.69,
+     "crumb": "## le vrai travail"
+    },
+    {
+     "name": "ch1",
+     "at": 27.71,
+     "crumb": "### 01. observer avant de résoudre"
+    },
+    {
+     "name": "ch2",
+     "at": 47.67,
+     "crumb": "### 02. relier les informations"
+    },
+    {
+     "name": "ch3",
+     "at": 65.28,
+     "crumb": "### 03. maintenir autrement"
+    },
+    {
+     "name": "ch4",
+     "at": 80.99,
+     "crumb": "### 04. construire la qualité"
+    },
+    {
+     "name": "ch5",
+     "at": 100.4,
+     "crumb": "### 05. construire ce qui manque"
+    },
+    {
+     "name": "ch6",
+     "at": 118.63,
+     "crumb": "### 06. structurer avant d’automatiser"
+    },
+    {
+     "name": "ch7",
+     "at": 139.95,
+     "crumb": "### 07. voir le risque avant l’événement"
+    },
+    {
+     "name": "ch8",
+     "at": 157.3,
+     "crumb": "### 08. interroger l’immobilisme"
+    },
+    {
+     "name": "ch9",
+     "at": 175.44,
+     "crumb": "### 09. transmettre ce qui fonctionne"
+    },
+    {
+     "name": "ch10",
+     "at": 193.91,
+     "crumb": "### 10. expérimenter"
+    },
+    {
+     "name": "stop",
+     "at": 209.11,
+     "crumb": "## ce que j’essaie d’arrêter"
+    },
+    {
+     "name": "more",
+     "at": 220.83,
+     "crumb": "## ce que j’essaie de faire plus"
+    },
+    {
+     "name": "outro",
+     "at": 232.21,
+     "crumb": "— m."
+    },
+    {
+     "name": "md",
+     "at": 240.23,
+     "crumb": "— m."
+    }
+   ],
+   "chapters": {
+    "open-a": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "open-m": {
+     "vis": [
+      "open"
+     ],
+     "crumb": "",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "open"
+    },
+    "file-a": {
+     "vis": [
+      "open",
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "file-m": {
+     "vis": [
+      "file"
+     ],
+     "crumb": "## ce que ce fichier est",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "file"
+    },
+    "job-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "job-m": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "## le vrai travail",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "job"
+    },
+    "ch1-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch1-m": {
+     "vis": [
+      "job",
+      "ch1"
+     ],
+     "crumb": "### 01. observer avant de résoudre",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch1"
+    },
+    "ch2-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch2-m": {
+     "vis": [
+      "job",
+      "ch2"
+     ],
+     "crumb": "### 02. relier les informations",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch2"
+    },
+    "ch3-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch3-m": {
+     "vis": [
+      "job",
+      "ch3"
+     ],
+     "crumb": "### 03. maintenir autrement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch3"
+    },
+    "ch4-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch4-m": {
+     "vis": [
+      "job",
+      "ch4"
+     ],
+     "crumb": "### 04. construire la qualité",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch4"
+    },
+    "ch5-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch5-m": {
+     "vis": [
+      "job",
+      "ch5"
+     ],
+     "crumb": "### 05. construire ce qui manque",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch5"
+    },
+    "ch6-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch6-m": {
+     "vis": [
+      "job",
+      "ch6"
+     ],
+     "crumb": "### 06. structurer avant d’automatiser",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch6"
+    },
+    "ch7-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch7-m": {
+     "vis": [
+      "job",
+      "ch7"
+     ],
+     "crumb": "### 07. voir le risque avant l’événement",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch7"
+    },
+    "ch8-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch8-m": {
+     "vis": [
+      "job",
+      "ch8"
+     ],
+     "crumb": "### 08. interroger l’immobilisme",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch8"
+    },
+    "ch9-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch9-m": {
+     "vis": [
+      "job",
+      "ch9"
+     ],
+     "crumb": "### 09. transmettre ce qui fonctionne",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch9"
+    },
+    "ch10-a": {
+     "vis": [
+      "job"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "ch10-m": {
+     "vis": [
+      "job",
+      "ch10"
+     ],
+     "crumb": "### 10. expérimenter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "ch10"
+    },
+    "stop-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "stop-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie d’arrêter",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "stop"
+    },
+    "more-a": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "more-m": {
+     "vis": [
+      "job",
+      "stop"
+     ],
+     "crumb": "## ce que j’essaie de faire plus",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "more"
+    },
+    "outro-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "outro-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "outro"
+    },
+    "md-a": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    },
+    "md-m": {
+     "vis": [
+      "stop",
+      "outro"
+     ],
+     "crumb": "— m.",
+     "over": 0,
+     "clipped": 0,
+     "chapter": "md"
+    }
+   },
+   "axeRead": [],
+   "axeFilm": [],
+   "perf": {
+    "dcl": 194,
+    "load": 205,
+    "resources": 170,
+    "bytes": 7995866,
+    "byType": {
+     "woff2": 120840,
+     "css": 50188,
+     "js": 398318,
+     "webp": 5712594,
+     "jpg": 26701,
+     "svg": 1000,
+     "mp4": 1682689,
+     "mp3": 3536
+    },
+    "heap": 26,
+    "domNodes": 1912,
+    "bootMs": 1037,
+    "fpsWatch": 180
+   },
+   "errors": []
+  }
+ },
+ "checks": [
+  {
+   "viewport": "1920x1080",
+   "name": "le film démarre",
+   "ok": true,
+   "detail": "{\"film\":\"ready\",\"mode\":\"film\"}"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "17 étiquettes de chapitre",
+   "ok": true,
+   "detail": "17"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "polices chargées (Bricolage, Instrument Serif)",
+   "ok": true,
+   "detail": "Bricolage Grotesque Variable normal, Instrument Serif italic, Cutive Mono normal"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "open : chapitre courant",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "open : une pièce visible",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "open/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "open/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "open/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "open/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "file : chapitre courant",
+   "ok": true,
+   "detail": "file"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "file : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que ce fichier est"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "file : une pièce visible",
+   "ok": true,
+   "detail": "open,file"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "file/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "file/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "file/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "file/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "job : chapitre courant",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "job : fil d'Ariane",
+   "ok": true,
+   "detail": "## le vrai travail"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "job : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "job/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "job/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "job/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "job/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch1 : chapitre courant",
+   "ok": true,
+   "detail": "ch1"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch1 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 01. observer avant de résoudre"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch1 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch1/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch1/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch1/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch1/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch2 : chapitre courant",
+   "ok": true,
+   "detail": "ch2"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch2 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 02. relier les informations"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch2 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch2/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch2/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch2/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch2/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch3 : chapitre courant",
+   "ok": true,
+   "detail": "ch3"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch3 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 03. maintenir autrement"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch3 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch3/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch3/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch3/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch3/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch4 : chapitre courant",
+   "ok": true,
+   "detail": "ch4"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch4 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 04. construire la qualité"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch4 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch4/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch4/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch4/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch4/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch5 : chapitre courant",
+   "ok": true,
+   "detail": "ch5"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch5 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 05. construire ce qui manque"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch5 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch5/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch5/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch5/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch5/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch6 : chapitre courant",
+   "ok": true,
+   "detail": "ch6"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch6 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 06. structurer avant d’automatiser"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch6 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch6/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch6/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch6/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch6/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch7 : chapitre courant",
+   "ok": true,
+   "detail": "ch7"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch7 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 07. voir le risque avant l’événement"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch7 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch7/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch7/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch7/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch7/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch8 : chapitre courant",
+   "ok": true,
+   "detail": "ch8"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch8 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 08. interroger l’immobilisme"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch8 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch8/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch8/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch8/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch8/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch9 : chapitre courant",
+   "ok": true,
+   "detail": "ch9"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch9 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 09. transmettre ce qui fonctionne"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch9 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch9/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch9/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch9/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch9/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch10 : chapitre courant",
+   "ok": true,
+   "detail": "ch10"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch10 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 10. expérimenter"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch10 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch10/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch10/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch10/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "ch10/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "stop : chapitre courant",
+   "ok": true,
+   "detail": "stop"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "stop : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie d’arrêter"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "stop : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "stop/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "stop/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "stop/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "stop/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "more : chapitre courant",
+   "ok": true,
+   "detail": "more"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "more : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie de faire plus"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "more : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "more/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "more/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "more/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "more/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "outro : chapitre courant",
+   "ok": true,
+   "detail": "outro"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "outro : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "outro : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "outro/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "outro/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "outro/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "outro/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "md : chapitre courant",
+   "ok": true,
+   "detail": "md"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "md : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "md : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "md/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "md/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "md/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "md/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "réversible ch3 ↔ ch5",
+   "ok": true,
+   "detail": "-4f67ac10 / -4f67ac10"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "réversible file ↔ ch2",
+   "ok": true,
+   "detail": "5b1a5641 / 5b1a5641"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "réversible ch10 ↔ outro",
+   "ok": true,
+   "detail": "-4a3bde18 / -4a3bde18"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "la molette fait avancer le film",
+   "ok": true,
+   "detail": "28.21 → 32.11"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "la molette inverse ramène au même instant",
+   "ok": true,
+   "detail": "28.21 / 28.21"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "flèche droite : chapitre suivant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "flèche gauche : chapitre précédent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "index ouvert",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "index : cartes de chapitres et du fichier",
+   "ok": true,
+   "detail": "23"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "index : saut direct au chapitre 04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "index : Échap ferme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "fenêtre narrative du chapitre 06 visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "fiche CERFA ouverte",
+   "ok": true,
+   "detail": "{\"open\":true,\"title\":\"CERFA v3\",\"focus\":\"pill panel__close\"}"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "focus piégé dans la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "Échap ferme la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "physique Matter.js active",
+   "ok": true,
+   "detail": "matter=true cartes=14"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "hublot : volet manipulable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "« regarder » fait défiler seul",
+   "ok": true,
+   "detail": "64924 → 66908"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "le défilement rend la main",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "fin : actions du fichier",
+   "ok": true,
+   "detail": "lire | télécharger MANIFESTE_BUILD.md | projets | CV (PDF) | LinkedIn | version classique"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "lien « Aller au texte » → mode lecture",
+   "ok": true,
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":9667}"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "axe (mode lecture) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "« voir le film » revient au film",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "axe (film) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "aucune erreur JavaScript ni ressource manquante",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "le film démarre",
+   "ok": true,
+   "detail": "{\"film\":\"ready\",\"mode\":\"film\"}"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "17 étiquettes de chapitre",
+   "ok": true,
+   "detail": "17"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "polices chargées (Bricolage, Instrument Serif)",
+   "ok": true,
+   "detail": "Bricolage Grotesque Variable normal, Instrument Serif italic, Cutive Mono normal"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "open : chapitre courant",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "open : une pièce visible",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "open/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "open/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "open/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "open/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "file : chapitre courant",
+   "ok": true,
+   "detail": "file"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "file : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que ce fichier est"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "file : une pièce visible",
+   "ok": true,
+   "detail": "open,file"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "file/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "file/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "file/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "file/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "job : chapitre courant",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "job : fil d'Ariane",
+   "ok": true,
+   "detail": "## le vrai travail"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "job : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "job/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "job/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "job/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "job/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch1 : chapitre courant",
+   "ok": true,
+   "detail": "ch1"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch1 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 01. observer avant de résoudre"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch1 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch1/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch1/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch1/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch1/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch2 : chapitre courant",
+   "ok": true,
+   "detail": "ch2"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch2 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 02. relier les informations"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch2 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch2/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch2/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch2/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch2/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch3 : chapitre courant",
+   "ok": true,
+   "detail": "ch3"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch3 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 03. maintenir autrement"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch3 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch3/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch3/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch3/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch3/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch4 : chapitre courant",
+   "ok": true,
+   "detail": "ch4"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch4 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 04. construire la qualité"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch4 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch4/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch4/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch4/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch4/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch5 : chapitre courant",
+   "ok": true,
+   "detail": "ch5"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch5 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 05. construire ce qui manque"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch5 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch5/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch5/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch5/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch5/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch6 : chapitre courant",
+   "ok": true,
+   "detail": "ch6"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch6 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 06. structurer avant d’automatiser"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch6 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch6/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch6/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch6/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch6/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch7 : chapitre courant",
+   "ok": true,
+   "detail": "ch7"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch7 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 07. voir le risque avant l’événement"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch7 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch7/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch7/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch7/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch7/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch8 : chapitre courant",
+   "ok": true,
+   "detail": "ch8"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch8 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 08. interroger l’immobilisme"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch8 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch8/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch8/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch8/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch8/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch9 : chapitre courant",
+   "ok": true,
+   "detail": "ch9"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch9 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 09. transmettre ce qui fonctionne"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch9 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch9/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch9/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch9/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch9/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch10 : chapitre courant",
+   "ok": true,
+   "detail": "ch10"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch10 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 10. expérimenter"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch10 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch10/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch10/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch10/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "ch10/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "stop : chapitre courant",
+   "ok": true,
+   "detail": "stop"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "stop : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie d’arrêter"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "stop : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "stop/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "stop/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "stop/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "stop/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "more : chapitre courant",
+   "ok": true,
+   "detail": "more"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "more : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie de faire plus"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "more : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "more/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "more/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "more/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "more/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "outro : chapitre courant",
+   "ok": true,
+   "detail": "outro"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "outro : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "1440x900",
+   "name": "outro : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "outro/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "outro/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "outro/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "outro/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "md : chapitre courant",
+   "ok": true,
+   "detail": "md"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "md : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "1440x900",
+   "name": "md : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "md/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "md/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "md/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "md/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "réversible ch3 ↔ ch5",
+   "ok": true,
+   "detail": "-d3a27e2 / -d3a27e2"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "réversible file ↔ ch2",
+   "ok": true,
+   "detail": "79ce1be8 / 79ce1be8"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "réversible ch10 ↔ outro",
+   "ok": true,
+   "detail": "14ba81a2 / 14ba81a2"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "la molette fait avancer le film",
+   "ok": true,
+   "detail": "28.21 → 32.65"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "la molette inverse ramène au même instant",
+   "ok": true,
+   "detail": "28.21 / 28.21"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "flèche droite : chapitre suivant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "flèche gauche : chapitre précédent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "index ouvert",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "index : cartes de chapitres et du fichier",
+   "ok": true,
+   "detail": "23"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "index : saut direct au chapitre 04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "index : Échap ferme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "fenêtre narrative du chapitre 06 visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "fiche CERFA ouverte",
+   "ok": true,
+   "detail": "{\"open\":true,\"title\":\"CERFA v3\",\"focus\":\"pill panel__close\"}"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "focus piégé dans la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "Échap ferme la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "physique Matter.js active",
+   "ok": true,
+   "detail": "matter=true cartes=14"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "hublot : volet manipulable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "« regarder » fait défiler seul",
+   "ok": true,
+   "detail": "54103 → 55695"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "le défilement rend la main",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "fin : actions du fichier",
+   "ok": true,
+   "detail": "lire | télécharger MANIFESTE_BUILD.md | projets | CV (PDF) | LinkedIn | version classique"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "lien « Aller au texte » → mode lecture",
+   "ok": true,
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":8845}"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "axe (mode lecture) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "« voir le film » revient au film",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "axe (film) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "aucune erreur JavaScript ni ressource manquante",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "le film démarre",
+   "ok": true,
+   "detail": "{\"film\":\"ready\",\"mode\":\"film\"}"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "17 étiquettes de chapitre",
+   "ok": true,
+   "detail": "17"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "polices chargées (Bricolage, Instrument Serif)",
+   "ok": true,
+   "detail": "Bricolage Grotesque Variable normal, Instrument Serif italic, Cutive Mono normal"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "open : chapitre courant",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "open : une pièce visible",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "open/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "open/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "open/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "open/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "file : chapitre courant",
+   "ok": true,
+   "detail": "file"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "file : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que ce fichier est"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "file : une pièce visible",
+   "ok": true,
+   "detail": "open,file"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "file/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "file/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "file/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "file/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "job : chapitre courant",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "job : fil d'Ariane",
+   "ok": true,
+   "detail": "## le vrai travail"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "job : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "job/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "job/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "job/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "job/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch1 : chapitre courant",
+   "ok": true,
+   "detail": "ch1"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch1 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 01. observer avant de résoudre"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch1 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch1/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch1/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch1/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch1/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch2 : chapitre courant",
+   "ok": true,
+   "detail": "ch2"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch2 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 02. relier les informations"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch2 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch2/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch2/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch2/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch2/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch3 : chapitre courant",
+   "ok": true,
+   "detail": "ch3"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch3 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 03. maintenir autrement"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch3 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch3/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch3/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch3/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch3/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch4 : chapitre courant",
+   "ok": true,
+   "detail": "ch4"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch4 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 04. construire la qualité"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch4 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch4/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch4/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch4/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch4/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch5 : chapitre courant",
+   "ok": true,
+   "detail": "ch5"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch5 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 05. construire ce qui manque"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch5 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch5/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch5/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch5/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch5/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch6 : chapitre courant",
+   "ok": true,
+   "detail": "ch6"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch6 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 06. structurer avant d’automatiser"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch6 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch6/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch6/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch6/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch6/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch7 : chapitre courant",
+   "ok": true,
+   "detail": "ch7"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch7 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 07. voir le risque avant l’événement"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch7 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch7/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch7/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch7/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch7/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch8 : chapitre courant",
+   "ok": true,
+   "detail": "ch8"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch8 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 08. interroger l’immobilisme"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch8 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch8/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch8/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch8/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch8/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch9 : chapitre courant",
+   "ok": true,
+   "detail": "ch9"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch9 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 09. transmettre ce qui fonctionne"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch9 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch9/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch9/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch9/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch9/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch10 : chapitre courant",
+   "ok": true,
+   "detail": "ch10"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch10 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 10. expérimenter"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch10 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch10/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch10/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch10/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "ch10/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "stop : chapitre courant",
+   "ok": true,
+   "detail": "stop"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "stop : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie d’arrêter"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "stop : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "stop/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "stop/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "stop/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "stop/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "more : chapitre courant",
+   "ok": true,
+   "detail": "more"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "more : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie de faire plus"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "more : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "more/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "more/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "more/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "more/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "outro : chapitre courant",
+   "ok": true,
+   "detail": "outro"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "outro : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "1280x720",
+   "name": "outro : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "outro/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "outro/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "outro/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "outro/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "md : chapitre courant",
+   "ok": true,
+   "detail": "md"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "md : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "1280x720",
+   "name": "md : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "md/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "md/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "md/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "md/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "réversible ch3 ↔ ch5",
+   "ok": true,
+   "detail": "-711a072c / -711a072c"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "réversible file ↔ ch2",
+   "ok": true,
+   "detail": "-411b20a2 / -411b20a2"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "réversible ch10 ↔ outro",
+   "ok": true,
+   "detail": "-34444f27 / -34444f27"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "la molette fait avancer le film",
+   "ok": true,
+   "detail": "28.21 → 32.96"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "la molette inverse ramène au même instant",
+   "ok": true,
+   "detail": "28.21 / 28.21"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "flèche droite : chapitre suivant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "flèche gauche : chapitre précédent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "index ouvert",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "index : cartes de chapitres et du fichier",
+   "ok": true,
+   "detail": "23"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "index : saut direct au chapitre 04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "index : Échap ferme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "fenêtre narrative du chapitre 06 visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "fiche CERFA ouverte",
+   "ok": true,
+   "detail": "{\"open\":true,\"title\":\"CERFA v3\",\"focus\":\"pill panel__close\"}"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "focus piégé dans la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "Échap ferme la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "physique Matter.js active",
+   "ok": true,
+   "detail": "matter=true cartes=14"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "hublot : volet manipulable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "« regarder » fait défiler seul",
+   "ok": true,
+   "detail": "43282 → 44473"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "le défilement rend la main",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "fin : actions du fichier",
+   "ok": true,
+   "detail": "lire | télécharger MANIFESTE_BUILD.md | projets | CV (PDF) | LinkedIn | version classique"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "lien « Aller au texte » → mode lecture",
+   "ok": true,
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":8028}"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "axe (mode lecture) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "« voir le film » revient au film",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "axe (film) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "aucune erreur JavaScript ni ressource manquante",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "le film démarre",
+   "ok": true,
+   "detail": "{\"film\":\"ready\",\"mode\":\"film\"}"
+  },
+  {
+   "viewport": "390x844",
+   "name": "17 étiquettes de chapitre",
+   "ok": true,
+   "detail": "17"
+  },
+  {
+   "viewport": "390x844",
+   "name": "polices chargées (Bricolage, Instrument Serif)",
+   "ok": true,
+   "detail": "Bricolage Grotesque Variable normal, Instrument Serif italic, Cutive Mono normal"
+  },
+  {
+   "viewport": "390x844",
+   "name": "open : chapitre courant",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "390x844",
+   "name": "open : une pièce visible",
+   "ok": true,
+   "detail": "open"
+  },
+  {
+   "viewport": "390x844",
+   "name": "open/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "open/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "open/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "open/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "file : chapitre courant",
+   "ok": true,
+   "detail": "file"
+  },
+  {
+   "viewport": "390x844",
+   "name": "file : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que ce fichier est"
+  },
+  {
+   "viewport": "390x844",
+   "name": "file : une pièce visible",
+   "ok": true,
+   "detail": "open,file"
+  },
+  {
+   "viewport": "390x844",
+   "name": "file/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "file/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "file/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "file/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "job : chapitre courant",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "job : fil d'Ariane",
+   "ok": true,
+   "detail": "## le vrai travail"
+  },
+  {
+   "viewport": "390x844",
+   "name": "job : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "job/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "job/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "job/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "job/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch1 : chapitre courant",
+   "ok": true,
+   "detail": "ch1"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch1 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 01. observer avant de résoudre"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch1 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch1/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch1/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch1/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch1/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch2 : chapitre courant",
+   "ok": true,
+   "detail": "ch2"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch2 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 02. relier les informations"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch2 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch2/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch2/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch2/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch2/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch3 : chapitre courant",
+   "ok": true,
+   "detail": "ch3"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch3 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 03. maintenir autrement"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch3 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch3/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch3/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch3/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch3/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch4 : chapitre courant",
+   "ok": true,
+   "detail": "ch4"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch4 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 04. construire la qualité"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch4 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch4/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch4/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch4/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch4/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch5 : chapitre courant",
+   "ok": true,
+   "detail": "ch5"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch5 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 05. construire ce qui manque"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch5 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch5/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch5/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch5/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch5/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch6 : chapitre courant",
+   "ok": true,
+   "detail": "ch6"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch6 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 06. structurer avant d’automatiser"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch6 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch6/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch6/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch6/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch6/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch7 : chapitre courant",
+   "ok": true,
+   "detail": "ch7"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch7 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 07. voir le risque avant l’événement"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch7 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch7/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch7/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch7/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch7/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch8 : chapitre courant",
+   "ok": true,
+   "detail": "ch8"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch8 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 08. interroger l’immobilisme"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch8 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch8/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch8/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch8/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch8/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch9 : chapitre courant",
+   "ok": true,
+   "detail": "ch9"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch9 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 09. transmettre ce qui fonctionne"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch9 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch9/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch9/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch9/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch9/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch10 : chapitre courant",
+   "ok": true,
+   "detail": "ch10"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch10 : fil d'Ariane",
+   "ok": true,
+   "detail": "### 10. expérimenter"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch10 : une pièce visible",
+   "ok": true,
+   "detail": "job"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch10/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch10/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch10/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "ch10/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "stop : chapitre courant",
+   "ok": true,
+   "detail": "stop"
+  },
+  {
+   "viewport": "390x844",
+   "name": "stop : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie d’arrêter"
+  },
+  {
+   "viewport": "390x844",
+   "name": "stop : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "390x844",
+   "name": "stop/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "stop/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "stop/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "stop/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "more : chapitre courant",
+   "ok": true,
+   "detail": "more"
+  },
+  {
+   "viewport": "390x844",
+   "name": "more : fil d'Ariane",
+   "ok": true,
+   "detail": "## ce que j’essaie de faire plus"
+  },
+  {
+   "viewport": "390x844",
+   "name": "more : une pièce visible",
+   "ok": true,
+   "detail": "job,stop"
+  },
+  {
+   "viewport": "390x844",
+   "name": "more/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "more/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "more/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "more/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "outro : chapitre courant",
+   "ok": true,
+   "detail": "outro"
+  },
+  {
+   "viewport": "390x844",
+   "name": "outro : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "390x844",
+   "name": "outro : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "390x844",
+   "name": "outro/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "outro/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "outro/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "outro/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "md : chapitre courant",
+   "ok": true,
+   "detail": "md"
+  },
+  {
+   "viewport": "390x844",
+   "name": "md : fil d'Ariane",
+   "ok": true,
+   "detail": "— m."
+  },
+  {
+   "viewport": "390x844",
+   "name": "md : une pièce visible",
+   "ok": true,
+   "detail": "stop,outro"
+  },
+  {
+   "viewport": "390x844",
+   "name": "md/a : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "md/a : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "md/m : pas de défilement horizontal",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "md/m : aucun mot hors cadre",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "viewport": "390x844",
+   "name": "réversible ch3 ↔ ch5",
+   "ok": true,
+   "detail": "55272be7 / 55272be7"
+  },
+  {
+   "viewport": "390x844",
+   "name": "réversible file ↔ ch2",
+   "ok": true,
+   "detail": "-14f7e978 / -14f7e978"
+  },
+  {
+   "viewport": "390x844",
+   "name": "réversible ch10 ↔ outro",
+   "ok": true,
+   "detail": "-4d18daaa / -4d18daaa"
+  },
+  {
+   "viewport": "390x844",
+   "name": "le défilement tactile fait avancer le film",
+   "ok": true,
+   "detail": "28.21 → 31.25"
+  },
+  {
+   "viewport": "390x844",
+   "name": "le défilement inverse ramène au même instant",
+   "ok": true,
+   "detail": "28.21 / 28.21"
+  },
+  {
+   "viewport": "390x844",
+   "name": "index ouvert",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "index : cartes de chapitres et du fichier",
+   "ok": true,
+   "detail": "23"
+  },
+  {
+   "viewport": "390x844",
+   "name": "index : saut direct au chapitre 04",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "index : Échap ferme",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "fenêtre narrative du chapitre 06 visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "fiche CERFA ouverte",
+   "ok": true,
+   "detail": "{\"open\":true,\"title\":\"CERFA v3\",\"focus\":\"pill panel__close\"}"
+  },
+  {
+   "viewport": "390x844",
+   "name": "focus piégé dans la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "Échap ferme la fiche",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "physique Matter.js active",
+   "ok": true,
+   "detail": "matter=true cartes=14"
+  },
+  {
+   "viewport": "390x844",
+   "name": "hublot : volet manipulable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "« regarder » fait défiler seul",
+   "ok": true,
+   "detail": "40329 → 41523"
+  },
+  {
+   "viewport": "390x844",
+   "name": "le défilement rend la main",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "fin : actions du fichier",
+   "ok": true,
+   "detail": "lire | télécharger MANIFESTE_BUILD.md | projets | CV (PDF) | LinkedIn | version classique"
+  },
+  {
+   "viewport": "390x844",
+   "name": "lien « Aller au texte » → mode lecture",
+   "ok": true,
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":10286}"
+  },
+  {
+   "viewport": "390x844",
+   "name": "axe (mode lecture) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "390x844",
+   "name": "« voir le film » revient au film",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "axe (film) : aucune violation sérieuse",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "viewport": "390x844",
+   "name": "aucune erreur JavaScript ni ressource manquante",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "reduced-motion",
+   "name": "mouvement réduit → mode lecture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "reduced-motion",
+   "name": "mode lecture : un seul h1 « BUILD.md »",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "reduced-motion",
+   "name": "liens du texte (28)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "reduced-motion",
+   "name": "MANIFESTE_BUILD.md téléchargeable",
+   "ok": true,
+   "detail": "200 7227"
+  },
+  {
+   "viewport": "reduced-motion",
+   "name": "aucune erreur (mouvement réduit)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "landscape-phone",
+   "name": "téléphone couché : invitation à tourner l’écran",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "deep-link",
+   "name": "lien direct /#ch8",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "deep-link",
+   "name": "aucune erreur (lien direct)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "classique",
+   "name": "classique.html répond",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "classique",
+   "name": "classique.html : projets présents",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "failures": [],
+ "summary": {
+  "passed": 592,
+  "failed": 0,
+  "total": 592
+ }
+}

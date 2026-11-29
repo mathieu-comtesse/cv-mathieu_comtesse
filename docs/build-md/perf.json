@@ -1,0 +1,98 @@
+{
+ "date": "2026-11-29",
+ "note": "serveur local, sans réseau réel ; les durées absolues dépendent de la machine de mesure",
+ "1440x900": {
+  "film_ready_ms": 245,
+  "initial": {
+   "dcl_ms": 215,
+   "load_ms": 221,
+   "fcp_ms": 284,
+   "requests": 42,
+   "bytes": 1368538,
+   "by_type": {
+    "woff2": 120840,
+    "css": 50188,
+    "js": 314807,
+    "webp": 835722,
+    "jpg": 26701,
+    "svg": 250
+   },
+   "images_loaded": 15,
+   "images_total": 59,
+   "long_tasks_ms": [
+    149
+   ]
+  },
+  "watch": {
+   "cpu_x1": {
+    "film_seconds_played": 49.3,
+    "frames": 7163,
+    "frame_ms_p50": 5.6,
+    "frame_ms_p95": 5.7,
+    "frame_ms_max": 5.8,
+    "long_tasks": 0,
+    "long_task_max_ms": 0,
+    "js_heap_mb": 8,
+    "images_holding_src": 17
+   },
+   "cpu_x4": {
+    "film_seconds_played": 49.4,
+    "frames": 7187,
+    "frame_ms_p50": 5.6,
+    "frame_ms_p95": 5.7,
+    "frame_ms_max": 11.1,
+    "long_tasks": 0,
+    "long_task_max_ms": 0,
+    "js_heap_mb": 9,
+    "images_holding_src": 17
+   }
+  }
+ },
+ "390x844": {
+  "film_ready_ms": 208,
+  "initial": {
+   "dcl_ms": 182,
+   "load_ms": 193,
+   "fcp_ms": 60,
+   "requests": 42,
+   "bytes": 1368538,
+   "by_type": {
+    "woff2": 120840,
+    "css": 50188,
+    "js": 314807,
+    "webp": 835722,
+    "jpg": 26701,
+    "svg": 250
+   },
+   "images_loaded": 15,
+   "images_total": 59,
+   "long_tasks_ms": [
+    120
+   ]
+  },
+  "watch": {
+   "cpu_x1": {
+    "film_seconds_played": 49.6,
+    "frames": 7198,
+    "frame_ms_p50": 5.6,
+    "frame_ms_p95": 5.7,
+    "frame_ms_max": 5.8,
+    "long_tasks": 0,
+    "long_task_max_ms": 0,
+    "js_heap_mb": 8,
+    "images_holding_src": 17
+   },
+   "cpu_x4": {
+    "film_seconds_played": 49.7,
+    "frames": 7180,
+    "frame_ms_p50": 5.6,
+    "frame_ms_p95": 5.7,
+    "frame_ms_max": 11.1,
+    "long_tasks": 0,
+    "long_task_max_ms": 0,
+    "js_heap_mb": 8,
+    "images_holding_src": 17
+   }
+  }
+ }
+}
