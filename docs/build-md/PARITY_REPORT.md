@@ -93,3 +93,18 @@ Lecture : la quantité de texte simultanément visible est proche de la référe
 
 - Porter la densité de beats vers la référence dès que des séquences photographiques autorisées existent : marches, gestes, objets image par image.
 - Allonger les pauses de lecture sur les chapitres 06 à 10 si les tests utilisateurs montrent une lecture trop rapide.
+
+## 7. Parité photographique (v1.2.0, ressources originales publiées)
+
+Mesure : 48 points (20 %, 50 % et 80 % de chaque chapitre), 1440×900. Pour chacun, l'instant du film est ramené à l'instant de la référence (`photo.refTime`). Les images visibles dans la référence à cet instant sont comparées à celles visibles dans BUILD.md.
+
+| Mesure | Résultat |
+|---|---|
+| Images publiables de la référence visibles aux mêmes instants | **471 sur 471 (100 %)**, chaque chapitre à 100 % (« file » : aucune image publiable à ces instants) |
+| Images exclues volontairement | protagoniste d'origine (en attente des têtes éditées), 7 images à texte de l'original |
+| Inscription | uniforme et centrée, sans déformation ; variante portrait relevée en 390×844 |
+
+Ce que la mesure ne dit pas :
+- Le recalage temporel est linéaire entre deux étiquettes. Un geste dont l'instant compte (une main qui se pose au moment d'un mot) peut tomber légèrement avant ou après le mot correspondant de BUILD.md.
+- Dans les pièces de chapitre, les dispositifs de BUILD.md se superposent aux décors d'origine. C'est un arbitrage scène par scène (DECISIONS.md, D12 et D13).
+- La protagoniste, cœur de la référence, manque jusqu'aux premières têtes validées. Le portrait provisoire de Mathieu tient sa place.

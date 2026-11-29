@@ -70,3 +70,21 @@ La session n'expose pas de réglage dynamique du niveau de raisonnement. Le trav
   - Têtes identiques des atlas recopiées plutôt que rééditées.
 - **Intégration.** Le moteur gagne une couche photographique générique (`bmd/js/engine/photolayer.js`). Elle rejoue des pistes d'images (positions, tailles, opacités) relevées sur la référence, en recalant chaque chapitre sur son étiquette. Dans le dépôt public, la couche est inerte (`bmd/js/assets.human.js` vaut `null`). Seule la prévisualisation privée (`serve.mjs --private`) la charge, avec les ressources originales et, dès qu'elles existent, les têtes validées. D1 et D3 sont suspendues pour la prévisualisation privée et restent en vigueur pour la publication jusqu'à la levée de B1.
 - **À arbitrer (avec Mathieu).** Dans les pièces de chapitre, les dispositifs de BUILD.md (Ishikawa, machine à laver, hublot…) se superposent aux décors d'origine. Pour chaque scène, il faut choisir entre le décor d'origine, le dispositif BUILD.md, ou une composition des deux. La table, l'ouverture et la fin reprennent déjà fidèlement la référence.
+
+## D13. Publication des ressources originales autorisées (29/11/2026)
+
+- **Fait déclencheur.** Mathieu confirme que les autorisations couvrent la modification, le droit à l'image et la publication (« Oui, tout couvert »). `ASSET_RIGHTS.csv` passe entièrement à `CLEARED`.
+- **Décision.** La couche photographique est publiée.
+  - `bmd/img/human/` contient 644 images originales qui ne demandent aucune modification : décors, objets, autres personnages, bras en manche de pyjama.
+  - `bmd/img/human/layer.json` contient les pistes relevées sur la référence, en variantes paysage (1440×900) et portrait (390×844).
+  - `bmd/img/human/assets.lock.json` donne l'empreinte de chaque image.
+- **Exclusions maintenues.**
+  - La protagoniste d'origine : ses 79 têtes n'entrent qu'éditées et validées. Le build les exclut, et un test le vérifie à chaque exécution.
+  - Les 7 images portant du texte de l'original.
+  - Le code de la référence (P5 non couvert).
+- **Rendu.**
+  - La scène de référence est inscrite sans déformation dans l'écran (mise à l'échelle uniforme, centrée).
+  - Les invités d'origine reprennent la table, qui n'affiche plus de titre de chapitre (comme la référence : le titre reste dans le fil d'Ariane).
+  - Les textes et dispositifs de BUILD.md passent au-dessus des images.
+  - Le portrait provisoire de Mathieu reste en place jusqu'aux premières têtes validées.
+- **Révise D1 et D3** pour les ressources autorisées.

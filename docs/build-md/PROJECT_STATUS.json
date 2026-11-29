@@ -2,8 +2,8 @@
  "project": "BUILD.md",
  "branch": "redesign/build-md",
  "updated": "2026-11-29",
- "version": "1.1.0",
- "overall": "fonctionnel et testé ; ressources originales retenues (remplacement de tête) : production préparée, éditions à réaliser",
+ "version": "1.2.0",
+ "overall": "fonctionnel et testé ; 644 ressources originales autorisées publiées dans la couche photographique ; têtes de la protagoniste prêtes pour l’édition",
  "definition_of_done": {
   "scenes_functional": true,
   "content_adapted": true,
@@ -25,8 +25,8 @@
   "pull_request_ready": "brouillon"
  },
  "evidence": {
-  "build": "node tools/build-md/build.mjs --check → OK (21 modules, 44 ressources, 1 123 mots)",
-  "tests": "docs/build-md/test-results.json → 592/592",
+  "build": "node tools/build-md/build.mjs --check → OK (21 modules, 44 ressources propres, 644 originales autorisées, 1 123 mots)",
+  "tests": "docs/build-md/test-results.json → 604/604 (couche photographique active, garde-fous de droits inclus)",
   "repository_tests": [
    "seo-build --check",
    "test-site-consistency",
@@ -43,7 +43,7 @@
    "id": "B1",
    "what": "périmètre des autorisations (modification, droit à l’image, publication publique) à confirmer",
    "owner": "Mathieu",
-   "status": "partiellement levé"
+   "status": "levé"
   },
   {
    "id": "B2",
@@ -90,16 +90,14 @@
  },
  "next": [
   "éditer le lot pilote (PILOT_10_IMAGES.zip) dans ChatGPT Image et déposer les retours",
-  "recompose.py run puis revue avant/après et validate",
-  "confirmer P2, P3 et P4 pour publier",
-  "arbitrer scène par scène décor d’origine et dispositifs BUILD.md",
-  "production de masse après validation du pilote"
+  "recompose.py run, revue avant/après, validate ; relancer layer.py et build.mjs pour publier les têtes validées",
+  "arbitrer scène par scène la superposition des dispositifs BUILD.md et des décors d’origine",
+  "tests sur appareils réels"
  ],
  "integration": {
   "photo_layer": "bmd/js/engine/photolayer.js",
-  "public_repo": "inerte (PHOTO_LAYER = null)",
-  "private_preview": "node tools/build-md/serve.mjs 4174 --private <espace de travail>",
-  "tracks": 697,
-  "reference_samples": 2000
+  "published": "bmd/img/human (644 images, layer.json paysage et portrait, assets.lock.json)",
+  "protagonist": "exclue jusqu’aux têtes validées (test automatique)",
+  "private_preview": "node tools/build-md/serve.mjs 4174 --private <espace de travail>"
  }
 }

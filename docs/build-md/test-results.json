@@ -3,7 +3,7 @@
  "origin": "local",
  "viewports": {
   "1920x1080": {
-   "boot": 1068,
+   "boot": 1073,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 336313,
@@ -382,7 +382,6 @@
     },
     "outro-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -392,7 +391,6 @@
     },
     "outro-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -402,7 +400,6 @@
     },
     "md-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -412,7 +409,6 @@
     },
     "md-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -424,29 +420,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 212,
-    "load": 218,
-    "resources": 172,
-    "bytes": 8030879,
+    "dcl": 207,
+    "load": 220,
+    "resources": 250,
+    "bytes": 11978565,
     "byType": {
      "woff2": 120840,
-     "css": 50188,
-     "js": 398283,
-     "webp": 5747642,
+     "css": 52273,
+     "js": 404283,
+     "json": 2878476,
+     "webp": 8495742,
      "jpg": 26701,
-     "svg": 1000,
-     "mp4": 1682689,
-     "mp3": 3536
+     "svg": 250
     },
-    "heap": 33,
-    "domNodes": 1912,
-    "bootMs": 1068,
+    "heap": 43,
+    "domNodes": 2535,
+    "bootMs": 1073,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1440x900": {
-   "boot": 1053,
+   "boot": 1066,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 280264,
@@ -825,7 +820,6 @@
     },
     "outro-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -835,7 +829,6 @@
     },
     "outro-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -845,7 +838,6 @@
     },
     "md-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -855,7 +847,6 @@
     },
     "md-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -867,29 +858,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 215,
-    "load": 231,
-    "resources": 164,
-    "bytes": 7872990,
+    "dcl": 195,
+    "load": 209,
+    "resources": 250,
+    "bytes": 11978565,
     "byType": {
      "woff2": 120840,
-     "css": 50188,
-     "js": 398318,
-     "webp": 5589718,
+     "css": 52273,
+     "js": 404283,
+     "json": 2878476,
+     "webp": 8495742,
      "jpg": 26701,
-     "svg": 1000,
-     "mp4": 1682689,
-     "mp3": 3536
+     "svg": 250
     },
-    "heap": 30,
-    "domNodes": 1912,
-    "bootMs": 1053,
+    "heap": 39,
+    "domNodes": 2535,
+    "bootMs": 1066,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1280x720": {
-   "boot": 1035,
+   "boot": 1064,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 224214,
@@ -1268,7 +1258,6 @@
     },
     "outro-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1278,7 +1267,6 @@
     },
     "outro-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1288,7 +1276,6 @@
     },
     "md-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1298,7 +1285,6 @@
     },
     "md-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1310,29 +1296,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 200,
-    "load": 211,
-    "resources": 170,
-    "bytes": 7995866,
+    "dcl": 192,
+    "load": 207,
+    "resources": 250,
+    "bytes": 11978565,
     "byType": {
      "woff2": 120840,
-     "css": 50188,
-     "js": 398318,
-     "webp": 5712594,
+     "css": 52273,
+     "js": 404283,
+     "json": 2878476,
+     "webp": 8495742,
      "jpg": 26701,
-     "svg": 1000,
-     "mp4": 1682689,
-     "mp3": 3536
+     "svg": 250
     },
-    "heap": 30,
-    "domNodes": 1912,
-    "bootMs": 1035,
-    "fpsWatch": 179
+    "heap": 42,
+    "domNodes": 2535,
+    "bootMs": 1064,
+    "fpsWatch": 180
    },
    "errors": []
   },
   "390x844": {
-   "boot": 1037,
+   "boot": 1070,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 209090,
@@ -1711,7 +1696,6 @@
     },
     "outro-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1721,7 +1705,6 @@
     },
     "outro-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1731,7 +1714,6 @@
     },
     "md-a": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1741,7 +1723,6 @@
     },
     "md-m": {
      "vis": [
-      "stop",
       "outro"
      ],
      "crumb": "— m.",
@@ -1753,23 +1734,22 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 194,
-    "load": 205,
-    "resources": 170,
-    "bytes": 7995866,
+    "dcl": 199,
+    "load": 214,
+    "resources": 250,
+    "bytes": 12355705,
     "byType": {
      "woff2": 120840,
-     "css": 50188,
-     "js": 398318,
-     "webp": 5712594,
+     "css": 52273,
+     "js": 404283,
+     "json": 2878476,
+     "webp": 8872882,
      "jpg": 26701,
-     "svg": 1000,
-     "mp4": 1682689,
-     "mp3": 3536
+     "svg": 250
     },
-    "heap": 26,
-    "domNodes": 1912,
-    "bootMs": 1037,
+    "heap": 40,
+    "domNodes": 2511,
+    "bootMs": 1070,
     "fpsWatch": 180
    },
    "errors": []
@@ -1787,6 +1767,24 @@
    "name": "17 étiquettes de chapitre",
    "ok": true,
    "detail": "17"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "couche photographique active (ressources originales autorisées)",
+   "ok": true,
+   "detail": "{\"a\":true,\"t\":634,\"d\":644}"
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "aucune image chargée hors du registre autorisé",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "aucune image de la protagoniste d’origine publiée",
+   "ok": true,
+   "detail": ""
   },
   {
    "viewport": "1920x1080",
@@ -2434,7 +2432,7 @@
    "viewport": "1920x1080",
    "name": "outro : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "1920x1080",
@@ -2476,7 +2474,7 @@
    "viewport": "1920x1080",
    "name": "md : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "1920x1080",
@@ -2506,19 +2504,19 @@
    "viewport": "1920x1080",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-4f67ac10 / -4f67ac10"
+   "detail": "-768f239e / -768f239e"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "5b1a5641 / 5b1a5641"
+   "detail": "2722237d / 2722237d"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-4a3bde18 / -4a3bde18"
+   "detail": "-4f84b1f3 / -4f84b1f3"
   },
   {
    "viewport": "1920x1080",
@@ -2608,7 +2606,7 @@
    "viewport": "1920x1080",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "64924 → 66908"
+   "detail": "64924 → 66914"
   },
   {
    "viewport": "1920x1080",
@@ -2663,6 +2661,24 @@
    "name": "17 étiquettes de chapitre",
    "ok": true,
    "detail": "17"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "couche photographique active (ressources originales autorisées)",
+   "ok": true,
+   "detail": "{\"a\":true,\"t\":634,\"d\":644}"
+  },
+  {
+   "viewport": "1440x900",
+   "name": "aucune image chargée hors du registre autorisé",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "aucune image de la protagoniste d’origine publiée",
+   "ok": true,
+   "detail": ""
   },
   {
    "viewport": "1440x900",
@@ -3310,7 +3326,7 @@
    "viewport": "1440x900",
    "name": "outro : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "1440x900",
@@ -3352,7 +3368,7 @@
    "viewport": "1440x900",
    "name": "md : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "1440x900",
@@ -3382,19 +3398,19 @@
    "viewport": "1440x900",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-d3a27e2 / -d3a27e2"
+   "detail": "6c6b9f12 / 6c6b9f12"
   },
   {
    "viewport": "1440x900",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "79ce1be8 / 79ce1be8"
+   "detail": "7b66cc25 / 7b66cc25"
   },
   {
    "viewport": "1440x900",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "14ba81a2 / 14ba81a2"
+   "detail": "-149b8b53 / -149b8b53"
   },
   {
    "viewport": "1440x900",
@@ -3484,7 +3500,7 @@
    "viewport": "1440x900",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "54103 → 55695"
+   "detail": "54103 → 55691"
   },
   {
    "viewport": "1440x900",
@@ -3539,6 +3555,24 @@
    "name": "17 étiquettes de chapitre",
    "ok": true,
    "detail": "17"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "couche photographique active (ressources originales autorisées)",
+   "ok": true,
+   "detail": "{\"a\":true,\"t\":634,\"d\":644}"
+  },
+  {
+   "viewport": "1280x720",
+   "name": "aucune image chargée hors du registre autorisé",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "aucune image de la protagoniste d’origine publiée",
+   "ok": true,
+   "detail": ""
   },
   {
    "viewport": "1280x720",
@@ -4186,7 +4220,7 @@
    "viewport": "1280x720",
    "name": "outro : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "1280x720",
@@ -4228,7 +4262,7 @@
    "viewport": "1280x720",
    "name": "md : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "1280x720",
@@ -4258,19 +4292,19 @@
    "viewport": "1280x720",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-711a072c / -711a072c"
+   "detail": "30a130f9 / 30a130f9"
   },
   {
    "viewport": "1280x720",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-411b20a2 / -411b20a2"
+   "detail": "559905bc / 559905bc"
   },
   {
    "viewport": "1280x720",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-34444f27 / -34444f27"
+   "detail": "-2c827bf4 / -2c827bf4"
   },
   {
    "viewport": "1280x720",
@@ -4360,7 +4394,7 @@
    "viewport": "1280x720",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "43282 → 44473"
+   "detail": "43282 → 44476"
   },
   {
    "viewport": "1280x720",
@@ -4415,6 +4449,24 @@
    "name": "17 étiquettes de chapitre",
    "ok": true,
    "detail": "17"
+  },
+  {
+   "viewport": "390x844",
+   "name": "couche photographique active (ressources originales autorisées)",
+   "ok": true,
+   "detail": "{\"a\":true,\"t\":601,\"d\":644}"
+  },
+  {
+   "viewport": "390x844",
+   "name": "aucune image chargée hors du registre autorisé",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "aucune image de la protagoniste d’origine publiée",
+   "ok": true,
+   "detail": ""
   },
   {
    "viewport": "390x844",
@@ -5062,7 +5114,7 @@
    "viewport": "390x844",
    "name": "outro : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "390x844",
@@ -5104,7 +5156,7 @@
    "viewport": "390x844",
    "name": "md : une pièce visible",
    "ok": true,
-   "detail": "stop,outro"
+   "detail": "outro"
   },
   {
    "viewport": "390x844",
@@ -5134,19 +5186,19 @@
    "viewport": "390x844",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "55272be7 / 55272be7"
+   "detail": "7ca772a8 / 7ca772a8"
   },
   {
    "viewport": "390x844",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-14f7e978 / -14f7e978"
+   "detail": "-656aa6f4 / -656aa6f4"
   },
   {
    "viewport": "390x844",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-4d18daaa / -4d18daaa"
+   "detail": "-349403a2 / -349403a2"
   },
   {
    "viewport": "390x844",
@@ -5331,8 +5383,8 @@
  ],
  "failures": [],
  "summary": {
-  "passed": 592,
+  "passed": 604,
   "failed": 0,
-  "total": 592
+  "total": 604
  }
 }

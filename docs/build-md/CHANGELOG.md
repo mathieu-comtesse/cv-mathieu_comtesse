@@ -1,5 +1,12 @@
 # BUILD.md : journal des modifications
 
+## 1.2.0 (29/11/2026) : ressources originales publiées
+
+- Couche photographique publiée : 644 images originales autorisées sans modification (`bmd/img/human/`), pistes en variantes paysage et portrait, empreintes dans `assets.lock.json`.
+- Rendu : scène de référence inscrite sans déformation ; préchargement anticipé ; textes et dispositifs au-dessus des images ; invités d’origine à la table.
+- Tests : couche active, aucune image hors registre autorisé, aucune tête d’origine de la protagoniste.
+- `NOTICES.md` : réutilisation des images originales déclarée.
+
 ## 1.1.0 (29/11/2026) : couche photographique
 
 ### Ajouté
