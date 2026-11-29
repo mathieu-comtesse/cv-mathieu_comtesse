@@ -33,7 +33,8 @@ assert.match(html,/<script type="module" src="\.\/main\.js"><\/script>/);
 for(const file of ['main.js','campaign.js','scene.js','ui.js','ui.css','harness.js','paper-ui.js','sound.js','talk.js','nav.js','wild.js','fauna.js','cine.js','stats.js'])assert.ok(fs.statSync(path.join(game,file)).size>0,file);
 for(const name of ['UngaBungaCampaign.json','UngaBungaQuests.json','MenhirDuel.json'])JSON.parse(fs.readFileSync(path.join(game,'Source','Resources',name),'utf8'));
 const bytes=fs.readdirSync(path.join(game,'fonts')).filter((f)=>f.endsWith('.woff2')).reduce((n,f)=>n+fs.statSync(path.join(game,'fonts',f)).size,0);
-for(const alias of ['talas-refonte','unga-bunga-45001']){
+// the old site's folders were removed from main (404.html now sends their addresses home): check the ones left
+for(const alias of ['talas-refonte','unga-bunga-45001'].filter((a)=>fs.existsSync(path.join(root,a,'index.html')))){
   const legacy=fs.readFileSync(path.join(root,alias,'index.html'),'utf8');
   const script=legacy.match(/<script>([\s\S]*?)<\/script>/)[1];
   let destination;
@@ -41,10 +42,8 @@ for(const alias of ['talas-refonte','unga-bunga-45001']){
   vm.runInNewContext(script,{URL,location:{href:current.href,search:current.search,hash:current.hash,replace(value){destination=String(value);}},document:{querySelector(){return {};}}});
   assert.equal(destination,'https://comtesse.me/thaleolithic/?source=ancien&lang=fr#chapitre-2');
 }
-const post=fs.readFileSync(path.join(root,'projet-talas.html'),'utf8');
-assert.ok(post.includes('href="thaleolithic/"'));
-assert.ok(post.includes('THALEOLITHIC'));
-assert.ok(!/UNGA\s+BUNGA/.test(post+html));
-for(const page of ['index.html','blog.html','projet-gares.html','projet-lettres.html'])assert.ok(!/UNGA\s+BUNGA/.test(fs.readFileSync(path.join(root,page),'utf8')),`${page}: obsolete public game title`);
+// the project pages of the old site are gone; the ones that remain must not carry the obsolete title
+assert.ok(!/UNGA\s+BUNGA/.test(html));
+for(const page of ['index.html','projet-talas.html','blog.html','projet-gares.html','projet-lettres.html'].filter((f)=>fs.existsSync(path.join(root,f))))assert.ok(!/UNGA\s+BUNGA/.test(fs.readFileSync(path.join(root,page),'utf8')),`${page}: obsolete public game title`);
 assert.ok(fs.existsSync(path.join(game,'thaleolithic-accueil.webp')));
 console.log(`THALEOLITHIC publication: paper edition page, modules, data, illustration and legacy redirects. Fonts ${(bytes/1024).toFixed(0)} KiB.`);

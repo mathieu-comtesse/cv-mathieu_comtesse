@@ -60,7 +60,7 @@ const LOOK = {   // tunic, trim, hair, a prop: each villager in their own colour
 
 export function buildVillage(campaign) {
   const H = createHarness({ ground: C.ground, stock: '#f6ecdc', mood: 'crepuscule', moods: { crepuscule: CREPUSCULE }, play: true, clickFold: false,
-    view: innerWidth < innerHeight ? { pitch: 47, dist: 78, target: [2, 1.5, -7], follow: [-1.5, -8] } : { pitch: 47, dist: 62, target: [0, 1.5, -8] },
+    view: innerWidth < innerHeight ? { pitch: 47, dist: 78, target: [2, 1.5, -7], follow: [-1.5, -8] } : { pitch: 47, dist: 62, target: [0, 1.5, -8], follow: [0, -2.5] },   // Dylan a little below the middle of the frame (the default framing kept him at its bottom edge)
     walkArea: { x0: -58, x1: 58, z0: -53, z1: 33 } });   // the wild reaches the mountains' feet
   const { walk } = H;
   const FIRES = [], TREES = [];   // the flames that flicker (three prints shown in turn), the pines the wind bends
@@ -767,8 +767,11 @@ export function buildVillage(campaign) {
   // ---- what the campaign changes in the world -------------------------------------------------------------------------
   // the evacuation: the villagers walk to the gathering point
   const assembly = SITES.rassemblement;
-  function sendToAssembly() { let k = 0; for (const p of Object.values(people)) { if (p.h.held) continue; const a = (k++ / 19) * 6.283; p.hurry = true; p.target = [assembly.x + Math.cos(a) * 1.8, assembly.z + Math.sin(a) * 1.4]; } burn.start(); }
-  function sendHome() { burn.stop(); for (const p of Object.values(people)) { if (p.crew || (burn.douse && burn.douse.crew.includes(p.id))) continue; p.hurry = false; p.target = p.home.slice(); } }
+  // the evacuation: everybody goes to the gathering point BY THE PATHS (round the fire, out through the gate), and the
+  // daily life leaves them there until the all-clear (p.evac); the all-clear sends them home the same way
+  const walkTo = (p, g) => { p.goalPt = g; p.path = route([p.x, p.z], g).slice(1); p.target = p.routeTarget = p.path.shift(); };
+  function sendToAssembly() { let k = 0; for (const p of Object.values(people)) { if (p.h.held) continue; const a = (k++ / 19) * 6.283; p.hurry = true; p.evac = true; walkTo(p, [assembly.x + Math.cos(a) * 1.8, assembly.z + Math.sin(a) * 1.4]); } burn.start(); }
+  function sendHome() { burn.stop(); for (const p of Object.values(people)) { p.evac = false; if (p.crew || (burn.douse && burn.douse.crew.includes(p.id))) continue; p.hurry = false; walkTo(p, p.home.slice()); } }
   // the tribe's daily life (campaign.villageStep decides, the cards walk): each villager to their goal, a slot round a site
   const ids = Object.keys(people), slotOf = (id, site) => { const s = SITES[site], a = ids.indexOf(id) * 2.4, r = site === 'foyer' ? 3.4 : 1.5; return [s.x + Math.cos(a) * r, s.z + Math.sin(a) * r * 0.8]; };   // round the great hearth, not in its flames
   const goalPoint = (id, place) => { if (place === 'home') return people[id].home; if (SITES[place]) return slotOf(id, place); if (place?.startsWith('visit:')) { const host = people[place.slice(6)]; if (host) return [host.home[0] + 1.25, host.home[1] + 0.5]; } return null; };
@@ -779,7 +782,7 @@ export function buildVillage(campaign) {
     if ((chatClock += dt) > 0.7) { chatClock = 0; for (const id of ids) { const b = campaign.brain(id); if (b?.behaviour !== 'CHAT') continue; const host = b.out?.slice(6), who = Math.random() < 0.5 ? id : host, p = people[who]; if (!p || p.dying) continue; talkPulse(who, 0.5);
       if (Math.hypot(p.x - hero.group.position.x, p.z - hero.group.position.z) < 9) H.sfx?.play('grunt', { f0: (p.pr.f0 || 120) * (0.9 + Math.random() * 0.25), dur: 0.22 + Math.random() * 0.2, vowel: 'aeiou'[Math.floor(Math.random() * 5)], v: 0.05, rough: 0.2, bend: -0.1 }); } }
     for (const id of ids) {
-      const b = campaign.brain(id), p = people[id]; if (!b || !b.goal || p.h.held || p.busy) continue;
+      const b = campaign.brain(id), p = people[id]; if (!b || !b.goal || p.h.held || p.busy || p.evac) continue;
       const g = goalPoint(id, b.goal); if (g && (!p.goalPt || p.goalPt[0] !== g[0] || p.goalPt[1] !== g[1]) && !arrivedAt(id, b.goal)) { p.goalPt = g; p.path = route([p.x, p.z], g).slice(1); p.target = p.routeTarget = p.path.shift(); }
     }
   }
@@ -983,7 +986,7 @@ export function buildVillage(campaign) {
       if (!p.target) {
         // coming to rest: the stride fades and the feet come together (the phase eased to the nearest footfall)
         p.gait = (p.gait || 0) * Math.max(0, 1 - dt * 16); const k = Math.round(p.ph / Math.PI) * Math.PI; p.ph += (k - p.ph) * Math.min(1, dt * 14);
-        if (pr.wander && !p.busy && t > (p.nextWander ?? 0)) { p.nextWander = t + 2 + Math.random() * 3; const a = Math.random() * 6.283, r = 1 + Math.random() * pr.wander; p.target = [p.home[0] + Math.cos(a) * r, p.home[1] + Math.sin(a) * r]; }
+        if (pr.wander && !p.busy && !p.evac && t > (p.nextWander ?? 0)) { p.nextWander = t + 2 + Math.random() * 3; const a = Math.random() * 6.283, r = 1 + Math.random() * pr.wander; p.target = [p.home[0] + Math.cos(a) * r, p.home[1] + Math.sin(a) * r]; }
         if (!p.g && pr.gesture && !p.busy && !p.beat) { p.nextG ??= t + Math.random() * pr.every; if (t > p.nextG) p.g = { k: GESTURE[pr.gesture], t0: t, knocked: 0 }; }
         let o = {};
         if (p.g) {
@@ -1017,8 +1020,9 @@ export function buildVillage(campaign) {
         if (od < 0.95 && ahead > 0.75 && (q.hero || (q.target && (p.seed < q.seed)))) wait = true;
       }
       // and nobody walks into the fire or through a wall: a solid ahead (the hearth, a house, a tipi) is walked round
-      for (const q of walk.solids) { if (q.seg || !(q.r > 0.5)) continue; const ox = q.x - p.x, oz = q.z - p.z, od = Math.hypot(ox, oz), reach = q.r + 0.9; if (od > reach + 0.6 || od < 1e-3) continue;
-        const ahead = (ox * ax + oz * az) / od; if (ahead < 0) continue; const side = Math.sign(ox * az - oz * ax) || 1, push = Math.min(1.6, (reach + 0.6 - od) / 0.6) * (0.4 + ahead);
+      // (its reach stays inside the ring of waypoints round it, r + 1.3, so a walker heading for one is never pushed off)
+      for (const q of walk.solids) { if (q.seg || !(q.r > 0.5)) continue; const ox = q.x - p.x, oz = q.z - p.z, od = Math.hypot(ox, oz), reach = q.r + 0.45; if (od > reach + 0.45 || od < 1e-3 || Math.hypot(p.target[0] - q.x, p.target[1] - q.z) < reach) continue;
+        const ahead = (ox * ax + oz * az) / od; if (ahead < 0) continue; const side = Math.sign(ox * az - oz * ax) || 1, push = Math.min(1.6, (reach + 0.45 - od) / 0.45) * (0.4 + ahead);
         const ax0 = ax; ax -= az * side * push; az += ax0 * side * push;   // a step to the side, as round a person
         if (od < reach) { const k = (reach - od) / reach * 2; ax -= ox / od * k; az -= oz / od * k; } }   // and never inside it
       if (wait && (p.waitT = (p.waitT || 0) + dt) < 0.9) continue; if (!wait) p.waitT = 0;
@@ -1167,7 +1171,7 @@ export function buildVillage(campaign) {
     dz.shake = Math.max(0, dz.shake - dt * 1.4); const sk = dz.shake * dz.shake * 2.2;
     // each trial won is cut into the Grand Menhir behind them at once: the lens turns to the stone, the burin bites, chips
     // fly and the stone rumbles, then back to the fight
-    if (!engraving.job && (s.phase === 'combat' || s.phase === 'victory')) { const k = (s.cleared || []).findIndex((c, i) => c && !engraving.shown[i]);
+    if (!engraving.job && (s.phase === 'combat' || s.phase === 'victory' || s.phase === 'carve')) { const k = (s.cleared || []).findIndex((c, i) => c && !engraving.shown[i]);
       if (k >= 0) { engraving.show(k, true, 1.9); dz.carve = 2.6; dz.carveK = k; H.sfx?.play('rumble', { dur: 1.4 }); H.sfx?.play('chant', { dur: 1.2 }); const c = engraving.cards[k]; c.getWorldPosition(_cw); fx('gold', _cw.x, _cw.y, _cw.z + 0.3, 1.3); burst(_cw.x, _cw.y, _cw.z + 0.2, 16, [0, 1, 2], 4, 3); } }
     if (dz.carve > 0) { dz.carve -= dt; engraving.cards[dz.carveK].getWorldPosition(_cw); H.look(_cw.x, _cw.z, 17, _cw.y - 1.2); }
     else H.look(ARENA.x + (Math.random() - 0.5) * sk, ARENA.z - 0.6 + (Math.random() - 0.5) * sk, 21);
