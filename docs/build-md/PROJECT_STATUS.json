@@ -2,13 +2,13 @@
  "project": "BUILD.md",
  "branch": "redesign/build-md",
  "updated": "2026-11-29",
- "version": "1.0.0",
- "overall": "fonctionnel et testé ; personnage photographique bloqué par des dépendances externes",
+ "version": "1.1.0",
+ "overall": "fonctionnel et testé ; ressources originales retenues (remplacement de tête) : production préparée, éditions à réaliser",
  "definition_of_done": {
   "scenes_functional": true,
   "content_adapted": true,
-  "character_is_mathieu": "partiel : portrait déjà publié, aucune photographie en pyjama (B1, B2, B3)",
-  "original_pajama_and_poses_preserved": "bloqué : aucune ressource éditée autorisée (B1, B2)",
+  "character_is_mathieu": "en cours : 79 têtes préparées pour l’édition (masques, toiles, prompts), aucune éditée",
+  "original_pajama_and_poses_preserved": "garanti par construction (masques limités à la tête, hors-masque identique au pixel) ; en attente des éditions",
   "animations_reversible": true,
   "projects_accessible": true,
   "demonstrators_tested": true,
@@ -21,29 +21,85 @@
   "rights_documented": true,
   "no_hidden_blocker": true,
   "branch_clean": true,
-  "preview_available": "locale : node tools/build-md/serve.mjs 4173",
+  "preview_available": "locale : node tools/build-md/serve.mjs 4173 ; privée avec couche photographique : --private <espace de travail>",
   "pull_request_ready": "brouillon"
  },
  "evidence": {
-  "build": "node tools/build-md/build.mjs --check → OK (19 modules, 44 ressources, 1 123 mots)",
+  "build": "node tools/build-md/build.mjs --check → OK (21 modules, 44 ressources, 1 123 mots)",
   "tests": "docs/build-md/test-results.json → 592/592",
-  "repository_tests": ["seo-build --check", "test-site-consistency", "test-annual-gains", "test-project-metadata", "test-indicators"],
+  "repository_tests": [
+   "seo-build --check",
+   "test-site-consistency",
+   "test-annual-gains",
+   "test-project-metadata",
+   "test-indicators"
+  ],
   "performance": "docs/build-md/perf.json",
   "scene_map": "docs/build-md/SCENE_MAP.json",
   "parity": "docs/build-md/PARITY_REPORT.md"
  },
  "blockers": [
-  {"id": "B1", "what": "droits des ressources de la référence", "owner": "titulaire des droits", "status": "ouvert"},
-  {"id": "B2", "what": "consentement de la personne représentée", "owner": "personne représentée", "status": "ouvert"},
-  {"id": "B3", "what": "budget et clé de génération d'images", "owner": "Mathieu", "status": "ouvert"},
-  {"id": "B4", "what": "paramètres et tarif du modèle d'image à vérifier", "owner": "production photographique", "status": "ouvert"},
-  {"id": "B5", "what": "projets non retrouvés dans le dépôt (QR codes, stocks, Power Apps, articles)", "owner": "Mathieu", "status": "ouvert"}
+  {
+   "id": "B1",
+   "what": "périmètre des autorisations (modification, droit à l’image, publication publique) à confirmer",
+   "owner": "Mathieu",
+   "status": "partiellement levé"
+  },
+  {
+   "id": "B2",
+   "what": "budget de génération ou édition manuelle ChatGPT Image",
+   "owner": "Mathieu",
+   "status": "ouvert"
+  },
+  {
+   "id": "B3",
+   "what": "paramètres et tarif du modèle d’image",
+   "owner": "production",
+   "status": "ouvert"
+  },
+  {
+   "id": "B4",
+   "what": "12 images de la protagoniste absentes du pack",
+   "owner": "Mathieu",
+   "status": "ouvert"
+  },
+  {
+   "id": "B5",
+   "what": "projets non retrouvés dans le dépôt",
+   "owner": "Mathieu",
+   "status": "ouvert"
+  }
  ],
- "photographic_production": {"jobs": 66, "pilot": 10, "status": "RIGHTS_PENDING", "validated": 0, "paid_calls": 0},
+ "photographic_production": {
+  "head_instances": 79,
+  "edits": 74,
+  "reuse_copies": 5,
+  "pilot": 10,
+  "atlases": 2,
+  "sequences": 7,
+  "missing_sources": 12,
+  "masks": "générés et revus",
+  "pipeline_tests": "13/13",
+  "packages": [
+   "CHATGPT_IMAGE_PRODUCTION.zip",
+   "PILOT_10_IMAGES.zip"
+  ],
+  "validated": 0,
+  "paid_calls": 0,
+  "status": "PRÊT POUR LE PILOTE"
+ },
  "next": [
-  "relecture du manifeste par Mathieu (et décision D10)",
-  "choix de la voie photographique : séance réelle recommandée",
-  "tests sur appareils réels",
-  "fusion de la pull request après validation"
- ]
+  "éditer le lot pilote (PILOT_10_IMAGES.zip) dans ChatGPT Image et déposer les retours",
+  "recompose.py run puis revue avant/après et validate",
+  "confirmer P2, P3 et P4 pour publier",
+  "arbitrer scène par scène décor d’origine et dispositifs BUILD.md",
+  "production de masse après validation du pilote"
+ ],
+ "integration": {
+  "photo_layer": "bmd/js/engine/photolayer.js",
+  "public_repo": "inerte (PHOTO_LAYER = null)",
+  "private_preview": "node tools/build-md/serve.mjs 4174 --private <espace de travail>",
+  "tracks": 697,
+  "reference_samples": 2000
+ }
 }

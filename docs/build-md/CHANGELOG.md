@@ -1,5 +1,17 @@
 # BUILD.md : journal des modifications
 
+## 1.1.0 (29/11/2026) : couche photographique
+
+### Ajouté
+- `bmd/js/engine/photolayer.js` : rejoue des pistes d'images relevées sur la référence, recalées chapitre par chapitre.
+- `bmd/js/assets.human.js` : adresse de la couche, `null` dans le dépôt public.
+- `serve.mjs --private <espace de travail>` : prévisualisation privée avec les ressources originales et les têtes validées.
+- Test : la couche reste inerte dans le dépôt public, et aucune ressource tierce n'est chargée.
+
+### Hors dépôt (espace privé)
+- Masques et ancres des 79 têtes, toiles de travail, prompts, recomposition et contrôles photographiques (13 auto-tests).
+- Archives `CHATGPT_IMAGE_PRODUCTION.zip` et `PILOT_10_IMAGES.zip`, et la checklist des 12 éléments.
+
 ## 1.0.0 (29/11/2026), branche `redesign/build-md`
 
 ### Ajouté

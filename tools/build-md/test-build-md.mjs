@@ -87,6 +87,8 @@ async function runViewport(browser, vp) {
   const info = await page.evaluate(() => ({ mode: window.__BMD.mode, film: document.documentElement.dataset.film, duration: window.__BMD.film.duration, length: window.__BMD.film.length, labels: window.__BMD.film.labels.map((l) => ({ name: l.name, at: +l.at.toFixed(3), crumb: l.crumb || null })), scrollHeight: document.documentElement.scrollHeight, fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.style}`) }));
   check('le film démarre', info.film === 'ready' && info.mode === 'film', JSON.stringify({ film: info.film, mode: info.mode }));
   check('17 étiquettes de chapitre', info.labels.length === 17, info.labels.length);
+  const photo = await page.evaluate(() => ({ active: !!window.__BMD.photo, fetched: performance.getEntriesByType('resource').some((r) => r.name.includes('/bmd/img/human/')) }));
+  check('couche photographique inerte dans le dépôt public (aucune ressource tierce chargée)', !photo.active && !photo.fetched, JSON.stringify(photo));
   check('polices chargées (Bricolage, Instrument Serif)', info.fonts.some((f) => f.startsWith('Bricolage')) && info.fonts.some((f) => f.startsWith('Instrument Serif')), info.fonts.join(', '));
   results.viewports[vp.name] = { boot, duration: info.duration, length: +info.length.toFixed(2), scrollHeight: info.scrollHeight, labels: info.labels, chapters: {} };
 

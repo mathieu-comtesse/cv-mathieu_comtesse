@@ -19,6 +19,8 @@ import { buildOutro } from './scenes/outro.js';
 import { PROJECTS, EXPERIMENTS, PARCOURS_ROWS, SKILL_ROWS } from './projects.gen.js';
 import { useValidated } from './assets.js';
 import { VALIDATED } from './assets.validated.js';
+import { PHOTO_LAYER } from './assets.human.js';
+import { createPhotoLayer } from './engine/photolayer.js';
 
 useValidated(VALIDATED);
 
@@ -105,6 +107,7 @@ function buildFilm() {
   film.labels.forEach((l) => { if (/^ch\d+$/.test(l.name)) film.wait(l.at, () => loader.ready(groupOf(l.name))); });
 
   film.start($('#scroll'), lenis);
+  if (PHOTO_LAYER) fetch(PHOTO_LAYER).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { window.__BMD.photo = createPhotoLayer(film, $('#stage'), d); film.refresh(); } }).catch(() => {});
   hud = createHud(film, { chapters: CHAPTERS, onIndex: () => index.toggle() });
   index = createIndex(film, {
     chapters: CHAPTERS.filter((c) => c.label !== 'more'),

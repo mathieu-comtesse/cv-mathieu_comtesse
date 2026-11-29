@@ -8,9 +8,20 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const port = +(process.argv[2] || process.env.PORT || 4173);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.wasm': 'application/wasm', '.gz': 'application/gzip' };
 
-export function serve(p = port) {
+// --private <espace de travail> : prévisualisation privée avec la couche photographique (jamais publiée).
+const pi = process.argv.indexOf('--private');
+const PRIVATE = pi > 0 ? path.resolve(process.argv[pi + 1]) : null;
+
+export function serve(p = port, { privateDir = PRIVATE } = {}) {
   const server = http.createServer((req, res) => {
     let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (privateDir && rel === '/bmd/js/assets.human.js') { res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' }); return res.end("export const PHOTO_LAYER = 'bmd/img/human/layer.json';\n"); }
+    if (privateDir && rel.startsWith('/bmd/img/human/')) {
+      const f = path.join(privateDir, '03_IMAGE_PRODUCTION', 'integration', rel.slice('/bmd/img/human/'.length));
+      if (!f.startsWith(path.join(privateDir, '03_IMAGE_PRODUCTION', 'integration')) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-cache' });
+      return fs.createReadStream(f).pipe(res);
+    }
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.join(ROOT, rel);
     if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
@@ -31,5 +42,5 @@ export function serve(p = port) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'))) {
-  serve().then(() => console.log(`BUILD.md : http://localhost:${port}/`));
+  serve().then(() => console.log(`BUILD.md : http://localhost:${port}/${PRIVATE ? ' (prévisualisation privée, couche photographique)' : ''}`));
 }
