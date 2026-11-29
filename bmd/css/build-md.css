@@ -392,6 +392,11 @@ html.is-eco .grain, body.is-reading .grain { animation: none; }
 .o2-file__a { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .o2-file .pill { background: var(--paper); color: var(--ink); height: 38px; font-size: 14px; }
 
+.photolayer { position: absolute; inset: 0; z-index: 36; pointer-events: none; }
+.photolayer__img { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+/* la couche photographique remplace la distribution provisoire (portraits, machines-invités) */
+html.has-photolayer .o-frame, html.has-photolayer .o-plinth, html.has-photolayer .tb-host, html.has-photolayer .tb-guest, html.has-photolayer .tb-card, html.has-photolayer .o2-frame, html.has-photolayer .f-dash, html.has-photolayer .f-engine { visibility: hidden !important; }
+
 /* --- index ----------------------------------------------------------------------------- */
 .index { position: fixed; inset: 0; z-index: 59; display: flex; align-items: center; background: rgba(18, 18, 20, .96); opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility 0s .5s; }
 .index.is-open { opacity: 1; visibility: visible; transition: opacity .5s var(--ease); }

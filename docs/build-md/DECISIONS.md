@@ -59,3 +59,14 @@ Chaque décision indique son motif et ce qu'il faudrait pour la revoir. Les déc
 ## D11. Orchestration et niveaux d'effort
 
 La session n'expose pas de réglage dynamique du niveau de raisonnement. Le travail a tourné à un niveau constant, et les opérations déterministes ont été confiées à des scripts : inventaire, empreintes, conversions, captures, tests. Aucun sous-agent n'a été lancé, et aucun changement de niveau n'est revendiqué.
+
+## D12. Retour aux ressources originales, remplacement exclusif de la tête (29/11/2026)
+
+- **Décision de Mathieu.** Conserver les ressources photographiques originales de HUMAN.md et remplacer **uniquement** la tête de la protagoniste, d'après la photographie de référence personnelle. Pas de nouveau personnage, pas de nouveau pyjama, pas de nouveau décor quand l'original autorisé existe. Les autorisations sont déclarées, sous réserve de leur périmètre (BLOCKERS.md, B1).
+- **Conséquences techniques.**
+  - Masques limités à la tête, aux cheveux, à la barbe et au raccord du cou, avec un halo réservé au transparent pour une chevelure plus volumineuse ; mains, tasses et pyjama exclus.
+  - Toiles de travail au format exact de sortie de ChatGPT Image, sur fond vert.
+  - Recomposition déterministe : pixels et alpha hors masque strictement identiques, WebP sans perte.
+  - Têtes identiques des atlas recopiées plutôt que rééditées.
+- **Intégration.** Le moteur gagne une couche photographique générique (`bmd/js/engine/photolayer.js`). Elle rejoue des pistes d'images (positions, tailles, opacités) relevées sur la référence, en recalant chaque chapitre sur son étiquette. Dans le dépôt public, la couche est inerte (`bmd/js/assets.human.js` vaut `null`). Seule la prévisualisation privée (`serve.mjs --private`) la charge, avec les ressources originales et, dès qu'elles existent, les têtes validées. D1 et D3 sont suspendues pour la prévisualisation privée et restent en vigueur pour la publication jusqu'à la levée de B1.
+- **À arbitrer (avec Mathieu).** Dans les pièces de chapitre, les dispositifs de BUILD.md (Ishikawa, machine à laver, hublot…) se superposent aux décors d'origine. Pour chaque scène, il faut choisir entre le décor d'origine, le dispositif BUILD.md, ou une composition des deux. La table, l'ouverture et la fin reprennent déjà fidèlement la référence.

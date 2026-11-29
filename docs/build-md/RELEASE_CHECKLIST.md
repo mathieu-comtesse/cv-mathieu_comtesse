@@ -6,8 +6,8 @@ Cochée le 29/11/2026 sur la branche `redesign/build-md`. ☑ fait et vérifié 
 
 - ☑ Toutes les scènes prévues sont fonctionnelles : 17 étiquettes, ouverture, « ce que ce fichier est », table, 10 chapitres, deux listes, fin, carte du fichier.
 - ☑ Le contenu est intégralement adapté : manifeste original de 1 123 mots, parcours, compétences, 12 projets, 14 expérimentations.
-- ⛔ Le personnage correspond à Mathieu : seulement par son portrait déjà publié. Aucune photographie en pyjama n'existe (B1, B2, B3).
-- ⛔ Pyjama, chaussons et poses d'origine préservés dans les ressources éditées autorisées : aucune ressource n'est autorisée (B1, B2).
+- ⏳ Le personnage correspond à Mathieu : 79 têtes prêtes pour l'édition (masques, toiles, prompts, pilote de 10) ; aucune éditée (B2).
+- ⏳ Pyjama, chaussons et poses d'origine préservés : garanti par construction (masque limité à la tête, pixels hors masque identiques et vérifiés) ; en attente des éditions, puis de la confirmation de publication (B1).
 - ☑ Les animations principales sont fonctionnelles et réversibles (tests de réversibilité verts sur 4 formats).
 - ☑ Les projets existants sont accessibles : fiches dans le film, index, `classique.html`.
 - ☑ Les démonstrateurs sont testés : liens vérifiés (14 expérimentations, THALEOLITHIC), physique, hublot.
@@ -26,7 +26,10 @@ Cochée le 29/11/2026 sur la branche `redesign/build-md`. ☑ fait et vérifié 
 ## Avant la mise en ligne (décisions de Mathieu)
 
 - ☐ Relire le manifeste ; valider D10 (image d'ouverture « surface et dessous »).
-- ☐ Décider de la voie photographique : autorisations (B1, B2) **ou** séance photo réelle (recommandée).
+- ☑ Voie photographique décidée : ressources originales, remplacement de la tête.
+- ☐ Éditer et valider le lot pilote, puis la production.
+- ☐ Confirmer le périmètre des autorisations : modification, droit à l'image, publication publique (B1).
+- ☐ Arbitrer, scène par scène, décor d'origine et dispositifs BUILD.md (DECISIONS.md, D12).
 - ☐ Fournir, s'il le souhaite, les projets non retrouvés (B5 : QR codes, gestion des stocks, Power Apps, articles).
 - ☐ Vérifier sur iPhone (Safari) et sur un Android d'entrée de gamme ; passer VoiceOver sur le mode lecture.
 - ☐ Décider du sort de `classique.html` (conserver, renommer ou retirer).

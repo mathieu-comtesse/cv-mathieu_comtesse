@@ -9,7 +9,7 @@
 1. **Texte.** La seule source est `bmd/js/content.js`. Ne jamais modifier à la main le bloc `#read` d'`index.html`, `MANIFESTE_BUILD.md`, `bmd/js/projects.gen.js` ni `bmd/assets.lock.json` : `node tools/build-md/build.mjs` les régénère.
 2. **Faits.** Aucune expérience, aucun chiffre ni aucun outil absent du dépôt (`js/projects-data.js`, `classique.html`). Les gains gardent leur qualification : mesuré, constaté ou estimé.
 3. **Ressources.** Uniquement des ressources propres au dépôt, déclarées dans `bmd/js/assets.js` (`rights: 'own'`). Aucune image, aucun texte ni aucun code d'un site tiers. `build.mjs` refuse toute mention de la source d'inspiration dans les fichiers servis.
-4. **Photographies validées.** Elles n'entrent que par `bmd/js/assets.validated.js`, généré depuis la production photographique privée (statut `VALIDATED`, droits `CLEARED`). Ne jamais publier la photographie de référence personnelle.
+4. **Photographies.** Décision du 29/11/2026 : ressources originales de la référence conservées, seule la tête de la protagoniste est remplacée. Ces ressources n'entrent dans le dépôt public qu'une fois les droits de publication confirmés (`CLEARED`, voir `docs/build-md/BLOCKERS.md`). D'ici là, `bmd/js/assets.human.js` reste à `null` : la couche photographique (`bmd/js/engine/photolayer.js`) n'est chargée qu'en prévisualisation privée (`serve.mjs --private`). Ne jamais publier la photographie de référence personnelle.
 5. **Réversibilité.** Toute animation liée au défilement passe par `film.tl` (scrub) ou `film.beat()` (déclenchée, rejouée à l'envers). Pas d'animation à sens unique dans le film.
 6. **Coordonnées.** Remplacer une image ne doit pas changer la mise en page : les dimensions viennent du registre.
 7. **Données SNCF.** Aucune donnée confidentielle, aucun rapport réel, aucun identifiant interne. Les démonstrations utilisent des données fictives signalées.
@@ -29,6 +29,7 @@ node tools/build-md/build.mjs            # génère et vérifie
 node tools/build-md/build.mjs --check    # échoue si un fichier généré n'est pas à jour (CI)
 python -I tools/build-md/prepare_images.py
 node tools/build-md/serve.mjs 4173       # prévisualisation locale
+node tools/build-md/serve.mjs 4174 --private <espace de travail privé>   # avec la couche photographique
 node tools/build-md/test-build-md.mjs --shots <dossier hors dépôt>
 ```
 
