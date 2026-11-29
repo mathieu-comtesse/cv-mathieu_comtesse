@@ -2,7 +2,7 @@
 
 ## Résultat
 
-`node tools/build-md/test-build-md.mjs` : **592 vérifications sur 592 réussies** (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
+`node tools/build-md/test-build-md.mjs` : **604 vérifications sur 604 réussies** (v1.2.0, couche photographique active ; 592/592 en v1.0.0) (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
 
 `node tools/build-md/build.mjs --check` : OK. 19 modules à la syntaxe valide, 44 ressources présentes et hachées, 12 projets, 14 expérimentations, manifeste de 1 123 mots, aucune mention de la source tierce dans les fichiers servis.
 
@@ -38,6 +38,15 @@ Tests existants du dépôt (workflow « Site integrity ») : `seo-build --check`
 | D-QA-10 | Mobile : citation sur le socle ; verbes du chapitre 10 superposés ou hors écran | positions de bureau reprises telles quelles | planche 390×844 | placements mobiles dédiés, chute d'« Échouer » réduite | test « aucun mot hors cadre » vert |
 | D-QA-11 | Le sol se terminait pendant la descente sous la surface | caméra trop courte (170 % de l'écran) | planche « file » | caméra sur 200 %, descente de 50 % | corrigé |
 | D-QA-12 | axe : pas de repère `main`, contenu hors repère | article de lecture non contenu dans `main` | `test-results.json`, `axeRead` | `<main id="main">` autour de l'article | 0 violation à l'exécution complète suivante |
+
+## Garde-fous de la couche photographique (v1.2.0)
+
+À chaque format, trois vérifications :
+- la couche est active ;
+- aucune image chargée n'est absente du registre autorisé (`bmd/img/human/assets.lock.json`, droits `cleared`) ;
+- aucune tête d'origine de la protagoniste n'est publiée (classification vérifiée de l'inventaire, champ `protagonist_head`).
+
+Défaut D-QA-13 : la mémoire JS dépassait le budget (52–63 Mo) avec les pistes en tableaux ordinaires. Les pistes sont maintenant compactées en tableaux typés : 39–43 Mo.
 
 ## Ce que les tests ne couvrent pas
 

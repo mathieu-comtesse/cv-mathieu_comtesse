@@ -15,7 +15,7 @@ Cochée le 29/11/2026 sur la branche `redesign/build-md`. ☑ fait et vérifié 
 - ☑ La navigation est complète : retour au début, index, progression, saut direct, fil d'Ariane, mode lecture, clavier, lien direct.
 - ☑ Le responsive est validé sur 1920×1080, 1440×900, 1280×720, 390×844 et téléphone couché. ☐ Reste à vérifier sur appareils réels.
 - ☑ Les tests passent : 592/592, build `--check`, tests existants du dépôt.
-- ☑ Les ressources sont cohérentes : 44 ressources hachées, aucune ressource tierce.
+- ☑ Les ressources sont cohérentes : 44 ressources propres et 644 ressources originales autorisées, toutes hachées ; aucune tête d'origine publiée.
 - ☑ Le budget de performance est mesuré (PERFORMANCE_REPORT.md).
 - ☑ Les droits sont documentés : NOTICES.md, DECISIONS.md D1, inventaire privé des droits.
 - ☑ Aucun blocage critique n'est dissimulé (BLOCKERS.md).
@@ -28,7 +28,7 @@ Cochée le 29/11/2026 sur la branche `redesign/build-md`. ☑ fait et vérifié 
 - ☐ Relire le manifeste ; valider D10 (image d'ouverture « surface et dessous »).
 - ☑ Voie photographique décidée : ressources originales, remplacement de la tête.
 - ☐ Éditer et valider le lot pilote, puis la production.
-- ☐ Confirmer le périmètre des autorisations : modification, droit à l'image, publication publique (B1).
+- ☑ Périmètre des autorisations confirmé (modification, droit à l'image, publication).
 - ☐ Arbitrer, scène par scène, décor d'origine et dispositifs BUILD.md (DECISIONS.md, D12).
 - ☐ Fournir, s'il le souhaite, les projets non retrouvés (B5 : QR codes, gestion des stocks, Power Apps, articles).
 - ☐ Vérifier sur iPhone (Safari) et sur un Android d'entrée de gamme ; passer VoiceOver sur le mode lecture.

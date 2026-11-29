@@ -87,8 +87,17 @@ async function runViewport(browser, vp) {
   const info = await page.evaluate(() => ({ mode: window.__BMD.mode, film: document.documentElement.dataset.film, duration: window.__BMD.film.duration, length: window.__BMD.film.length, labels: window.__BMD.film.labels.map((l) => ({ name: l.name, at: +l.at.toFixed(3), crumb: l.crumb || null })), scrollHeight: document.documentElement.scrollHeight, fonts: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => `${f.family} ${f.style}`) }));
   check('le film démarre', info.film === 'ready' && info.mode === 'film', JSON.stringify({ film: info.film, mode: info.mode }));
   check('17 étiquettes de chapitre', info.labels.length === 17, info.labels.length);
-  const photo = await page.evaluate(() => ({ active: !!window.__BMD.photo, fetched: performance.getEntriesByType('resource').some((r) => r.name.includes('/bmd/img/human/')) }));
-  check('couche photographique inerte dans le dépôt public (aucune ressource tierce chargée)', !photo.active && !photo.fetched, JSON.stringify(photo));
+  // couche photographique : seulement des ressources autorisées et déclarées ; jamais la protagoniste d'origine
+  const photo = await page.evaluate(async () => {
+    const lock = await (await fetch('bmd/img/human/assets.lock.json')).json().catch(() => ({}));
+    const loaded = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.includes('/bmd/img/human/img/')).map((u) => u.split('/').pop().replace('.webp', ''));
+    const unknown = loaded.filter((n) => !lock[n] || lock[n].rights !== 'cleared');
+    const protag = Object.keys(lock).filter((n) => lock[n].protagonist_head && !lock[n].edited);
+    return { active: !!window.__BMD.photo, tracks: window.__BMD.photo ? window.__BMD.photo.tracks : 0, declared: Object.keys(lock).length, unknown, protag };
+  });
+  check('couche photographique active (ressources originales autorisées)', photo.active && photo.tracks > 100 && photo.declared > 100, JSON.stringify({ a: photo.active, t: photo.tracks, d: photo.declared }));
+  check('aucune image chargée hors du registre autorisé', photo.unknown.length === 0, photo.unknown.slice(0, 5).join(', '));
+  check('aucune image de la protagoniste d’origine publiée', photo.protag.length === 0, photo.protag.slice(0, 5).join(', '));
   check('polices chargées (Bricolage, Instrument Serif)', info.fonts.some((f) => f.startsWith('Bricolage')) && info.fonts.some((f) => f.startsWith('Instrument Serif')), info.fonts.join(', '));
   results.viewports[vp.name] = { boot, duration: info.duration, length: +info.length.toFixed(2), scrollHeight: info.scrollHeight, labels: info.labels, chapters: {} };
 

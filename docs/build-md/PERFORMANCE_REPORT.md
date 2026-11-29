@@ -14,7 +14,7 @@ Mesures du 29/11/2026, par `node tools/build-md/perf.mjs` (détail : `perf.json`
 | Tâches longues au démarrage | 1 tolérée (construction du film) | 1 (149 ms) | 1 (120 ms) |
 | Tâches longues pendant 40 s de lecture continue | 0 | 0 (CPU ×1 et ×4) | 0 (CPU ×1 et ×4) |
 | Mémoire JS après 40 s de lecture | ≤ 50 Mo | 8 à 9 Mo | 8 Mo |
-| Mémoire JS après le parcours complet des tests | ≤ 50 Mo | 30 Mo | 28 Mo |
+| Mémoire JS après le parcours complet des tests | ≤ 50 Mo | 30 Mo (39 Mo avec la couche, v1.2.0) | 28 Mo (40 Mo avec la couche) |
 | Images gardant leur source pendant la lecture | ≤ 20 | 17 | 17 |
 | Nœuds DOM | ≤ 3 000 | 1 911 | 1 911 |
 
@@ -34,3 +34,10 @@ Parcours complet (chaque chapitre visité deux fois) : environ 8 Mo transférés
 
 - En Chrome headless, `requestAnimationFrame` n'est pas calé sur un écran réel (environ 180 images/s) et le rendu se fait sans GPU. Les durées d'image mesurées ne reflètent pas la fluidité perçue sur un appareil réel. Seules les tâches longues et la mémoire sont exploitables.
 - À compléter sur appareils réels avant la mise en ligne : un téléphone Android d'entrée de gamme et Safari iOS (voir RELEASE_CHECKLIST.md).
+
+## Couche photographique (v1.2.0)
+
+- `bmd/img/human/layer.json` : 2,7 Mo, **369 Ko compressé** (gzip, comme le sert GitHub Pages). Chargé après le démarrage du film, il ne bloque pas le premier affichage.
+- 644 images (29 Mo au total), chargées à la demande : chaque piste est préchargée 4 s de film avant sa première apparition. Une session ne télécharge donc que les images des scènes parcourues.
+- À mesurer sur appareil réel : mémoire graphique en fin de parcours complet. Les images de la couche ne sont pas encore libérées après leur dernière apparition, contrairement à celles des scènes BUILD.md.
+- Mémoire JS : avec la couche gardée en tableaux ordinaires, le parcours complet des tests montait à 52–63 Mo, au-delà du budget de 50 Mo. Les pistes sont maintenant compactées en tableaux typés (`Float32Array`, 6 valeurs par échantillon). Mesure après un passage par tous les chapitres : **11 Mo**. Parcours complet des tests (exécution finale, `test-results.json`) : **39 à 43 Mo** selon le format, sous le budget de 50 Mo.
