@@ -157,6 +157,37 @@ emit('MANIFESTE_BUILD.md', md.join('\n'));
   }
 }
 
+// --- couche photographique (ressources originales autorisées, CLEARED) -------------------
+// Source : 03_IMAGE_PRODUCTION/integration/public (espace privé, filtré par pipeline/layer.py : ressources
+// CLEARED, sans la protagoniste d'origine ni les images à texte). Recopiée dans bmd/img/human/ ; en CI,
+// seule la cohérence est vérifiée (chaque image déclarée existe et correspond à son empreinte).
+{
+  const pub = path.join(ROOT, '..', '03_IMAGE_PRODUCTION', 'integration', 'public');
+  const dst = R('bmd/img/human');
+  if (fs.existsSync(path.join(pub, 'layer.json'))) {
+    const layer = JSON.parse(fs.readFileSync(path.join(pub, 'layer.json'), 'utf8'));
+    const lockH = {};
+    for (const [id, a] of Object.entries(layer.assets)) {
+      const buf = fs.readFileSync(path.join(pub, 'img', `${id}.webp`));
+      lockH[id] = { src: a.src, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), w: a.w, h: a.h, rights: 'cleared', protagonist_head: !!a.head, edited: layer.protagonist.includes(id) };
+      const target = R(a.src);
+      if (!check && (!fs.existsSync(target) || !fs.readFileSync(target).equals(buf))) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, buf); changed.push(a.src); }
+    }
+    if (!check && fs.existsSync(path.join(dst, 'img'))) for (const f of fs.readdirSync(path.join(dst, 'img'))) if (!lockH[f.replace(/\.webp$/, '')]) { fs.unlinkSync(path.join(dst, 'img', f)); changed.push('supprimé ' + f); }
+    emit('bmd/img/human/layer.json', JSON.stringify(layer) + '\n');
+    emit('bmd/img/human/assets.lock.json', JSON.stringify(lockH, null, 1) + '\n');
+    emit('bmd/js/assets.human.js', `// Généré par tools/build-md/build.mjs : couche photographique publiée (ressources CLEARED, voir docs/build-md/DECISIONS.md, D13).\nexport const PHOTO_LAYER = 'bmd/img/human/layer.json';\n`);
+  }
+  if (fs.existsSync(R('bmd/img/human/assets.lock.json'))) {
+    const lockH = JSON.parse(readText(R('bmd/img/human/assets.lock.json')));
+    for (const [id, a] of Object.entries(lockH)) {
+      const f = R(a.src);
+      if (!fs.existsSync(f)) { problems.push(`couche photographique : ${a.src} introuvable`); continue; }
+      if (check && crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') !== a.sha256) problems.push(`couche photographique : ${id} ne correspond pas à son empreinte`);
+    }
+  }
+}
+
 // --- ressources ---------------------------------------------------------------
 const lock = {};
 let bytes = 0;

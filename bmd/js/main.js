@@ -92,6 +92,7 @@ function buildFilm() {
   const lists = buildLists({ ...ctx, stop: BY.stop, more: BY.more, t });
   film.tl.set(table.section, { autoAlpha: 0 }, lists.end - 0.5);
   const outro = buildOutro({ ...ctx, chapter: BY.outro, open: BY.open, meta: META, t: lists.end, actions: FILE_ACTIONS });
+  film.tl.set(lists.section, { autoAlpha: 0 }, lists.end + 1.35);
   film.tl.set({}, {}, outro.end);
 
   // images : la scène courante et les suivantes
