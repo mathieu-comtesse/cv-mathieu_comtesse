@@ -12,15 +12,14 @@ while (c.nextAction() && guard++ < 60) {
   const id = c.nextAction();
   if (id === MENHIR_ACTION) {
     c.duel.start(); c.duel.choose(1);
-    check(!c.duel.canQuestion, 'duel : question accessible avant 4 s de combat');
+    check(c.duel.s.phase === 'question', 'duel : la question doit s’afficher directement');
     for (let n = 0; n < 40 && c.duel.s.phase !== 'victory'; n++) {
-      while (!c.duel.canQuestion) c.duel.tick(0.25);
-      c.duel.openQuestion();
+      check(c.duel.s.phase === 'question', 'duel : chaque épreuve s’ouvre sur sa question');
       const q = c.duel.question(), wrong = q.answers.findIndex((a) => a.quality === 0);
       // sans réessai : une mauvaise décision coûte de la vie, montre la bonne réponse, puis l'épreuve suivante vient
       if (n === 0 && wrong >= 0) { const life = c.duel.s.dylan, k = c.duel.s.question; c.duel.answer(wrong); check(c.duel.s.dylan === Math.max(8, life - 15) && c.duel.s.phase === 'verdict' && c.duel.s.cleared[k] && /bonne décision/.test(c.duel.s.feedback), 'duel : une mauvaise réponse doit être corrigée puis passer'); }
       else c.duel.answer(q.answers.findIndex((a) => a.quality === 2));
-      c.duel.next();
+      c.duel.next(); if (c.duel.s.phase === 'carve') c.duel.tick(3);
     }
     check(c.duel.s.phase === 'victory', 'duel non gagné'); modes.add('duel');
     continue;
@@ -35,6 +34,7 @@ while (c.nextAction() && guard++ < 60) {
   const right = (card) => card.correct;
   if (a.mode === 'differences') {
     check(!c.validateDifferences(), 'différences validées sans observation');
+    check(a.cards.filter((x) => x.decoy).length === 5 && a.cards.filter((x) => x.decoy).every((x) => x.correct === 1), 'différences : les 5 leurres décoratifs manquent');
     a.cards.forEach((card, i) => { c.observe(i); check(c.submit(right(card)), 'différence refusée : ' + card.id); });
     check(c.state.done.includes(id) || c.validateDifferences(), 'différences non validées');
   } else if (a.mode === 'allocation') {
