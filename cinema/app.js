@@ -26,8 +26,7 @@ chapters.forEach((c,i) => {
     for(const alias of projects[id].aliases || []) aliases.set(alias,id);
   }
 });
-const historical = {'projets':'prevention','hero':'accueil','rf-tl':'parcours','contact':'parcours','immobilisme':'article-immobilisme','competences':'parcours'};
-const fallbackShots = ['projets/terrain.jpg','projets/vre.jpg','projets/terrain.jpg','projets/studio.jpg','projets/cerfa.jpg','projets/terrain.jpg','projets/gares.jpg','screenshots/ville-pliee-v1.webp','projets/terrain.jpg','screenshots/limen-v1.webp','projets/terrain.jpg'];
+const historical = {'work':'prevention','cv-blog':'blog','projets':'prevention','hero':'accueil','rf-tl':'parcours','contact':'parcours','immobilisme':'article-immobilisme','competences':'parcours'};
 function route() {
   let raw;
   try { raw = decodeURIComponent(location.hash.slice(1)); } catch { raw = ''; }
@@ -131,7 +130,8 @@ function render({initial = false} = {}) {
   const {index,project,essay,home} = current;
   const c = chapters[index];
   selectChapter(home ? -1 : index);
-  $('#still').src = '../assets/' + fallbackShots[index];
+  const representative = project || projects[c.projects[0]];
+  $('#still').src = representative?.poster || new URL('../assets/hublot/paysage-poster.webp',import.meta.url).href;
   $('#counter').textContent = 'Chapitre ' + number(index) + ' / ' + chapters.length;
   $('#prev').href = '#' + chapters[(index+chapters.length-1)%chapters.length].id;
   $('#next').href = '#' + chapters[(index+1)%chapters.length].id;
@@ -175,6 +175,7 @@ function render({initial = false} = {}) {
   previousHash = project?.id || c.id;
 }
 window.addEventListener('hashchange', () => render());
+$('.skip').addEventListener('click', event => { event.preventDefault(); scrollReading($('#reading')); });
 window.addEventListener('pagehide', () => { engine?.dispose(); engine = null; releases.splice(0).forEach(fn => fn()); });
 window.addEventListener('pageshow', e => { if(e.persisted) { render({initial:true}); startCinema(); } });
 render({initial:true});

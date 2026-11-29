@@ -32,6 +32,7 @@ export function mountNavigation(chapters) {
     document.body.classList.toggle('index-open', open);
     trigger.setAttribute('aria-expanded', String(open));
     panel.inert = !open;
+    document.querySelector('main').inert = narrow.matches && open;
     if (focus) (open ? links.find(a => a.hasAttribute('aria-current')) || links[0] : trigger).focus();
   }
   trigger.onclick = () => show(!document.body.classList.contains('index-open'), true);
