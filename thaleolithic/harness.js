@@ -425,7 +425,9 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     // ~0.35-1.1 s of steady walking one way the window slides ahead so he has room in front. The camera chases the
     // window on a critically damped spring (0.28 s) evaluated at the middle of each step, so the path does not depend
     // on the frame rate. Sizes: the source game's, in its units at its distance, scaled with view.dist.
-    const ZN = { stillR: 1.0, stillUp: 0.4, stillDown: 0.6, hardR: 2.2, hardUp: 1.1, hardDown: 1.4, leadAfter: [0.35, 1.1], leadTau: 0.7, leadRate: 1.2, smoothTime: 0.28, lookAhead: 1.0, lookAheadSouth: 2.4 };
+    // (tightened for THALEOLITHIC: walking toward the lens he went out by the bottom of the frame; the window is smaller
+    // below him and the frame slides further ahead when he heads south)
+    const ZN = { stillR: 0.8, stillUp: 0.35, stillDown: 0.25, hardR: 1.7, hardUp: 0.9, hardDown: 0.6, leadAfter: [0.25, 0.8], leadTau: 0.5, leadRate: 1.5, smoothTime: 0.22, lookAhead: 1.0, lookAheadSouth: 3.2 };
     const zc = new THREE.Vector3(), zPrev = new THREE.Vector3(), zDir = new THREE.Vector2(), goal = new THREE.Vector3(), prevGoal = new THREE.Vector3(), tVel = new THREE.Vector3();
     let walkT = 0, zoneLive = false;
     const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

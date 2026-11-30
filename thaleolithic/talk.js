@@ -75,7 +75,10 @@ export function createTalk({ sfx, onSyllable = null }) {
       let j = i; while (j < letters.length && !/[.!?…]/.test(letters[j].ch)) j++;
       syl.push({ at: letters[s0].at, dur: Math.max(0.07, letters[i - 1].at + pace - letters[s0].at), vowel: vw || 'e', closed: last === 'm' || last === 'n', q: letters[j]?.ch === '?', endish: j - i < 4 });
     }
-    const run = { el, letters, syl, t: 0, li: 0, si: 0, v, end: t, done: false, cb: null };
+    // the whole line is shown at once (read at the player's pace); the voice only mumbles its first words, a second or so
+    for (const l of letters) l.el?.classList.add('on'); el.classList.remove('talking');
+    const voiced = syl.filter((x) => x.at < 1.1);
+    const run = { el, letters, syl: voiced, t: 0, li: letters.length, si: 0, v, end: t, done: false, cb: null, instant: true };
     runs.add(run); return run;
   }
   function step(dt) {
@@ -94,6 +97,6 @@ export function createTalk({ sfx, onSyllable = null }) {
   }
   function finish(r) { for (const l of r.letters) l.el?.classList.add('on'); r.li = r.letters.length; r.si = r.syl.length; r.done = true; r.el.classList.remove('talking'); runs.delete(r); r.cb?.(); }
   function stop(el) { for (const r of runs) if (r.el === el) { runs.delete(r); r.el.classList.remove('talking'); } }
-  const skip = () => { const had = runs.size > 0; for (const r of [...runs]) finish(r); return had; };
+  const skip = () => { const had = [...runs].some((r) => !r.instant); for (const r of [...runs]) finish(r); return had; };   // a line shown at once needs no first click to finish it
   return { say, step, skip, stop, get busy() { return runs.size > 0; } };
 }
