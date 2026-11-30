@@ -28,6 +28,9 @@ try {
     page.on('response', (r) => { if (!r.ok() && r.url().includes('/bmd/')) errors.push(`${r.status()} ${r.url()}`); });
     await page.goto(url);
     await page.waitForFunction(() => window.__BMD?.photo && document.documentElement.dataset.film === 'ready');
+    const [original, inserted, text] = await page.evaluate(() => ['.photolayer', '.v2-ins', '.v2-frame']
+      .map((selector) => Number.parseInt(getComputedStyle(document.querySelector(selector)).zIndex, 10)));
+    assert.ok(original > 0 && original < inserted && inserted < text, 'La photographie d’origine doit former un plan sous les inserts');
     assert.ok(!await page.evaluate(() => performance.getEntriesByName(location.origin + '/bmd/img/inserts/inserts.json').length));
 
     const seek = (t) => page.evaluate((t) => window.__BMD.film.seek(t), t);

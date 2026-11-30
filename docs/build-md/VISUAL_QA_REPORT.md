@@ -1,5 +1,20 @@
 # BUILD.md v2 : contrôle visuel
 
+## Montage complet du cycle 3
+
+Le parcours contient 53 plans, dont 20 inserts. Les enregistrements Chrome parcourent le film entier jusqu’à la carte finale. Ils sont conservés dans le workspace QA en 1440 × 900 et 390 × 844. Les vidéos sont accélérées et durent 95,4 s chacune.
+
+| Revue | Résultat |
+|---|---|
+| R01 après S10 | La corde, les poteaux et les chapeaux se voient dans la plage originale. Le plan suivant coupe sur le plateau bleu et rose et les trois assises synchrones. Les calages correspondent à l’écart d’appui de 0 px mesuré sur la livraison. |
+| Profondeur des raccords | La première review a révélé un débordement sous R01E. Les images du plan original forment désormais un plan sous les inserts et les textes. La CI mesure cet ordre et contrôle la géométrie des calques visibles. |
+| Atelier et salle japonaise | Le mur violet et le sol vert restent raccord d’une coupe à la suivante dans l’atelier. R02 garde le décor vide, les accessoires et l’espace d’assise. R19 ménage un silence. |
+| Contrôle en navigateur | 124 états par format et par sens, arrêt et reprise, retour à la molette, retour au fond d’origine et libération des images hors de leur plage. 86/86 tests v2. Le film v1 a passé 612/612 tests. |
+
+Les cadrages mobile et paysage ont été examinés dans Chrome. Safari iOS et la mémoire graphique sur appareil physique restent à contrôler. Les prises approuvées de Mathieu conditionnent encore les réactions dans R01 et la pose japonaise.
+
+[Storyboard complet](FULL_FILM_STORYBOARD.md) · [Rapport d’intégration](CYCLE_03_INTEGRATION_REPORT.md)
+
 État au 30/11/2026, sur l'accueil (v2), en 1440×900 et 390×844 (Chromium, émulation ; aucun appareil physique, voir B6).
 
 ## Ce qui a été contrôlé

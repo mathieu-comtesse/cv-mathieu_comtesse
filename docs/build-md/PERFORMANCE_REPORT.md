@@ -92,3 +92,17 @@ Mesures `perf.mjs` sur l'accueil v2 avec les 20 inserts (troisième cycle de Cod
 Ce qui a changé : profil dans son module, scènes du premier film chargées seulement avec `?v1`, calage servi allégé (D25) ; l'ouverture et les inserts libèrent leurs images à plus de 8 s de film (même règle que la couche) ; les inserts ne sont chargés qu'à l'approche (5 s avant).
 
 Pistes, par ordre d'effet : un `layer.json` par variante (environ −190 Ko compressés) ; textures de l'ouverture chargées après le premier affichage ; calage `timelines.gen.js` encore allégeable (les boîtes portrait et paysage y sont toutes deux). La mémoire graphique réelle reste à mesurer sur appareil (B6).
+# Mesure du montage du cycle 3
+
+Émulation Chrome locale en 1440 × 900 et 390 × 844. La mesure de lecture couvre huit secondes à l’établi, avec le processeur ralenti quatre fois. Les chiffres d’octets du serveur local sont relevés sans compression HTTP.
+
+| Mesure | 1440 × 900 | 390 × 844 | Budget |
+|---|---:|---:|---:|
+| Film prêt | 296 ms | 321 ms | 1 s |
+| JavaScript initial | 347 Ko | 347 Ko | 400 Ko |
+| Images d’insert au chargement initial | 0 octet | 0 octet | à la demande |
+| Chargement initial total | 4,59 Mo | 4,56 Mo | 2 Mo, dépassé localement |
+| Tas JS pendant la lecture de l’atelier | 17,16 Mio | 10,57 Mio | 50 Mio |
+| Temps d’image p95 et tâches longues | 5,7 ms, 0 | 11,2 ms, 0 | 0 tâche longue |
+
+Le manifeste des inserts et leurs images sont chargés à l’approche du premier plan concerné. Mesure sur les 20 inserts : 39 images superposées ou préchargées au maximum, 0 au retour à l’ouverture. Le dépassement du budget initial vient surtout des 2,8 Mo de la couche photographique historique servie sans compression.

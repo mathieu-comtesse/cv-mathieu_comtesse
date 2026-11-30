@@ -587,6 +587,7 @@ html.has-photolayer .S-ch .say--cap.c-lead, html.has-photolayer .S-ch .say--cap.
 
 /* ---- BUILD.md v2 : film calé sur la référence photographique (?v2) ------------------------------------ */
 html.is-v2 #stage > .S { z-index: auto !important; }
+html.is-v2 #stage > .photolayer { z-index: 100; }
 .v2-room { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 .v2-room__wall { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--hz, 1) * 100%); background: var(--wall); transition: background-color .25s; }
 .v2-room__floor { position: absolute; left: 0; right: 0; bottom: 0; height: calc((1 - var(--hz, 1)) * 100%); background: var(--floor); }
@@ -631,7 +632,7 @@ html.is-v2 #stage > .S { z-index: auto !important; }
 .v2-gl.is-portrait .v2-gl__grp { inset: auto; height: calc(var(--hf) * var(--vh)); width: calc(var(--hf) * var(--vh) * 1.6); left: calc(50% - var(--fx) * var(--hf) * var(--vh) * 1.6); top: calc(var(--hz) * var(--vh) - var(--fhz) * var(--hf) * var(--vh)); }
 .v2-gl.is-portrait .v2-gl__cloth { bottom: calc(-1 * var(--vh)); }
 
-/* v2 : inserts de studio (livraison de Codex), entre la couche photographique (100 + rang) et le texte (300) */
+/* v2 : chaque insert couvre la couche photographique entière et reste sous le texte. */
 .v2-ins { position: absolute; z-index: 250; pointer-events: none; overflow: hidden; }
 .v2-ins__shot, .v2-ins__v { position: absolute; inset: 0; }
 .v2-ins__img { position: absolute; max-width: none; }
