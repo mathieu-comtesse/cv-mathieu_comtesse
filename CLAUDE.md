@@ -20,6 +20,7 @@
 - `bmd/js/scenes/` : ouverture, table, dix chapitres, listes, fin. Une scène reçoit un instant de départ et renvoie son instant de fin.
 - `bmd/css/build-md.css` : jetons typographiques (échelle en `clamp()`), HUD, scènes, mobile.
 - Empilement avec la couche photographique : pièces 10–30, images de la couche 100 + rang relevé sur la référence, textes et dispositifs 300, iris et rideaux 400. Un dispositif se place entre deux images avec `data-depth` (rang) et `--depth`.
+- Ancrage dans les décors d'origine : `engine/place.js` (un dispositif déclare son intervalle et ses positions candidates, il prend la moins encombrée par les images visibles), `table.placeGuests` (machines sur la nappe), règles `html.has-photolayer` en fin de `build-md.css` (échelle du texte, ancrages par scène). Tout ajout de texte ou de dispositif dans une pièce se vérifie avec la mesure de collisions de l'espace privé (`fidelity.mjs`, `ONLY=bmd`).
 - `bmd/vendor/` (GSAP, ScrollTrigger, Lenis, Matter.js) et `bmd/fonts/` (OFL) : versions figées, licences jointes.
 
 ### Commandes

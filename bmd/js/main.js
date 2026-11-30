@@ -21,6 +21,7 @@ import { useValidated } from './assets.js';
 import { VALIDATED } from './assets.validated.js';
 import { PHOTO_LAYER } from './assets.human.js';
 import { createPhotoLayer } from './engine/photolayer.js';
+import { placeAll } from './engine/place.js';
 
 useValidated(VALIDATED);
 
@@ -108,7 +109,7 @@ function buildFilm() {
   film.labels.forEach((l) => { if (/^ch\d+$/.test(l.name)) film.wait(l.at, () => loader.ready(groupOf(l.name))); });
 
   film.start($('#scroll'), lenis);
-  if (PHOTO_LAYER) fetch(PHOTO_LAYER).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { const ph = (window.__BMD.photo = createPhotoLayer(film, $('#stage'), d)); film.refresh(); table.placeGuests(ph); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => table.placeGuests(ph), 200); }); } }).catch(() => {});
+  if (PHOTO_LAYER) fetch(PHOTO_LAYER).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { const ph = (window.__BMD.photo = createPhotoLayer(film, $('#stage'), d)); film.refresh(); table.placeGuests(ph); placeAll(ph); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { table.placeGuests(ph); placeAll(ph); }, 200); }); } }).catch(() => {});
   hud = createHud(film, { chapters: CHAPTERS, onIndex: () => index.toggle() });
   index = createIndex(film, {
     chapters: CHAPTERS.filter((c) => c.label !== 'more'),
