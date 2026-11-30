@@ -11,6 +11,8 @@
 import { h } from '../engine/text.js';
 import { section, lines, popWords, out, dotAt } from './kit.js';
 import { TIMELINES } from '../timelines.gen.js';
+import { buildOpening } from './v2-opening.js';
+import { buildInserts } from './v2-inserts.js';
 
 const gsap = window.gsap;
 const REF_W = 1440, REF_H = 900;
@@ -22,11 +24,13 @@ export function buildV2({ film, stage, dot, actions }) {
   roomEl.innerHTML = '<i class="v2-room__wall"></i><i class="v2-room__floor"></i>';
   stage.appendChild(roomEl);
   const setRoom = (r) => {
-    roomEl.style.setProperty('--wall', r.wall);
-    roomEl.style.setProperty('--floor', r.floor || r.wall);
-    roomEl.style.setProperty('--hz', r.floor ? r.horizon : 1);
+    const portrait = innerWidth < innerHeight;
+    const wall = (portrait && r.pwall) || r.wall;
+    roomEl.style.setProperty('--wall', wall);
+    roomEl.style.setProperty('--floor', (portrait && r.pfloor) || r.floor || wall);
+    roomEl.style.setProperty('--hz', r.floor ? (portrait && r.phz != null ? r.phz : r.horizon) : 1);
     roomEl.classList.toggle('is-paper', !!r.paper);
-    const n = parseInt(r.wall.slice(1), 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+    const n = parseInt(wall.slice(1), 16), lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
     frameRef.el && frameRef.el.classList.toggle('is-dark', lum < 0.5);
   };
   const frameRef = { el: null };
@@ -37,6 +41,13 @@ export function buildV2({ film, stage, dot, actions }) {
     for (let k = 0; k < T.rooms.length; k++) if (T.rooms[k].at <= t + 1e-6) i = k;
     if (i !== lastRoom) { lastRoom = i; setRoom(T.rooms[i]); }
   });
+  addEventListener('resize', () => setRoom(T.rooms[Math.max(0, lastRoom)]));
+
+  // ouverture du fichier recomposée (textures d'origine rendues en WebGL dans la référence)
+  const opening = buildOpening({ film, stage });
+  // inserts de studio (livraison de Codex) ; leurs repères figent la couche d'origine pendant qu'ils occupent l'écran
+  for (const m of T.marks || []) film.mark(m.name, m.at);
+  const inserts = buildInserts({ film, stage });
 
   // cadre de référence inscrit dans l'écran (même ajustement que la couche photographique)
   const s = section(stage, 'S-v2', 'v2');
@@ -44,11 +55,14 @@ export function buildV2({ film, stage, dot, actions }) {
   const frame = h('div', 'v2-frame');
   s.appendChild(frame);
   frameRef.el = frame; setRoom(T.rooms[0]);
+  // cadre de référence : 1440×900 en paysage, 390×844 en portrait (comme les variantes de la couche)
   const fit = () => {
-    const W = innerWidth, H = innerHeight, sc = Math.min(W / REF_W, H / REF_H);
-    Object.assign(frame.style, { left: `${(W - REF_W * sc) / 2}px`, top: `${(H - REF_H * sc) / 2}px`, width: `${REF_W * sc}px`, height: `${REF_H * sc}px` });
-    frame.style.setProperty('--u', `${REF_H * sc}px`);
-    frame.classList.toggle('is-narrow', W < H);
+    const W = innerWidth, H = innerHeight, narrow = W < H, rw = narrow ? 390 : REF_W, rh = narrow ? 844 : REF_H, sc = Math.min(W / rw, H / rh);
+    Object.assign(frame.style, { left: `${(W - rw * sc) / 2}px`, top: `${(H - rh * sc) / 2}px`, width: `${rw * sc}px`, height: `${rh * sc}px` });
+    frame.style.setProperty('--u', `${rh * sc}px`);
+    const was = frame.classList.contains('is-narrow');
+    frame.classList.toggle('is-narrow', narrow);
+    if (was !== narrow && fit.ready) fitAll();
   };
   fit();
   addEventListener('resize', fit);
@@ -83,7 +97,7 @@ export function buildV2({ film, stage, dot, actions }) {
         t = Math.max(t, e);
       });
       if (!/^list/.test(L.role)) dotAt(film, Math.min(t, L.t1 - 0.45), blk.ps[blk.ps.length - 1]);
-      if (/^list/.test(L.role)) film.tl.set(blk.box, { autoAlpha: 0 }, S.ref[1]);
+      if (/^list/.test(L.role)) film.tl.set(blk.box, { autoAlpha: 0 }, (S.film || S.ref)[1]);
       else if (L.t1 < T.duration - 0.05) { const to = Math.max(L.t0 + 0.4, L.t1 - 0.42); out(film, to, blk.box); film.tl.set(blk.box, { autoAlpha: 0 }, to + 0.38); }
     }
   }
@@ -91,14 +105,17 @@ export function buildV2({ film, stage, dot, actions }) {
   // ajustement : un créneau d'une ligne reste sur une ligne et réduit son corps pour tenir dans ~1,5 fois sa
   // largeur d'origine (plancher 45 %) ; un créneau de plusieurs lignes passe à la ligne dans sa boîte
   const blocks = [...frame.querySelectorAll('.v2-line')];
-  const fitAll = () => {
+  function fitAll() {
     const fw = frame.clientWidth;
     if (!fw) return;
+    const narrow = frame.classList.contains('is-narrow');
     for (const b of blocks) {
-      const L = b._L; if (!L) continue;
+      const L0 = b._L; if (!L0) continue;
+      const L = narrow && L0.pbox ? { ...L0, box: L0.pbox, fs: L0.pfs } : L0;
       b.style.setProperty('--k', 1);
-      if (frame.classList.contains('is-narrow')) { b.style.whiteSpace = ''; continue; }
+      b.style.setProperty('--fs', L.fs); b.style.setProperty('--bw', Math.max(L.box[2] - L.box[0], 0.3));
       b.style.left = `${(L.box[0] * 100).toFixed(2)}%`;
+      b.style.top = `${(Math.max(L.box[1], 0.075) * 100).toFixed(2)}%`; // jamais sous le HUD
       const multi = !/^list/.test(L.role) && (L.multi || (L.box[3] - L.box[1]) > L.fs * 2.2);
       if (multi) { b.style.whiteSpace = ''; continue; }
       b.style.whiteSpace = 'nowrap';
@@ -106,11 +123,13 @@ export function buildV2({ film, stage, dot, actions }) {
       const natural = b.scrollWidth;
       const k = natural > maxW ? Math.max(0.45, maxW / natural) : 1;
       b.style.setProperty('--k', k.toFixed(3));
+      if (natural * k > 0.95 * fw) { b.style.whiteSpace = ''; b.style.setProperty('--bw', 0.94); b.style.left = '3%'; continue; } // trop long même réduit : retour à la ligne
       // un bloc qui dépasserait à droite se décale vers la gauche
       const over = L.box[0] * fw + natural * k - 0.96 * fw;
       if (over > 0) b.style.left = `${(Math.max(0.02 * fw, L.box[0] * fw - over) / fw * 100).toFixed(2)}%`;
     }
-  };
+  }
+  fit.ready = true;
   document.fonts.ready.then(fitAll);
   addEventListener('resize', fitAll);
 
@@ -134,5 +153,5 @@ export function buildV2({ film, stage, dot, actions }) {
   film.beat(tEnd, () => gsap.timeline().fromTo(end, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'back.out(1.6)' }));
   film.hold(tEnd + 0.6, 2.5);
   film.tl.set({}, {}, tEnd + 1.2);
-  return { section: s, frame, end: tEnd + 1.2, fit };
+  return { section: s, frame, end: tEnd + 1.2, fit, opening, inserts };
 }

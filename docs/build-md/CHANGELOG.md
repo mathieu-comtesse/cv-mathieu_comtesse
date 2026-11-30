@@ -1,5 +1,18 @@
 # BUILD.md : journal des modifications
 
+## 2.0.0-beta (30/11/2026) : la v2 devient l'accueil ; positionnement méthodes, qualité, maintenance
+
+- Accueil : la v2 est servie sur `/` ; le premier film reste servi avec `?v1` (612/612 tests inchangés).
+- Récit réécrit (D21, D23) : textes originaux partout (l'ouverture, plusieurs chapitres, les listes et la signature reprenaient des lignes d'origine) ; positionnement méthodes, qualité, maintenance, en équilibre avec la donnée et le logiciel ; nouveau titre du métier et de ch5 ; version de lecture en prose réécrite.
+- Sept inserts de studio de la livraison de Codex (I1 à I7 : l'assise, le détail observé, une adresse pour le rapport, le contrôle à l'établi, une feuille avance, le même sillon, le temps long) : `pipeline/inserts.py` (statut, droits, empreintes), `bmd/img/inserts/`, `bmd/js/scenes/v2-inserts.js` ; la couche d'origine est figée pendant chaque insert ; attributions CC BY dans `NOTICES.md` (D22).
+- Ouverture : cadrage portrait relevé sur la référence ; créneaux de texte trop brefs supprimés (aucun bloc de moins de 1,2 s hors listes).
+- Profil en clair : panneau à la demande (index, carte finale) et section en fin de mode lecture ; faits du CV du dépôt.
+- Livrables : `ENGINEERING_METHODS_PROFILE.md`, `PROFESSIONAL_COMPETENCY_MAP.csv`, `EXPERIENCE_EVIDENCE_MATRIX.csv`, `INDUSTRIAL_METHODS_STORYBOARD.md`, `DELIVERY_REGISTER.json`, `VISUAL_QA_REPORT.md` ; fiches privées EJ01 à EJ13 pour Codex.
+- Troisième cycle de Codex (13 prises : maintenance, métrologie, traçabilité, transmission, automatisation) intégré par Codex, vérifié ; 53 séquences, film de 345,7 s.
+- Tests : `test-v2.mjs` 86/86 (20 inserts, profil, texte obligatoire, garde-fou d'originalité).
+- Performances (D25) : profil dans son module, scènes du premier film chargées seulement avec `?v1`, calage servi allégé ; images de l'ouverture et des inserts libérées à plus de 8 s de film.
+- Typographie : espaces insécables avant « : » et « » », espaces fines avant « ; ? ! » dans tout le récit.
+
 ## 2.0.0-alpha (30/11/2026) : refonte narrative et photographique (`?v2`)
 
 - Film v2 calé sur la référence photographique : durée, étiquettes et pauses d'origine ; images rejouées à leur vitesse d'origine ; pièces et texte de Mathieu posés par BUILD.md (`bmd/js/scenes/v2.js`, `bmd/js/timelines.gen.js`).

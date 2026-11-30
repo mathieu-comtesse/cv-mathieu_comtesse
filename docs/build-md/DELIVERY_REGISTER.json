@@ -1,0 +1,477 @@
+{
+ "schema": "buildmd.delivery-register/1",
+ "updated": "2026-11-30",
+ "rule": "Un calque n’entre dans le dépôt que VALIDATED, avec des sources CLEARED et une empreinte SHA-256 conforme au registre de livraison (pipeline privé inserts.py, puis tools/build-md/build.mjs, vérifié en CI par build.mjs --check).",
+ "integrated": {
+  "original_layer": {
+   "path": "bmd/img/human/",
+   "images": 678,
+   "rights": "originaux CLEARED sans modification, équivalents texte (droits propres)",
+   "protagonist_heads": 0
+  },
+  "studio_inserts": [
+   {
+    "sequence": "R01E",
+    "name": "La quatrième place",
+    "codex": "R01E",
+    "after": "S10",
+    "film_s": [
+     45.3,
+     49.63
+    ],
+    "reference_frozen_at_s": 45.3,
+    "layers": 14,
+    "bytes": 469316,
+    "credits": [],
+    "text": [
+     "La quatrième place attend."
+    ]
+   },
+   {
+    "sequence": "R09",
+    "name": "La hauteur du lot",
+    "codex": "R09",
+    "after": "R01E",
+    "film_s": [
+     49.63,
+     52.06
+    ],
+    "reference_frozen_at_s": 45.3,
+    "layers": 4,
+    "bytes": 60740,
+    "credits": [],
+    "text": [
+     "Je contrôle le diamètre."
+    ]
+   },
+   {
+    "sequence": "I2",
+    "name": "Le détail observé",
+    "codex": "R06",
+    "after": "S13",
+    "film_s": [
+     64.857,
+     67.657
+    ],
+    "reference_frozen_at_s": 58.097,
+    "layers": 8,
+    "bytes": 155274,
+    "credits": [
+     "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+    ],
+    "text": [
+     "Changer de cadre.",
+     "Une rayure, c’est déjà une *donnée*."
+    ]
+   },
+   {
+    "sequence": "R15",
+    "name": "Le rapport introuvable",
+    "codex": "R15",
+    "after": "S14",
+    "film_s": [
+     72.16,
+     74.34
+    ],
+    "reference_frozen_at_s": 62.6,
+    "layers": 10,
+    "bytes": 157528,
+    "credits": [],
+    "text": [
+     "Il était là."
+    ]
+   },
+   {
+    "sequence": "I3",
+    "name": "Une adresse pour le rapport",
+    "codex": "R03",
+    "after": "S15",
+    "film_s": [
+     82.44,
+     86.04
+    ],
+    "reference_frozen_at_s": 70.7,
+    "layers": 18,
+    "bytes": 347102,
+    "credits": [],
+    "text": [
+     "Le rapport existait. L’équipement aussi.",
+     "Il restait à les présenter *l’un à l’autre*."
+    ]
+   },
+   {
+    "sequence": "R16",
+    "name": "Suivre la trace",
+    "codex": "R16",
+    "after": "S16",
+    "film_s": [
+     88.64,
+     90.855
+    ],
+    "reference_frozen_at_s": 73.3,
+    "layers": 10,
+    "bytes": 88908,
+    "credits": [],
+    "text": [
+     "Je peux remonter jusqu’à la pièce."
+    ]
+   },
+   {
+    "sequence": "R20",
+    "name": "La transmission",
+    "codex": "R20",
+    "after": "S18",
+    "film_s": [
+     112.455,
+     114.835
+    ],
+    "reference_frozen_at_s": 94.9,
+    "layers": 8,
+    "bytes": 251518,
+    "credits": [],
+    "text": [
+     "À toi."
+    ]
+   },
+   {
+    "sequence": "R08",
+    "name": "La juste mesure",
+    "codex": "R08",
+    "after": "S19",
+    "film_s": [
+     127.835,
+     130.08
+    ],
+    "reference_frozen_at_s": 107.9,
+    "layers": 10,
+    "bytes": 179284,
+    "credits": [],
+    "text": [
+     "C’est ici que je mesure."
+    ]
+   },
+   {
+    "sequence": "I4",
+    "name": "Le contrôle à l’établi",
+    "codex": "R04",
+    "after": "S23",
+    "film_s": [
+     159.267,
+     162.667
+    ],
+    "reference_frozen_at_s": 137.087,
+    "layers": 12,
+    "bytes": 227124,
+    "credits": [],
+    "text": [
+     "Une panne se remarque.",
+     "Une panne évitée, beaucoup *moins*."
+    ]
+   },
+   {
+    "sequence": "R10",
+    "name": "Les traces",
+    "codex": "R10",
+    "after": "I4",
+    "film_s": [
+     162.667,
+     165.677
+    ],
+    "reference_frozen_at_s": 137.087,
+    "layers": 10,
+    "bytes": 105520,
+    "credits": [],
+    "text": [
+     "La trace était déjà là."
+    ]
+   },
+   {
+    "sequence": "R11",
+    "name": "La maintenance invisible",
+    "codex": "R11",
+    "after": "R10",
+    "film_s": [
+     165.677,
+     168.157
+    ],
+    "reference_frozen_at_s": 137.087,
+    "layers": 14,
+    "bytes": 264072,
+    "credits": [],
+    "text": [
+     "Ce jour-là, rien ne s’est arrêté."
+    ]
+   },
+   {
+    "sequence": "R12",
+    "name": "La dépose",
+    "codex": "R12",
+    "after": "R11",
+    "film_s": [
+     168.157,
+     170.342
+    ],
+    "reference_frozen_at_s": 137.087,
+    "layers": 10,
+    "bytes": 260654,
+    "credits": [],
+    "text": [
+     "Je retire une pièce. Je vois la suivante."
+    ]
+   },
+   {
+    "sequence": "I5",
+    "name": "Une feuille avance",
+    "codex": "R05",
+    "after": "S25",
+    "film_s": [
+     190.392,
+     193.592
+    ],
+    "reference_frozen_at_s": 157.137,
+    "layers": 14,
+    "bytes": 311102,
+    "credits": [
+     "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+    ],
+    "text": [
+     "Écrire ce que fait l’outil.",
+     "Pour qu’il continue sans *moi*."
+    ]
+   },
+   {
+    "sequence": "R14",
+    "name": "Avant que ça roule",
+    "codex": "R14",
+    "after": "S26",
+    "film_s": [
+     217.655,
+     219.835
+    ],
+    "reference_frozen_at_s": 181.2,
+    "layers": 10,
+    "bytes": 167546,
+    "credits": [],
+    "text": [
+     "Je cale la roue."
+    ]
+   },
+   {
+    "sequence": "R13",
+    "name": "La réaction en chaîne",
+    "codex": "R13",
+    "after": "S27",
+    "film_s": [
+     235.722,
+     237.512
+    ],
+    "reference_frozen_at_s": 197.087,
+    "layers": 14,
+    "bytes": 139950,
+    "credits": [],
+    "text": [
+     "J’ai déplacé une seule chose."
+    ]
+   },
+   {
+    "sequence": "R17",
+    "name": "Le geste impeccable",
+    "codex": "R17",
+    "after": "S28",
+    "film_s": [
+     256.212,
+     258.432
+    ],
+    "reference_frozen_at_s": 215.787,
+    "layers": 8,
+    "bytes": 140938,
+    "credits": [],
+    "text": [
+     "Le tampon fonctionne."
+    ]
+   },
+   {
+    "sequence": "R18",
+    "name": "Le même sillon",
+    "codex": "R18",
+    "after": "R17",
+    "film_s": [
+     258.432,
+     261.142
+    ],
+    "reference_frozen_at_s": 215.787,
+    "layers": 10,
+    "bytes": 265880,
+    "credits": [],
+    "text": [
+     "On a toujours fait comme ça."
+    ]
+   },
+   {
+    "sequence": "I7",
+    "name": "Le plateau japonais",
+    "codex": "R02",
+    "after": "S32",
+    "film_s": [
+     320.996,
+     324.746
+    ],
+    "reference_frozen_at_s": 275.641,
+    "layers": 12,
+    "bytes": 350228,
+    "credits": [
+     "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+    ],
+    "text": [
+     "Un bonsaï ne s’améliore pas en une fois.",
+     "Un processus non plus. On revient. On *entretient*."
+    ]
+   },
+   {
+    "sequence": "R19",
+    "name": "Le temps long",
+    "codex": "R19",
+    "after": "I7",
+    "film_s": [
+     324.746,
+     327.426
+    ],
+    "reference_frozen_at_s": 275.641,
+    "layers": 14,
+    "bytes": 361548,
+    "credits": [
+     "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+    ],
+    "text": []
+   },
+   {
+    "sequence": "R21",
+    "name": "La machine continue",
+    "codex": "R21",
+    "after": "R19",
+    "film_s": [
+     327.426,
+     330.021
+    ],
+    "reference_frozen_at_s": 275.641,
+    "layers": 14,
+    "bytes": 636450,
+    "credits": [],
+    "text": [
+     "Je peux quitter la pièce."
+    ]
+   }
+  ],
+  "studio_inserts_total": {
+   "layers": 227,
+   "bytes": 4979094
+  }
+ },
+ "pending": [
+  {
+   "what": "têtes de Mathieu (79 travaux)",
+   "owner": "production ChatGPT Image en cours",
+   "blocks": "protagoniste absente du site public ; I1 et I7 sans acteur"
+  },
+  {
+   "what": "AD23, AD24, REPRISE-POSE-CHASHITSU (poses assises de Mathieu)",
+   "owner": "Codex",
+   "blocks": "Mathieu sur l’Ekstrem (I1, EJ13) et au plateau japonais (I7)"
+  },
+  {
+   "what": "remplacement de pistes en S23 (Ekstrem, Olivetti à la place de la chaise et de la machine d’origine)",
+   "owner": "Claude",
+   "blocks": "rien : proposition CODEX_LAYER_PROPOSALS.json, à intégrer après vérification des crédits de l’Ekstrem"
+  },
+  {
+   "what": "EJ01 Le 5S à l’établi (STOP_MOTION)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S20, 3.8 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ02 Une défaillance en chaîne (AMDEC) (STOP_MOTION)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S27, 4.2 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ03 Fiabilité et disponibilité (STOP_MOTION)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S21, 4 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ04 La pièce de rechange (COMPOSITE)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S23, 3.6 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ05 La GMAO (COMPOSITE)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S15, 3.4 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ06 La qualité des données (NEW_ASSET)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S17, 3.2 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ07 La métrologie (COMPOSITE)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S19, 3 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ08 La performance affichée (COMPOSITE)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S21, 3 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ09 Le Lean (STOP_MOTION)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S16, 3.8 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ10 L’automatisation absurde (STOP_MOTION)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S28, 3 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ11 Le management transversal (EDIT)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S18, 3.6 s",
+   "depends_on": []
+  },
+  {
+   "what": "EJ12 La transmission (NEW_POSE)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après S25, 4.4 s",
+   "depends_on": [
+    "têtes de Mathieu VALIDATED",
+    "AD23 / AD24 (prises approuvées)"
+   ]
+  },
+  {
+   "what": "EJ13 Nous sommes quatre, tous assis (NEW_POSE)",
+   "owner": "Codex (fiche par Claude)",
+   "blocks": "insert après I1, 3.6 s",
+   "depends_on": [
+    "AD23 (prises approuvées de Mathieu)",
+    "têtes de Mathieu VALIDATED"
+   ]
+  }
+ ],
+ "not_published": [
+  "photographie de référence personnelle",
+  "protagoniste d’origine",
+  "archives et références de travail de Codex (zips, generated/, references/)",
+  "planches privées"
+ ]
+}

@@ -2,151 +2,150 @@
  "date": "2026-11-30",
  "note": "serveur local, sans réseau réel ; les durées absolues dépendent de la machine de mesure",
  "1440x900": {
-  "film_ready_ms": 341,
+  "film_ready_ms": 270,
   "initial": {
-   "dcl_ms": 244,
-   "load_ms": 272,
-   "fcp_ms": 320,
-   "requests": 52,
-   "bytes": 4324762,
+   "dcl_ms": 195,
+   "load_ms": 196,
+   "fcp_ms": 296,
+   "requests": 50,
+   "bytes": 4588137,
    "by_type": {
     "woff2": 120840,
-    "css": 56002,
-    "js": 331440,
-    "json": 2807041,
-    "webp": 962458,
-    "jpg": 26701,
-    "svg": 250
+    "css": 62024,
+    "js": 346981,
+    "json": 2802902,
+    "svg": 250,
+    "webp": 1233556
    },
-   "images_loaded": 21,
-   "images_total": 65,
+   "images_loaded": 37,
+   "images_total": 37,
    "long_tasks_ms": [
-    168
+    117
    ]
   },
   "watch": {
    "cpu_x1": {
-    "film_seconds_played": 49.3,
-    "frames": 7121,
-    "frame_ms_p50": 5.6,
-    "frame_ms_p95": 5.7,
-    "frame_ms_max": 16.7,
-    "long_tasks": 0,
-    "long_task_max_ms": 0,
-    "js_heap_mb": 11,
-    "images_holding_src": 63
-   },
-   "cpu_x4": {
-    "film_seconds_played": 49.5,
-    "frames": 5857,
-    "frame_ms_p50": 5.6,
-    "frame_ms_p95": 11.2,
-    "frame_ms_max": 22.2,
-    "long_tasks": 0,
-    "long_task_max_ms": 0,
-    "js_heap_mb": 10,
-    "images_holding_src": 63
-   }
-  },
-  "photolayer": {
-   "forward": {
-    "max_alive": 107,
-    "max_visible": 48,
-    "max_decoded_mb": 214.8,
-    "max_hidden_alive": 95,
-    "steps": 259,
-    "duration_ms": 24302,
-    "end_alive": 23,
-    "end_decoded_mb": 34.6,
-    "js_heap_mb_after_gc": 10
-   },
-   "backward": {
-    "max_alive": 104,
-    "max_visible": 54,
-    "max_decoded_mb": 214.8,
-    "max_hidden_alive": 97,
-    "steps": 259,
-    "duration_ms": 24234,
-    "end_alive": 6,
-    "end_decoded_mb": 3.8,
-    "js_heap_mb_after_gc": 10
-   },
-   "layer_mb_downloaded": 12.8,
-   "layer_image_requests": 200
-  }
- },
- "390x844": {
-  "film_ready_ms": 293,
-  "initial": {
-   "dcl_ms": 208,
-   "load_ms": 223,
-   "fcp_ms": 60,
-   "requests": 49,
-   "bytes": 4301454,
-   "by_type": {
-    "woff2": 120840,
-    "css": 56002,
-    "js": 331440,
-    "json": 2807041,
-    "webp": 939150,
-    "jpg": 26701,
-    "svg": 250
-   },
-   "images_loaded": 18,
-   "images_total": 62,
-   "long_tasks_ms": [
-    141
-   ]
-  },
-  "watch": {
-   "cpu_x1": {
-    "film_seconds_played": 49.6,
-    "frames": 7182,
+    "film_seconds_played": 52.6,
+    "frames": 7177,
     "frame_ms_p50": 5.6,
     "frame_ms_p95": 5.7,
     "frame_ms_max": 11.1,
     "long_tasks": 0,
     "long_task_max_ms": 0,
-    "js_heap_mb": 12,
-    "images_holding_src": 62
+    "js_heap_mb": 14,
+    "images_holding_src": 80
    },
    "cpu_x4": {
-    "film_seconds_played": 49.7,
-    "frames": 6078,
+    "film_seconds_played": 52.6,
+    "frames": 6519,
     "frame_ms_p50": 5.6,
-    "frame_ms_p95": 11.2,
-    "frame_ms_max": 22.2,
+    "frame_ms_p95": 11.1,
+    "frame_ms_max": 16.9,
     "long_tasks": 0,
     "long_task_max_ms": 0,
-    "js_heap_mb": 11,
-    "images_holding_src": 62
+    "js_heap_mb": 14,
+    "images_holding_src": 80
    }
   },
   "photolayer": {
    "forward": {
-    "max_alive": 107,
-    "max_visible": 48,
-    "max_decoded_mb": 212.6,
-    "max_hidden_alive": 99,
-    "steps": 259,
-    "duration_ms": 24315,
-    "end_alive": 16,
-    "end_decoded_mb": 21.7,
+    "max_alive": 154,
+    "max_visible": 91,
+    "max_decoded_mb": 256.6,
+    "max_hidden_alive": 141,
+    "steps": 349,
+    "duration_ms": 32694,
+    "end_alive": 103,
+    "end_decoded_mb": 153.5,
     "js_heap_mb_after_gc": 10
    },
    "backward": {
-    "max_alive": 103,
-    "max_visible": 54,
-    "max_decoded_mb": 212.6,
-    "max_hidden_alive": 97,
-    "steps": 259,
-    "duration_ms": 24362,
+    "max_alive": 154,
+    "max_visible": 90,
+    "max_decoded_mb": 256.6,
+    "max_hidden_alive": 137,
+    "steps": 349,
+    "duration_ms": 32607,
+    "end_alive": 6,
+    "end_decoded_mb": 3.8,
+    "js_heap_mb_after_gc": 10
+   },
+   "layer_mb_downloaded": 13.9,
+   "layer_image_requests": 191
+  }
+ },
+ "390x844": {
+  "film_ready_ms": 287,
+  "initial": {
+   "dcl_ms": 184,
+   "load_ms": 184,
+   "fcp_ms": 68,
+   "requests": 47,
+   "bytes": 4564829,
+   "by_type": {
+    "woff2": 120840,
+    "css": 62024,
+    "js": 346981,
+    "json": 2802902,
+    "svg": 250,
+    "webp": 1210248
+   },
+   "images_loaded": 34,
+   "images_total": 34,
+   "long_tasks_ms": [
+    115,
+    60
+   ]
+  },
+  "watch": {
+   "cpu_x1": {
+    "film_seconds_played": 52.6,
+    "frames": 7192,
+    "frame_ms_p50": 5.6,
+    "frame_ms_p95": 5.7,
+    "frame_ms_max": 5.9,
+    "long_tasks": 0,
+    "long_task_max_ms": 0,
+    "js_heap_mb": 15,
+    "images_holding_src": 70
+   },
+   "cpu_x4": {
+    "film_seconds_played": 52.6,
+    "frames": 6751,
+    "frame_ms_p50": 5.6,
+    "frame_ms_p95": 11,
+    "frame_ms_max": 16.8,
+    "long_tasks": 0,
+    "long_task_max_ms": 0,
+    "js_heap_mb": 13,
+    "images_holding_src": 70
+   }
+  },
+  "photolayer": {
+   "forward": {
+    "max_alive": 156,
+    "max_visible": 72,
+    "max_decoded_mb": 247.8,
+    "max_hidden_alive": 146,
+    "steps": 349,
+    "duration_ms": 32757,
+    "end_alive": 51,
+    "end_decoded_mb": 73.6,
+    "js_heap_mb_after_gc": 10
+   },
+   "backward": {
+    "max_alive": 156,
+    "max_visible": 70,
+    "max_decoded_mb": 247.8,
+    "max_hidden_alive": 137,
+    "steps": 349,
+    "duration_ms": 32802,
     "end_alive": 3,
     "end_decoded_mb": 3,
     "js_heap_mb_after_gc": 10
    },
-   "layer_mb_downloaded": 12.3,
-   "layer_image_requests": 200
+   "layer_mb_downloaded": 13.2,
+   "layer_image_requests": 191
   }
  }
 }

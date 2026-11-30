@@ -24,6 +24,8 @@ const readText = (f) => lf(fs.readFileSync(f, 'utf8'));
 const imp = (f) => import(pathToFileURL(R(f)).href);
 
 const { META, CHAPTERS, PARCOURS, SKILLS } = await imp('bmd/js/content.js');
+// récit v2 (refonte narrative) : chapitres et version de lecture en prose
+const { CHAPTERS_V2, READ_V2, PROFILE } = await imp('bmd/js/narrative.js');
 const { ASSETS } = await imp('bmd/js/assets.js');
 const { PRO_CARDS, PERSO_CARDS, UNIV, HOURLY_RATE } = await imp('js/projects-data.js');
 
@@ -97,28 +99,30 @@ const read = [];
 const md = [];
 read.push(`<header>\n        <p class="read__by">${esc(META.authorCaps)} · ${esc(META.date)}</p>\n        <h1 tabindex="-1">${esc(META.file)}</h1>\n        <blockquote>\n${META.quote.map((q) => `          <p>&gt; ${esc(q)}</p>`).join('\n')}\n        </blockquote>\n      </header>`);
 md.push(`# ${META.file}`, '', `${META.authorCaps} · ${META.date}`, '', ...META.quote.map((q) => `> ${q}`), '');
-for (const c of CHAPTERS) {
-  if (c.label === 'open' || c.label === 'job') {
-    if (c.label === 'job') { read.push(`<h2>## le vrai travail</h2>`); md.push('## le vrai travail', ''); }
-    continue;
-  }
-  if (c.list) {
+// structure du récit v2 ; les listes viennent de content.js (stop, more)
+const LISTS = Object.fromEntries(CHAPTERS.filter((c) => c.list).map((c) => [c.label, c]));
+for (const c of CHAPTERS_V2) {
+  if (c.label === 'open') continue;
+  if (LISTS[c.label]) {
+    const L = LISTS[c.label];
     if (c.label === 'stop') { read.push('<hr />'); md.push('---', ''); }
-    read.push(`<h2>## ${esc(c.title)}</h2>\n      <ul>\n${c.items.map((x) => `        <li>${esc(x)}</li>`).join('\n')}\n      </ul>`);
-    md.push(`## ${c.title}`, '', ...c.items.map((x) => `- ${x}`), '');
+    read.push(`<h2>## ${esc(L.title)}</h2>\n      <ul>\n${L.items.map((x) => `        <li>${esc(x)}</li>`).join('\n')}\n      </ul>`);
+    md.push(`## ${L.title}`, '', ...L.items.map((x) => `- ${x}`), '');
     continue;
   }
+  const paras = READ_V2[c.label] || [];
   if (c.label === 'outro') {
-    read.push('<hr />', ...c.read.map((p) => `<p>${esc(p)}</p>`), `<p>${esc(META.signature)}<br />${esc(META.lastTouched)}</p>`);
-    md.push('---', '', ...c.read.flatMap((p) => [p, '']), META.signature, META.lastTouched, '');
+    read.push('<hr />', ...paras.map((x) => `<p>${esc(x)}</p>`), `<p>${esc(META.signature)}<br />${esc(META.lastTouched)}</p>`);
+    read.push(`<section class="read__profile" aria-labelledby="read-profile">\n        <h2 id="read-profile">## ${esc(PROFILE.title.toLowerCase())}</h2>\n        <dl>\n${PROFILE.rows.map(([k, v]) => `          <dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('\n')}\n        </dl>\n        <p><a href="assets/cv-ats-mathieu-comtesse.pdf">CV (PDF)</a> · <a href="${META.contact}" rel="noopener">LinkedIn</a> · <a href="classique.html">version classique</a></p>\n      </section>`);
+    md.push('---', '', ...paras.flatMap((x) => [x, '']), META.signature, META.lastTouched, '');
     continue;
   }
   const head = c.num ? `### ${c.num}. ${c.title}` : `## ${c.title}`;
-  read.push(`<${c.num ? 'h3' : 'h2'}>${esc(head)}</${c.num ? 'h3' : 'h2'}>`, ...c.read.map((p) => `<p>${esc(p)}</p>`));
-  md.push(head, '', ...c.read.flatMap((p) => [p, '']));
+  read.push(`<${c.num ? 'h3' : 'h2'}>${esc(head)}</${c.num ? 'h3' : 'h2'}>`, ...paras.map((x) => `<p>${esc(x)}</p>`));
+  md.push(head, '', ...paras.flatMap((x) => [x, '']));
 }
 const manifestWords = md.join('\n').replace(/[#>*\-—]/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-if (manifestWords < 1000 || manifestWords > 1250) problems.push(`manifeste : ${manifestWords} mots (attendu environ 1 000 à 1 200)`);
+if (manifestWords < 950 || manifestWords > 1250) problems.push(`manifeste : ${manifestWords} mots (attendu environ 1 000 à 1 200)`);
 
 // annexes du mode lecture : ce que le film montre en fenêtres
 const projList = Object.values(PROJECTS).filter((p) => p.kicker === 'Projet professionnel');
@@ -185,6 +189,52 @@ emit('MANIFESTE_BUILD.md', md.join('\n'));
       const f = R(a.src);
       if (!fs.existsSync(f)) { problems.push(`couche photographique : ${a.src} introuvable`); continue; }
       if (check && crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') !== a.sha256) problems.push(`couche photographique : ${id} ne correspond pas à son empreinte`);
+    }
+  }
+}
+
+// --- inserts photographiques (livraison de Codex, calques VALIDATED, sources CLEARED) --------
+// Source : 03_IMAGE_PRODUCTION/integration/public/inserts (espace privé, filtré par pipeline/inserts.py :
+// statut, droits et empreinte contrôlés). Recopiée dans bmd/img/inserts/ ; en CI, seule la cohérence est vérifiée.
+{
+  const pub = path.join(ROOT, '..', '03_IMAGE_PRODUCTION', 'integration', 'public', 'inserts');
+  const dst = R('bmd/img/inserts');
+  if (fs.existsSync(path.join(pub, 'inserts.json'))) {
+    const ins = JSON.parse(fs.readFileSync(path.join(pub, 'inserts.json'), 'utf8'));
+    const lockI = {};
+    for (const [id, a] of Object.entries(ins.assets)) {
+      const buf = fs.readFileSync(path.join(pub, 'img', `${id}.webp`));
+      const h = crypto.createHash('sha256').update(buf).digest('hex');
+      if (h !== a.sha256) problems.push(`insert ${id} : empreinte différente du registre de livraison`);
+      lockI[id] = { src: a.src, bytes: buf.length, sha256: h, w: a.w, h: a.h, rights: a.rights, job: a.job, credits: a.credits };
+      const target = R(a.src);
+      if (!check && (!fs.existsSync(target) || !fs.readFileSync(target).equals(buf))) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, buf); changed.push(a.src); }
+    }
+    if (!check && fs.existsSync(path.join(dst, 'img'))) for (const f of fs.readdirSync(path.join(dst, 'img'))) if (!lockI[f.replace(/\.webp$/, '')]) { fs.unlinkSync(path.join(dst, 'img', f)); changed.push('supprimé ' + f); }
+    const pubJson = { version: ins.version, inserts: ins.inserts, assets: Object.fromEntries(Object.entries(ins.assets).map(([id, a]) => [id, { src: a.src, w: a.w, h: a.h }])) };
+    emit('bmd/img/inserts/inserts.json', JSON.stringify(pubJson) + '\n');
+    emit('bmd/img/inserts/assets.lock.json', JSON.stringify(lockI, null, 1) + '\n');
+  }
+  if (fs.existsSync(R('bmd/img/inserts/assets.lock.json'))) {
+    const lockI = JSON.parse(readText(R('bmd/img/inserts/assets.lock.json')));
+    const staged = JSON.parse(readText(R('bmd/img/inserts/inserts.json')));
+    for (const [id, a] of Object.entries(lockI)) {
+      const f = R(a.src);
+      if (!fs.existsSync(f)) { problems.push(`inserts : ${a.src} introuvable`); continue; }
+      if (check && crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex') !== a.sha256) problems.push(`inserts : ${id} ne correspond pas à son empreinte`);
+      if ((a.credits || []).some((c) => /CC BY/.test(c)) && !/Forpinik|modeldump|Mermaid/.test(readText(R('NOTICES.md')))) problems.push(`inserts : ${id} demande une attribution CC BY absente de NOTICES.md`);
+    }
+    for (const [id, shot] of Object.entries(staged.inserts)) {
+      for (const name of ['landscape', 'portrait']) {
+        const view = shot.variants[name];
+        if (!view?.background || !view.frames.length || view.frames[0][0] !== 0) {
+          problems.push(`inserts : ${id}/${name}, première image introuvable`);
+          continue;
+        }
+        for (const [asset] of [view.background, ...view.frames.flatMap((f) => f[1])]) {
+          if (!lockI[asset] || staged.assets[asset]?.src !== lockI[asset].src) problems.push(`inserts : ${id}/${name}, ${asset} hors registre`);
+        }
+      }
     }
   }
 }

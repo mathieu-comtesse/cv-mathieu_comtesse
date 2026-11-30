@@ -3,155 +3,99 @@
 MATHIEU COMTESSE · 29 NOV. 2026
 
 > Ce que je construis. Pourquoi je le construis.
-> Un manifeste professionnel en cours d’écriture.
+> Notes de travail : méthodes, qualité, maintenance.
 > Dernière compilation : entre deux trains.
 
 ## ce que ce fichier est
 
-Un rappel, en texte brut, de ce que je fais quand on me demande ce que je fais.
+Ce fichier rassemble des notes de travail. Elles tournent autour d’une question qui revient depuis le poste d’aiguillage jusqu’aux rapports de maintenance : comment un système tient-il debout, et qu’est-ce qui le fait tomber ?
 
-Sur le papier, je travaille dans la qualité, la maintenance et la prévention. Dans les faits, je passe aussi une bonne partie de mon temps à construire des outils. On me demande souvent lequel des deux est mon vrai métier. La question me semble mal posée.
+Je suis ingénieur maintenance et qualité en alternance, en Master 2 MQSE. Mon métier se joue entre les méthodes, la qualité, la maintenance et la donnée. Les outils arrivent vite ; la bonne question, moins. Sous la cloche, tout a souvent l’air conforme. Je soulève quand même.
 
-Un tableau de bord, c’est la surface. Dessous, il y a des équipements, des ordres de travail, des rapports, des gens qui interviennent la nuit. Et une donnée qui ne dit pas toujours la même chose que le terrain.
+Un indicateur, c’est ce qui dépasse. Le reste est une mécanique : des équipements, des ordres de travail, des historiques, des rapports de vérification, des échéances. Elle tourne aussi la nuit, avec des gens dedans. C’est là que je travaille.
 
-D’un côté, la maintenance, la qualité, la prévention, le management des systèmes. De l’autre, la donnée, l’automatisation, l’IA appliquée, l’analyse documentaire. On les présente souvent comme deux carrières. Pour moi, ce sont les deux moitiés d’un même geste : comprendre comment une installation fonctionne, puis faire en sorte que l’information qui la décrit soit juste.
+## méthodes, qualité, maintenance
 
-Moitié qualité. Moitié code. Entièrement le même problème. Je ne choisis pas entre les deux. Je travaille à l’endroit où ils se croisent :
+Méthodes, qualité, maintenance. Concrètement : comprendre comment une installation est suivie, où l’information se perd, ce qui doit être contrôlé, et comment le rendre fiable sans alourdir le travail de ceux qui interviennent.
 
-## le vrai travail
+### 01. connaître la règle, questionner l’habitude
 
-### 01. observer avant de résoudre
+On m’a appris à respecter les règles. Ce qui ne veut pas dire que je les considère toutes comme pertinentes. La conformité m’intéresse. Le conformisme, beaucoup moins. Il y a une différence.
 
-Un problème mal compris produit souvent une solution très efficace au mauvais endroit.
+Trois hommes s’assoient en même temps. La quatrième place attend : l’exigence est la même, la méthode diffère. Quatre axes suivent. Je contrôle le diamètre. La cote attendue me dit ce qui compte. « On a toujours fait comme ça » mérite encore quelques pourquoi.
 
-Avant de corriger, je regarde. Qui fournit quoi, à qui, et dans quel état. Le SIPOC pose le décor, l’Ishikawa range les causes, les cinq pourquoi creusent jusqu’à ce que quelqu’un dise « on a toujours fait comme ça ».
+Standardiser une méthode ne devrait pas standardiser la pensée. S’écarter d’une règle demande une raison, et une bonne de préférence. Changer de cadre aide : une rayure sur un axe, c’est déjà une donnée.
 
-C’est en général là que le vrai problème commence.
+### 02. chercher l’information là où elle vit
 
-Quatre ans sur le rail, de la circulation à la sécurité en gare, m’ont appris qu’on ne décide pas bien de ce qu’on n’a pas compris.
+Où est le rapport ? Dans une boîte mail, un dossier partagé, un classeur, une clé USB. Souvent en plusieurs exemplaires, sans que l’on sache lequel fait foi. Mille rapports ne font pas mille informations.
 
-### 02. relier les informations
+Le rapport était sous le mauvais onglet. Quand je retrouve l’équipement à partir de la fiche, je peux rattacher l’écart à une intervention. J’ai construit des outils pour retrouver l’ordre de travail et compter les équipements à suivre. Je développe aussi Nisaru, pour relire chaque champ extrait dans le PDF.
 
-Un rapport existe.
+Les fiches sur les fluides frigorigènes m’ont appris la même chose : le même contrôle, vingt fois par semaine, devient un processus à fiabiliser. La machine trie, repère les doublons et les non-conformités ; une personne valide.
 
-Mais est-il relié au bon équipement, au bon ordre de travail et à la bonne échéance ?
+### 03. ramener le terrain à la table
 
-Une grande partie de mon travail sur les données consiste à rapprocher ce qui devrait déjà l’être : un référentiel d’équipements, des ordres de travail, des rapports de vérification, des processus EPM et EPTx qui ne parlent pas tout à fait la même langue.
+Autour d’une table, chacun tient une partie de l’information : l’exploitation, la maintenance, la prévention, le suivi financier. Plusieurs systèmes décrivent le même patrimoine sans se comprendre pour autant. La question utile n’est pas de savoir si l’indicateur est vert, mais ce qui bloque sur place. Nous avions souvent toutes les informations. Il fallait simplement les réunir, puis faire en sorte que chacun puisse les retrouver seul.
 
-Exemple très concret : un rapport déposé sur SharePoint ne vaut rien tant que personne ne l’a rattaché à son ordre de travail. Une machine virtuelle s’en charge désormais, vérifie le numéro d’OT, inscrit le lien au bon endroit et contrôle que l’enregistrement a bien eu lieu. Personne ne regrette le copier-coller.
+### 04. mesurer sans se raconter d’histoires
 
-Une donnée isolée est une anecdote. Reliée, elle devient une preuve.
+Mesurer, au dixième près, puis se demander ce que l’on mesure. La précision ne garantit pas la pertinence, et une cadence régulière n’est pas une performance. Un tableau de bord peut être vert pendant que l’installation souffre : un indicateur n’est pas le système qu’il représente. Je préfère un indicateur qui dérange à un indicateur qui rassure.
 
-### 03. maintenir autrement
+### 05. comprendre l’usure avant la panne
 
-Réparer n’est qu’une partie du travail.
+J’ai d’abord fait circuler des trains, dans un poste d’aiguillage. On n’y improvise pas ; on y apprend pourquoi la règle existe, et ce que coûte une coactivité mal préparée.
 
-Le reste consiste à comprendre pourquoi il a fallu réparer.
+La maintenance m’a appris l’autre moitié : une pièce disponible mais introuvable n’est pas disponible, et une panne évitée se remarque beaucoup moins qu’une panne. Contrôler un palier avant de l’assembler n’a rien de spectaculaire. C’est précisément l’intérêt.
 
-Préventif, fiabilité, disponibilité, criticité : derrière ces mots, une question simple. Qu’est-ce qui doit tenir, et combien de temps ?
+### 06. construire pour comprendre
 
-Classer des gares par criticité ne répare rien. Cela dit seulement où regarder en premier : les équipements sous vigilance, la maintenance préventive en retard, les mises en conformité à venir. C’est déjà beaucoup.
+Je dessine le processus avant l’outil : fournisseurs, entrées, étapes, sorties, clients. Ensuite seulement, je construis. Un rapport PDF n’est pas encore une donnée : il faut l’extraire, la contrôler, la rapprocher, puis la faire valider. Un extracteur réutilisable vaut mieux que dix scripts jetables.
 
-La meilleure intervention est souvent celle qu’on a pu planifier.
+Et j’écris ce que fait l’outil, pour qu’il continue sans moi.
 
-### 04. construire la qualité
+### 07. assumer ce que l’on automatise
 
-Une procédure n’est pas nécessairement un processus maîtrisé.
+Un contrôle automatique coche des cases ; il ne signe pas à ma place. Supprimer une tâche répétitive ne supprime pas la responsabilité de celui qui l’effectuait. Une défaillance en cache rarement une seule : mode, effet, criticité, il faut chercher ce qui tombe ensuite. Un plan de prévention doit protéger quelqu’un, pas seulement exister.
 
-Un indicateur vert n’est pas nécessairement une preuve.
+### 08. automatiser avec le terrain, pas à côté
 
-Lean, Six Sigma, DMAIC, PDCA : j’aime ces méthodes pour une raison peu glamour. Elles obligent à mesurer avant de célébrer.
+Regarder un flux tourner, ce n’est pas encore l’améliorer. Une mauvaise méthode automatisée reste une mauvaise méthode : elle est simplement appliquée plus vite. Le même geste répété à chaque tour ne devient pas utile pour autant. Avant d’automatiser, il faut ouvrir le processus, retirer ce qui ne produit rien, et garder le terrain dans la boucle.
 
-Dans un rapport, je préfère une échéance lisible à une jauge rassurante. La jauge dit que tout va bien ; l’échéance dit quand ce ne sera plus le cas.
+### 09. essayer, sérieusement
 
-Le vert m’intéresse moins que ce qu’il cache.
+J’ai construit un jeu pour apprendre l’ISO 45001, dans le cadre de ma formation. Ce n’était pas une distraction : c’était une méthode. Un essai sans question ne m’apprend pas grand-chose ; un essai bien posé m’apprend souvent plus qu’une réunion.
 
-### 05. construire ce qui manque
+### 10. penser et construire
 
-Si l’outil manque, pourquoi ne pas le construire ?
-
-Pas pour ajouter un logiciel. Pour retirer une difficulté.
-
-Un flux qui contrôle le point financier chaque matin. Un reporteur qui range les Q18 sur la bonne ligne. Une page qui retrouve tout le suivi d’un équipement en quelques secondes.
-
-Et quand chaque famille de documents réclame son propre extracteur, autant construire l’atelier qui les fabrique : le Studio d’extracteurs PDF ramène un développement de cinq à dix jours à quelques heures.
-
-Aucun n’est spectaculaire. Chacun rend du temps à quelqu’un.
-
-### 06. structurer avant d’automatiser
-
-Automatiser une incohérence ne la transforme pas en donnée fiable. Elle va juste plus vite.
-
-Avant l’IA, il faut un format. Avant le format, il faut savoir ce qu’on cherche.
-
-Les fiches CERFA arrivaient par centaines, en PDF. L’extracteur les lit désormais en lot : ce qui prenait 20 à 25 heures tient en 1 minute 20. L’OCR et les modèles multimodaux aident. La structure, elle, reste un choix humain.
-
-### 07. voir le risque avant l’événement
-
-Ce qui n’arrive pas reste difficile à mesurer.
-
-C’est pourtant une grande partie du travail.
-
-Un plan de prévention bien tenu ne fait jamais la une. Une coactivité anticipée non plus. On ne compte pas les accidents évités ; on compte les plans à jour, les échéances tenues, les habilitations valides.
-
-La prévention, c’est l’art de rendre le pire ennuyeux.
-
-### 08. interroger l’immobilisme
-
-Ne rien changer est aussi une décision.
-
-Elle a un coût.
-
-Il ne figure sur aucune facture : vingt-cinq minutes de vérification par jour, un copier-coller par rapport, une relance oubliée. Multiplié par une année, cela devient un budget.
-
-Je préfère le chiffrer que le subir.
-
-### 09. transmettre ce qui fonctionne
-
-Un outil qui ne survit pas à son créateur reste fragile.
-
-Une documentation, un référent, une procédure de reprise : c’est moins excitant que la première version, et beaucoup plus utile.
-
-Même logique pour l’IA : dans Nisaru, les corrections validées par une personne enrichissent une mémoire partagée, et le modèle ne change que sur un réentraînement explicite. L’humain reste dans la boucle, et la boucle reste documentée.
-
-Je construis des outils en pensant à la personne qui les ouvrira quand je ne serai plus là pour les expliquer.
-
-### 10. expérimenter
-
-Essayer. Échouer. Comprendre. Recommencer.
-
-Des mini-jeux, un village préhistorique pour apprendre l’ISO 45001, une caméra qui compte des pièces sur une ligne : la plupart de ces expériences ne servent à rien. Elles m’apprennent presque tout.
-
-Je les distingue soigneusement de ce qui tourne en production. Un prototype a le droit d’échouer ; un outil qu’une équipe utilise le matin, non.
+Méthodes d’un côté, données de l’autre : sur le terrain, c’est le même problème. La technologie sert le processus ; le processus donne un sens à la technologie. Je préfère comprendre pourquoi un système fonctionne plutôt que constater qu’il fonctionne.
 
 ---
 
 ## ce que j’essaie d’arrêter
 
-- attendre que ce soit « prêt »
+- lancer un outil sans repreneur
 - automatiser avant d’avoir compris
 - confondre un indicateur et une preuve
-- garder un outil dans ma tête plutôt que dans une documentation
+- garder un outil dans ma tête
 - répondre « on verra » à une échéance
 
 ## ce que j’essaie de faire plus
 
-- montrer la version imparfaite plus tôt
+- relire l’historique avant de planifier
 - aller voir sur le terrain avant de modéliser
-- poser la question naïve en réunion
+- demander à l’équipe de nuit ce qui bloque
 - écrire la procédure de reprise
 - chiffrer le coût de ne rien faire
 
 ---
 
-Il restera toujours quelque chose à améliorer.
+Un bonsaï ne s’améliore pas en une fois. Un processus non plus : on revient, on entretient.
 
-Ce fichier n’est pas terminé.
-
-Mon travail non plus.
+Si mon absence suffit à arrêter un système que j’ai construit, alors je ne l’ai probablement pas terminé. Ce fichier n’est pas terminé. Mon travail non plus.
 
 — m.
-dernière compilation, entre deux trains, tard.
+révision C, à valider.
 
 
 ---

@@ -1,4 +1,34 @@
 {
+ "ask": {
+  "src": "bmd/img/human/img/ask.webp",
+  "bytes": 8272,
+  "sha256": "5494afa1be1b25440f8971de6c2bcfa0a9d61ca07b8f102b8850ae7412a64959",
+  "w": 221,
+  "h": 363,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "att": {
+  "src": "bmd/img/human/img/att.webp",
+  "bytes": 53976,
+  "sha256": "c12606c61689fb3edd8f1b96a876b77980be84659141f237c729c7ac866c43ce",
+  "w": 327,
+  "h": 1200,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "bow": {
+  "src": "bmd/img/human/img/bow.webp",
+  "bytes": 59334,
+  "sha256": "1fa731b8cd866f0e00391f729f235c5d4b76c8406314ad07f1f282b4be94f71b",
+  "w": 325,
+  "h": 1003,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
  "c1s-arml1": {
   "src": "bmd/img/human/img/c1s-arml1.webp",
   "bytes": 100732,
@@ -2329,6 +2359,36 @@
   "protagonist_head": false,
   "edited": false
  },
+ "cake": {
+  "src": "bmd/img/human/img/cake.webp",
+  "bytes": 83400,
+  "sha256": "371a9194117f042cc1125eca913bb101edd07c799b51f27051c2e3209491b44f",
+  "w": 818,
+  "h": 575,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "closed": {
+  "src": "bmd/img/human/img/closed.webp",
+  "bytes": 25782,
+  "sha256": "4ad721cfb5fd0a95cb5ef15cd50e6d26134220951eee710780398fda06d7fbaf",
+  "w": 817,
+  "h": 483,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "egg": {
+  "src": "bmd/img/human/img/egg.webp",
+  "bytes": 23990,
+  "sha256": "071074a2ef4fd44e4ba4ba417164195ba3ecbdd99f2b29488316c699b8257bef",
+  "w": 817,
+  "h": 398,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
  "end-cord": {
   "src": "bmd/img/human/img/end-cord.webp",
   "bytes": 16144,
@@ -2465,6 +2525,26 @@
   "sha256": "7dcf19cf9e44ed2ef3f2f0353f6080645bd65779d2182a5ce087ca312013a4ae",
   "w": 828,
   "h": 880,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "high": {
+  "src": "bmd/img/human/img/high.webp",
+  "bytes": 57008,
+  "sha256": "d8f8d15c8b95c623344e6e21327ed20bbfa21e79e1bb76e408a03beb5984a7c3",
+  "w": 606,
+  "h": 1240,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "hold": {
+  "src": "bmd/img/human/img/hold.webp",
+  "bytes": 66402,
+  "sha256": "9043d7c50eb65cd7eb12534504444909d55c6f17221e658cfd07a31898cd719f",
+  "w": 375,
+  "h": 1199,
   "rights": "cleared",
   "protagonist_head": false,
   "edited": false
@@ -2805,6 +2885,86 @@
   "sha256": "59775ce0b7731a444457aea2e62175635fa2cf6c19c33ddd8eedfbcdcde6fcee",
   "w": 902,
   "h": 811,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "hub4-cloth": {
+  "src": "bmd/img/human/img/hub4-cloth.webp",
+  "bytes": 388400,
+  "sha256": "5cefbeb177dedb088a2e880e2b63f6a56437a899f4937075193ced3c89989a9b",
+  "w": 8192,
+  "h": 488,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "jelly": {
+  "src": "bmd/img/human/img/jelly.webp",
+  "bytes": 43842,
+  "sha256": "d99d213b809be570ab394b09aba3b65b2cd6ab6638a3afeaf635e418ef3c9580",
+  "w": 815,
+  "h": 455,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "lid": {
+  "src": "bmd/img/human/img/lid.webp",
+  "bytes": 19712,
+  "sha256": "a530dd3a73e27499a87195d11c2b2436e0a58c37af4fad5d1da0487add483ae2",
+  "w": 642,
+  "h": 419,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "m1": {
+  "src": "bmd/img/human/img/m1.webp",
+  "bytes": 63244,
+  "sha256": "43b9ac5901f69585c122a0428d2133230c646936d6ecb19144b333efb255eb88",
+  "w": 541,
+  "h": 1192,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "m2": {
+  "src": "bmd/img/human/img/m2.webp",
+  "bytes": 65004,
+  "sha256": "b882288bcd18ff3039012c6c94bafa0e8457a0b68303691797b685c06c2abe3c",
+  "w": 519,
+  "h": 1193,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "m3": {
+  "src": "bmd/img/human/img/m3.webp",
+  "bytes": 59940,
+  "sha256": "c2f4c40267566c8c3dcb7c8cbf9fdff27ffc06763122f4e1ebd4885e16bd5e5f",
+  "w": 592,
+  "h": 1192,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "m4": {
+  "src": "bmd/img/human/img/m4.webp",
+  "bytes": 61092,
+  "sha256": "8ddc6847e309a4d71546ad45e71df750546a90fbef03ffbb2e7f698a6bd7e86b",
+  "w": 537,
+  "h": 1192,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "plate": {
+  "src": "bmd/img/human/img/plate.webp",
+  "bytes": 12674,
+  "sha256": "7ac7389599b92cde36b9bc94f1bdb6b4284221f7267d64517bc3dc66c98be924",
+  "w": 808,
+  "h": 192,
   "rights": "cleared",
   "protagonist_head": false,
   "edited": false
@@ -3973,6 +4133,26 @@
   "src": "bmd/img/human/img/pr8-room.webp",
   "bytes": 37432,
   "sha256": "939169dd91308aa80413e93aaf1996ea5a26c12611ea08c950930b94a3e90cd2",
+  "w": 1586,
+  "h": 992,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "reach": {
+  "src": "bmd/img/human/img/reach.webp",
+  "bytes": 64344,
+  "sha256": "ecd0a2c14dca8c22de079dc49610d02948c94cdfdb082a6f55131807293eb210",
+  "w": 421,
+  "h": 1201,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "room": {
+  "src": "bmd/img/human/img/room.webp",
+  "bytes": 169384,
+  "sha256": "ee826945260faea24c0959b8ea434bef86de6e4d7d61e5454d2d695fa48883a6",
   "w": 1586,
   "h": 992,
   "rights": "cleared",
@@ -6415,6 +6595,26 @@
   "sha256": "a2e1082ce967373ea2e7a8f120b2d626c4d37e22028abea057406fd2b3ec0d4d",
   "w": 298,
   "h": 396,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "tower": {
+  "src": "bmd/img/human/img/tower.webp",
+  "bytes": 100526,
+  "sha256": "409625f2dfc8f447ff9ebd231a456e7d083299dd8abaaec1399df13e1ad31917",
+  "w": 620,
+  "h": 1279,
+  "rights": "cleared",
+  "protagonist_head": false,
+  "edited": false
+ },
+ "wall": {
+  "src": "bmd/img/human/img/wall.webp",
+  "bytes": 10514,
+  "sha256": "015a5cbdbd3eafc2e16369db2317d874ac167dcbbe07cc6762c12d5ce92460c7",
+  "w": 1400,
+  "h": 800,
   "rights": "cleared",
   "protagonist_head": false,
   "edited": false

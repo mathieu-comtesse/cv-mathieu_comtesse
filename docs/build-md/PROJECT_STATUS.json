@@ -1,162 +1,213 @@
 {
- "project": "BUILD.md",
- "branch": "redesign/build-md",
- "updated": "2026-11-30",
- "version": "2.0.0-alpha",
- "overall": "v1 fonctionnelle et testée (accueil) ; refonte narrative v2 en cours (?v2) : film calé sur la référence photographique, 33 séquences, 39/39 tests ; têtes et passage WebGL à produire",
- "definition_of_done": {
-  "scenes_functional": true,
-  "content_adapted": true,
-  "character_is_mathieu": "en cours : 79 têtes préparées ; éditions en cours dans ChatGPT Image ; import, contrôles et page de revue prêts ; aucune tête validée",
-  "original_pajama_and_poses_preserved": "garanti par construction (masques limités à la tête, hors-masque identique au pixel) ; en attente des éditions",
-  "animations_reversible": true,
-  "projects_accessible": true,
-  "demonstrators_tested": true,
-  "manifesto_available": true,
-  "navigation_complete": true,
-  "responsive_validated": "émulé sur 4 formats et téléphone couché ; protocole appareils réels prêt (MOBILE_TEST_PROTOCOL.md), non exécuté",
-  "tests_pass": true,
-  "assets_consistent": true,
-  "performance_measured": true,
-  "rights_documented": true,
-  "no_hidden_blocker": true,
-  "branch_clean": true,
-  "preview_available": "locale : node tools/build-md/serve.mjs 4173 ; privée avec couche photographique : --private <espace de travail>",
-  "pull_request_ready": "brouillon",
-  "devices_integrated": "oui : machines sur la table, fenêtres en espace libre, textes à l'échelle de la référence, ancrages par scène (D17) ; écarts acceptés documentés",
-  "scenes_checked": "17 scènes à 7 instants, 2 formats, référence et BUILD.md côte à côte ; rythme par scène mesuré"
- },
- "evidence": {
-  "build": "node tools/build-md/build.mjs --check → OK (22 modules, 44 ressources propres, 658 images de couche : 653 originaux autorisés + 5 équivalents texte, 1 123 mots)",
-  "tests": "docs/build-md/test-results.json → 612/612 (v1) ; tools/build-md/test-v2.mjs → 39/39 (v2)",
-  "repository_tests": [
-   "seo-build --check",
-   "test-site-consistency",
-   "test-annual-gains",
-   "test-project-metadata",
-   "test-indicators",
-   "test-entrypoints (recâblé vers classique.html)",
-   "test-project-scroll (recâblé vers classique.html)"
+  "project": "BUILD.md",
+  "branch": "redesign/build-md",
+  "updated": "2026-11-30",
+  "version": "2.0.0-beta",
+  "overall": "v2 accueil · 53 séquences, 20 inserts dont 15 du cycle 3. Têtes et poses de Mathieu en production séparée.",
+  "definition_of_done": {
+    "scenes_functional": true,
+    "content_adapted": true,
+    "character_is_mathieu": "en cours : 79 têtes préparées ; éditions en cours dans ChatGPT Image ; import, contrôles et page de revue prêts ; aucune tête validée",
+    "original_pajama_and_poses_preserved": "garanti par construction (masques limités à la tête, hors-masque identique au pixel) ; en attente des éditions",
+    "animations_reversible": true,
+    "projects_accessible": true,
+    "demonstrators_tested": true,
+    "manifesto_available": true,
+    "navigation_complete": true,
+    "responsive_validated": "émulé sur 4 formats et téléphone couché ; protocole appareils réels prêt (MOBILE_TEST_PROTOCOL.md), non exécuté",
+    "tests_pass": true,
+    "assets_consistent": true,
+    "performance_measured": true,
+    "rights_documented": true,
+    "no_hidden_blocker": true,
+    "branch_clean": true,
+    "preview_available": "locale : node tools/build-md/serve.mjs 4173 ; privée avec couche photographique : --private <espace de travail>",
+    "pull_request_ready": "brouillon",
+    "devices_integrated": "oui : machines sur la table, fenêtres en espace libre, textes à l'échelle de la référence, ancrages par scène (D17) ; écarts acceptés documentés",
+    "scenes_checked": "17 scènes à 7 instants, 2 formats, référence et BUILD.md côte à côte ; rythme par scène mesuré"
+  },
+  "evidence": {
+    "build": "node tools/build-md/build.mjs --check → OK (22 modules, 44 ressources propres, 658 images de couche : 653 originaux autorisés + 5 équivalents texte, 1 123 mots)",
+    "tests": "docs/build-md/test-results.json → 612/612 (v1) ; tools/build-md/test-v2.mjs → 39/39 (v2)",
+    "repository_tests": [
+      "seo-build --check",
+      "test-site-consistency",
+      "test-annual-gains",
+      "test-project-metadata",
+      "test-indicators",
+      "test-entrypoints (recâblé vers classique.html)",
+      "test-project-scroll (recâblé vers classique.html)"
+    ],
+    "pipeline_tests": "espace privé : test_pipeline.py 18/18 (dont import idempotent)",
+    "performance": "docs/build-md/perf.json (0 tâche longue à ×1 et ×4 ; mémoire JS 11–12 Mo en lecture, 25–42 Mo en fin de tests ; au plus 107 images de couche présentes)",
+    "scene_map": "docs/build-md/SCENE_MAP.json",
+    "parity": "docs/build-md/PARITY_REPORT.md (sections 3 et 4 remesurées ; 8 : matrice des dispositifs ; 9 : fidélité à 7 instants par scène, collisions, rythme)"
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "what": "périmètre des autorisations (modification, droit à l’image, publication publique) à confirmer",
+      "owner": "Mathieu",
+      "status": "levé"
+    },
+    {
+      "id": "B2",
+      "what": "éditions des têtes dans ChatGPT Image (en cours chez Mathieu) ; import prêt",
+      "owner": "Mathieu",
+      "status": "ouvert (en cours)"
+    },
+    {
+      "id": "B3",
+      "what": "paramètres et tarif du modèle d’image",
+      "owner": "production",
+      "status": "ouvert"
+    },
+    {
+      "id": "B4",
+      "what": "12 images de la protagoniste absentes du pack : récupérées, non utilisées par le moteur de référence",
+      "owner": "Mathieu",
+      "status": "levé"
+    },
+    {
+      "id": "B5",
+      "what": "projets non retrouvés dans le dépôt (QR codes, stocks, Power Apps, blog, articles, ascenseur)",
+      "owner": "Mathieu",
+      "status": "ouvert"
+    },
+    {
+      "id": "B6",
+      "what": "tests sur appareils réels (iPhone, Android d’entrée de gamme, lecteur d’écran)",
+      "owner": "Mathieu",
+      "status": "ouvert"
+    }
   ],
-  "pipeline_tests": "espace privé : test_pipeline.py 18/18 (dont import idempotent)",
-  "performance": "docs/build-md/perf.json (0 tâche longue à ×1 et ×4 ; mémoire JS 11–12 Mo en lecture, 25–42 Mo en fin de tests ; au plus 107 images de couche présentes)",
-  "scene_map": "docs/build-md/SCENE_MAP.json",
-  "parity": "docs/build-md/PARITY_REPORT.md (sections 3 et 4 remesurées ; 8 : matrice des dispositifs ; 9 : fidélité à 7 instants par scène, collisions, rythme)"
- },
- "blockers": [
-  {
-   "id": "B1",
-   "what": "périmètre des autorisations (modification, droit à l’image, publication publique) à confirmer",
-   "owner": "Mathieu",
-   "status": "levé"
+  "photographic_production": {
+    "head_instances": 79,
+    "edits": 74,
+    "reuse_copies": 5,
+    "pilot": 10,
+    "atlases": 2,
+    "sequences": 7,
+    "missing_sources": 0,
+    "masks": "générés et revus",
+    "pipeline_tests": "18/18",
+    "packages": [
+      "CHATGPT_IMAGE_PRODUCTION.zip",
+      "PILOT_10_IMAGES.zip"
+    ],
+    "validated": 0,
+    "paid_calls": 0,
+    "status": "EN ATTENTE DES RETOURS D'ÉDITION",
+    "missing_sources_note": "12 récupérées (MISSING_ASSETS_FINAL.csv), non utilisées par le moteur de référence",
+    "import": "pipeline/import_returns.py (idempotent, identification par contenu, page de revue par séquence)",
+    "text_equivalents": 5
   },
-  {
-   "id": "B2",
-   "what": "éditions des têtes dans ChatGPT Image (en cours chez Mathieu) ; import prêt",
-   "owner": "Mathieu",
-   "status": "ouvert (en cours)"
+  "next": [
+    "déposer les retours de ChatGPT Image dans 03_IMAGE_PRODUCTION/returns/ puis import_returns.py ; revue dans QA/index.html ; recompose.py validate ; layer.py ; build.mjs",
+    "dérouler MOBILE_TEST_PROTOCOL.md sur iPhone et Android",
+    "fusion de la PR après validation photographique finale seulement"
+  ],
+  "integration": {
+    "photo_layer": "bmd/js/engine/photolayer.js",
+    "published": "bmd/img/human (658 images : 653 originaux autorisés, 5 équivalents texte ; layer.json paysage et portrait, relevé v2 à visibilité réelle, 20 repères par format)",
+    "protagonist": "exclue jusqu’aux têtes validées (test automatique)",
+    "private_preview": "node tools/build-md/serve.mjs 4174 --private <espace de travail>",
+    "depth": "z = 100 + rang relevé ; dispositifs 300 ; data-depth pour s’insérer entre deux images",
+    "devices_on_table": "10 machines des projets posées sur la nappe (table.placeGuests)",
+    "anchoring": "engine/place.js, table.placeGuests, règles html.has-photolayer (échelle du texte, ancrages) ; temps de film ajouté à ch07 (12 s) et ch09 (3 s) ; film de 257 s"
   },
-  {
-   "id": "B3",
-   "what": "paramètres et tarif du modèle d’image",
-   "owner": "production",
-   "status": "ouvert"
+  "ci": {
+    "pr": 247,
+    "pass": [
+      "build-md",
+      "integrity",
+      "machines",
+      "publication",
+      "syntax",
+      "runtime (en local)",
+      "ux (en local, 44/44)"
+    ],
+    "inherited_failures": {},
+    "fixed_regressions": [
+      "syntax : test-entrypoints visait l’ancien accueil dans index.html",
+      "runtime : test-project-scroll visait index.html",
+      "runtime et ux : tests reciblés vers l’accueil actuel (gains, onze machines), 8bb1d1b"
+    ]
   },
-  {
-   "id": "B4",
-   "what": "12 images de la protagoniste absentes du pack : récupérées, non utilisées par le moteur de référence",
-   "owner": "Mathieu",
-   "status": "levé"
-  },
-  {
-   "id": "B5",
-   "what": "projets non retrouvés dans le dépôt (QR codes, stocks, Power Apps, blog, articles, ascenseur)",
-   "owner": "Mathieu",
-   "status": "ouvert"
-  },
-  {
-   "id": "B6",
-   "what": "tests sur appareils réels (iPhone, Android d’entrée de gamme, lecteur d’écran)",
-   "owner": "Mathieu",
-   "status": "ouvert"
+  "v2": {
+    "entry": "/",
+    "source": "bmd/js/narrative.js",
+    "timelines": "docs/build-md/SCROLL_TIMELINES.json",
+    "sequences": 53,
+    "text_blocks": 98,
+    "text_lines": 139,
+    "tests": "tools/build-md/test-v2.mjs → 86/86 ; test-build-md (v1) → 612/612",
+    "deliverables": [
+      "NARRATIVE_SCENE_MAP.md",
+      "STORYBOARD_BUILD_MD.md",
+      "SCROLL_TIMELINES.json",
+      "MANIFESTE_BUILD.md (prose v2)",
+      "MANIFESTE_BUILD_V2.md (ligne à ligne)",
+      "NARRATIVE_QA_REPORT.md",
+      "VISUAL_PARITY_REPORT.md",
+      "VISUAL_QA_REPORT.md",
+      "ENGINEERING_METHODS_PROFILE.md",
+      "PROFESSIONAL_COMPETENCY_MAP.csv",
+      "EXPERIENCE_EVIDENCE_MATRIX.csv",
+      "INDUSTRIAL_METHODS_STORYBOARD.md",
+      "DELIVERY_REGISTER.json",
+      "(privé) ENGINEERING_IMAGE_JOBS.json, ENGINEERING_IMAGE_PROMPTS.md, VISUAL_REUSE_MAP.csv, IMAGE_CREATION_JOBS.json",
+      "CYCLE_03_INTEGRATION_REPORT.md",
+      "FULL_FILM_STORYBOARD.md",
+      "FULL_FILM_TIMELINE.json",
+      "REMAINING_PHOTOGRAPHIC_DEPENDENCIES.json",
+      "FINAL_IMAGE_JOBS.json"
+    ],
+    "open": [
+      "têtes de Mathieu en production séparée",
+      "poses AD23 et AD24 et poses facultatives de transmission",
+      "validation sur appareils physiques et relecture avant fusion"
+    ],
+    "v1_entry": "/?v1",
+    "inserts": 20,
+    "film_s": 345.731,
+    "rules": [
+      "au plus deux lignes à l’écran (hors listes et trois phrases de trois lignes)",
+      "une phrase n’est jamais coupée entre deux blocs",
+      "aucun bloc de moins de 1,2 s hors listes et écran d’accueil",
+      "aucun chevauchement de blocs",
+      "aucun texte repris ou traduit du manifeste d’origine (garde-fou)",
+      "texte obligatoire du conformisme mot pour mot"
+    ],
+    "codex_cycle3": {
+      "integrated": 15,
+      "alternating_views": [
+        {
+          "profile": "landscape",
+          "width": 1440,
+          "height": 900,
+          "states": 124,
+          "cuts": 20,
+          "reverse": true,
+          "pause": true,
+          "wheel": true,
+          "released": true
+        },
+        {
+          "profile": "portrait",
+          "width": 390,
+          "height": 844,
+          "states": 124,
+          "cuts": 20,
+          "reverse": true,
+          "pause": true,
+          "wheel": true,
+          "released": true
+        }
+      ],
+      "montage_assets": 227,
+      "actor_approved": 0,
+      "report": "CYCLE_03_INTEGRATION_REPORT.md"
+    }
   }
- ],
- "photographic_production": {
-  "head_instances": 79,
-  "edits": 74,
-  "reuse_copies": 5,
-  "pilot": 10,
-  "atlases": 2,
-  "sequences": 7,
-  "missing_sources": 0,
-  "masks": "générés et revus",
-  "pipeline_tests": "18/18",
-  "packages": [
-   "CHATGPT_IMAGE_PRODUCTION.zip",
-   "PILOT_10_IMAGES.zip"
-  ],
-  "validated": 0,
-  "paid_calls": 0,
-  "status": "EN ATTENTE DES RETOURS D'ÉDITION",
-  "missing_sources_note": "12 récupérées (MISSING_ASSETS_FINAL.csv), non utilisées par le moteur de référence",
-  "import": "pipeline/import_returns.py (idempotent, identification par contenu, page de revue par séquence)",
-  "text_equivalents": 5
- },
- "next": [
-  "déposer les retours de ChatGPT Image dans 03_IMAGE_PRODUCTION/returns/ puis import_returns.py ; revue dans QA/index.html ; recompose.py validate ; layer.py ; build.mjs",
-  "dérouler MOBILE_TEST_PROTOCOL.md sur iPhone et Android",
-  "fusion de la PR après validation photographique finale seulement"
- ],
- "integration": {
-  "photo_layer": "bmd/js/engine/photolayer.js",
-  "published": "bmd/img/human (658 images : 653 originaux autorisés, 5 équivalents texte ; layer.json paysage et portrait, relevé v2 à visibilité réelle, 20 repères par format)",
-  "protagonist": "exclue jusqu’aux têtes validées (test automatique)",
-  "private_preview": "node tools/build-md/serve.mjs 4174 --private <espace de travail>",
-  "depth": "z = 100 + rang relevé ; dispositifs 300 ; data-depth pour s’insérer entre deux images",
-  "devices_on_table": "10 machines des projets posées sur la nappe (table.placeGuests)",
-  "anchoring": "engine/place.js, table.placeGuests, règles html.has-photolayer (échelle du texte, ancrages) ; temps de film ajouté à ch07 (12 s) et ch09 (3 s) ; film de 257 s"
- },
- "ci": {
-  "pr": 247,
-  "pass": [
-   "build-md",
-   "integrity",
-   "machines",
-   "publication",
-   "syntax",
-   "runtime (en local)",
-   "ux (en local, 44/44)"
-  ],
-  "inherited_failures": {},
-  "fixed_regressions": [
-   "syntax : test-entrypoints visait l’ancien accueil dans index.html",
-   "runtime : test-project-scroll visait index.html",
-   "runtime et ux : tests reciblés vers l’accueil actuel (gains, onze machines), 8bb1d1b"
-  ]
- },
- "v2": {
-  "entry": "/?v2",
-  "source": "bmd/js/narrative.js",
-  "timelines": "docs/build-md/SCROLL_TIMELINES.json",
-  "sequences": 33,
-  "text_blocks": 77,
-  "text_lines": 113,
-  "tests": "tools/build-md/test-v2.mjs → 39/39",
-  "deliverables": [
-   "NARRATIVE_SCENE_MAP.md",
-   "STORYBOARD_BUILD_MD.md",
-   "SCROLL_TIMELINES.json",
-   "MANIFESTE_BUILD_V2.md",
-   "NARRATIVE_QA_REPORT.md",
-   "VISUAL_PARITY_REPORT.md",
-   "(privé) VISUAL_REUSE_MAP.csv, IMAGE_CREATION_JOBS.json, IMAGE_CREATION_PROMPTS.md, STORYBOARD_V2_PRIVE.jpg"
-  ],
-  "open": [
-   "recomposition HTML du passage WebGL (S02-S05, NC01)",
-   "têtes de Mathieu, dont 10 fiches complémentaires",
-   "créneaux de texte en portrait",
-   "version de lecture en prose",
-   "bascule par défaut après relecture de Mathieu"
-  ]
- }
 }

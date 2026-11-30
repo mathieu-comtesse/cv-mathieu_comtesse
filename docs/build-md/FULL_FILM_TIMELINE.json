@@ -1,0 +1,3011 @@
+{
+  "version": 1,
+  "duration_s": 345.731,
+  "duration_reference_s": 291.351,
+  "scroll_engine": "SCROLL_TIMELINES.json",
+  "labels": [
+    {
+      "name": "open",
+      "at": 0
+    },
+    {
+      "name": "file",
+      "at": 0.6
+    },
+    {
+      "name": "job",
+      "at": 29.306
+    },
+    {
+      "name": "ch1",
+      "at": 35.127
+    },
+    {
+      "name": "ch2",
+      "at": 67.667
+    },
+    {
+      "name": "ch3",
+      "at": 98.072
+    },
+    {
+      "name": "ch4",
+      "at": 117.202
+    },
+    {
+      "name": "ch5",
+      "at": 142.547
+    },
+    {
+      "name": "ch6",
+      "at": 170.352
+    },
+    {
+      "name": "ch7",
+      "at": 193.602
+    },
+    {
+      "name": "ch8",
+      "at": 237.522
+    },
+    {
+      "name": "ch9",
+      "at": 261.152
+    },
+    {
+      "name": "ch10",
+      "at": 287.062
+    },
+    {
+      "name": "stop",
+      "at": 304.636
+    },
+    {
+      "name": "more",
+      "at": 312.846
+    },
+    {
+      "name": "outro",
+      "at": 330.031
+    }
+  ],
+  "holds": [
+    {
+      "at": 2.05,
+      "dur": 0.5
+    },
+    {
+      "at": 2.72,
+      "dur": 0.45
+    },
+    {
+      "at": 5.27,
+      "dur": 0.35
+    },
+    {
+      "at": 5.97,
+      "dur": 0.75
+    },
+    {
+      "at": 8.29,
+      "dur": 0.4
+    },
+    {
+      "at": 9.17,
+      "dur": 0.2
+    },
+    {
+      "at": 9.26,
+      "dur": 0.25
+    },
+    {
+      "at": 9.85,
+      "dur": 0.16
+    },
+    {
+      "at": 10.23,
+      "dur": 0.16
+    },
+    {
+      "at": 10.61,
+      "dur": 0.16
+    },
+    {
+      "at": 10.99,
+      "dur": 0.16
+    },
+    {
+      "at": 11.32,
+      "dur": 0.12
+    },
+    {
+      "at": 11.58,
+      "dur": 0.35
+    },
+    {
+      "at": 13.766,
+      "dur": 0.3
+    },
+    {
+      "at": 14.696,
+      "dur": 0.75
+    },
+    {
+      "at": 14.706,
+      "dur": 0.3
+    },
+    {
+      "at": 14.896,
+      "dur": 0.2
+    },
+    {
+      "at": 16.656,
+      "dur": 0.8
+    },
+    {
+      "at": 17.006,
+      "dur": 1.89
+    },
+    {
+      "at": 19.256,
+      "dur": 3.31
+    },
+    {
+      "at": 21.786,
+      "dur": 0.42
+    },
+    {
+      "at": 22.186,
+      "dur": 0.75
+    },
+    {
+      "at": 22.936,
+      "dur": 0.42
+    },
+    {
+      "at": 23.386,
+      "dur": 0.42
+    },
+    {
+      "at": 23.736,
+      "dur": 0.75
+    },
+    {
+      "at": 24.486,
+      "dur": 0.42
+    },
+    {
+      "at": 24.906,
+      "dur": 0.42
+    },
+    {
+      "at": 25.326,
+      "dur": 0.42
+    },
+    {
+      "at": 25.686,
+      "dur": 0.75
+    },
+    {
+      "at": 26.156,
+      "dur": 1.558
+    },
+    {
+      "at": 26.786,
+      "dur": 0.8
+    },
+    {
+      "at": 27.156,
+      "dur": 0.576
+    },
+    {
+      "at": 27.606,
+      "dur": 0.85
+    },
+    {
+      "at": 29.406,
+      "dur": 0.804
+    },
+    {
+      "at": 30.676,
+      "dur": 0.95
+    },
+    {
+      "at": 35.947,
+      "dur": 0.4
+    },
+    {
+      "at": 36.527,
+      "dur": 1.842
+    },
+    {
+      "at": 37.777,
+      "dur": 1.719
+    },
+    {
+      "at": 38.927,
+      "dur": 1.558
+    },
+    {
+      "at": 39.677,
+      "dur": 1.676
+    },
+    {
+      "at": 41.077,
+      "dur": 2.85
+    },
+    {
+      "at": 42.177,
+      "dur": 0.6
+    },
+    {
+      "at": 43.177,
+      "dur": 0.5
+    },
+    {
+      "at": 43.627,
+      "dur": 0.35
+    },
+    {
+      "at": 44.177,
+      "dur": 3.37
+    },
+    {
+      "at": 47.742,
+      "dur": 0.65
+    },
+    {
+      "at": 52.637,
+      "dur": 1.487
+    },
+    {
+      "at": 53.237,
+      "dur": 3.852
+    },
+    {
+      "at": 55.337,
+      "dur": 1.575
+    },
+    {
+      "at": 56.037,
+      "dur": 2.452
+    },
+    {
+      "at": 57.937,
+      "dur": 1.99
+    },
+    {
+      "at": 58.637,
+      "dur": 3.152
+    },
+    {
+      "at": 59.077,
+      "dur": 4.4
+    },
+    {
+      "at": 59.162,
+      "dur": 2.24
+    },
+    {
+      "at": 59.187,
+      "dur": 1
+    },
+    {
+      "at": 59.257,
+      "dur": 2.71
+    },
+    {
+      "at": 59.357,
+      "dur": 1.4
+    },
+    {
+      "at": 59.407,
+      "dur": 6.4
+    },
+    {
+      "at": 59.447,
+      "dur": 6.6
+    },
+    {
+      "at": 59.477,
+      "dur": 0.8
+    },
+    {
+      "at": 59.517,
+      "dur": 1.7
+    },
+    {
+      "at": 59.537,
+      "dur": 0.5
+    },
+    {
+      "at": 61.777,
+      "dur": 0.7
+    },
+    {
+      "at": 62.787,
+      "dur": 0.45
+    },
+    {
+      "at": 68.487,
+      "dur": 0.4
+    },
+    {
+      "at": 69.017,
+      "dur": 2.13
+    },
+    {
+      "at": 70.217,
+      "dur": 2.344
+    },
+    {
+      "at": 71.967,
+      "dur": 1.462
+    },
+    {
+      "at": 75.307,
+      "dur": 2.222
+    },
+    {
+      "at": 76.757,
+      "dur": 2.007
+    },
+    {
+      "at": 78.207,
+      "dur": 2.06
+    },
+    {
+      "at": 79.657,
+      "dur": 2.555
+    },
+    {
+      "at": 81.107,
+      "dur": 2.443
+    },
+    {
+      "at": 86.047,
+      "dur": 8.5
+    },
+    {
+      "at": 87.607,
+      "dur": 3.4
+    },
+    {
+      "at": 87.837,
+      "dur": 1.2
+    },
+    {
+      "at": 88.057,
+      "dur": 0.25
+    },
+    {
+      "at": 88.067,
+      "dur": 1.579
+    },
+    {
+      "at": 94.802,
+      "dur": 2.6
+    },
+    {
+      "at": 94.992,
+      "dur": 9.33
+    },
+    {
+      "at": 95.992,
+      "dur": 0.45
+    },
+    {
+      "at": 98.892,
+      "dur": 0.4
+    },
+    {
+      "at": 99.322,
+      "dur": 0.9
+    },
+    {
+      "at": 99.572,
+      "dur": 1.267
+    },
+    {
+      "at": 100.622,
+      "dur": 2.453
+    },
+    {
+      "at": 100.642,
+      "dur": 1.3
+    },
+    {
+      "at": 102.072,
+      "dur": 4.75
+    },
+    {
+      "at": 103.572,
+      "dur": 3.5
+    },
+    {
+      "at": 105.022,
+      "dur": 1.473
+    },
+    {
+      "at": 105.522,
+      "dur": 1.75
+    },
+    {
+      "at": 107.322,
+      "dur": 2.2
+    },
+    {
+      "at": 109.572,
+      "dur": 3
+    },
+    {
+      "at": 110.372,
+      "dur": 1.5
+    },
+    {
+      "at": 111.522,
+      "dur": 5.5
+    },
+    {
+      "at": 115.122,
+      "dur": 0.45
+    },
+    {
+      "at": 118.022,
+      "dur": 0.4
+    },
+    {
+      "at": 118.602,
+      "dur": 2.049
+    },
+    {
+      "at": 119.652,
+      "dur": 0.7
+    },
+    {
+      "at": 120.652,
+      "dur": 1.5
+    },
+    {
+      "at": 120.902,
+      "dur": 1.6
+    },
+    {
+      "at": 121.002,
+      "dur": 1
+    },
+    {
+      "at": 121.802,
+      "dur": 4
+    },
+    {
+      "at": 122.872,
+      "dur": 3
+    },
+    {
+      "at": 123.452,
+      "dur": 1.49
+    },
+    {
+      "at": 123.902,
+      "dur": 2.6
+    },
+    {
+      "at": 124.102,
+      "dur": 1.8
+    },
+    {
+      "at": 125.922,
+      "dur": 1
+    },
+    {
+      "at": 127.352,
+      "dur": 1.68
+    },
+    {
+      "at": 127.422,
+      "dur": 0.3
+    },
+    {
+      "at": 130.497,
+      "dur": 4.52
+    },
+    {
+      "at": 132.547,
+      "dur": 0.637
+    },
+    {
+      "at": 132.597,
+      "dur": 1.8
+    },
+    {
+      "at": 132.797,
+      "dur": 2.049
+    },
+    {
+      "at": 133.617,
+      "dur": 0.8
+    },
+    {
+      "at": 134.597,
+      "dur": 2.014
+    },
+    {
+      "at": 136.147,
+      "dur": 0.6
+    },
+    {
+      "at": 136.997,
+      "dur": 1
+    },
+    {
+      "at": 138.662,
+      "dur": 1.38
+    },
+    {
+      "at": 139.717,
+      "dur": 0.5
+    },
+    {
+      "at": 140.467,
+      "dur": 0.45
+    },
+    {
+      "at": 143.367,
+      "dur": 0.4
+    },
+    {
+      "at": 143.897,
+      "dur": 1.136
+    },
+    {
+      "at": 143.967,
+      "dur": 0.75
+    },
+    {
+      "at": 145.817,
+      "dur": 0.7
+    },
+    {
+      "at": 146.047,
+      "dur": 3.4
+    },
+    {
+      "at": 146.167,
+      "dur": 4
+    },
+    {
+      "at": 146.517,
+      "dur": 3.2
+    },
+    {
+      "at": 147.417,
+      "dur": 1.554
+    },
+    {
+      "at": 148.617,
+      "dur": 2.703
+    },
+    {
+      "at": 150.117,
+      "dur": 3.4
+    },
+    {
+      "at": 155.437,
+      "dur": 0.45
+    },
+    {
+      "at": 157.347,
+      "dur": 1.5
+    },
+    {
+      "at": 171.172,
+      "dur": 0.4
+    },
+    {
+      "at": 171.652,
+      "dur": 2.179
+    },
+    {
+      "at": 173.452,
+      "dur": 0.5
+    },
+    {
+      "at": 173.752,
+      "dur": 1.4
+    },
+    {
+      "at": 174.202,
+      "dur": 1
+    },
+    {
+      "at": 175.202,
+      "dur": 0.5
+    },
+    {
+      "at": 175.502,
+      "dur": 1.4
+    },
+    {
+      "at": 175.952,
+      "dur": 1
+    },
+    {
+      "at": 176.952,
+      "dur": 0.5
+    },
+    {
+      "at": 177.252,
+      "dur": 1.4
+    },
+    {
+      "at": 177.702,
+      "dur": 1
+    },
+    {
+      "at": 179.152,
+      "dur": 0.7
+    },
+    {
+      "at": 181.322,
+      "dur": 1.5
+    },
+    {
+      "at": 181.602,
+      "dur": 4
+    },
+    {
+      "at": 182.302,
+      "dur": 1.48
+    },
+    {
+      "at": 183.772,
+      "dur": 0.6
+    },
+    {
+      "at": 184.352,
+      "dur": 3.18
+    },
+    {
+      "at": 187.222,
+      "dur": 0.7
+    },
+    {
+      "at": 188.322,
+      "dur": 0.45
+    },
+    {
+      "at": 194.422,
+      "dur": 0.4
+    },
+    {
+      "at": 194.902,
+      "dur": 1.701
+    },
+    {
+      "at": 196.502,
+      "dur": 2.552
+    },
+    {
+      "at": 198.202,
+      "dur": 1.131
+    },
+    {
+      "at": 198.852,
+      "dur": 1.455
+    },
+    {
+      "at": 200.152,
+      "dur": 1.3
+    },
+    {
+      "at": 201.652,
+      "dur": 1.49
+    },
+    {
+      "at": 202.802,
+      "dur": 1.494
+    },
+    {
+      "at": 203.952,
+      "dur": 1.504
+    },
+    {
+      "at": 205.102,
+      "dur": 1.773
+    },
+    {
+      "at": 207.152,
+      "dur": 1.835
+    },
+    {
+      "at": 208.452,
+      "dur": 1.976
+    },
+    {
+      "at": 211.052,
+      "dur": 1.688
+    },
+    {
+      "at": 212.402,
+      "dur": 1.48
+    },
+    {
+      "at": 212.502,
+      "dur": 1.5
+    },
+    {
+      "at": 213.802,
+      "dur": 1.487
+    },
+    {
+      "at": 213.902,
+      "dur": 0.8
+    },
+    {
+      "at": 214.902,
+      "dur": 1.993
+    },
+    {
+      "at": 215.002,
+      "dur": 1
+    },
+    {
+      "at": 216.652,
+      "dur": 12.225
+    },
+    {
+      "at": 220.932,
+      "dur": 3.18
+    },
+    {
+      "at": 223.732,
+      "dur": 1.139
+    },
+    {
+      "at": 224.532,
+      "dur": 0.6
+    },
+    {
+      "at": 225.382,
+      "dur": 1.1
+    },
+    {
+      "at": 226.932,
+      "dur": 1
+    },
+    {
+      "at": 229.332,
+      "dur": 1.705
+    },
+    {
+      "at": 231.032,
+      "dur": 2.111
+    },
+    {
+      "at": 233.652,
+      "dur": 0.45
+    },
+    {
+      "at": 238.342,
+      "dur": 0.4
+    },
+    {
+      "at": 238.822,
+      "dur": 2.12
+    },
+    {
+      "at": 241.592,
+      "dur": 1.94
+    },
+    {
+      "at": 243.822,
+      "dur": 2.2
+    },
+    {
+      "at": 244.472,
+      "dur": 1.579
+    },
+    {
+      "at": 245.972,
+      "dur": 1.452
+    },
+    {
+      "at": 246.572,
+      "dur": 1.452
+    },
+    {
+      "at": 247.472,
+      "dur": 1.86
+    },
+    {
+      "at": 249.372,
+      "dur": 1.94
+    },
+    {
+      "at": 251.042,
+      "dur": 3.11
+    },
+    {
+      "at": 253.022,
+      "dur": 1.3
+    },
+    {
+      "at": 254.142,
+      "dur": 0.45
+    },
+    {
+      "at": 260.537,
+      "dur": 0.5
+    },
+    {
+      "at": 261.972,
+      "dur": 0.4
+    },
+    {
+      "at": 262.452,
+      "dur": 2.144
+    },
+    {
+      "at": 263.952,
+      "dur": 1.438
+    },
+    {
+      "at": 264.702,
+      "dur": 1.48
+    },
+    {
+      "at": 266.502,
+      "dur": 2.2
+    },
+    {
+      "at": 266.552,
+      "dur": 0.5
+    },
+    {
+      "at": 268.902,
+      "dur": 1.842
+    },
+    {
+      "at": 271.202,
+      "dur": 2.278
+    },
+    {
+      "at": 273.402,
+      "dur": 2.141
+    },
+    {
+      "at": 275.552,
+      "dur": 1.709
+    },
+    {
+      "at": 275.602,
+      "dur": 0.5
+    },
+    {
+      "at": 277.702,
+      "dur": 1.579
+    },
+    {
+      "at": 277.752,
+      "dur": 0.5
+    },
+    {
+      "at": 279.502,
+      "dur": 1.459
+    },
+    {
+      "at": 280.272,
+      "dur": 1.455
+    },
+    {
+      "at": 280.892,
+      "dur": 1.459
+    },
+    {
+      "at": 281.512,
+      "dur": 1.473
+    },
+    {
+      "at": 282.262,
+      "dur": 1.543
+    },
+    {
+      "at": 282.562,
+      "dur": 0.6
+    },
+    {
+      "at": 284.982,
+      "dur": 0.45
+    },
+    {
+      "at": 287.882,
+      "dur": 0.4
+    },
+    {
+      "at": 288.362,
+      "dur": 2.13
+    },
+    {
+      "at": 290.012,
+      "dur": 1.483
+    },
+    {
+      "at": 291.012,
+      "dur": 1.487
+    },
+    {
+      "at": 291.912,
+      "dur": 1.507
+    },
+    {
+      "at": 292.112,
+      "dur": 0.6
+    },
+    {
+      "at": 294.062,
+      "dur": 2.98
+    },
+    {
+      "at": 295.462,
+      "dur": 3.83
+    },
+    {
+      "at": 296.812,
+      "dur": 1.712
+    },
+    {
+      "at": 298.012,
+      "dur": 1.494
+    },
+    {
+      "at": 298.612,
+      "dur": 1.494
+    },
+    {
+      "at": 299.262,
+      "dur": 1.856
+    },
+    {
+      "at": 299.612,
+      "dur": 1
+    },
+    {
+      "at": 300.932,
+      "dur": 0.45
+    },
+    {
+      "at": 305.456,
+      "dur": 0.4
+    },
+    {
+      "at": 306.936,
+      "dur": 1.983
+    },
+    {
+      "at": 308.236,
+      "dur": 1.02
+    },
+    {
+      "at": 308.896,
+      "dur": 1.505
+    },
+    {
+      "at": 309.556,
+      "dur": 1.063
+    },
+    {
+      "at": 310.216,
+      "dur": 1.173
+    },
+    {
+      "at": 310.876,
+      "dur": 1.173
+    },
+    {
+      "at": 311.536,
+      "dur": 1.505
+    },
+    {
+      "at": 312.846,
+      "dur": 1.972
+    },
+    {
+      "at": 314.146,
+      "dur": 1.063
+    },
+    {
+      "at": 314.806,
+      "dur": 1.173
+    },
+    {
+      "at": 315.466,
+      "dur": 1.283
+    },
+    {
+      "at": 316.126,
+      "dur": 1.02
+    },
+    {
+      "at": 316.786,
+      "dur": 1.394
+    },
+    {
+      "at": 317.446,
+      "dur": 1.063
+    },
+    {
+      "at": 319.526,
+      "dur": 0.45
+    },
+    {
+      "at": 324.077,
+      "dur": 0.55
+    },
+    {
+      "at": 326.72,
+      "dur": 0.8
+    },
+    {
+      "at": 329.232,
+      "dur": 0.65
+    },
+    {
+      "at": 337.651,
+      "dur": 1.94
+    },
+    {
+      "at": 337.731,
+      "dur": 1.466
+    },
+    {
+      "at": 339.881,
+      "dur": 3.5
+    },
+    {
+      "at": 342.751,
+      "dur": 1.589
+    }
+  ],
+  "raccords_photo": [
+    {
+      "name": "ins:R01E:a",
+      "at": 45.3,
+      "ref": 45.3
+    },
+    {
+      "name": "ins:R01E:b",
+      "at": 49.63,
+      "ref": 45.3
+    },
+    {
+      "name": "ins:R09:a",
+      "at": 49.63,
+      "ref": 45.3
+    },
+    {
+      "name": "ins:R09:b",
+      "at": 52.06,
+      "ref": 45.3
+    },
+    {
+      "name": "ins:R06:a",
+      "at": 64.857,
+      "ref": 58.097
+    },
+    {
+      "name": "ins:R06:b",
+      "at": 67.657,
+      "ref": 58.097
+    },
+    {
+      "name": "ins:R15:a",
+      "at": 72.16,
+      "ref": 62.6
+    },
+    {
+      "name": "ins:R15:b",
+      "at": 74.34,
+      "ref": 62.6
+    },
+    {
+      "name": "ins:R03:a",
+      "at": 82.44,
+      "ref": 70.7
+    },
+    {
+      "name": "ins:R03:b",
+      "at": 86.04,
+      "ref": 70.7
+    },
+    {
+      "name": "ins:R16:a",
+      "at": 88.64,
+      "ref": 73.3
+    },
+    {
+      "name": "ins:R16:b",
+      "at": 90.855,
+      "ref": 73.3
+    },
+    {
+      "name": "ins:R20:a",
+      "at": 112.455,
+      "ref": 94.9
+    },
+    {
+      "name": "ins:R20:b",
+      "at": 114.835,
+      "ref": 94.9
+    },
+    {
+      "name": "ins:R08:a",
+      "at": 127.835,
+      "ref": 107.9
+    },
+    {
+      "name": "ins:R08:b",
+      "at": 130.08,
+      "ref": 107.9
+    },
+    {
+      "name": "ins:R04:a",
+      "at": 159.267,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R04:b",
+      "at": 162.667,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R10:a",
+      "at": 162.667,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R10:b",
+      "at": 165.677,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R11:a",
+      "at": 165.677,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R11:b",
+      "at": 168.157,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R12:a",
+      "at": 168.157,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R12:b",
+      "at": 170.342,
+      "ref": 137.087
+    },
+    {
+      "name": "ins:R05:a",
+      "at": 190.392,
+      "ref": 157.137
+    },
+    {
+      "name": "ins:R05:b",
+      "at": 193.592,
+      "ref": 157.137
+    },
+    {
+      "name": "ins:R14:a",
+      "at": 217.655,
+      "ref": 181.2
+    },
+    {
+      "name": "ins:R14:b",
+      "at": 219.835,
+      "ref": 181.2
+    },
+    {
+      "name": "ins:R13:a",
+      "at": 235.722,
+      "ref": 197.087
+    },
+    {
+      "name": "ins:R13:b",
+      "at": 237.512,
+      "ref": 197.087
+    },
+    {
+      "name": "ins:R17:a",
+      "at": 256.212,
+      "ref": 215.787
+    },
+    {
+      "name": "ins:R17:b",
+      "at": 258.432,
+      "ref": 215.787
+    },
+    {
+      "name": "ins:R18:a",
+      "at": 258.432,
+      "ref": 215.787
+    },
+    {
+      "name": "ins:R18:b",
+      "at": 261.142,
+      "ref": 215.787
+    },
+    {
+      "name": "ins:R02:a",
+      "at": 320.996,
+      "ref": 275.641
+    },
+    {
+      "name": "ins:R02:b",
+      "at": 324.746,
+      "ref": 275.641
+    },
+    {
+      "name": "ins:R19:a",
+      "at": 324.746,
+      "ref": 275.641
+    },
+    {
+      "name": "ins:R19:b",
+      "at": 327.426,
+      "ref": 275.641
+    },
+    {
+      "name": "ins:R21:a",
+      "at": 327.426,
+      "ref": 275.641
+    },
+    {
+      "name": "ins:R21:b",
+      "at": 330.021,
+      "ref": 275.641
+    }
+  ],
+  "plans": [
+    {
+      "id": "S01",
+      "titre": "Le réveil",
+      "chapitre": "open",
+      "temps_film_s": [
+        0,
+        0.6
+      ],
+      "temps_reference_s": [
+        0,
+        0.6
+      ],
+      "precede": null,
+      "suivi_de": "S02",
+      "raccord": "panoramique vers la scène du fichier",
+      "texte": [
+        {
+          "debut_s": 0,
+          "fin_s": 0.6,
+          "texte": [
+            "> Ce que je construis, et pourquoi.",
+            "> Notes de travail : méthodes, qualité, maintenance."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S02",
+      "titre": "Le portrait",
+      "chapitre": "file",
+      "temps_film_s": [
+        0.6,
+        3.2
+      ],
+      "temps_reference_s": [
+        0.6,
+        3.2
+      ],
+      "precede": "S01",
+      "suivi_de": "S03",
+      "raccord": "coupe franche",
+      "texte": [
+        {
+          "debut_s": 0.8,
+          "fin_s": 3.2,
+          "texte": [
+            "Des notes de travail,",
+            "sur une question qui revient :",
+            "comment un *système* tient debout."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": [
+        "recomposition DOM de la scène d’origine rendue en WebGL (fond, mur)"
+      ]
+    },
+    {
+      "id": "S03",
+      "titre": "La solitude",
+      "chapitre": "file",
+      "temps_film_s": [
+        3.2,
+        8
+      ],
+      "temps_reference_s": [
+        3.2,
+        8
+      ],
+      "precede": "S02",
+      "suivi_de": "S04",
+      "raccord": "glissement latéral",
+      "texte": [
+        {
+          "debut_s": 4,
+          "fin_s": 8,
+          "texte": [
+            "Chacun arrive avec son *outil*.",
+            "Peu arrivent avec la question."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": [
+        "recomposition DOM (textures d’origine) ; tête : end-z-her"
+      ]
+    },
+    {
+      "id": "S04",
+      "titre": "Les illusions",
+      "chapitre": "file",
+      "temps_film_s": [
+        8,
+        12
+      ],
+      "temps_reference_s": [
+        8,
+        12
+      ],
+      "precede": "S03",
+      "suivi_de": "S05",
+      "raccord": "travelling vers la table",
+      "texte": [
+        {
+          "debut_s": 8.2,
+          "fin_s": 12,
+          "texte": [
+            "Sous la cloche, tout est *conforme*.",
+            "On soulève quand même."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": [
+        "recomposition DOM (textures d’origine)"
+      ]
+    },
+    {
+      "id": "S05",
+      "titre": "Le mot terrain",
+      "chapitre": "file",
+      "temps_film_s": [
+        12,
+        15.7
+      ],
+      "temps_reference_s": [
+        12,
+        15.7
+      ],
+      "precede": "S04",
+      "suivi_de": "S06",
+      "raccord": "le mot devient les lettres en relief",
+      "texte": [
+        {
+          "debut_s": 12.2,
+          "fin_s": 15.7,
+          "texte": [
+            "Ce qui compte est rarement sous la cloche.",
+            "C’est sur le *terrain*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": [
+        "recomposition DOM (textures d’origine)"
+      ]
+    },
+    {
+      "id": "S06",
+      "titre": "La mécanique sous la surface",
+      "chapitre": "file",
+      "temps_film_s": [
+        15.7,
+        29.4
+      ],
+      "temps_reference_s": [
+        15.7,
+        29.4
+      ],
+      "precede": "S05",
+      "suivi_de": "S07",
+      "raccord": "deux-points, iris vers la table",
+      "texte": [
+        {
+          "debut_s": 17.2,
+          "fin_s": 19.4,
+          "texte": "Un indicateur, c’est ce qui *dépasse*."
+        },
+        {
+          "debut_s": 19.4,
+          "fin_s": 26.2,
+          "texte": "Dessous : équipements, ordres de travail, historiques, et des gens qui interviennent *la nuit*."
+        },
+        {
+          "debut_s": 26.2,
+          "fin_s": 29.4,
+          "texte": "C’est là que je travaille :"
+        }
+      ],
+      "insert": null,
+      "dependances": [
+        "équivalents « texte » déjà produits (D14)"
+      ]
+    },
+    {
+      "id": "S07",
+      "titre": "Le vrai travail",
+      "chapitre": "job",
+      "temps_film_s": [
+        29.4,
+        35.2
+      ],
+      "temps_reference_s": [
+        29.4,
+        35.2
+      ],
+      "precede": "S06",
+      "suivi_de": "S08",
+      "raccord": "arrêt devant le premier invité",
+      "texte": [
+        {
+          "debut_s": 29.6,
+          "fin_s": 35.2,
+          "texte": "méthodes, qualité, *maintenance*"
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S08",
+      "titre": "Les règles",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        36,
+        37.8
+      ],
+      "temps_reference_s": [
+        36,
+        37.8
+      ],
+      "precede": "S07",
+      "suivi_de": "S09",
+      "raccord": "la file devient une rangée d’hommes identiques",
+      "texte": [
+        {
+          "debut_s": 36,
+          "fin_s": 37.8,
+          "texte": "On m’a appris à respecter les règles."
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S09",
+      "titre": "Le conformisme",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        37.8,
+        43.5
+      ],
+      "temps_reference_s": [
+        37.8,
+        43.5
+      ],
+      "precede": "S08",
+      "suivi_de": "S10",
+      "raccord": "Mathieu se relève et traverse",
+      "texte": [
+        {
+          "debut_s": 37.8,
+          "fin_s": 40.65,
+          "texte": [
+            "Ce qui ne veut pas dire",
+            "que je les considère toutes comme *pertinentes*."
+          ]
+        },
+        {
+          "debut_s": 40.65,
+          "fin_s": 43.5,
+          "texte": [
+            "La conformité m’intéresse.",
+            "Le conformisme, beaucoup moins."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S10",
+      "titre": "La rupture",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        43.5,
+        45.3
+      ],
+      "temps_reference_s": [
+        43.5,
+        45.3
+      ],
+      "precede": "S09",
+      "suivi_de": "R01E",
+      "raccord": "coupe sur la quatrième place",
+      "texte": [
+        {
+          "debut_s": 43.7,
+          "fin_s": 45.3,
+          "texte": "Il y a une *différence*."
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R01E",
+      "titre": "La quatrième place",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        45.3,
+        49.63
+      ],
+      "temps_reference_s": [
+        45.3,
+        45.3
+      ],
+      "precede": "S10",
+      "suivi_de": "R09",
+      "raccord": "raccord de rangée et de couleurs vers les quatre axes",
+      "texte": [
+        {
+          "debut_s": 46.91,
+          "fin_s": 49.58,
+          "texte": [
+            "La quatrième place attend.",
+            "L’exigence est la même. La méthode *diffère*."
+          ]
+        }
+      ],
+      "insert": "R01E",
+      "dependances": [
+        "AD23 · entrée, assise et lecture de Mathieu. Après validation, déclencher les regards à partir du contact."
+      ]
+    },
+    {
+      "id": "R09",
+      "titre": "La hauteur du lot",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        49.63,
+        52.06
+      ],
+      "temps_reference_s": [
+        45.3,
+        45.3
+      ],
+      "precede": "R01E",
+      "suivi_de": "S11",
+      "raccord": "coupe vers la symétrie du plan suivant",
+      "texte": [
+        {
+          "debut_s": 50.49,
+          "fin_s": 52.01,
+          "texte": "Je contrôle le diamètre."
+        }
+      ],
+      "insert": "R09",
+      "dependances": []
+    },
+    {
+      "id": "S11",
+      "titre": "La symétrie",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        52.06,
+        54.76
+      ],
+      "temps_reference_s": [
+        45.3,
+        48
+      ],
+      "precede": "R09",
+      "suivi_de": "S12",
+      "raccord": "glissement",
+      "texte": [
+        {
+          "debut_s": 52.76,
+          "fin_s": 54.76,
+          "texte": [
+            "Un processus peut être parfaitement documenté.",
+            "Et assez mal *compris*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S12",
+      "titre": "L’habitude",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        54.76,
+        60.36
+      ],
+      "temps_reference_s": [
+        48,
+        53.6
+      ],
+      "precede": "S11",
+      "suivi_de": "S13",
+      "raccord": "changement de pièce",
+      "texte": [
+        {
+          "debut_s": 55.36,
+          "fin_s": 57.96,
+          "texte": [
+            "« On a toujours fait comme ça. »",
+            "Ce n’est pas une cause."
+          ]
+        },
+        {
+          "debut_s": 57.96,
+          "fin_s": 60.36,
+          "texte": "C’est le début de l’*enquête*."
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S13",
+      "titre": "L’exception",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        60.36,
+        64.857
+      ],
+      "temps_reference_s": [
+        53.6,
+        58.2
+      ],
+      "precede": "S12",
+      "suivi_de": "I2",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 60.66,
+          "fin_s": 62.96,
+          "texte": [
+            "Standardiser une méthode",
+            "ne devrait pas standardiser la *pensée*."
+          ]
+        },
+        {
+          "debut_s": 62.96,
+          "fin_s": 64.857,
+          "texte": [
+            "S’écarter d’une règle demande une raison.",
+            "Une bonne, si possible."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "I2",
+      "titre": "Le détail observé",
+      "chapitre": "ch1",
+      "temps_film_s": [
+        64.857,
+        67.657
+      ],
+      "temps_reference_s": [
+        58.097,
+        58.097
+      ],
+      "precede": "S13",
+      "suivi_de": "S14",
+      "raccord": "le cercle de l’objectif mène au premier cadre de la galerie",
+      "texte": [
+        {
+          "debut_s": 65.16,
+          "fin_s": 67.61,
+          "texte": [
+            "Changer de cadre.",
+            "Une rayure, c’est déjà une *donnée*."
+          ]
+        }
+      ],
+      "insert": "R06",
+      "dependances": []
+    },
+    {
+      "id": "S14",
+      "titre": "La recherche d’information",
+      "chapitre": "ch2",
+      "temps_film_s": [
+        68.66,
+        72.16
+      ],
+      "temps_reference_s": [
+        59.1,
+        62.6
+      ],
+      "precede": "I2",
+      "suivi_de": "R15",
+      "raccord": "panoramique",
+      "texte": [
+        {
+          "debut_s": 69.16,
+          "fin_s": 72.16,
+          "texte": [
+            "Où est le rapport ?",
+            "Dans une boîte mail, un dossier partagé, un classeur, une clé USB.",
+            "En dix exemplaires. Aucun ne dit lequel *fait foi*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R15",
+      "titre": "Le rapport introuvable",
+      "chapitre": "ch2",
+      "temps_film_s": [
+        72.16,
+        74.34
+      ],
+      "temps_reference_s": [
+        62.6,
+        62.6
+      ],
+      "precede": "S14",
+      "suivi_de": "S15",
+      "raccord": "du repère lisible à la pile documentaire",
+      "texte": [
+        {
+          "debut_s": 73.15,
+          "fin_s": 74.29,
+          "texte": "Il était là."
+        }
+      ],
+      "insert": "R15",
+      "dependances": []
+    },
+    {
+      "id": "S15",
+      "titre": "L’accumulation documentaire",
+      "chapitre": "ch2",
+      "temps_film_s": [
+        74.34,
+        82.44
+      ],
+      "temps_reference_s": [
+        62.6,
+        70.7
+      ],
+      "precede": "R15",
+      "suivi_de": "I3",
+      "raccord": "coupe",
+      "texte": [
+        {
+          "debut_s": 75.34,
+          "fin_s": 76.94,
+          "texte": "Mille rapports."
+        },
+        {
+          "debut_s": 76.94,
+          "fin_s": 79.74,
+          "texte": "Combien d’*informations* ?"
+        },
+        {
+          "debut_s": 79.74,
+          "fin_s": 82.44,
+          "texte": [
+            "Un rapport rattaché à aucun équipement",
+            "ne prouve pas grand-chose."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "I3",
+      "titre": "Une adresse pour le rapport",
+      "chapitre": "ch2",
+      "temps_film_s": [
+        82.44,
+        86.04
+      ],
+      "temps_reference_s": [
+        70.7,
+        70.7
+      ],
+      "precede": "S15",
+      "suivi_de": "S16",
+      "raccord": "du carré du meuble au cercle du hublot",
+      "texte": [
+        {
+          "debut_s": 82.74,
+          "fin_s": 85.99,
+          "texte": [
+            "Le rapport existait. L’équipement aussi.",
+            "Il restait à les présenter *l’un à l’autre*."
+          ]
+        }
+      ],
+      "insert": "R03",
+      "dependances": []
+    },
+    {
+      "id": "S16",
+      "titre": "La transformation documentaire",
+      "chapitre": "ch2",
+      "temps_film_s": [
+        86.04,
+        88.64
+      ],
+      "temps_reference_s": [
+        70.7,
+        73.3
+      ],
+      "precede": "I3",
+      "suivi_de": "R16",
+      "raccord": "glissement vers la colline",
+      "texte": [
+        {
+          "debut_s": 86.14,
+          "fin_s": 88.64,
+          "texte": [
+            "Le même contrôle, vingt fois par semaine.",
+            "La machine trie. Une personne *valide*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R16",
+      "titre": "Suivre la trace",
+      "chapitre": "ch2",
+      "temps_film_s": [
+        88.64,
+        90.855
+      ],
+      "temps_reference_s": [
+        73.3,
+        73.3
+      ],
+      "precede": "S16",
+      "suivi_de": "S17",
+      "raccord": "les étiquettes cèdent la place à la circulation de l’information",
+      "texte": [
+        {
+          "debut_s": 89.7,
+          "fin_s": 90.81,
+          "texte": "Je peux remonter jusqu’à la pièce."
+        }
+      ],
+      "insert": "R16",
+      "dependances": []
+    },
+    {
+      "id": "S17",
+      "titre": "La circulation des informations",
+      "chapitre": "ch2",
+      "temps_film_s": [
+        90.855,
+        98.155
+      ],
+      "temps_reference_s": [
+        73.3,
+        80.6
+      ],
+      "precede": "R16",
+      "suivi_de": "S18",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 94.955,
+          "fin_s": 98.155,
+          "texte": [
+            "Une donnée marche longtemps",
+            "avant d’arriver au *bon* équipement."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S18",
+      "titre": "Les organisations",
+      "chapitre": "ch3",
+      "temps_film_s": [
+        99.055,
+        112.455
+      ],
+      "temps_reference_s": [
+        81.5,
+        94.9
+      ],
+      "precede": "S17",
+      "suivi_de": "R20",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 99.755,
+          "fin_s": 102.155,
+          "texte": "Autour de la table, chacun tient une partie de l’information."
+        },
+        {
+          "debut_s": 102.155,
+          "fin_s": 105.155,
+          "texte": [
+            "~Est-ce que l’indicateur est vert ?",
+            "Qu’est-ce qui bloque *sur place* ?"
+          ]
+        },
+        {
+          "debut_s": 105.155,
+          "fin_s": 108.805,
+          "texte": [
+            "Plusieurs systèmes décrivent le même patrimoine.",
+            "Ils ne se comprennent pas pour autant."
+          ]
+        },
+        {
+          "debut_s": 108.805,
+          "fin_s": 112.455,
+          "texte": [
+            "Nous avions toutes les informations.",
+            "Il fallait simplement les *réunir*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R20",
+      "titre": "La transmission",
+      "chapitre": "ch3",
+      "temps_film_s": [
+        112.455,
+        114.835
+      ],
+      "temps_reference_s": [
+        94.9,
+        94.9
+      ],
+      "precede": "S18",
+      "suivi_de": "S19",
+      "raccord": "de la feuille transmise au contrôle qui l’alimente",
+      "texte": [
+        {
+          "debut_s": 113.5,
+          "fin_s": 114.78,
+          "texte": "À toi."
+        }
+      ],
+      "insert": "R20",
+      "dependances": [
+        "Figures d’origine utilisées. Substitution facultative après validation de poses de transmission de Mathieu."
+      ]
+    },
+    {
+      "id": "S19",
+      "titre": "La mesure",
+      "chapitre": "ch4",
+      "temps_film_s": [
+        118.935,
+        127.835
+      ],
+      "temps_reference_s": [
+        99,
+        107.9
+      ],
+      "precede": "R20",
+      "suivi_de": "R08",
+      "raccord": "coupe",
+      "texte": [
+        {
+          "debut_s": 120.735,
+          "fin_s": 123.535,
+          "texte": "Mesurer, au dixième près."
+        },
+        {
+          "debut_s": 123.535,
+          "fin_s": 127.835,
+          "texte": [
+            "Puis se demander ce qu’on mesure.",
+            "La précision ne garantit pas la *pertinence*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R08",
+      "titre": "La juste mesure",
+      "chapitre": "ch4",
+      "temps_film_s": [
+        127.835,
+        130.08
+      ],
+      "temps_reference_s": [
+        107.9,
+        107.9
+      ],
+      "precede": "S19",
+      "suivi_de": "S20",
+      "raccord": "de la cote au nombre qui entre dans le tableau",
+      "texte": [
+        {
+          "debut_s": 128.44,
+          "fin_s": 130.03,
+          "texte": "C’est ici que je mesure."
+        }
+      ],
+      "insert": "R08",
+      "dependances": []
+    },
+    {
+      "id": "S20",
+      "titre": "La performance",
+      "chapitre": "ch4",
+      "temps_film_s": [
+        130.08,
+        133.98
+      ],
+      "temps_reference_s": [
+        107.9,
+        111.8
+      ],
+      "precede": "R08",
+      "suivi_de": "S21",
+      "raccord": "coupe",
+      "texte": [
+        {
+          "debut_s": 132.58,
+          "fin_s": 133.98,
+          "texte": [
+            "Une cadence régulière",
+            "n’est pas une *performance*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S21",
+      "titre": "Les illusions",
+      "chapitre": "ch4",
+      "temps_film_s": [
+        133.98,
+        142.58
+      ],
+      "temps_reference_s": [
+        111.8,
+        120.4
+      ],
+      "precede": "S20",
+      "suivi_de": "S22",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 134.78,
+          "fin_s": 137.38,
+          "texte": "Le tableau de bord était vert."
+        },
+        {
+          "debut_s": 137.38,
+          "fin_s": 139.98,
+          "texte": [
+            "La réalité avait manifestement",
+            "oublié de le *consulter*."
+          ]
+        },
+        {
+          "debut_s": 139.98,
+          "fin_s": 142.58,
+          "texte": "Un indicateur n’est pas le système qu’il représente."
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S22",
+      "titre": "Le parcours ferroviaire",
+      "chapitre": "ch5",
+      "temps_film_s": [
+        142.58,
+        150.48
+      ],
+      "temps_reference_s": [
+        120.4,
+        128.3
+      ],
+      "precede": "S21",
+      "suivi_de": "S23",
+      "raccord": "les mots tombent",
+      "texte": [
+        {
+          "debut_s": 143.58,
+          "fin_s": 146.18,
+          "texte": "J’ai d’abord fait circuler des *trains*."
+        },
+        {
+          "debut_s": 146.18,
+          "fin_s": 148.78,
+          "texte": "Au poste d’aiguillage, on n’improvise pas."
+        },
+        {
+          "debut_s": 148.78,
+          "fin_s": 150.48,
+          "texte": "On apprend pourquoi la règle existe."
+        }
+      ],
+      "insert": null,
+      "dependances": [
+        "facultatif : sk5-her-1 à 4 (Mathieu en chef de gare) ; têtes à éditer"
+      ]
+    },
+    {
+      "id": "S23",
+      "titre": "L’usure",
+      "chapitre": "ch5",
+      "temps_film_s": [
+        150.48,
+        159.267
+      ],
+      "temps_reference_s": [
+        128.3,
+        137.2
+      ],
+      "precede": "S22",
+      "suivi_de": "I4",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 150.68,
+          "fin_s": 159.267,
+          "texte": [
+            "une pièce disponible mais introuvable",
+            "n’est pas *disponible*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "I4",
+      "titre": "Le contrôle à l’établi",
+      "chapitre": "ch5",
+      "temps_film_s": [
+        159.267,
+        162.667
+      ],
+      "temps_reference_s": [
+        137.087,
+        137.087
+      ],
+      "precede": "S23",
+      "suivi_de": "R10",
+      "raccord": "coupe vers le croquis et le chevalet",
+      "texte": [
+        {
+          "debut_s": 159.57,
+          "fin_s": 162.62,
+          "texte": [
+            "Une panne se remarque.",
+            "Une panne évitée, beaucoup *moins*."
+          ]
+        }
+      ],
+      "insert": "R04",
+      "dependances": []
+    },
+    {
+      "id": "R10",
+      "titre": "Les traces",
+      "chapitre": "ch5",
+      "temps_film_s": [
+        162.667,
+        165.677
+      ],
+      "temps_reference_s": [
+        137.087,
+        137.087
+      ],
+      "precede": "I4",
+      "suivi_de": "R11",
+      "raccord": "même établi, du remplacement à la prévention",
+      "texte": [
+        {
+          "debut_s": 163.24,
+          "fin_s": 165.63,
+          "texte": "La trace était déjà là."
+        }
+      ],
+      "insert": "R10",
+      "dependances": []
+    },
+    {
+      "id": "R11",
+      "titre": "La maintenance invisible",
+      "chapitre": "ch5",
+      "temps_film_s": [
+        165.677,
+        168.157
+      ],
+      "temps_reference_s": [
+        137.087,
+        137.087
+      ],
+      "precede": "R10",
+      "suivi_de": "R12",
+      "raccord": "même établi, coupe du cycle à la dépose",
+      "texte": [
+        {
+          "debut_s": 166.91,
+          "fin_s": 168.11,
+          "texte": "Ce jour-là, rien ne s’est arrêté."
+        }
+      ],
+      "insert": "R11",
+      "dependances": []
+    },
+    {
+      "id": "R12",
+      "titre": "La dépose",
+      "chapitre": "ch5",
+      "temps_film_s": [
+        168.157,
+        170.342
+      ],
+      "temps_reference_s": [
+        137.087,
+        137.087
+      ],
+      "precede": "R11",
+      "suivi_de": "S24",
+      "raccord": "trois pièces ouvertes avant la conception",
+      "texte": [
+        {
+          "debut_s": 168.69,
+          "fin_s": 170.29,
+          "texte": "Je retire une pièce. Je vois la suivante."
+        }
+      ],
+      "insert": "R12",
+      "dependances": []
+    },
+    {
+      "id": "S24",
+      "titre": "La conception",
+      "chapitre": "ch6",
+      "temps_film_s": [
+        171.255,
+        178.755
+      ],
+      "temps_reference_s": [
+        138,
+        145.5
+      ],
+      "precede": "R12",
+      "suivi_de": "S25",
+      "raccord": "coupe",
+      "texte": [
+        {
+          "debut_s": 171.255,
+          "fin_s": 177.055,
+          "texte": "Dessiner le processus avant l’outil."
+        },
+        {
+          "debut_s": 177.055,
+          "fin_s": 178.755,
+          "texte": "> fournisseurs, entrées, étapes, sorties, clients"
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S25",
+      "titre": "La construction",
+      "chapitre": "ch6",
+      "temps_film_s": [
+        178.755,
+        190.392
+      ],
+      "temps_reference_s": [
+        145.5,
+        157.3
+      ],
+      "precede": "S24",
+      "suivi_de": "I5",
+      "raccord": "le miroir",
+      "texte": [
+        {
+          "debut_s": 181.655,
+          "fin_s": 184.455,
+          "texte": "Un rapport PDF n’est pas encore une donnée."
+        },
+        {
+          "debut_s": 184.455,
+          "fin_s": 187.505,
+          "texte": "Extraire. Contrôler. Rapprocher. Puis faire *valider*."
+        },
+        {
+          "debut_s": 187.505,
+          "fin_s": 190.392,
+          "texte": [
+            "Un extracteur réutilisable",
+            "vaut mieux que dix scripts jetables."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "I5",
+      "titre": "Une feuille avance",
+      "chapitre": "ch6",
+      "temps_film_s": [
+        190.392,
+        193.592
+      ],
+      "temps_reference_s": [
+        157.137,
+        157.137
+      ],
+      "precede": "S25",
+      "suivi_de": "S26",
+      "raccord": "coupe sur le miroir",
+      "texte": [
+        {
+          "debut_s": 190.69,
+          "fin_s": 193.54,
+          "texte": [
+            "Écrire ce que fait l’outil.",
+            "Pour qu’il continue sans *moi*."
+          ]
+        }
+      ],
+      "insert": "R05",
+      "dependances": []
+    },
+    {
+      "id": "S26",
+      "titre": "Les risques",
+      "chapitre": "ch7",
+      "temps_film_s": [
+        194.555,
+        217.655
+      ],
+      "temps_reference_s": [
+        158.1,
+        181.2
+      ],
+      "precede": "I5",
+      "suivi_de": "R14",
+      "raccord": "changement de plateau",
+      "texte": [
+        {
+          "debut_s": 195.055,
+          "fin_s": 201.655,
+          "texte": "7. *assumer* ce que l’on automatise."
+        },
+        {
+          "debut_s": 201.655,
+          "fin_s": 207.255,
+          "texte": "Un contrôle automatique coche des cases."
+        },
+        {
+          "debut_s": 207.255,
+          "fin_s": 213.855,
+          "texte": "Il ne signe pas à ma place."
+        },
+        {
+          "debut_s": 213.855,
+          "fin_s": 217.655,
+          "texte": [
+            "Supprimer une tâche répétitive",
+            "ne supprime pas la responsabilité",
+            "de celui qui l’effectuait."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R14",
+      "titre": "Avant que ça roule",
+      "chapitre": "ch7",
+      "temps_film_s": [
+        217.655,
+        219.835
+      ],
+      "temps_reference_s": [
+        181.2,
+        181.2
+      ],
+      "precede": "S26",
+      "suivi_de": "S27",
+      "raccord": "du mouvement retenu à la réaction qui continue",
+      "texte": [
+        {
+          "debut_s": 218.65,
+          "fin_s": 219.78,
+          "texte": "Je cale la roue."
+        }
+      ],
+      "insert": "R14",
+      "dependances": []
+    },
+    {
+      "id": "S27",
+      "titre": "Les réactions en chaîne",
+      "chapitre": "ch7",
+      "temps_film_s": [
+        219.835,
+        235.722
+      ],
+      "temps_reference_s": [
+        181.2,
+        197.2
+      ],
+      "precede": "R14",
+      "suivi_de": "R13",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 221.035,
+          "fin_s": 223.835,
+          "texte": "Une défaillance en cache rarement *une seule*."
+        },
+        {
+          "debut_s": 223.835,
+          "fin_s": 229.435,
+          "texte": [
+            "Mode, effet, criticité :",
+            "chercher ce qui tombe *ensuite*."
+          ]
+        },
+        {
+          "debut_s": 229.435,
+          "fin_s": 235.722,
+          "texte": [
+            "Un plan de prévention doit protéger quelqu’un.",
+            "Pas seulement exister."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R13",
+      "titre": "La réaction en chaîne",
+      "chapitre": "ch7",
+      "temps_film_s": [
+        235.722,
+        237.512
+      ],
+      "temps_reference_s": [
+        197.087,
+        197.087
+      ],
+      "precede": "S27",
+      "suivi_de": "S28",
+      "raccord": "silence sur la rangée couchée avant le tampon",
+      "texte": [
+        {
+          "debut_s": 236.26,
+          "fin_s": 237.46,
+          "texte": "J’ai déplacé une seule chose."
+        }
+      ],
+      "insert": "R13",
+      "dependances": []
+    },
+    {
+      "id": "S28",
+      "titre": "L’automatisation et l’immobilisme",
+      "chapitre": "ch8",
+      "temps_film_s": [
+        238.525,
+        256.212
+      ],
+      "temps_reference_s": [
+        198.1,
+        215.8
+      ],
+      "precede": "R13",
+      "suivi_de": "R17",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 238.825,
+          "fin_s": 242.625,
+          "texte": [
+            "Regarder un flux tourner,",
+            "ce n’est pas encore l’*améliorer*."
+          ]
+        },
+        {
+          "debut_s": 242.625,
+          "fin_s": 244.625,
+          "texte": [
+            "Une mauvaise méthode automatisée",
+            "reste une mauvaise méthode."
+          ]
+        },
+        {
+          "debut_s": 244.625,
+          "fin_s": 246.625,
+          "texte": "Elle est simplement appliquée plus vite."
+        },
+        {
+          "debut_s": 246.625,
+          "fin_s": 256.212,
+          "texte": "Il faut ouvrir le *processus*."
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "R17",
+      "titre": "Le geste impeccable",
+      "chapitre": "ch8",
+      "temps_film_s": [
+        256.212,
+        258.432
+      ],
+      "temps_reference_s": [
+        215.787,
+        215.787
+      ],
+      "precede": "S28",
+      "suivi_de": "R18",
+      "raccord": "raccord sur le geste qui se répète au sillon",
+      "texte": [
+        {
+          "debut_s": 256.91,
+          "fin_s": 258.38,
+          "texte": "Le tampon fonctionne."
+        }
+      ],
+      "insert": "R17",
+      "dependances": []
+    },
+    {
+      "id": "R18",
+      "titre": "Le même sillon",
+      "chapitre": "ch8",
+      "temps_film_s": [
+        258.432,
+        261.142
+      ],
+      "temps_reference_s": [
+        215.787,
+        215.787
+      ],
+      "precede": "R17",
+      "suivi_de": "S29",
+      "raccord": "un temps d’arrêt avant les essais",
+      "texte": [
+        {
+          "debut_s": 258.54,
+          "fin_s": 261.09,
+          "texte": "On a toujours fait comme ça."
+        }
+      ],
+      "insert": "R18",
+      "dependances": []
+    },
+    {
+      "id": "S29",
+      "titre": "L’expérimentation",
+      "chapitre": "ch9",
+      "temps_film_s": [
+        262.055,
+        287.155
+      ],
+      "temps_reference_s": [
+        216.7,
+        241.8
+      ],
+      "precede": "R18",
+      "suivi_de": "S30",
+      "raccord": "retour à la table",
+      "texte": [
+        {
+          "debut_s": 262.155,
+          "fin_s": 271.355,
+          "texte": [
+            "J’ai construit un jeu",
+            "pour apprendre l’ISO 45001."
+          ]
+        },
+        {
+          "debut_s": 271.355,
+          "fin_s": 275.555,
+          "texte": "Ce n’était pas une distraction."
+        },
+        {
+          "debut_s": 275.555,
+          "fin_s": 281.555,
+          "texte": "C’était une *méthode*."
+        },
+        {
+          "debut_s": 281.555,
+          "fin_s": 287.155,
+          "texte": [
+            "Un essai sans question",
+            "ne m’apprend pas grand-chose."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S30",
+      "titre": "Penser et construire",
+      "chapitre": "ch10",
+      "temps_film_s": [
+        287.955,
+        304.755
+      ],
+      "temps_reference_s": [
+        242.6,
+        259.4
+      ],
+      "precede": "S29",
+      "suivi_de": "S31",
+      "raccord": "retour à la table, Mathieu les mains sur les hanches",
+      "texte": [
+        {
+          "debut_s": 287.955,
+          "fin_s": 290.155,
+          "texte": "Méthodes d’un côté. Données de l’autre."
+        },
+        {
+          "debut_s": 290.155,
+          "fin_s": 291.955,
+          "texte": "Sur le terrain, c’est le même *problème*."
+        },
+        {
+          "debut_s": 291.955,
+          "fin_s": 295.555,
+          "texte": "La technologie sert le processus."
+        },
+        {
+          "debut_s": 295.555,
+          "fin_s": 298.155,
+          "texte": "Le processus donne un sens à la technologie."
+        },
+        {
+          "debut_s": 298.155,
+          "fin_s": 304.755,
+          "texte": [
+            "Je préfère comprendre pourquoi un système fonctionne",
+            "plutôt que constater qu’il *marche*."
+          ]
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S31",
+      "titre": "Arrêter",
+      "chapitre": "stop",
+      "temps_film_s": [
+        304.755,
+        312.855
+      ],
+      "temps_reference_s": [
+        259.4,
+        267.5
+      ],
+      "precede": "S30",
+      "suivi_de": "S32",
+      "raccord": "page suivante",
+      "texte": [
+        {
+          "debut_s": 306.955,
+          "fin_s": 307.755,
+          "texte": "#ce que j’essaie d’arrêter"
+        },
+        {
+          "debut_s": 307.755,
+          "fin_s": 308.355,
+          "texte": "~lancer un outil sans repreneur"
+        },
+        {
+          "debut_s": 308.355,
+          "fin_s": 309.755,
+          "texte": "~automatiser avant d’avoir compris"
+        },
+        {
+          "debut_s": 309.755,
+          "fin_s": 310.355,
+          "texte": "~confondre un indicateur et une preuve"
+        },
+        {
+          "debut_s": 310.355,
+          "fin_s": 310.955,
+          "texte": "~garder un outil dans ma tête"
+        },
+        {
+          "debut_s": 310.955,
+          "fin_s": 312.855,
+          "texte": "~répondre « on verra » à une échéance"
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "S32",
+      "titre": "Faire plus",
+      "chapitre": "more",
+      "temps_film_s": [
+        312.855,
+        320.996
+      ],
+      "temps_reference_s": [
+        267.5,
+        275.7
+      ],
+      "precede": "S31",
+      "suivi_de": "I7",
+      "raccord": "retour à la table, la nuit tombe",
+      "texte": [
+        {
+          "debut_s": 312.955,
+          "fin_s": 313.555,
+          "texte": "#ce que j’essaie de faire plus"
+        },
+        {
+          "debut_s": 313.555,
+          "fin_s": 314.355,
+          "texte": "+relire l’historique avant de planifier"
+        },
+        {
+          "debut_s": 314.355,
+          "fin_s": 315.555,
+          "texte": "+aller voir sur le terrain avant de modéliser"
+        },
+        {
+          "debut_s": 315.555,
+          "fin_s": 316.355,
+          "texte": "+demander à l’équipe de nuit ce qui bloque"
+        },
+        {
+          "debut_s": 316.355,
+          "fin_s": 316.955,
+          "texte": "+écrire la procédure de reprise"
+        },
+        {
+          "debut_s": 316.955,
+          "fin_s": 320.996,
+          "texte": "+chiffrer le coût de ne rien faire"
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    },
+    {
+      "id": "I7",
+      "titre": "Le plateau japonais",
+      "chapitre": "more",
+      "temps_film_s": [
+        320.996,
+        324.746
+      ],
+      "temps_reference_s": [
+        275.641,
+        275.641
+      ],
+      "precede": "S32",
+      "suivi_de": "R19",
+      "raccord": "le blanc du papier glisse vers la lune",
+      "texte": [
+        {
+          "debut_s": 321.3,
+          "fin_s": 324.7,
+          "texte": [
+            "Un bonsaï ne s’améliore pas en une fois.",
+            "Un processus non plus. On revient. On *entretient*."
+          ]
+        }
+      ],
+      "insert": "R02",
+      "dependances": [
+        "Mathieu assis à gauche du plateau (AD24, en attente des prises approuvées)"
+      ]
+    },
+    {
+      "id": "R19",
+      "titre": "Le temps long",
+      "chapitre": "more",
+      "temps_film_s": [
+        324.746,
+        327.426
+      ],
+      "temps_reference_s": [
+        275.641,
+        275.641
+      ],
+      "precede": "I7",
+      "suivi_de": "R21",
+      "raccord": "laisser le décor en silence avant la dernière machine",
+      "texte": [],
+      "insert": "R19",
+      "dependances": []
+    },
+    {
+      "id": "R21",
+      "titre": "La machine continue",
+      "chapitre": "more",
+      "temps_film_s": [
+        327.426,
+        330.021
+      ],
+      "temps_reference_s": [
+        275.641,
+        275.641
+      ],
+      "precede": "R19",
+      "suivi_de": "S33",
+      "raccord": "raccord de lampe vers le dernier plan",
+      "texte": [
+        {
+          "debut_s": 328.35,
+          "fin_s": 329.97,
+          "texte": "Je peux quitter la pièce."
+        }
+      ],
+      "insert": "R21",
+      "dependances": []
+    },
+    {
+      "id": "S33",
+      "titre": "L’inachevé",
+      "chapitre": "outro",
+      "temps_film_s": [
+        330.08,
+        345.78
+      ],
+      "temps_reference_s": [
+        275.7,
+        291.4
+      ],
+      "precede": "R21",
+      "suivi_de": "carte-finale",
+      "raccord": "fin",
+      "texte": [
+        {
+          "debut_s": 330.98,
+          "fin_s": 337.78,
+          "texte": [
+            "Si mon absence suffit à arrêter un système que j’ai construit,",
+            "alors je ne l’ai probablement pas terminé."
+          ]
+        },
+        {
+          "debut_s": 337.78,
+          "fin_s": 339.98,
+          "texte": "Ce fichier n’est pas terminé."
+        },
+        {
+          "debut_s": 339.98,
+          "fin_s": 342.78,
+          "texte": "Mon travail *non plus*."
+        },
+        {
+          "debut_s": 342.78,
+          "fin_s": 345.78,
+          "texte": "— m."
+        }
+      ],
+      "insert": null,
+      "dependances": []
+    }
+  ],
+  "transitions_originales": [
+    [
+      35.2,
+      36
+    ],
+    [
+      67.657,
+      68.66
+    ],
+    [
+      98.155,
+      99.055
+    ],
+    [
+      114.835,
+      118.935
+    ],
+    [
+      170.342,
+      171.255
+    ],
+    [
+      193.592,
+      194.555
+    ],
+    [
+      237.512,
+      238.525
+    ],
+    [
+      261.142,
+      262.055
+    ],
+    [
+      287.155,
+      287.955
+    ],
+    [
+      330.021,
+      330.08
+    ]
+  ],
+  "carte_finale": {
+    "debut_s": 345.731,
+    "actions": [
+      "Lire",
+      "Télécharger",
+      "Projets",
+      "CV",
+      "Contact",
+      "Version classique"
+    ]
+  }
+}

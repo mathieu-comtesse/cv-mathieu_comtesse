@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '../..');
 const { SEQUENCES, CHAPTERS_V2 } = await import(pathToFileURL(path.join(ROOT, 'bmd/js/narrative.js')).href);
 const clean = (l) => l.replace(/^[>~+#]/, '').replace(/\*/g, '');
-const out = ['# BUILD.md', '', '> Mathieu Comtesse · manifeste professionnel en cours d’écriture', ''];
+const out = ['# BUILD.md', '', '> Mathieu Comtesse · le film, ligne à ligne', ''];
 let words = 0;
 for (const c of CHAPTERS_V2) {
   const seqs = SEQUENCES.filter((s) => s.label === c.label);

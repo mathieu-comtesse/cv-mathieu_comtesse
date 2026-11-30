@@ -50,7 +50,8 @@ function watchErrors(page) {
   return errs;
 }
 
-async function ready(page, url = '/') {
+// le premier film (v1) reste servi avec ?v1 ; l'accueil (v2) a sa propre suite, test-v2.mjs
+async function ready(page, url = '/?v1') {
   await page.goto(ORIGIN + url, { waitUntil: 'load' });
   await page.waitForFunction(() => document.documentElement.dataset.film, null, { timeout: 30000 });
   await page.waitForTimeout(800);
@@ -290,7 +291,7 @@ async function special(browser) {
   let ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   let page = await ctx.newPage();
   let errs = watchErrors(page);
-  await ready(page);
+  await ready(page, '/');
   check('mouvement réduit → mode lecture', await page.evaluate(() => document.body.classList.contains('is-reading')));
   check('mode lecture : un seul h1 « BUILD.md »', await page.evaluate(() => document.querySelectorAll('h1').length === 1 && document.querySelector('h1').textContent === 'BUILD.md'));
   const links = await page.evaluate(() => [...document.querySelectorAll('#read a[href]')].map((a) => a.getAttribute('href')).filter((h) => !/^https?:/.test(h)));
@@ -307,7 +308,7 @@ async function special(browser) {
   current = 'landscape-phone';
   ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
   page = await ctx.newPage();
-  await ready(page);
+  await ready(page, '/');
   check('téléphone couché : invitation à tourner l’écran', await page.evaluate(() => getComputedStyle(document.querySelector('.upright')).display !== 'none'));
   await ctx.close();
 
@@ -316,9 +317,9 @@ async function special(browser) {
   ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   page = await ctx.newPage();
   errs = watchErrors(page);
-  await ready(page, '/#ch8');
+  await ready(page, '/?v1#ch8');
   await page.waitForTimeout(600);
-  check('lien direct /#ch8', (await page.evaluate(() => window.__BMD.film.labelAt().name)) === 'ch8');
+  check('lien direct /?v1#ch8', (await page.evaluate(() => window.__BMD.film.labelAt().name)) === 'ch8');
   check('aucune erreur (lien direct)', errs.length === 0, errs.join(' | '));
   await ctx.close();
 
