@@ -3,7 +3,7 @@
  "origin": "local",
  "viewports": {
   "1920x1080": {
-   "boot": 1147,
+   "boot": 1209,
    "duration": 257.23,
    "length": 412.93,
    "scrollHeight": 348949,
@@ -420,28 +420,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 231,
-    "load": 313,
+    "dcl": 287,
+    "load": 304,
     "resources": 250,
-    "bytes": 13169705,
+    "bytes": 13395063,
     "byType": {
      "woff2": 120840,
-     "css": 56002,
-     "js": 414916,
-     "json": 2979686,
-     "webp": 9571310,
+     "css": 60130,
+     "js": 467862,
+     "json": 2974056,
+     "webp": 9745224,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 25,
-    "domNodes": 1950,
-    "bootMs": 1147,
+    "heap": 33,
+    "domNodes": 1971,
+    "bootMs": 1209,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1440x900": {
-   "boot": 1114,
+   "boot": 1138,
    "duration": 257.23,
    "length": 412.93,
    "scrollHeight": 290794,
@@ -858,28 +858,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 218,
-    "load": 231,
+    "dcl": 226,
+    "load": 252,
     "resources": 250,
-    "bytes": 13281367,
+    "bytes": 12919227,
     "byType": {
      "woff2": 120840,
-     "css": 56002,
-     "js": 414916,
-     "json": 2979686,
-     "webp": 9682972,
+     "css": 60130,
+     "js": 467862,
+     "json": 2974056,
+     "webp": 9269388,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 25,
-    "domNodes": 1950,
-    "bootMs": 1114,
+    "heap": 33,
+    "domNodes": 1971,
+    "bootMs": 1138,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1280x720": {
-   "boot": 1104,
+   "boot": 1129,
    "duration": 257.23,
    "length": 412.93,
    "scrollHeight": 232638,
@@ -1296,28 +1296,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 212,
-    "load": 225,
+    "dcl": 213,
+    "load": 238,
     "resources": 250,
-    "bytes": 13116219,
+    "bytes": 13170917,
     "byType": {
      "woff2": 120840,
-     "css": 56002,
-     "js": 414916,
-     "json": 2979686,
-     "webp": 9517824,
+     "css": 60130,
+     "js": 467862,
+     "json": 2974056,
+     "webp": 9521078,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 42,
-    "domNodes": 1950,
-    "bootMs": 1104,
-    "fpsWatch": 179
+    "heap": 47,
+    "domNodes": 1971,
+    "bootMs": 1129,
+    "fpsWatch": 180
    },
    "errors": []
   },
   "390x844": {
-   "boot": 1107,
+   "boot": 1123,
    "duration": 257.23,
    "length": 412.93,
    "scrollHeight": 216939,
@@ -1734,23 +1734,23 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 209,
-    "load": 226,
+    "dcl": 213,
+    "load": 238,
     "resources": 250,
-    "bytes": 13409321,
+    "bytes": 13349615,
     "byType": {
      "woff2": 120840,
-     "css": 56002,
-     "js": 414916,
-     "json": 2979686,
-     "webp": 9810926,
+     "css": 60130,
+     "js": 467862,
+     "json": 2974056,
+     "webp": 9699776,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 35,
-    "domNodes": 1947,
-    "bootMs": 1107,
-    "fpsWatch": 180
+    "heap": 46,
+    "domNodes": 1964,
+    "bootMs": 1123,
+    "fpsWatch": 179
    },
    "errors": []
   }
@@ -1772,7 +1772,7 @@
    "viewport": "1920x1080",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":641,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":912,\"d\":658}"
   },
   {
    "viewport": "1920x1080",
@@ -2516,19 +2516,19 @@
    "viewport": "1920x1080",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "2eef9e67 / 2eef9e67"
+   "detail": "5f2069ce / 5f2069ce"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "1f3a4cc1 / 1f3a4cc1"
+   "detail": "214ccd78 / 214ccd78"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "4994d202 / 4994d202"
+   "detail": "2dab0bf / 2dab0bf"
   },
   {
    "viewport": "1920x1080",
@@ -2618,7 +2618,7 @@
    "viewport": "1920x1080",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "64924 → 66904"
+   "detail": "64924 → 66907"
   },
   {
    "viewport": "1920x1080",
@@ -2678,7 +2678,7 @@
    "viewport": "1440x900",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":641,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":912,\"d\":658}"
   },
   {
    "viewport": "1440x900",
@@ -3422,19 +3422,19 @@
    "viewport": "1440x900",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-8f9763a / -8f9763a"
+   "detail": "29dd8c7a / 29dd8c7a"
   },
   {
    "viewport": "1440x900",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "7986ad90 / 7986ad90"
+   "detail": "-77e49118 / -77e49118"
   },
   {
    "viewport": "1440x900",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-1e7c8967 / -1e7c8967"
+   "detail": "6b253a3 / 6b253a3"
   },
   {
    "viewport": "1440x900",
@@ -3524,7 +3524,7 @@
    "viewport": "1440x900",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "54103 → 55687"
+   "detail": "54103 → 55695"
   },
   {
    "viewport": "1440x900",
@@ -3584,7 +3584,7 @@
    "viewport": "1280x720",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":641,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":912,\"d\":658}"
   },
   {
    "viewport": "1280x720",
@@ -4328,19 +4328,19 @@
    "viewport": "1280x720",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-1115a7bd / -1115a7bd"
+   "detail": "-6471c15a / -6471c15a"
   },
   {
    "viewport": "1280x720",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-543ca715 / -543ca715"
+   "detail": "-4d8ac7fc / -4d8ac7fc"
   },
   {
    "viewport": "1280x720",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-4705b69 / -4705b69"
+   "detail": "-12e11357 / -12e11357"
   },
   {
    "viewport": "1280x720",
@@ -4490,7 +4490,7 @@
    "viewport": "390x844",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":620,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":850,\"d\":658}"
   },
   {
    "viewport": "390x844",
@@ -5234,19 +5234,19 @@
    "viewport": "390x844",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "56c02426 / 56c02426"
+   "detail": "60a5b980 / 60a5b980"
   },
   {
    "viewport": "390x844",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "37f562cf / 37f562cf"
+   "detail": "-3e5fb39f / -3e5fb39f"
   },
   {
    "viewport": "390x844",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-8a558e5 / -8a558e5"
+   "detail": "-54527db8 / -54527db8"
   },
   {
    "viewport": "390x844",
@@ -5324,7 +5324,7 @@
    "viewport": "390x844",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "40329 → 41523"
+   "detail": "40329 → 41520"
   },
   {
    "viewport": "390x844",

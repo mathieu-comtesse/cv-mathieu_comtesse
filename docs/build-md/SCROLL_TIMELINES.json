@@ -1,0 +1,4009 @@
+{
+ "version": 1,
+ "generated": "2026-11-30",
+ "ref_viewport": [
+  1440,
+  900
+ ],
+ "duration": 291.351,
+ "labels": [
+  {
+   "name": "open",
+   "at": 0
+  },
+  {
+   "name": "file",
+   "at": 0.6
+  },
+  {
+   "name": "job",
+   "at": 29.306
+  },
+  {
+   "name": "ch1",
+   "at": 35.127
+  },
+  {
+   "name": "ch2",
+   "at": 58.107
+  },
+  {
+   "name": "ch3",
+   "at": 80.517
+  },
+  {
+   "name": "ch4",
+   "at": 97.267
+  },
+  {
+   "name": "ch5",
+   "at": 120.367
+  },
+  {
+   "name": "ch6",
+   "at": 137.097
+  },
+  {
+   "name": "ch7",
+   "at": 157.147
+  },
+  {
+   "name": "ch8",
+   "at": 197.097
+  },
+  {
+   "name": "ch9",
+   "at": 215.797
+  },
+  {
+   "name": "ch10",
+   "at": 241.707
+  },
+  {
+   "name": "stop",
+   "at": 259.281
+  },
+  {
+   "name": "more",
+   "at": 267.491
+  },
+  {
+   "name": "outro",
+   "at": 275.651
+  }
+ ],
+ "holds": [
+  {
+   "at": 2.05,
+   "dur": 0.5
+  },
+  {
+   "at": 2.72,
+   "dur": 0.45
+  },
+  {
+   "at": 5.27,
+   "dur": 0.35
+  },
+  {
+   "at": 5.97,
+   "dur": 0.75
+  },
+  {
+   "at": 8.29,
+   "dur": 0.4
+  },
+  {
+   "at": 9.17,
+   "dur": 0.2
+  },
+  {
+   "at": 9.26,
+   "dur": 0.25
+  },
+  {
+   "at": 9.85,
+   "dur": 0.16
+  },
+  {
+   "at": 10.23,
+   "dur": 0.16
+  },
+  {
+   "at": 10.61,
+   "dur": 0.16
+  },
+  {
+   "at": 10.99,
+   "dur": 0.16
+  },
+  {
+   "at": 11.32,
+   "dur": 0.12
+  },
+  {
+   "at": 11.58,
+   "dur": 0.35
+  },
+  {
+   "at": 13.766,
+   "dur": 0.3
+  },
+  {
+   "at": 14.696,
+   "dur": 0.75
+  },
+  {
+   "at": 14.706,
+   "dur": 0.3
+  },
+  {
+   "at": 14.896,
+   "dur": 0.2
+  },
+  {
+   "at": 16.656,
+   "dur": 0.8
+  },
+  {
+   "at": 17.006,
+   "dur": 1.89
+  },
+  {
+   "at": 19.256,
+   "dur": 3.31
+  },
+  {
+   "at": 21.786,
+   "dur": 0.42
+  },
+  {
+   "at": 22.186,
+   "dur": 0.75
+  },
+  {
+   "at": 22.936,
+   "dur": 0.42
+  },
+  {
+   "at": 23.386,
+   "dur": 0.42
+  },
+  {
+   "at": 23.736,
+   "dur": 0.75
+  },
+  {
+   "at": 24.486,
+   "dur": 0.42
+  },
+  {
+   "at": 24.906,
+   "dur": 0.42
+  },
+  {
+   "at": 25.326,
+   "dur": 0.42
+  },
+  {
+   "at": 25.686,
+   "dur": 0.75
+  },
+  {
+   "at": 26.156,
+   "dur": 1.558
+  },
+  {
+   "at": 26.786,
+   "dur": 0.8
+  },
+  {
+   "at": 27.156,
+   "dur": 0.576
+  },
+  {
+   "at": 27.606,
+   "dur": 0.85
+  },
+  {
+   "at": 29.406,
+   "dur": 0.804
+  },
+  {
+   "at": 30.676,
+   "dur": 0.95
+  },
+  {
+   "at": 35.947,
+   "dur": 0.4
+  },
+  {
+   "at": 36.527,
+   "dur": 1.842
+  },
+  {
+   "at": 37.777,
+   "dur": 1.719
+  },
+  {
+   "at": 38.927,
+   "dur": 1.558
+  },
+  {
+   "at": 39.677,
+   "dur": 1.676
+  },
+  {
+   "at": 41.077,
+   "dur": 2.85
+  },
+  {
+   "at": 42.177,
+   "dur": 0.6
+  },
+  {
+   "at": 43.177,
+   "dur": 0.5
+  },
+  {
+   "at": 43.627,
+   "dur": 0.35
+  },
+  {
+   "at": 44.177,
+   "dur": 3.37
+  },
+  {
+   "at": 45.877,
+   "dur": 1.487
+  },
+  {
+   "at": 46.477,
+   "dur": 3.852
+  },
+  {
+   "at": 48.577,
+   "dur": 1.575
+  },
+  {
+   "at": 49.277,
+   "dur": 2.452
+  },
+  {
+   "at": 51.177,
+   "dur": 1.99
+  },
+  {
+   "at": 51.877,
+   "dur": 3.152
+  },
+  {
+   "at": 52.317,
+   "dur": 4.4
+  },
+  {
+   "at": 52.402,
+   "dur": 2.24
+  },
+  {
+   "at": 52.427,
+   "dur": 1
+  },
+  {
+   "at": 52.497,
+   "dur": 2.71
+  },
+  {
+   "at": 52.597,
+   "dur": 1.4
+  },
+  {
+   "at": 52.647,
+   "dur": 6.4
+  },
+  {
+   "at": 52.687,
+   "dur": 6.6
+  },
+  {
+   "at": 52.717,
+   "dur": 0.8
+  },
+  {
+   "at": 52.757,
+   "dur": 1.7
+  },
+  {
+   "at": 52.777,
+   "dur": 0.5
+  },
+  {
+   "at": 55.017,
+   "dur": 0.7
+  },
+  {
+   "at": 56.027,
+   "dur": 0.45
+  },
+  {
+   "at": 58.927,
+   "dur": 0.4
+  },
+  {
+   "at": 59.457,
+   "dur": 2.13
+  },
+  {
+   "at": 60.657,
+   "dur": 2.344
+  },
+  {
+   "at": 62.407,
+   "dur": 1.462
+  },
+  {
+   "at": 63.567,
+   "dur": 2.222
+  },
+  {
+   "at": 65.017,
+   "dur": 2.007
+  },
+  {
+   "at": 66.467,
+   "dur": 2.06
+  },
+  {
+   "at": 67.917,
+   "dur": 2.555
+  },
+  {
+   "at": 69.367,
+   "dur": 2.443
+  },
+  {
+   "at": 70.707,
+   "dur": 8.5
+  },
+  {
+   "at": 72.267,
+   "dur": 3.4
+  },
+  {
+   "at": 72.497,
+   "dur": 1.2
+  },
+  {
+   "at": 72.717,
+   "dur": 0.25
+  },
+  {
+   "at": 72.727,
+   "dur": 1.579
+  },
+  {
+   "at": 77.247,
+   "dur": 2.6
+  },
+  {
+   "at": 77.437,
+   "dur": 9.33
+  },
+  {
+   "at": 78.437,
+   "dur": 0.45
+  },
+  {
+   "at": 81.337,
+   "dur": 0.4
+  },
+  {
+   "at": 81.767,
+   "dur": 0.9
+  },
+  {
+   "at": 82.017,
+   "dur": 1.267
+  },
+  {
+   "at": 83.067,
+   "dur": 2.453
+  },
+  {
+   "at": 83.087,
+   "dur": 1.3
+  },
+  {
+   "at": 84.517,
+   "dur": 4.75
+  },
+  {
+   "at": 86.017,
+   "dur": 3.5
+  },
+  {
+   "at": 87.467,
+   "dur": 1.473
+  },
+  {
+   "at": 87.967,
+   "dur": 1.75
+  },
+  {
+   "at": 89.767,
+   "dur": 2.2
+  },
+  {
+   "at": 92.017,
+   "dur": 3
+  },
+  {
+   "at": 92.817,
+   "dur": 1.5
+  },
+  {
+   "at": 93.967,
+   "dur": 5.5
+  },
+  {
+   "at": 95.187,
+   "dur": 0.45
+  },
+  {
+   "at": 98.087,
+   "dur": 0.4
+  },
+  {
+   "at": 98.667,
+   "dur": 2.049
+  },
+  {
+   "at": 99.717,
+   "dur": 0.7
+  },
+  {
+   "at": 100.717,
+   "dur": 1.5
+  },
+  {
+   "at": 100.967,
+   "dur": 1.6
+  },
+  {
+   "at": 101.067,
+   "dur": 1
+  },
+  {
+   "at": 101.867,
+   "dur": 4
+  },
+  {
+   "at": 102.937,
+   "dur": 3
+  },
+  {
+   "at": 103.517,
+   "dur": 1.49
+  },
+  {
+   "at": 103.967,
+   "dur": 2.6
+  },
+  {
+   "at": 104.167,
+   "dur": 1.8
+  },
+  {
+   "at": 105.987,
+   "dur": 1
+  },
+  {
+   "at": 107.417,
+   "dur": 1.68
+  },
+  {
+   "at": 107.487,
+   "dur": 0.3
+  },
+  {
+   "at": 108.317,
+   "dur": 4.52
+  },
+  {
+   "at": 110.367,
+   "dur": 0.637
+  },
+  {
+   "at": 110.417,
+   "dur": 1.8
+  },
+  {
+   "at": 110.617,
+   "dur": 2.049
+  },
+  {
+   "at": 111.437,
+   "dur": 0.8
+  },
+  {
+   "at": 112.417,
+   "dur": 2.014
+  },
+  {
+   "at": 113.967,
+   "dur": 0.6
+  },
+  {
+   "at": 114.817,
+   "dur": 1
+  },
+  {
+   "at": 116.482,
+   "dur": 1.38
+  },
+  {
+   "at": 117.537,
+   "dur": 0.5
+  },
+  {
+   "at": 118.287,
+   "dur": 0.45
+  },
+  {
+   "at": 121.187,
+   "dur": 0.4
+  },
+  {
+   "at": 121.717,
+   "dur": 1.136
+  },
+  {
+   "at": 121.787,
+   "dur": 0.75
+  },
+  {
+   "at": 123.637,
+   "dur": 0.7
+  },
+  {
+   "at": 123.867,
+   "dur": 3.4
+  },
+  {
+   "at": 123.987,
+   "dur": 4
+  },
+  {
+   "at": 124.337,
+   "dur": 3.2
+  },
+  {
+   "at": 125.237,
+   "dur": 1.554
+  },
+  {
+   "at": 126.437,
+   "dur": 2.703
+  },
+  {
+   "at": 127.937,
+   "dur": 3.4
+  },
+  {
+   "at": 133.257,
+   "dur": 0.45
+  },
+  {
+   "at": 135.167,
+   "dur": 1.5
+  },
+  {
+   "at": 137.917,
+   "dur": 0.4
+  },
+  {
+   "at": 138.397,
+   "dur": 2.179
+  },
+  {
+   "at": 140.197,
+   "dur": 0.5
+  },
+  {
+   "at": 140.497,
+   "dur": 1.4
+  },
+  {
+   "at": 140.947,
+   "dur": 1
+  },
+  {
+   "at": 141.947,
+   "dur": 0.5
+  },
+  {
+   "at": 142.247,
+   "dur": 1.4
+  },
+  {
+   "at": 142.697,
+   "dur": 1
+  },
+  {
+   "at": 143.697,
+   "dur": 0.5
+  },
+  {
+   "at": 143.997,
+   "dur": 1.4
+  },
+  {
+   "at": 144.447,
+   "dur": 1
+  },
+  {
+   "at": 145.897,
+   "dur": 0.7
+  },
+  {
+   "at": 148.067,
+   "dur": 1.5
+  },
+  {
+   "at": 148.347,
+   "dur": 4
+  },
+  {
+   "at": 149.047,
+   "dur": 1.48
+  },
+  {
+   "at": 150.517,
+   "dur": 0.6
+  },
+  {
+   "at": 151.097,
+   "dur": 3.18
+  },
+  {
+   "at": 153.967,
+   "dur": 0.7
+  },
+  {
+   "at": 155.067,
+   "dur": 0.45
+  },
+  {
+   "at": 157.967,
+   "dur": 0.4
+  },
+  {
+   "at": 158.447,
+   "dur": 1.701
+  },
+  {
+   "at": 160.047,
+   "dur": 2.552
+  },
+  {
+   "at": 161.747,
+   "dur": 1.131
+  },
+  {
+   "at": 162.397,
+   "dur": 1.455
+  },
+  {
+   "at": 163.697,
+   "dur": 1.3
+  },
+  {
+   "at": 165.197,
+   "dur": 1.49
+  },
+  {
+   "at": 166.347,
+   "dur": 1.494
+  },
+  {
+   "at": 167.497,
+   "dur": 1.504
+  },
+  {
+   "at": 168.647,
+   "dur": 1.773
+  },
+  {
+   "at": 170.697,
+   "dur": 1.835
+  },
+  {
+   "at": 171.997,
+   "dur": 1.976
+  },
+  {
+   "at": 174.597,
+   "dur": 1.688
+  },
+  {
+   "at": 175.947,
+   "dur": 1.48
+  },
+  {
+   "at": 176.047,
+   "dur": 1.5
+  },
+  {
+   "at": 177.347,
+   "dur": 1.487
+  },
+  {
+   "at": 177.447,
+   "dur": 0.8
+  },
+  {
+   "at": 178.447,
+   "dur": 1.993
+  },
+  {
+   "at": 178.547,
+   "dur": 1
+  },
+  {
+   "at": 180.197,
+   "dur": 12.225
+  },
+  {
+   "at": 182.297,
+   "dur": 3.18
+  },
+  {
+   "at": 185.097,
+   "dur": 1.139
+  },
+  {
+   "at": 185.897,
+   "dur": 0.6
+  },
+  {
+   "at": 186.747,
+   "dur": 1.1
+  },
+  {
+   "at": 188.297,
+   "dur": 1
+  },
+  {
+   "at": 190.697,
+   "dur": 1.705
+  },
+  {
+   "at": 192.397,
+   "dur": 2.111
+  },
+  {
+   "at": 195.017,
+   "dur": 0.45
+  },
+  {
+   "at": 197.917,
+   "dur": 0.4
+  },
+  {
+   "at": 198.397,
+   "dur": 2.12
+  },
+  {
+   "at": 201.167,
+   "dur": 1.94
+  },
+  {
+   "at": 203.397,
+   "dur": 2.2
+  },
+  {
+   "at": 204.047,
+   "dur": 1.579
+  },
+  {
+   "at": 205.547,
+   "dur": 1.452
+  },
+  {
+   "at": 206.147,
+   "dur": 1.452
+  },
+  {
+   "at": 207.047,
+   "dur": 1.86
+  },
+  {
+   "at": 208.947,
+   "dur": 1.94
+  },
+  {
+   "at": 210.617,
+   "dur": 3.11
+  },
+  {
+   "at": 212.597,
+   "dur": 1.3
+  },
+  {
+   "at": 213.717,
+   "dur": 0.45
+  },
+  {
+   "at": 216.617,
+   "dur": 0.4
+  },
+  {
+   "at": 217.097,
+   "dur": 2.144
+  },
+  {
+   "at": 218.597,
+   "dur": 1.438
+  },
+  {
+   "at": 219.347,
+   "dur": 1.48
+  },
+  {
+   "at": 221.147,
+   "dur": 2.2
+  },
+  {
+   "at": 221.197,
+   "dur": 0.5
+  },
+  {
+   "at": 223.547,
+   "dur": 1.842
+  },
+  {
+   "at": 225.847,
+   "dur": 2.278
+  },
+  {
+   "at": 228.047,
+   "dur": 2.141
+  },
+  {
+   "at": 230.197,
+   "dur": 1.709
+  },
+  {
+   "at": 230.247,
+   "dur": 0.5
+  },
+  {
+   "at": 232.347,
+   "dur": 1.579
+  },
+  {
+   "at": 232.397,
+   "dur": 0.5
+  },
+  {
+   "at": 234.147,
+   "dur": 1.459
+  },
+  {
+   "at": 234.917,
+   "dur": 1.455
+  },
+  {
+   "at": 235.537,
+   "dur": 1.459
+  },
+  {
+   "at": 236.157,
+   "dur": 1.473
+  },
+  {
+   "at": 236.907,
+   "dur": 1.543
+  },
+  {
+   "at": 237.207,
+   "dur": 0.6
+  },
+  {
+   "at": 239.627,
+   "dur": 0.45
+  },
+  {
+   "at": 242.527,
+   "dur": 0.4
+  },
+  {
+   "at": 243.007,
+   "dur": 2.13
+  },
+  {
+   "at": 244.657,
+   "dur": 1.483
+  },
+  {
+   "at": 245.657,
+   "dur": 1.487
+  },
+  {
+   "at": 246.557,
+   "dur": 1.507
+  },
+  {
+   "at": 246.757,
+   "dur": 0.6
+  },
+  {
+   "at": 248.707,
+   "dur": 2.98
+  },
+  {
+   "at": 250.107,
+   "dur": 3.83
+  },
+  {
+   "at": 251.457,
+   "dur": 1.712
+  },
+  {
+   "at": 252.657,
+   "dur": 1.494
+  },
+  {
+   "at": 253.257,
+   "dur": 1.494
+  },
+  {
+   "at": 253.907,
+   "dur": 1.856
+  },
+  {
+   "at": 254.257,
+   "dur": 1
+  },
+  {
+   "at": 255.577,
+   "dur": 0.45
+  },
+  {
+   "at": 260.101,
+   "dur": 0.4
+  },
+  {
+   "at": 261.581,
+   "dur": 1.983
+  },
+  {
+   "at": 262.881,
+   "dur": 1.02
+  },
+  {
+   "at": 263.541,
+   "dur": 1.505
+  },
+  {
+   "at": 264.201,
+   "dur": 1.063
+  },
+  {
+   "at": 264.861,
+   "dur": 1.173
+  },
+  {
+   "at": 265.521,
+   "dur": 1.173
+  },
+  {
+   "at": 266.181,
+   "dur": 1.505
+  },
+  {
+   "at": 267.491,
+   "dur": 1.972
+  },
+  {
+   "at": 268.791,
+   "dur": 1.063
+  },
+  {
+   "at": 269.451,
+   "dur": 1.173
+  },
+  {
+   "at": 270.111,
+   "dur": 1.283
+  },
+  {
+   "at": 270.771,
+   "dur": 1.02
+  },
+  {
+   "at": 271.431,
+   "dur": 1.394
+  },
+  {
+   "at": 272.091,
+   "dur": 1.063
+  },
+  {
+   "at": 274.171,
+   "dur": 0.45
+  },
+  {
+   "at": 283.271,
+   "dur": 1.94
+  },
+  {
+   "at": 283.351,
+   "dur": 1.466
+  },
+  {
+   "at": 285.501,
+   "dur": 3.5
+  },
+  {
+   "at": 288.371,
+   "dur": 1.589
+  }
+ ],
+ "chapters": [
+  {
+   "label": "open",
+   "title": "BUILD.md",
+   "crumb": null,
+   "room": "#2140c4"
+  },
+  {
+   "label": "file",
+   "title": "ce que ce fichier est",
+   "crumb": "## ce que ce fichier est",
+   "room": "#e0592a"
+  },
+  {
+   "label": "job",
+   "title": "le vrai travail",
+   "crumb": "## le vrai travail",
+   "room": "#c9952d"
+  },
+  {
+   "label": "ch1",
+   "num": "01",
+   "title": "connaître la règle, questionner l’habitude",
+   "crumb": "### 01. connaître la règle, questionner l’habitude",
+   "room": "#f2c230"
+  },
+  {
+   "label": "ch2",
+   "num": "02",
+   "title": "chercher l’information là où elle vit",
+   "crumb": "### 02. chercher l’information là où elle vit",
+   "room": "#5d9dc5"
+  },
+  {
+   "label": "ch3",
+   "num": "03",
+   "title": "ramener le terrain à la table",
+   "crumb": "### 03. ramener le terrain à la table",
+   "room": "#aebf76"
+  },
+  {
+   "label": "ch4",
+   "num": "04",
+   "title": "mesurer sans se raconter d’histoires",
+   "crumb": "### 04. mesurer sans se raconter d’histoires",
+   "room": "#cb9cf8"
+  },
+  {
+   "label": "ch5",
+   "num": "05",
+   "title": "comprendre avant de faire circuler",
+   "crumb": "### 05. comprendre avant de faire circuler",
+   "room": "#2140c4"
+  },
+  {
+   "label": "ch6",
+   "num": "06",
+   "title": "construire pour comprendre",
+   "crumb": "### 06. construire pour comprendre",
+   "room": "#cb9cf8"
+  },
+  {
+   "label": "ch7",
+   "num": "07",
+   "title": "assumer ce que l’on automatise",
+   "crumb": "### 07. assumer ce que l’on automatise",
+   "room": "#2a4bd0"
+  },
+  {
+   "label": "ch8",
+   "num": "08",
+   "title": "automatiser avec le terrain, pas à côté",
+   "crumb": "### 08. automatiser avec le terrain, pas à côté",
+   "room": "#69b488"
+  },
+  {
+   "label": "ch9",
+   "num": "09",
+   "title": "essayer, sérieusement",
+   "crumb": "### 09. essayer, sérieusement",
+   "room": "#ffabc8"
+  },
+  {
+   "label": "ch10",
+   "num": "10",
+   "title": "penser et construire",
+   "crumb": "### 10. penser et construire",
+   "room": "#f8d867"
+  },
+  {
+   "label": "stop",
+   "title": "ce que j’essaie d’arrêter",
+   "crumb": "## ce que j’essaie d’arrêter",
+   "room": "#e0592a"
+  },
+  {
+   "label": "more",
+   "title": "ce que j’essaie de faire plus",
+   "crumb": "## ce que j’essaie de faire plus",
+   "room": "#e0592a"
+  },
+  {
+   "label": "outro",
+   "title": "conclusion",
+   "crumb": "— m.",
+   "room": "#131c3a"
+  }
+ ],
+ "rooms": [
+  {
+   "at": 0,
+   "wall": "#2140c4",
+   "floor": "#e9e3d7",
+   "horizon": 0.86
+  },
+  {
+   "at": 0.6,
+   "wall": "#2140c4",
+   "floor": null
+  },
+  {
+   "at": 3.2,
+   "wall": "#f2a7bf",
+   "floor": "#f2eee8",
+   "horizon": 0.74
+  },
+  {
+   "at": 15.7,
+   "wall": "#2140c4",
+   "floor": null
+  },
+  {
+   "at": 29.306,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 35.127,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 36.055,
+   "wall": "#f2c230",
+   "floor": null
+  },
+  {
+   "at": 55.721,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 58.107,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 59.072,
+   "wall": "#5d9dc5",
+   "floor": null
+  },
+  {
+   "at": 78.155,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 80.517,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 81.506,
+   "wall": "#aebf76",
+   "floor": null
+  },
+  {
+   "at": 94.908,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 97.267,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 98.258,
+   "wall": "#cb9cf8",
+   "floor": null
+  },
+  {
+   "at": 117.924,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 120.367,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 121.275,
+   "wall": "#2140c4",
+   "floor": null
+  },
+  {
+   "at": 132.929,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 137.097,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 138.028,
+   "wall": "#cb9cf8",
+   "floor": null
+  },
+  {
+   "at": 154.78,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 157.147,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 158.131,
+   "wall": "#2a4bd0",
+   "floor": null
+  },
+  {
+   "at": 194.696,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 197.097,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 198.046,
+   "wall": "#69b488",
+   "floor": null
+  },
+  {
+   "at": 213.342,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 215.797,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 216.693,
+   "wall": "#ffabc8",
+   "floor": null
+  },
+  {
+   "at": 239.272,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 241.707,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 242.623,
+   "wall": "#f8d867",
+   "floor": null
+  },
+  {
+   "at": 255.297,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 259.281,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 260.681,
+   "wall": "#f2ede4",
+   "floor": null,
+   "paper": true
+  },
+  {
+   "at": 275.651,
+   "wall": "#c9952d",
+   "floor": "#f4efe6",
+   "horizon": 0.66
+  },
+  {
+   "at": 278.051,
+   "wall": "#131c3a",
+   "floor": null
+  }
+ ],
+ "sequences": [
+  {
+   "id": "S01",
+   "name": "Le réveil",
+   "label": "open",
+   "ref": [
+    0,
+    0.6
+   ],
+   "family": "C",
+   "reuse": 1,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "> Ce que je construis. Pourquoi je le construis.",
+      "> Un manifeste professionnel en cours d’écriture."
+     ],
+     "t0": 0,
+     "box": [
+      0.0632,
+      0.0644,
+      0.5729,
+      0.3644
+     ],
+     "fs": 0.0533,
+     "role": "mono",
+     "from_slot": true,
+     "multi": true,
+     "t1": 0.6
+    }
+   ],
+   "assets": [
+    "home-fern",
+    "home-stool",
+    "home-lamp",
+    "home-lead-empty",
+    "home-stool-shadow-wall",
+    "home-stool-shadow-floor",
+    "home-lamp-shadow"
+   ],
+   "heads": [
+    "home-lead-empty"
+   ],
+   "needs": [],
+   "transition": "panoramique vers la scène du fichier",
+   "ref_slots": 1
+  },
+  {
+   "id": "S02",
+   "name": "Le portrait",
+   "label": "file",
+   "ref": [
+    0.6,
+    3.2
+   ],
+   "family": "A",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Un rappel, en texte brut,",
+      "de ce que je pense",
+      "*systèmes*"
+     ],
+     "t0": 0.8,
+     "box": [
+      0.0632,
+      0.0178,
+      0.5632,
+      0.31779999999999997
+     ],
+     "fs": 0.0208,
+     "role": "mono",
+     "from_slot": true,
+     "multi": true,
+     "t1": 3.2
+    }
+   ],
+   "assets": [
+    "wall",
+    "room",
+    "hub4-cloth"
+   ],
+   "heads": [],
+   "needs": [
+    "recomposition DOM de la scène d’origine rendue en WebGL (fond, mur)"
+   ],
+   "transition": "coupe franche",
+   "ref_slots": 1
+  },
+  {
+   "id": "S03",
+   "name": "La solitude",
+   "label": "file",
+   "ref": [
+    3.2,
+    8
+   ],
+   "family": "F",
+   "reuse": 4,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "maintenant que les *outils*",
+     "t0": 4,
+     "box": [
+      -0.1667,
+      0.0033,
+      0.4229,
+      0.1089
+     ],
+     "fs": 0.0704,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 7.8
+    },
+    {
+     "text": "font presque tout seuls",
+     "t0": 7.8,
+     "box": [
+      0.0243,
+      0.0322,
+      0.2819,
+      0.1167
+     ],
+     "fs": 0.0704,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 8
+    }
+   ],
+   "assets": [
+    "wall",
+    "room",
+    "hub4-cloth",
+    "bow",
+    "att",
+    "hold",
+    "reach",
+    "high",
+    "end-z-her"
+   ],
+   "heads": [
+    "end-z-her"
+   ],
+   "needs": [
+    "recomposition DOM (textures d’origine) ; tête : end-z-her"
+   ],
+   "transition": "glissement latéral",
+   "ref_slots": 2
+  },
+  {
+   "id": "S04",
+   "name": "Les illusions",
+   "label": "file",
+   "ref": [
+    8,
+    12
+   ],
+   "family": "E",
+   "reuse": 4,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "les indicateurs sont excellents",
+      "et s’améliorent tous les jours"
+     ],
+     "t0": 8.3,
+     "box": [
+      0.025,
+      0.14,
+      0.6,
+      0.44
+     ],
+     "fs": 0.0411,
+     "role": "sans",
+     "from_slot": false,
+     "multi": true,
+     "t1": 12
+    }
+   ],
+   "assets": [
+    "wall",
+    "room",
+    "hub4-cloth",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "closed",
+    "plate",
+    "jelly",
+    "tower",
+    "lid",
+    "cake"
+   ],
+   "heads": [],
+   "needs": [
+    "recomposition DOM (textures d’origine)"
+   ],
+   "transition": "travelling vers la table",
+   "ref_slots": 0
+  },
+  {
+   "id": "S05",
+   "name": "Le mot terrain",
+   "label": "file",
+   "ref": [
+    12,
+    15.7
+   ],
+   "family": "E",
+   "reuse": 4,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "Je reviens toujours au même mot : « *terrain* »",
+     "t0": 15.6,
+     "box": [
+      0.4139,
+      0.3433,
+      0.5861,
+      0.6556
+     ],
+     "fs": 0.24,
+     "role": "display",
+     "from_slot": true,
+     "multi": false,
+     "t1": 15.7
+    }
+   ],
+   "assets": [
+    "wall",
+    "room",
+    "hub4-cloth",
+    "m4",
+    "plate"
+   ],
+   "heads": [],
+   "needs": [
+    "recomposition DOM (textures d’origine)"
+   ],
+   "transition": "le mot devient les lettres en relief",
+   "ref_slots": 1
+  },
+  {
+   "id": "S06",
+   "name": "La mécanique sous la surface",
+   "label": "file",
+   "ref": [
+    15.7,
+    29.4
+   ],
+   "family": "E",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Un tableau de bord, c’est la surface.",
+      "Dessous, il y a des équipements, des ordres de travail, des rapports."
+     ],
+     "t0": 17.2,
+     "box": [
+      0.0243,
+      0.2333,
+      0.5243,
+      0.5333
+     ],
+     "fs": 0.0533,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 19.4
+    },
+    {
+     "text": [
+      "Et des gens qui interviennent *la nuit*.",
+      "Moitié qualité. Moitié code."
+     ],
+     "t0": 19.4,
+     "box": [
+      0.4215,
+      0.7589,
+      0.9215,
+      1.0589
+     ],
+     "fs": 0.05,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 26.2
+    },
+    {
+     "text": "Je travaille dans celle-ci :",
+     "t0": 26.2,
+     "box": [
+      0.3569,
+      0.8067,
+      0.6431,
+      0.8567
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 29.4
+    }
+   ],
+   "assets": [
+    "wfb-arm",
+    "wf-cam",
+    "wfb-gear-big",
+    "wf-rod-bar",
+    "wf-letter-t",
+    "wf-letter-a",
+    "wf-letter-t2",
+    "wf-letter-e",
+    "wf-letter-s",
+    "hub3-pr6-man-1",
+    "hub3-c5-ride-1",
+    "wf-gear-small",
+    "hub3-pr6-man-2",
+    "wf-shaft",
+    "wf-rod-roller",
+    "wf-rod-cap",
+    "wf-bracket",
+    "wf-collar",
+    "c5-teeth-0",
+    "hub2-plate",
+    "skhub-mug",
+    "skhub-sketch",
+    "skhub-notepad",
+    "skhub-steam-1"
+   ],
+   "heads": [],
+   "needs": [
+    "équivalents « texte » déjà produits (D14)"
+   ],
+   "transition": "deux-points, iris vers la table",
+   "ref_slots": 3
+  },
+  {
+   "id": "S07",
+   "name": "Le vrai travail",
+   "label": "job",
+   "ref": [
+    29.4,
+    35.2
+   ],
+   "family": "B",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "le vrai *(de terrain)* travail",
+     "t0": 29.6,
+     "box": [
+      0.0597,
+      0.2089,
+      0.709,
+      0.3389
+     ],
+     "fs": 0.0997,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 35.2
+    }
+   ],
+   "assets": [
+    "hub2-chair",
+    "hub3-hub4-archer",
+    "skhub-author-akimbo",
+    "hub3-c5-ride-1",
+    "hub3-pr6-man-1",
+    "hub3-sk3-guest-chair",
+    "hub3-sk3-client-0",
+    "hub3-sm-i-tourist-0",
+    "hub3-pr6-man-2",
+    "hub3lo-pr6-man-1",
+    "hub3-sk3-guest-up",
+    "hub3-sk2-foot-tang",
+    "hub3-sk2-foot-pink",
+    "hub3-sk1-pug-a6",
+    "hub2-plate",
+    "skhub-ruler",
+    "c5-teeth-0",
+    "skhub-mug",
+    "skhub-notepad",
+    "skhub-jack-shut",
+    "hub3lo-sk1-pug-a6",
+    "skhub-ticket",
+    "skhub-steam-2",
+    "hub3lo-sk3-client-0"
+   ],
+   "heads": [
+    "skhub-author-akimbo"
+   ],
+   "needs": [],
+   "transition": "arrêt devant le premier invité",
+   "ref_slots": 1
+  },
+  {
+   "id": "S08",
+   "name": "Les règles",
+   "label": "ch1",
+   "ref": [
+    36,
+    37.8
+   ],
+   "family": "F",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "On m’a appris à respecter les règles.",
+     "t0": 36,
+     "box": [
+      0.0243,
+      0.1478,
+      0.4611,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 37.8
+    }
+   ],
+   "assets": [
+    "c1s-wall",
+    "c1s-floor",
+    "c1s-cast-cav",
+    "c1s-cast-old",
+    "c1s-cast-build",
+    "c1s-cast-ideas",
+    "c1s-cast-kid",
+    "c1s-stanchion",
+    "c1s-rope",
+    "c1s-balloon",
+    "c1s-plaque"
+   ],
+   "heads": [],
+   "needs": [],
+   "transition": "la file devient une rangée d’hommes identiques",
+   "ref_slots": 1
+  },
+  {
+   "id": "S09",
+   "name": "Le conformisme",
+   "label": "ch1",
+   "ref": [
+    37.8,
+    43.5
+   ],
+   "family": "F",
+   "reuse": 3,
+   "mandatory": true,
+   "lines": [
+    {
+     "text": [
+      "Ce qui ne veut pas dire",
+      "que je les considère toutes comme *pertinentes*.",
+      "La conformité m’intéresse.",
+      "Le conformisme, beaucoup moins."
+     ],
+     "t0": 37.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 43.5
+    }
+   ],
+   "assets": [
+    "c1s-wall",
+    "c1s-floor",
+    "c1s-avg-stand",
+    "c1s-rope",
+    "c1s-stanchion",
+    "c1s-avg-down",
+    "c1s-avg-hat1",
+    "c1s-avg-hat2",
+    "c1s-avg-hat3",
+    "c1s-avg-hat4",
+    "c1s-plaque",
+    "c1s-avg-hat5",
+    "c1s-her-toast",
+    "c1s-avg-up",
+    "c1s-her-read",
+    "c1s-her-mug",
+    "c1s-cast-old",
+    "c1s-cast-build",
+    "c1s-cast-kid",
+    "c1s-her-step3",
+    "c1s-cast-ideas",
+    "c1s-balloon",
+    "c1s-her-step2",
+    "c1s-her-step5"
+   ],
+   "heads": [
+    "c1s-her-toast",
+    "c1s-her-read",
+    "c1s-her-mug",
+    "c1s-her-step3",
+    "c1s-her-step2",
+    "c1s-her-step5",
+    "c1s-her-crouch"
+   ],
+   "needs": [],
+   "transition": "Mathieu se relève et traverse",
+   "ref_slots": 1
+  },
+  {
+   "id": "S10",
+   "name": "La rupture",
+   "label": "ch1",
+   "ref": [
+    43.5,
+    45.3
+   ],
+   "family": "F",
+   "reuse": 3,
+   "mandatory": true,
+   "lines": [
+    {
+     "text": "Il y a une *différence*.",
+     "t0": 43.8,
+     "box": [
+      0.025,
+      0.14,
+      0.6,
+      0.3
+     ],
+     "fs": 0.0411,
+     "role": "sans",
+     "from_slot": false,
+     "multi": false,
+     "t1": 45.3
+    }
+   ],
+   "assets": [
+    "c1s-wall",
+    "c1s-floor",
+    "c1s-avg-turn",
+    "c1s-stanchion",
+    "c1s-rope",
+    "c1s-her-walk1",
+    "c1s-her-pocket",
+    "c1s-plaque",
+    "c1s-her-walk2",
+    "c1s-her-crouch"
+   ],
+   "heads": [
+    "c1s-her-walk1",
+    "c1s-her-pocket",
+    "c1s-her-walk2",
+    "c1s-her-crouch"
+   ],
+   "needs": [],
+   "transition": "coupe sur la statue",
+   "ref_slots": 0
+  },
+  {
+   "id": "S11",
+   "name": "La symétrie",
+   "label": "ch1",
+   "ref": [
+    45.3,
+    48
+   ],
+   "family": "E",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Une procédure peut être impeccable.",
+      "Et ne plus servir à *rien*."
+     ],
+     "t0": 46,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 48
+    }
+   ],
+   "assets": [
+    "c1s-wall",
+    "c1s-floor",
+    "c1s-arml3",
+    "c1s-pd-fluffy",
+    "c1s-arml5",
+    "c1s-plinth",
+    "c1s-arml1",
+    "c1s-armlx1",
+    "c1s-art2",
+    "c1s-arml6",
+    "c1s-armlx6",
+    "c1s-armlx4",
+    "c1s-arml4",
+    "c1s-armlx2",
+    "c1s-tuft8",
+    "c1s-her-walk2",
+    "c1s-arml2",
+    "c1s-pd-cubist",
+    "c1s-pd-smile",
+    "c1s-armlx3",
+    "c1s-armlx5",
+    "c1s-her-walk1",
+    "c1s-pd-worry",
+    "c1s-pd-cubist-worry"
+   ],
+   "heads": [
+    "c1s-her-walk2",
+    "c1s-her-walk1"
+   ],
+   "needs": [],
+   "transition": "glissement",
+   "ref_slots": 1
+  },
+  {
+   "id": "S12",
+   "name": "L’habitude",
+   "label": "ch1",
+   "ref": [
+    48,
+    53.6
+   ],
+   "family": "C",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "« On a toujours fait comme ça. »",
+      "Ce n’est pas tout à fait"
+     ],
+     "t0": 48.6,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 51.2
+    },
+    {
+     "text": "une *analyse des causes*.",
+     "t0": 51.2,
+     "box": [
+      0.0243,
+      0.1478,
+      0.4069,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 53.6
+    }
+   ],
+   "assets": [
+    "c1s-wall",
+    "c1s-floor",
+    "sk1-room",
+    "c1s-glare",
+    "c1s-stand",
+    "c1s-camcloth",
+    "c1s-view",
+    "c1s-window-down",
+    "sk1-man-take",
+    "c1s-fig",
+    "sk1-target",
+    "c1s-garm-coat",
+    "c1s-hero2",
+    "c1s-window-up",
+    "c1s-her-step1",
+    "sk1-her-mug",
+    "c1s-garm-trousers",
+    "c1s-pubs3",
+    "c1s-hero1",
+    "c1s-pubs1",
+    "c1s-pubs2",
+    "c1s-pubs4",
+    "c1s-garm-shorts",
+    "sk1-man-loose"
+   ],
+   "heads": [
+    "c1s-her-step1",
+    "sk1-her-mug",
+    "c1s-dress1",
+    "c1s-dress2"
+   ],
+   "needs": [],
+   "transition": "changement de pièce",
+   "ref_slots": 2
+  },
+  {
+   "id": "S13",
+   "name": "L’exception",
+   "label": "ch1",
+   "ref": [
+    53.6,
+    58.2
+   ],
+   "family": "C",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Si je ne sais pas dire pourquoi je m’écarte d’une règle,",
+      "je ne l’ai pas questionnée."
+     ],
+     "t0": 53.9,
+     "box": [
+      0.025,
+      0.14,
+      0.6,
+      0.44
+     ],
+     "fs": 0.0411,
+     "role": "sans",
+     "from_slot": false,
+     "multi": true,
+     "t1": 56.2
+    },
+    {
+     "text": "Je l’ai *ratée*.",
+     "t0": 56.2,
+     "box": [
+      0.025,
+      0.14,
+      0.6,
+      0.3
+     ],
+     "fs": 0.0411,
+     "role": "sans",
+     "from_slot": false,
+     "multi": false,
+     "t1": 58.2
+    }
+   ],
+   "assets": [
+    "sk1-room",
+    "hub2-chair",
+    "hub3-hub4-archer",
+    "sk1-man-take",
+    "hub3-sk2-foot-tang",
+    "hub3-sk2-foot-pink",
+    "sk1-her-mug",
+    "hub3-sk1-pug-a6",
+    "skhub-ruler-broken",
+    "sk1-pug-b5",
+    "sk1-target",
+    "sk1-arrow",
+    "skhub-ticket",
+    "hub2-plate",
+    "hub3lo-sk1-pug-a6",
+    "sk1-dent",
+    "sk1-bit1",
+    "sk1-bit8",
+    "sk1-bit7",
+    "sk1-bit5",
+    "sk1-bit2",
+    "sk1-bit4",
+    "sk1-bit6",
+    "sk1-bit3"
+   ],
+   "heads": [
+    "sk1-her-mug"
+   ],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 0
+  },
+  {
+   "id": "S14",
+   "name": "La recherche d’information",
+   "label": "ch2",
+   "ref": [
+    59.1,
+    62.6
+   ],
+   "family": "D",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Un rapport existe.",
+      "Il vit dans :",
+      "une boîte mail, un dossier partagé, un classeur, une clé USB."
+     ],
+     "t0": 59.6,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0162,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 62.6
+    }
+   ],
+   "assets": [
+    "sk2g-lead-ready",
+    "sk2g-mona-0",
+    "sk2g-bar",
+    "sk2g-lead-sip",
+    "sk2g-mona-2",
+    "sk2g-lead-press",
+    "sk2-shadow"
+   ],
+   "heads": [
+    "sk2g-lead-ready",
+    "sk2g-lead-sip",
+    "sk2g-lead-press"
+   ],
+   "needs": [],
+   "transition": "panoramique",
+   "ref_slots": 1
+  },
+  {
+   "id": "S15",
+   "name": "L’accumulation documentaire",
+   "label": "ch2",
+   "ref": [
+    62.6,
+    70.7
+   ],
+   "family": "D",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Mille rapports.",
+      "Combien d’*informations* ?"
+     ],
+     "t0": 63.6,
+     "box": [
+      0.3854,
+      0.8711,
+      0.8854,
+      1.1711
+     ],
+     "fs": 0.0232,
+     "role": "mono",
+     "from_slot": true,
+     "multi": true,
+     "t1": 65.7
+    },
+    {
+     "text": [
+      "Un rapport qui n’est rattaché à rien",
+      "ne prouve pas grand-chose."
+     ],
+     "t0": 65.2,
+     "box": [
+      0.3958,
+      0.87,
+      0.8957999999999999,
+      1.17
+     ],
+     "fs": 0.0232,
+     "role": "mono",
+     "from_slot": true,
+     "multi": true,
+     "t1": 70.7
+    }
+   ],
+   "assets": [
+    "sk2g-tr-body",
+    "sk2g-bzl-body",
+    "sk2g-gs-body",
+    "sk2g-bw-body",
+    "sk2g-pug-body",
+    "sk2g-pug-m",
+    "sk2g-mona-2",
+    "sk2g-bar",
+    "sk2g-pug-c1",
+    "sk2-shadow",
+    "sk2g-tr-c0",
+    "sk2g-tr-c1",
+    "sk2g-gs-m",
+    "sk2g-tr-m",
+    "sk2g-lead-sip",
+    "sk2g-gs-c2",
+    "sk2g-bzl-m",
+    "sk2g-bzl-c7",
+    "sk2g-apple-m",
+    "sk2g-gs-c1",
+    "sk2g-gs-c4",
+    "sk2g-apple-c",
+    "sk2g-gs-c3",
+    "sk2g-bzl-c1"
+   ],
+   "heads": [
+    "sk2g-lead-sip"
+   ],
+   "needs": [],
+   "transition": "coupe",
+   "ref_slots": 3
+  },
+  {
+   "id": "S16",
+   "name": "La transformation documentaire",
+   "label": "ch2",
+   "ref": [
+    70.7,
+    73.3
+   ],
+   "family": "E",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Le même contrôle, vingt fois par semaine.",
+      "À ce stade, ce n’est plus un contrôle."
+     ],
+     "t0": 70.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 72.9
+    },
+    {
+     "text": "C’est un *processus* à revoir.",
+     "t0": 72.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.4319,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 73.3
+    }
+   ],
+   "assets": [
+    "sk2-machine-shut",
+    "sk2-drum",
+    "sk2-foot-grey",
+    "sk2-her-hip",
+    "sk2-shadow",
+    "sk2-her-sit",
+    "sk2-foot-tang",
+    "sk2-foot-pink",
+    "sk2-foot-mint",
+    "sk2-foot-lilac",
+    "sk2-foot-terra",
+    "sk2-foot-butter"
+   ],
+   "heads": [
+    "sk2-her-hip",
+    "sk2-her-sit"
+   ],
+   "needs": [],
+   "transition": "glissement vers la colline",
+   "ref_slots": 2
+  },
+  {
+   "id": "S17",
+   "name": "La circulation des informations",
+   "label": "ch2",
+   "ref": [
+    73.3,
+    80.6
+   ],
+   "family": "C",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Une donnée marche longtemps",
+      "avant d’arriver au *bon* endroit."
+     ],
+     "t0": 77.4,
+     "box": [
+      0.0243,
+      0.1422,
+      0.5243,
+      0.4422
+     ],
+     "fs": 0.0449,
+     "role": "serif",
+     "from_slot": true,
+     "multi": true,
+     "t1": 80.6
+    }
+   ],
+   "assets": [
+    "sk2-hill-bare",
+    "hub3-sk3-client-0",
+    "hub3-sk3-guest-chair",
+    "hub2-chair",
+    "hub3-sk3-guest-up",
+    "sk2-foot-grey",
+    "sk2-foot-tang",
+    "sk2-foot-pink",
+    "hub3-sk2-foot-tang",
+    "hub3-sk2-foot-pink",
+    "sk2-cypress",
+    "hub2-plate",
+    "sk2-machine-shut",
+    "skhub-ticket",
+    "sk2-shadow",
+    "skhub-mug-ear",
+    "sk2-egg",
+    "skhub-mug-eye",
+    "sk2-machine-open",
+    "skhub-mug-lips",
+    "hub3-sk3-specs-front",
+    "sk2-foot-grey-down-back",
+    "sk2-her-hip",
+    "sk2-drum"
+   ],
+   "heads": [
+    "sk2-her-hip"
+   ],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 1
+  },
+  {
+   "id": "S18",
+   "name": "Les organisations",
+   "label": "ch3",
+   "ref": [
+    81.5,
+    94.9
+   ],
+   "family": "B",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Chaque réunion a un invité invisible :",
+      "le *tableau de bord*.",
+      "Quelqu’un doit continuer à demander :"
+     ],
+     "t0": 82.2,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0162,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 84.9
+    },
+    {
+     "text": [
+      "et pour celui qui intervient la nuit ?",
+      "C’est le travail.",
+      "~Est-ce que l’indicateur est vert ?"
+     ],
+     "t0": 84.6,
+     "box": [
+      0.0715,
+      0.3522,
+      0.5715,
+      0.6522
+     ],
+     "fs": 0.028,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 87.6
+    },
+    {
+     "text": [
+      "Qu’est-ce que ça change *sur place* ?",
+      "Plusieurs systèmes décrivent le même patrimoine.",
+      "Ils ne se comprennent pas pour autant."
+     ],
+     "t0": 87.6,
+     "box": [
+      0.0243,
+      0.1422,
+      0.5243,
+      0.4422
+     ],
+     "fs": 0.0533,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 94.9
+    }
+   ],
+   "assets": [
+    "sk3-room",
+    "sk3-table",
+    "sk3-chair",
+    "sk3-guest-chair",
+    "sk3-client-0",
+    "sk3-guest-up",
+    "sk3-me-sit",
+    "sk3-guest-heap",
+    "sk3-me-ponder",
+    "sk3-me-ask",
+    "sk3-me-speak",
+    "sk3-me-no",
+    "sk3-model-tilt",
+    "hub3lo-sk3-client-0",
+    "sk3-guest-pair",
+    "sk3-me-firm",
+    "sk3-case",
+    "sk3-model-heap",
+    "sk3-mug-b",
+    "sk3-mug-a",
+    "sk3-mug-c",
+    "sk3-guest-bootL",
+    "sk3-guest-bootR",
+    "sk3-specs-front"
+   ],
+   "heads": [
+    "sk3-me-sit",
+    "sk3-me-ponder",
+    "sk3-me-ask",
+    "sk3-me-speak",
+    "sk3-me-no",
+    "sk3-me-firm"
+   ],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 3
+  },
+  {
+   "id": "S19",
+   "name": "La mesure",
+   "label": "ch4",
+   "ref": [
+    99,
+    107.9
+   ],
+   "family": "E",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Mesurer.",
+      "Puis attendre un peu"
+     ],
+     "t0": 100.8,
+     "box": [
+      0.1243,
+      0.2067,
+      0.6243,
+      0.5066999999999999
+     ],
+     "fs": 0.0533,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 103.6
+    },
+    {
+     "text": "avant de *conclure*.",
+     "t0": 103.6,
+     "box": [
+      0.7326,
+      0.1478,
+      0.9757,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 107.9
+    }
+   ],
+   "assets": [
+    "hub3lo-sm-i-tourist-0",
+    "sm-i-closeup",
+    "sk4w-body-even",
+    "sk4-cav-0",
+    "sk4-cav-3",
+    "sk4-balloon-0",
+    "sk4-cav-4",
+    "sk4-cav-5",
+    "sk4w-old-laugh",
+    "sm-i-picture",
+    "sk4w-body-gher",
+    "sk4w-body-ghis",
+    "sk4-balloon-3",
+    "sk4w-her-laugh",
+    "sk4-box-front",
+    "sk4-pug-0",
+    "sk4w-body-ghold",
+    "sk4-cav-2",
+    "sk4-pug-10",
+    "sk4-pug-3",
+    "sk4-balloon-4",
+    "sk4w-old-sflat",
+    "sk4w-her-sflat",
+    "sk4-ed-0"
+   ],
+   "heads": [],
+   "needs": [],
+   "transition": "coupe",
+   "ref_slots": 2
+  },
+  {
+   "id": "S20",
+   "name": "La performance",
+   "label": "ch4",
+   "ref": [
+    107.9,
+    111.8
+   ],
+   "family": "E",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Une cadence régulière",
+      "n’est pas une *performance*."
+     ],
+     "t0": 110.4,
+     "box": [
+      0.0243,
+      0.1422,
+      0.5243,
+      0.4422
+     ],
+     "fs": 0.0533,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 111.8
+    }
+   ],
+   "assets": [
+    "hub3lo-sm-i-tourist-0",
+    "sk4-gar-0",
+    "sm-i-metronome",
+    "sk4-ed-0",
+    "sk4-ed-1",
+    "sk4-gar-3",
+    "sk4-ed-2",
+    "sk4-ed-4",
+    "sk4-ed-3",
+    "sm-i-rod",
+    "sk4-fly-01",
+    "sk4-fly-09",
+    "sk4-fly-06",
+    "sk4-fly-03",
+    "sk4-fly-05",
+    "sk4-fly-07",
+    "sk4-fly-04",
+    "sk4-fly-02",
+    "sk4-fly-08",
+    "sk4-fly-10",
+    "sk4-fly-00",
+    "sk4-fly-11"
+   ],
+   "heads": [],
+   "needs": [],
+   "transition": "coupe",
+   "ref_slots": 1
+  },
+  {
+   "id": "S21",
+   "name": "Les illusions",
+   "label": "ch4",
+   "ref": [
+    111.8,
+    120.4
+   ],
+   "family": "E",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Le tableau de bord était vert.",
+      "La réalité avait manifestement",
+      "oublié de le *consulter*.",
+      "Un indicateur exact peut rester incomplet."
+     ],
+     "t0": 112.6,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 120.4
+    }
+   ],
+   "assets": [
+    "hub3lo-sm-i-tourist-0",
+    "hub3-sm-i-tourist-0",
+    "hub3-c5-ride-1",
+    "hub2-chair",
+    "sk4-bar-post",
+    "sk4-bar-rail",
+    "sk4-bar-feet",
+    "skhub-jack-pop",
+    "sm-e-tang-0",
+    "sm-e-pink-0",
+    "c5-teeth-0",
+    "hub2-plate",
+    "sm-e-pink-2",
+    "sm-e-tang-2",
+    "c5-teeth-1",
+    "c5-teeth-2"
+   ],
+   "heads": [],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 1
+  },
+  {
+   "id": "S22",
+   "name": "Le parcours ferroviaire",
+   "label": "ch5",
+   "ref": [
+    120.4,
+    128.3
+   ],
+   "family": "E",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "J’ai d’abord fait circuler des *trains*.",
+     "t0": 121.4,
+     "box": [
+      0.0243,
+      0.1478,
+      0.234,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 124
+    },
+    {
+     "text": "On n’y improvise pas.",
+     "t0": 124,
+     "box": [
+      0.0243,
+      0.1478,
+      0.4972,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 126.6
+    },
+    {
+     "text": "On y comprend.",
+     "t0": 126.6,
+     "box": [
+      0.2299,
+      0.1422,
+      0.7701,
+      0.2378
+     ],
+     "fs": 0.08,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 128.3
+    }
+   ],
+   "assets": [
+    "c5-room",
+    "hub3-c5-ride-1",
+    "c5-engine",
+    "c5-engine-over",
+    "c5-teeth-2",
+    "c5-teeth-4",
+    "c5-teeth-0",
+    "c5-boxcar",
+    "c5-boxcar-rims",
+    "c5-ride-3",
+    "c5-ride-4",
+    "c5-teeth-3",
+    "c5-teeth-1",
+    "c5-ride-2",
+    "c5-ewheel-1",
+    "c5-ewheel-0",
+    "hub2-plate",
+    "c5-cwheel-rim",
+    "c5-cwheel-hub",
+    "c5-o-lamp",
+    "c5-bwheel-hub-1",
+    "c5-o-ladder",
+    "c5-ewheel-2",
+    "c5-ewheel-3"
+   ],
+   "heads": [],
+   "needs": [
+    "facultatif : sk5-her-1 à 4 (Mathieu en chef de gare) ; têtes à éditer"
+   ],
+   "transition": "les mots tombent",
+   "ref_slots": 3
+  },
+  {
+   "id": "S23",
+   "name": "L’usure",
+   "label": "ch5",
+   "ref": [
+    128.3,
+    137.2
+   ],
+   "family": "E",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "une pièce disponible mais introuvable",
+     "t0": 128.6,
+     "box": [
+      0.025,
+      0.14,
+      0.6,
+      0.3
+     ],
+     "fs": 0.0411,
+     "role": "sans",
+     "from_slot": false,
+     "multi": false,
+     "t1": 133.05
+    },
+    {
+     "text": "n’est pas *disponible*.",
+     "t0": 133.05,
+     "box": [
+      0.025,
+      0.14,
+      0.6,
+      0.3
+     ],
+     "fs": 0.0411,
+     "role": "sans",
+     "from_slot": false,
+     "multi": false,
+     "t1": 137.2
+    }
+   ],
+   "assets": [
+    "c5-room",
+    "skhub-author-akimbo",
+    "hub3-c5-ride-1",
+    "hub3-pr6-man-1",
+    "hub3-pr6-man-2",
+    "c5-o-lamp",
+    "hub2-chair",
+    "c5-o-chair",
+    "c5-o-fan",
+    "c5-o-ladder",
+    "c5-o-pipe",
+    "c5-o-head",
+    "c5-o-foot",
+    "hub2-plate",
+    "hub3lo-pr6-man-1",
+    "c5-o-phone",
+    "c5-o-lips",
+    "c5-o-kettle",
+    "skhub-mug",
+    "c5-o-typewriter",
+    "c5-o-legcup",
+    "c5-o-earmug",
+    "c5-o-clock",
+    "c5-o-hand"
+   ],
+   "heads": [
+    "skhub-author-akimbo",
+    "hub3-her-legs"
+   ],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 0
+  },
+  {
+   "id": "S24",
+   "name": "La conception",
+   "label": "ch6",
+   "ref": [
+    138,
+    145.5
+   ],
+   "family": "D",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "Une maquette qui fonctionne.",
+     "t0": 138,
+     "box": [
+      0.0243,
+      0.1478,
+      0.2042,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 143.8
+    },
+    {
+     "text": "> une présentation sur l’amélioration continue, version 14",
+     "t0": 143.8,
+     "box": [
+      0.3542,
+      0.1478,
+      0.5736,
+      0.1811
+     ],
+     "fs": 0.0258,
+     "role": "mono",
+     "from_slot": true,
+     "multi": false,
+     "t1": 145.5
+    }
+   ],
+   "assets": [
+    "pr6-room",
+    "pr6-easel-b",
+    "pr6-me-draft",
+    "pr6-screen-b",
+    "pr6-me-draw",
+    "pr6-easel-a",
+    "pr6-screen-a",
+    "pr6-me-crouch",
+    "pr6-me-stand",
+    "pr6-me-aim",
+    "pr6-man-2",
+    "pr6-man-1",
+    "pr6-crate",
+    "pr6-me-pump",
+    "pr6-me-wind",
+    "pr6-toy-0",
+    "pr6-toy-2",
+    "pr6-toy-1",
+    "pr6-mono",
+    "pr6-crash"
+   ],
+   "heads": [],
+   "needs": [],
+   "transition": "coupe",
+   "ref_slots": 4
+  },
+  {
+   "id": "S25",
+   "name": "La construction",
+   "label": "ch6",
+   "ref": [
+    145.5,
+    157.3
+   ],
+   "family": "D",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Construire.",
+      "Se tromper sur le terrain plutôt qu’en comité."
+     ],
+     "t0": 148.4,
+     "box": [
+      0.0243,
+      0.1933,
+      0.5243,
+      0.49329999999999996
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 151.2
+    },
+    {
+     "text": [
+      "Garder ce qui *sert*.",
+      "Un extracteur réutilisable vaut mieux que dix scripts jetables."
+     ],
+     "t0": 151.2,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 157.3
+    }
+   ],
+   "assets": [
+    "pr6-room",
+    "pr6-gilt",
+    "skhub-mirror",
+    "skhub-author-down",
+    "hub3-pr6-man-2",
+    "hub3-pr6-man-1",
+    "pr6-me-point",
+    "hub2-chair",
+    "pr6-me-fold",
+    "pr6-bin-cobalt",
+    "pr6-pg-07",
+    "pr6-pg-23",
+    "pr6-pg-41",
+    "pr6-crit-1b",
+    "pr6-me-stand",
+    "pr6-me-draw",
+    "pr6-crit-2a",
+    "hub3lo-pr6-man-2",
+    "pr6-crit-4b",
+    "pr6-crit-4a",
+    "pr6-crit-1a",
+    "pr6-wad10",
+    "pr6-wad8",
+    "pr6-wad6"
+   ],
+   "heads": [
+    "skhub-author-down"
+   ],
+   "needs": [],
+   "transition": "le miroir",
+   "ref_slots": 2
+  },
+  {
+   "id": "S26",
+   "name": "Les risques",
+   "label": "ch7",
+   "ref": [
+    158.1,
+    181.2
+   ],
+   "family": "C",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "7. *assumer* ce que l’on automatise.",
+     "t0": 158.6,
+     "box": [
+      0.0243,
+      0.1478,
+      0.0431,
+      0.1678
+     ],
+     "fs": 0.0162,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 161.8
+    },
+    {
+     "text": "Le problème n’était pas l’outil.",
+     "t0": 161.8,
+     "box": [
+      0.0243,
+      0.1233,
+      0.1681,
+      0.3522
+     ],
+     "fs": 0.176,
+     "role": "display",
+     "from_slot": true,
+     "multi": false,
+     "t1": 167.6
+    },
+    {
+     "text": "C’était la question.",
+     "t0": 167.6,
+     "box": [
+      0.0243,
+      0.2656,
+      0.2889,
+      0.32
+     ],
+     "fs": 0.0416,
+     "role": "serif",
+     "from_slot": true,
+     "multi": false,
+     "t1": 170.8
+    },
+    {
+     "text": "Supprimer une tâche répétitive",
+     "t0": 170.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.2639,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 177.4
+    },
+    {
+     "text": "ne supprime pas la responsabilité",
+     "t0": 177.4,
+     "box": [
+      0.0243,
+      0.2822,
+      0.2507,
+      0.3322
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 180.2
+    },
+    {
+     "text": "de celui qui l’effectuait.",
+     "t0": 180.2,
+     "box": [
+      0.625,
+      0.1478,
+      0.9215,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 181.2
+    }
+   ],
+   "assets": [
+    "c7m-stage",
+    "c7x-wall",
+    "c7m-wall",
+    "c7x-plate-w",
+    "c7x-plate-f",
+    "c7x-floor",
+    "sk7-stage",
+    "c7m-glass",
+    "c7m-mirror",
+    "c7m-her-point",
+    "c7m-table",
+    "c7m-her-stand",
+    "c7m-her-chest",
+    "c7m-cat-sit",
+    "c7l-old-sharp",
+    "c7m-her-refl",
+    "c7m-her-oof",
+    "c7m-her-tickD",
+    "c7l-old-salute",
+    "c7m-her-me",
+    "c7m-her-ouch",
+    "c7m-her-yeah",
+    "c7m-her-tickA",
+    "c7m-her-tick2"
+   ],
+   "heads": [
+    "c7m-her-point",
+    "c7m-her-stand",
+    "c7m-her-chest",
+    "c7m-her-refl",
+    "c7m-her-oof",
+    "c7m-her-tickD",
+    "c7m-her-me",
+    "c7m-her-ouch",
+    "c7m-her-yeah",
+    "c7m-her-tickA",
+    "c7m-her-tick2",
+    "c7m-her-tickC",
+    "c7m-her-set",
+    "c7m-her-walk2",
+    "sk7-her-bridge"
+   ],
+   "needs": [],
+   "transition": "changement de plateau",
+   "ref_slots": 8
+  },
+  {
+   "id": "S27",
+   "name": "Les réactions en chaîne",
+   "label": "ch7",
+   "ref": [
+    181.2,
+    197.2
+   ],
+   "family": "E",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "Une défaillance en cache rarement *une seule*.",
+     "t0": 182.4,
+     "box": [
+      0.0243,
+      0.1478,
+      0.2757,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 185.2
+    },
+    {
+     "text": "Un plan de prévention doit protéger quelqu’un.",
+     "t0": 185.2,
+     "box": [
+      0.0243,
+      0.1422,
+      0.2944,
+      0.2378
+     ],
+     "fs": 0.08,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 190.8
+    },
+    {
+     "text": "Pas seulement exister.",
+     "t0": 190.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.225,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 197.2
+    }
+   ],
+   "assets": [
+    "c7x-wall",
+    "c7x-plate-w",
+    "c7x-plate-f",
+    "c7x-floor",
+    "hub3-pr8-man-4",
+    "c7x-beige-drop",
+    "skhub-mirror",
+    "c7x-court-rose",
+    "skhub-author-down",
+    "c1s-cast-ideas",
+    "hub3lo-pr8-man-4",
+    "c7x-court-present",
+    "c1s-cast-old",
+    "c7x-beige-stand",
+    "c7x-rose",
+    "c1s-pub3",
+    "c7x-court-bow",
+    "c1s-pub1",
+    "c1s-pub4",
+    "c1s-cast-cav",
+    "c7x-tourist",
+    "c7x-col-0-shaft",
+    "c7x-col-2-shaft",
+    "c7x-col-1-shaft"
+   ],
+   "heads": [
+    "skhub-author-down"
+   ],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 3
+  },
+  {
+   "id": "S28",
+   "name": "L’automatisation et l’immobilisme",
+   "label": "ch8",
+   "ref": [
+    198.1,
+    215.8
+   ],
+   "family": "B",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Le script tourne. Quelqu’un regarde.",
+      "Ce n’est pas encore une *amélioration*."
+     ],
+     "t0": 198.4,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0162,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 202.2
+    },
+    {
+     "text": [
+      "Une mauvaise décision automatisée",
+      "reste une mauvaise décision."
+     ],
+     "t0": 202.2,
+     "box": [
+      0.3139,
+      0.6533,
+      0.8139000000000001,
+      0.9533
+     ],
+     "fs": 0.0189,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 204.3
+    },
+    {
+     "text": [
+      "Elle est simplement prise plus vite.",
+      "Aller voir *dedans*."
+     ],
+     "t0": 204.2,
+     "box": [
+      0.6229,
+      0.1478,
+      1.1229,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 215.8
+    }
+   ],
+   "assets": [
+    "pr8-room",
+    "pr8-disp",
+    "hub3-pr8-man-4",
+    "pr8-pic-avg",
+    "hub3-hub2-girl-me",
+    "pr8-man-0",
+    "pr8-man-1",
+    "pr8-her-fold",
+    "pr8-man-4",
+    "pr8-pic-final",
+    "hub3lo-pr8-man-4",
+    "pr8-her-dive",
+    "hub2-chair",
+    "pr8-her-pinch",
+    "pr8-man-2",
+    "pr8-man-3",
+    "pr8-her-touch",
+    "pr8-pic-it1",
+    "pr8-pic-it4",
+    "skhub-screen",
+    "pr8-her-joy",
+    "hub3-sm-r-ideas-0",
+    "pr8-her-loop",
+    "pr8-pic-it3"
+   ],
+   "heads": [
+    "pr8-her-fold",
+    "pr8-her-dive",
+    "pr8-her-pinch",
+    "pr8-her-touch",
+    "pr8-her-joy",
+    "pr8-her-loop",
+    "pr8-her-push"
+   ],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 4
+  },
+  {
+   "id": "S29",
+   "name": "L’expérimentation",
+   "label": "ch9",
+   "ref": [
+    216.7,
+    241.8
+   ],
+   "family": "C",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "J’ai construit un jeu",
+     "t0": 216.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.3014,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 223.6
+    },
+    {
+     "text": "pour apprendre l’ISO 45001.",
+     "t0": 223.6,
+     "box": [
+      0.0243,
+      0.1422,
+      0.316,
+      0.2011
+     ],
+     "fs": 0.0449,
+     "role": "serif",
+     "from_slot": true,
+     "multi": false,
+     "t1": 226
+    },
+    {
+     "text": "Ce n’était pas une distraction.",
+     "t0": 226,
+     "box": [
+      0.0243,
+      0.1478,
+      0.35,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 230.2
+    },
+    {
+     "text": "C’était une *méthode*.",
+     "t0": 230.2,
+     "box": [
+      0.0243,
+      0.1478,
+      0.2778,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 232.4
+    },
+    {
+     "text": "Un essai sans question",
+     "t0": 232.4,
+     "box": [
+      0.0243,
+      0.1478,
+      0.3611,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 236.2
+    },
+    {
+     "text": "ne m’apprend pas grand-chose.",
+     "t0": 236.2,
+     "box": [
+      0.0243,
+      0.2411,
+      0.2056,
+      0.2911
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 241.8
+    }
+   ],
+   "assets": [
+    "c9-room",
+    "c9-flag-0",
+    "hub2-chair",
+    "c9-man-watch",
+    "hub3-hub2-girl-me",
+    "c9-framed",
+    "c9-girl-14",
+    "c9-man-wow",
+    "hub3-pr8-man-4",
+    "hub3-sm-r-ideas-0",
+    "c9-horse-0",
+    "c9-man-slump",
+    "hub3-sm-r-builder-0",
+    "c9-girl-11",
+    "c9-girl-4",
+    "c9-girl-0",
+    "c9-horse-t1",
+    "c9-top-1",
+    "c9-girl-13",
+    "c9-canvas",
+    "c9-canvas-paint",
+    "c9-horse-t2",
+    "c9-top-2",
+    "c9-man-find"
+   ],
+   "heads": [],
+   "needs": [],
+   "transition": "retour à la table",
+   "ref_slots": 9
+  },
+  {
+   "id": "S30",
+   "name": "Penser et construire",
+   "label": "ch10",
+   "ref": [
+    242.6,
+    259.4
+   ],
+   "family": "F",
+   "reuse": 2,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "Qualité d’un côté. Code de l’autre.",
+     "t0": 242.6,
+     "box": [
+      0.0243,
+      0.1478,
+      0.3465,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 244.8
+    },
+    {
+     "text": "Le mur n’existe que dans *l’organigramme*.",
+     "t0": 244.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.2035,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 250.2
+    },
+    {
+     "text": "Moitié qualité. Moitié code.",
+     "t0": 250.2,
+     "box": [
+      0.0243,
+      0.1489,
+      0.3764,
+      0.19
+     ],
+     "fs": 0.0349,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 252.8
+    },
+    {
+     "text": "Entièrement le même problème.",
+     "t0": 252.8,
+     "box": [
+      0.0243,
+      0.1478,
+      0.259,
+      0.1978
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 259.4
+    }
+   ],
+   "assets": [
+    "hub3lo-sm-r-builder-0",
+    "sm-r-room",
+    "sm-r-room-yellow",
+    "sm-r-builder-0",
+    "sm-r-ideas-0",
+    "hub3-pr8-man-4",
+    "sm-r-ideas-3",
+    "hub2-chair",
+    "sm-r-builder-3",
+    "hub3-hub2-girl-me",
+    "hub3-sm-r-ideas-0",
+    "hub3lo-sm-r-ideas-0",
+    "skhub-author-akimbo",
+    "hub3-sm-r-builder-0",
+    "sm-r-ideas-9",
+    "sm-r-builder-8",
+    "sm-t-carrots",
+    "sm-t-pumpkin",
+    "sm-r-ideas-5",
+    "sm-r-builder-4",
+    "sm-t-melon",
+    "sm-t-cabbage",
+    "sm-t-cauliflower",
+    "sm-t-cucumber"
+   ],
+   "heads": [
+    "skhub-author-akimbo",
+    "skhub-author-down"
+   ],
+   "needs": [],
+   "transition": "retour à la table, Mathieu les mains sur les hanches",
+   "ref_slots": 5
+  },
+  {
+   "id": "S31",
+   "name": "Arrêter",
+   "label": "stop",
+   "ref": [
+    259.4,
+    267.5
+   ],
+   "family": "D",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "#ce que j’essaie d’arrêter",
+     "t0": 261.6,
+     "box": [
+      0.0938,
+      0.16,
+      0.4396,
+      0.1989
+     ],
+     "fs": 0.0347,
+     "role": "list-head",
+     "from_slot": true,
+     "multi": false,
+     "t1": 262.5
+    },
+    {
+     "text": "~attendre que ce soit « prêt »",
+     "t0": 262.4,
+     "box": [
+      0.084,
+      0.2811,
+      0.2729,
+      0.3144
+     ],
+     "fs": 0.028,
+     "role": "list-stop",
+     "from_slot": true,
+     "multi": false,
+     "t1": 263.3
+    },
+    {
+     "text": "~automatiser avant d’avoir compris",
+     "t0": 263,
+     "box": [
+      0.0799,
+      0.3367,
+      0.425,
+      0.3711
+     ],
+     "fs": 0.028,
+     "role": "list-stop",
+     "from_slot": true,
+     "multi": false,
+     "t1": 264.4
+    },
+    {
+     "text": "~confondre un indicateur et une preuve",
+     "t0": 264.4,
+     "box": [
+      0.0708,
+      0.4522,
+      0.3653,
+      0.4878
+     ],
+     "fs": 0.028,
+     "role": "list-stop",
+     "from_slot": true,
+     "multi": false,
+     "t1": 265.3
+    },
+    {
+     "text": "~garder un outil dans ma tête plutôt que dans une documentation",
+     "t0": 265,
+     "box": [
+      0.0667,
+      0.5122,
+      0.375,
+      0.5478
+     ],
+     "fs": 0.028,
+     "role": "list-stop",
+     "from_slot": true,
+     "multi": false,
+     "t1": 265.9
+    },
+    {
+     "text": "~répondre « on verra » à une échéance",
+     "t0": 265.6,
+     "box": [
+      0.0618,
+      0.5722,
+      0.409,
+      0.61
+     ],
+     "fs": 0.028,
+     "role": "list-stop",
+     "from_slot": true,
+     "multi": false,
+     "t1": 267.5
+    }
+   ],
+   "assets": [
+    "sm-q-hand-1",
+    "sm-q-hand-0",
+    "skhub-author-akimbo",
+    "hub3-her-legs",
+    "skhub-notepad",
+    "hub2-plate",
+    "skhub-mug",
+    "skhub-steam-3",
+    "skhub-steam-4"
+   ],
+   "heads": [
+    "skhub-author-akimbo",
+    "hub3-her-legs"
+   ],
+   "needs": [],
+   "transition": "page suivante",
+   "ref_slots": 7
+  },
+  {
+   "id": "S32",
+   "name": "Faire plus",
+   "label": "more",
+   "ref": [
+    267.5,
+    275.7
+   ],
+   "family": "D",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": "#ce que j’essaie de faire plus",
+     "t0": 267.6,
+     "box": [
+      0.1083,
+      0.1744,
+      0.4188,
+      0.2156
+     ],
+     "fs": 0.0347,
+     "role": "list-head",
+     "from_slot": true,
+     "multi": false,
+     "t1": 268.5
+    },
+    {
+     "text": "+montrer la version imparfaite plus tôt",
+     "t0": 268.2,
+     "box": [
+      0.1083,
+      0.3,
+      0.3111,
+      0.3333
+     ],
+     "fs": 0.028,
+     "role": "list-more",
+     "from_slot": true,
+     "multi": false,
+     "t1": 269.1
+    },
+    {
+     "text": "+aller voir sur le terrain avant de modéliser",
+     "t0": 269,
+     "box": [
+      0.1083,
+      0.3556,
+      0.4813,
+      0.3889
+     ],
+     "fs": 0.028,
+     "role": "list-more",
+     "from_slot": true,
+     "multi": false,
+     "t1": 270.2
+    },
+    {
+     "text": "+poser la question naïve en réunion",
+     "t0": 270.2,
+     "box": [
+      0.1083,
+      0.4678,
+      0.259,
+      0.5011
+     ],
+     "fs": 0.028,
+     "role": "list-more",
+     "from_slot": true,
+     "multi": false,
+     "t1": 271.1
+    },
+    {
+     "text": "+écrire la procédure de reprise",
+     "t0": 271,
+     "box": [
+      0.1083,
+      0.5244,
+      0.5076,
+      0.5578
+     ],
+     "fs": 0.028,
+     "role": "list-more",
+     "from_slot": true,
+     "multi": false,
+     "t1": 271.9
+    },
+    {
+     "text": "+chiffrer le coût de ne rien faire",
+     "t0": 271.6,
+     "box": [
+      0.1083,
+      0.58,
+      0.3194,
+      0.6133
+     ],
+     "fs": 0.028,
+     "role": "list-more",
+     "from_slot": true,
+     "multi": false,
+     "t1": 275.7
+    }
+   ],
+   "assets": [
+    "sm-q-hand-2",
+    "skhub-author-akimbo",
+    "sm-q-hand-3",
+    "hub3-her-legs",
+    "hub3-c5-ride-1",
+    "hub2-plate",
+    "skhub-mug",
+    "skhub-notepad",
+    "c5-teeth-0",
+    "skhub-steam-4",
+    "skhub-steam-2",
+    "skhub-steam-1",
+    "skhub-steam-3"
+   ],
+   "heads": [
+    "skhub-author-akimbo",
+    "hub3-her-legs"
+   ],
+   "needs": [],
+   "transition": "retour à la table, la nuit tombe",
+   "ref_slots": 7
+  },
+  {
+   "id": "S33",
+   "name": "L’inachevé",
+   "label": "outro",
+   "ref": [
+    275.7,
+    291.4
+   ],
+   "family": "A",
+   "reuse": 3,
+   "mandatory": false,
+   "lines": [
+    {
+     "text": [
+      "Si mon absence suffit à arrêter un système que j’ai construit,",
+      "alors je ne l’ai probablement pas terminé."
+     ],
+     "t0": 276.6,
+     "box": [
+      0.0243,
+      0.1478,
+      0.5243,
+      0.4478
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 283.4
+    },
+    {
+     "text": [
+      "Ce fichier n’est pas terminé.",
+      "Mon travail *non plus*."
+     ],
+     "t0": 283.4,
+     "box": [
+      0.0243,
+      0.1944,
+      0.5243,
+      0.49439999999999995
+     ],
+     "fs": 0.0416,
+     "role": "sans",
+     "from_slot": true,
+     "multi": true,
+     "t1": 285.6
+    },
+    {
+     "text": "— m.",
+     "t0": 285.6,
+     "box": [
+      0.3597,
+      0.4956,
+      0.6403,
+      0.5533
+     ],
+     "fs": 0.048,
+     "role": "sans",
+     "from_slot": true,
+     "multi": false,
+     "t1": 291.4
+    }
+   ],
+   "assets": [
+    "skhub-author-akimbo",
+    "sm-p-cloud-1",
+    "sm-p-cloud-0",
+    "hub3-c5-ride-1",
+    "hub3-pr6-man-2",
+    "end-z-tourist",
+    "hub3-pr8-man-4",
+    "end-her-pull",
+    "sm-p-moon-4",
+    "end-z-cavalier",
+    "sm-p-cloud-2",
+    "end-z-her",
+    "end-z-courtier",
+    "end-z-client",
+    "end-z-ideas",
+    "end-z-builder",
+    "end-z-archer",
+    "end-z-girl",
+    "hub2-plate",
+    "end-her-reach",
+    "c5-teeth-0",
+    "skhub-mug",
+    "end-z-raincoat",
+    "end-cord"
+   ],
+   "heads": [
+    "skhub-author-akimbo",
+    "end-her-pull",
+    "end-z-her",
+    "end-her-reach",
+    "hub3-her-legs"
+   ],
+   "needs": [],
+   "transition": "fin",
+   "ref_slots": 4
+  }
+ ]
+}

@@ -2,8 +2,8 @@
  "project": "BUILD.md",
  "branch": "redesign/build-md",
  "updated": "2026-11-30",
- "version": "1.4.0",
- "overall": "fonctionnel et testé ; décors d'origine à visibilité réelle ; dispositifs et textes ancrés (texte nu sur photo : 4 instants voulus en paysage) ; import des têtes prêt ; têtes en cours d'édition chez Mathieu",
+ "version": "2.0.0-alpha",
+ "overall": "v1 fonctionnelle et testée (accueil) ; refonte narrative v2 en cours (?v2) : film calé sur la référence photographique, 33 séquences, 39/39 tests ; têtes et passage WebGL à produire",
  "definition_of_done": {
   "scenes_functional": true,
   "content_adapted": true,
@@ -28,7 +28,7 @@
  },
  "evidence": {
   "build": "node tools/build-md/build.mjs --check → OK (22 modules, 44 ressources propres, 658 images de couche : 653 originaux autorisés + 5 équivalents texte, 1 123 mots)",
-  "tests": "docs/build-md/test-results.json → 612/612 (par format : couche active, registre autorisé, aucune tête d’origine, aucune image à texte d’origine, dispositifs ancrés)",
+  "tests": "docs/build-md/test-results.json → 612/612 (v1) ; tools/build-md/test-v2.mjs → 39/39 (v2)",
   "repository_tests": [
    "seo-build --check",
    "test-site-consistency",
@@ -123,15 +123,40 @@
    "integrity",
    "machines",
    "publication",
-   "syntax"
+   "syntax",
+   "runtime (en local)",
+   "ux (en local, 44/44)"
   ],
-  "inherited_failures": {
-   "runtime": "test-annual-gains-browser : vise gains.html, supprimée sur main (f1769fb) ; sur l'accueil actuel de main, #work porte data-no-piggy et la tirelire n'est plus affichée. Échec identique sur main ; le corriger demanderait de retirer ses assertions ou de réintroduire la fonctionnalité.",
-   "ux": "test-ux : ouvre les fiches projet-*.html, supprimées sur main (f1769fb). Échec identique sur main."
-  },
+  "inherited_failures": {},
   "fixed_regressions": [
    "syntax : test-entrypoints visait l’ancien accueil dans index.html",
-   "runtime : test-project-scroll visait index.html"
+   "runtime : test-project-scroll visait index.html",
+   "runtime et ux : tests reciblés vers l’accueil actuel (gains, onze machines), 8bb1d1b"
+  ]
+ },
+ "v2": {
+  "entry": "/?v2",
+  "source": "bmd/js/narrative.js",
+  "timelines": "docs/build-md/SCROLL_TIMELINES.json",
+  "sequences": 33,
+  "text_blocks": 77,
+  "text_lines": 113,
+  "tests": "tools/build-md/test-v2.mjs → 39/39",
+  "deliverables": [
+   "NARRATIVE_SCENE_MAP.md",
+   "STORYBOARD_BUILD_MD.md",
+   "SCROLL_TIMELINES.json",
+   "MANIFESTE_BUILD_V2.md",
+   "NARRATIVE_QA_REPORT.md",
+   "VISUAL_PARITY_REPORT.md",
+   "(privé) VISUAL_REUSE_MAP.csv, IMAGE_CREATION_JOBS.json, IMAGE_CREATION_PROMPTS.md, STORYBOARD_V2_PRIVE.jpg"
+  ],
+  "open": [
+   "recomposition HTML du passage WebGL (S02-S05, NC01)",
+   "têtes de Mathieu, dont 10 fiches complémentaires",
+   "créneaux de texte en portrait",
+   "version de lecture en prose",
+   "bascule par défaut après relecture de Mathieu"
   ]
  }
 }

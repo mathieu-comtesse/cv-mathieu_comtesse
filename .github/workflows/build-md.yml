@@ -24,6 +24,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Tests de bout en bout (1920×1080, 1440×900, 1280×720, 390×844)
         run: node tools/build-md/test-build-md.mjs --shots build-md-shots
+      - name: Refonte narrative v2 (film calé sur la référence photographique)
+        run: node tools/build-md/test-v2.mjs
       - name: Résultats et captures
         if: always()
         uses: actions/upload-artifact@v4

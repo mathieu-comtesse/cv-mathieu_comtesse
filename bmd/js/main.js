@@ -22,6 +22,8 @@ import { VALIDATED } from './assets.validated.js';
 import { PHOTO_LAYER } from './assets.human.js';
 import { createPhotoLayer } from './engine/photolayer.js';
 import { placeAll } from './engine/place.js';
+import { buildV2 } from './scenes/v2.js';
+import { TIMELINES } from './timelines.gen.js';
 
 useValidated(VALIDATED);
 
@@ -47,7 +49,7 @@ function setReading(on, { push = true } = {}) {
   $('#read').setAttribute('aria-hidden', on ? 'false' : 'true');
   $('#stage').setAttribute('aria-hidden', 'true');
   if (on) { lenis && lenis.stop(); hud && hud.stopWatch(); scrollTo(0, 0); $('#read h1').focus({ preventScroll: true }); }
-  else { lenis && lenis.start(); if (!film) buildFilm(); ST.refresh(); }
+  else { lenis && lenis.start(); if (!film) (V2 ? buildFilmV2 : buildFilm)(); ST.refresh(); }
   if (push) { const u = new URL(location.href); if (on) u.searchParams.set('lire', ''); else u.searchParams.delete('lire'); history.replaceState(null, '', u.toString().replace('lire=', 'lire')); }
 }
 
@@ -154,6 +156,53 @@ function buildFilm() {
   html.dataset.film = 'ready';
 }
 
+
+// --- BUILD.md v2 : film calé sur la référence photographique (refonte narrative, ?v2) -------------------
+const V2 = params.has('v2');
+function lum(hex) { const n = parseInt((hex || '#000').slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
+function buildFilmV2() {
+  html.classList.add('is-film', 'is-v2');
+  initLenis();
+  film = createFilm();
+  const stage = $('#stage');
+  const dot = createDot(film, $('#dotlayer'));
+  const chapters = TIMELINES.chapters.map((c) => ({ ...c, index: c.title.charAt(0).toUpperCase() + c.title.slice(1), hud: lum(c.room) > 0.55 ? 'dark' : 'light', floor: '#f2ece3' }));
+  const v2 = buildV2({ film, stage, dot, actions: FILE_ACTIONS });
+  film.start($('#scroll'), lenis);
+  if (PHOTO_LAYER) fetch(PHOTO_LAYER).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { window.__BMD.photo = createPhotoLayer(film, stage, d); film.refresh(); } }).catch(() => {});
+  hud = createHud(film, { chapters, onIndex: () => index.toggle() });
+  index = createIndex(film, {
+    chapters,
+    extras: [
+      { n: '.md', title: 'Lire BUILD.md', sub: 'le texte, sans le film', room: '#0b0b0b', action: () => setReading(true) },
+      { n: '↓', title: 'Télécharger', sub: 'MANIFESTE_BUILD.md', room: '#0b0b0b', href: 'MANIFESTE_BUILD.md', download: 'MANIFESTE_BUILD.md' },
+      { n: '→', title: 'Projets', sub: `${Object.keys(PROJECTS).length} outils`, room: '#24366e', action: openProjects },
+      { n: '§', title: 'Parcours', sub: 'du rail à la donnée', room: '#24366e', action: openParcours },
+      { n: '✓', title: 'Compétences', sub: 'méthodes et outils', room: '#24366e', action: openSkills },
+      { n: '@', title: 'Contact', sub: 'LinkedIn', room: '#24366e', href: META.contact, ext: true },
+      { n: '⌂', title: 'Version classique', sub: 'l’ancien portfolio', room: '#24366e', href: 'classique.html' },
+    ],
+    onOpen: () => { lenis && lenis.stop(); hud.stopWatch(); },
+    onClose: () => { lenis && lenis.start(); },
+  });
+  addEventListener('keydown', (e) => {
+    if (body.classList.contains('is-reading') || body.classList.contains('panel-open') || index.isOpen) return;
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    const names = film.labels, cur = film.labelAt(), i = names.indexOf(cur);
+    if (e.key === 'ArrowRight' || e.key === 'n') { e.preventDefault(); film.seek(names[Math.min(names.length - 1, i + 1)].at + 0.001); }
+    else if (e.key === 'ArrowLeft' || e.key === 'p') { e.preventDefault(); film.seek(names[Math.max(0, i - (film.time - cur.at < 0.5 ? 1 : 0))].at + 0.001); }
+    else if (e.key === 'i') { e.preventDefault(); index.toggle(); }
+    else if (e.key === 'Home') { e.preventDefault(); film.seek(0); }
+    else if (e.key === 'End') { e.preventDefault(); film.seekLabel('md'); }
+  });
+  const hash = location.hash.slice(1);
+  if (hash && film.labels.some((l) => l.name === hash)) requestAnimationFrame(() => film.seekLabel(hash));
+  dot.snap();
+  body.classList.remove('is-loading');
+  html.dataset.film = 'ready';
+  window.__BMD.v2 = v2;
+}
+
 function initLenis() {
   if (coarse || reduced.matches) { ST.defaults({}); return; }
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
@@ -171,6 +220,6 @@ $('.read-film').addEventListener('click', () => setReading(false));
 const wantsRead = params.has('lire') || location.hash === '#read' || reduced.matches;
 document.fonts.ready.then(() => {
   if (wantsRead) { setReading(true, { push: false }); body.classList.remove('is-loading'); html.dataset.film = 'reading'; }
-  else buildFilm();
+  else (V2 ? buildFilmV2 : buildFilm)();
 });
 reduced.addEventListener('change', (e) => { if (e.matches && !body.classList.contains('is-reading')) setReading(true); });
