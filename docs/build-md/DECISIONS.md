@@ -147,4 +147,44 @@ La session n'expose pas de réglage dynamique du niveau de raisonnement. Le trav
 - **Séquence obligatoire.** Le conformisme (S08 à S10) est synchronisé sur les gestes mesurés de la rangée d'hommes identiques, avec le texte de Mathieu mot pour mot.
 - **Production photographique.** Le registre couvre toutes les séquences. Aucune création n'est demandée : 10 retouches de tête et 2 compositions faites en code (`IMAGE_CREATION_JOBS.json`, espace privé).
 - **Correctif de la couche (v1 et v2).** Les copies simultanées d'une même image ont désormais une piste chacune (101 images concernées).
-- **Bascule.** La v1 reste l'accueil jusqu'à ce que la v2 soit complète : passage WebGL recomposé, têtes, version de lecture.
+- **Bascule.** Faite le 30/11/2026 (D20).
+
+## D20. La v2 devient l'accueil (30/11/2026)
+
+- **Décision.** `/` sert la v2 ; le premier film reste servi avec `?v1`. Les deux restent testés : `test-v2.mjs` sur `/`, `test-build-md.mjs` sur `/?v1` (612 vérifications inchangées).
+- **Pourquoi.** Le passage rendu en WebGL est recomposé, les créneaux portrait sont relevés, la version de lecture est en prose. Ce qui manque encore (têtes, poses assises) est isolé et n'empêche pas une expérience complète.
+- **Garde-fou.** La PR reste en brouillon : relecture de Mathieu et validation photographique avant toute fusion.
+
+## D21. Originalité du texte : réécriture (30/11/2026)
+
+- **Constat.** Plusieurs lignes de la v2 reprenaient la structure, voire la traduction, de lignes du manifeste d'origine (ouverture, ch1, ch3, ch6, ch7, ch8, deux listes, signature, citation d'ouverture).
+- **Décision.** Tout est réécrit en texte original ; seule la grammaire visuelle (créneaux, corps, rythme) reste empruntée. Un garde-fou automatique dans `test-v2.mjs` refuse les tournures identifiées.
+
+## D22. Inserts de studio de Codex (30/11/2026)
+
+- **Intégration.** Sept inserts (R01 à R07) deviennent des séquences propres (I1 à I7), raccordées après une séquence d'origine. Le film s'allonge de leur durée ; pendant un insert, la couche d'origine est figée par deux repères (`ins:R0x:a/b`) et l'insert la couvre (fond opaque, états par crans, `film.tl.set` : réversible).
+- **Publication.** `03_IMAGE_PRODUCTION/pipeline/inserts.py` ne retient que les calques `VALIDATED`, aux droits `SOURCE_P1_CLEARED`, dont l'empreinte correspond au registre de livraison ; `build.mjs` les recopie dans `bmd/img/inserts/` et vérifie empreintes et attributions en CI.
+- **Crédits.** Trois objets ont été reconstruits à partir de modèles 3D CC BY 4.0 (Mamiya 645 1000S, Forpinik ; Olivetti Underwood 280, modeldump ; Bonsai_Tree, Mermaid) : attribution dans `NOTICES.md`.
+
+## D23. Positionnement méthodes, qualité, maintenance (30/11/2026)
+
+- **Direction de Mathieu.** Renforcer l'ingénierie méthodes, qualité et maintenance, en équilibre avec la donnée et le logiciel, sans faire de BUILD.md un CV ni une candidature.
+- **Construction.** Chaque compétence passe par une situation photographique (`ENGINEERING_METHODS_PROFILE.md`). Les faits suivent le CV du dépôt ; les niveaux de preuve (APPLIED, DEVELOPED, ACADEMIC, IN_PROGRESS, TO_VERIFY) sont dans `EXPERIENCE_EVIDENCE_MATRIX.csv`. Ce qui est à vérifier (référentiel de 22 000 équipements, stocks et pièces de rechange, GeoPrism, IGO, Power Apps, Docker, Rust, NoSQL, pratique de l'AMDEC) n'est pas publié.
+- **Accès factuel.** Un panneau « Profil, en clair » à la demande et une section en fin de mode lecture ; jamais pendant le film.
+
+## D24. Économie de texte à l'écran (30/11/2026)
+
+- **Règles du calage** (`narrative_build.mjs`, espace privé) : au plus deux lignes à l'écran (un groupe plus long est montré en paquets successifs dans le même créneau) ; une phrase n'est jamais coupée entre deux blocs ; aucun bloc de moins de 1,2 s, hors listes et écran d'accueil ; aucun chevauchement de blocs ; lignes « mono » sur les créneaux mono d'origine.
+- **Ajustement** (`v2.js`) : une ligne qui déborde encore, une fois réduite au plancher, passe à la ligne sur la largeur du cadre (titres d'affichage en portrait).
+- **Pourquoi.** Le langage de HUMAN.md tient à peu de texte et à des silences ; la mesure de collisions montrait des blocs de quatre lignes posés sur des personnages et sur la rangée d'hommes en beige.
+
+## D25. Ce que l'accueil v2 télécharge (30/11/2026)
+
+- **Constat.** Avec la v2, le JavaScript du premier chargement passait à 466 Ko (budget 400 Ko) : l'accueil chargeait aussi le récit complet (pour le seul profil), les scènes du premier film et un calage chargé de métadonnées de documentation.
+- **Décision.** Le profil a son module (`bmd/js/profile.js`) ; les scènes du premier film ne sont importées qu'avec `?v1` ; le calage servi (`timelines.gen.js`) ne garde que ce que le film lit, la version complète restant dans `SCROLL_TIMELINES.json`.
+
+## D26. Intégration du troisième cycle par Codex (30/11/2026)
+
+- **Constat.** Codex a branché lui-même treize prises nouvelles dans le récit et le moteur v2 (`studio-edit.js`, `narrative.js`, `narrative_build.mjs`, `inserts.py`, `v2-inserts.js`), au-delà du partage prévu (Codex produit, Claude intègre).
+- **Décision.** Ces changements, délibérés, sont conservés. Ils ont été vérifiés une fois stabilisés (droits, crédits, texte, tests) avant d'être commités. La métaphore centrale de l'assise est rétablie dans le texte de R01E.
+- **Suite.** Pour éviter deux écritures simultanées dans les mêmes fichiers, Codex livre dans `ART_DIRECTION/` et `studio-edit.js` ; le moteur (`bmd/js/engine/`, `scenes/v2*.js`) et le calage restent à Claude.

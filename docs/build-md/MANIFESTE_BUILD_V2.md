@@ -1,24 +1,24 @@
 # BUILD.md
 
-> Mathieu Comtesse · manifeste professionnel en cours d’écriture
+> Mathieu Comtesse · le film, ligne à ligne
 
-Ce que je construis. Pourquoi je le construis. Un manifeste professionnel en cours d’écriture.
+Ce que je construis, et pourquoi. Notes de travail : méthodes, qualité, maintenance.
 
 ## ce que ce fichier est
 
-Un rappel, en texte brut, de ce que je pense systèmes
+Des notes de travail, sur une question qui revient : comment un système tient debout.
 
-maintenant que les outils font presque tout seuls
+Chacun arrive avec son outil. Peu arrivent avec la question.
 
-les indicateurs sont excellents et s’améliorent tous les jours
+Sous la cloche, tout est conforme. On soulève quand même.
 
-Je reviens toujours au même mot : « terrain »
+Ce qui compte est rarement sous la cloche. C’est sur le terrain.
 
-Un tableau de bord, c’est la surface. Dessous, il y a des équipements, des ordres de travail, des rapports. Et des gens qui interviennent la nuit. Moitié qualité. Moitié code. Je travaille dans celle-ci :
+Un indicateur, c’est ce qui dépasse. Dessous : équipements, ordres de travail, historiques, et des gens qui interviennent la nuit. C’est là que je travaille :
 
-## le vrai travail
+## méthodes, qualité, maintenance
 
-le vrai (de terrain) travail
+méthodes, qualité, maintenance
 
 ### 01. connaître la règle, questionner l’habitude
 
@@ -28,63 +28,95 @@ Ce qui ne veut pas dire que je les considère toutes comme pertinentes. La confo
 
 Il y a une différence.
 
-Une procédure peut être impeccable. Et ne plus servir à rien.
+La quatrième place attend. L’exigence est la même. La méthode diffère.
 
-« On a toujours fait comme ça. » Ce n’est pas tout à fait une analyse des causes.
+Je contrôle le diamètre.
 
-Si je ne sais pas dire pourquoi je m’écarte d’une règle, je ne l’ai pas questionnée. Je l’ai ratée.
+Un processus peut être parfaitement documenté. Et assez mal compris.
+
+« On a toujours fait comme ça. » Ce n’est pas une cause. C’est le début de l’enquête.
+
+Standardiser une méthode ne devrait pas standardiser la pensée. S’écarter d’une règle demande une raison. Une bonne, si possible.
+
+Changer de cadre. Une rayure, c’est déjà une donnée.
 
 ### 02. chercher l’information là où elle vit
 
-Un rapport existe. Il vit dans : une boîte mail, un dossier partagé, un classeur, une clé USB.
+Où est le rapport ? Dans une boîte mail, un dossier partagé, un classeur, une clé USB. En dix exemplaires. Aucun ne dit lequel fait foi.
 
-Mille rapports. Combien d’informations ? Un rapport qui n’est rattaché à rien ne prouve pas grand-chose.
+Il était là.
 
-Le même contrôle, vingt fois par semaine. À ce stade, ce n’est plus un contrôle. C’est un processus à revoir.
+Mille rapports. Combien d’informations ? Un rapport rattaché à aucun équipement ne prouve pas grand-chose.
 
-Une donnée marche longtemps avant d’arriver au bon endroit.
+Le rapport existait. L’équipement aussi. Il restait à les présenter l’un à l’autre.
+
+Le même contrôle, vingt fois par semaine. La machine trie. Une personne valide.
+
+Je peux remonter jusqu’à la pièce.
+
+Une donnée marche longtemps avant d’arriver au bon équipement.
 
 ### 03. ramener le terrain à la table
 
-- Chaque réunion a un invité invisible :
-- le tableau de bord.
-- Quelqu’un doit continuer à demander :
-- et pour celui qui intervient la nuit ?
-- C’est le travail.
-- Est-ce que l’indicateur est vert ?
-- Qu’est-ce que ça change sur place ?
+- Autour de la table, chacun tient une partie de l’information.
+- Est-ce que l’indicateur est vert ?
+- Qu’est-ce qui bloque sur place ?
 - Plusieurs systèmes décrivent le même patrimoine.
 - Ils ne se comprennent pas pour autant.
+- Nous avions toutes les informations.
+- Il fallait simplement les réunir.
+
+À toi.
 
 ### 04. mesurer sans se raconter d’histoires
 
-Mesurer. Puis attendre un peu avant de conclure.
+Mesurer, au dixième près. Puis se demander ce qu’on mesure. La précision ne garantit pas la pertinence.
+
+C’est ici que je mesure.
 
 Une cadence régulière n’est pas une performance.
 
-Le tableau de bord était vert. La réalité avait manifestement oublié de le consulter. Un indicateur exact peut rester incomplet.
+Le tableau de bord était vert. La réalité avait manifestement oublié de le consulter. Un indicateur n’est pas le système qu’il représente.
 
-### 05. comprendre avant de faire circuler
+### 05. comprendre l’usure avant la panne
 
-J’ai d’abord fait circuler des trains. On n’y improvise pas. On y comprend.
+J’ai d’abord fait circuler des trains. Au poste d’aiguillage, on n’improvise pas. On apprend pourquoi la règle existe.
 
 une pièce disponible mais introuvable n’est pas disponible.
 
+Une panne se remarque. Une panne évitée, beaucoup moins.
+
+La trace était déjà là.
+
+Ce jour-là, rien ne s’est arrêté.
+
+Je retire une pièce. Je vois la suivante.
+
 ### 06. construire pour comprendre
 
-Une maquette qui fonctionne. une présentation sur l’amélioration continue, version 14
+Dessiner le processus avant l’outil. fournisseurs, entrées, étapes, sorties, clients
 
-Construire. Se tromper sur le terrain plutôt qu’en comité. Garder ce qui sert. Un extracteur réutilisable vaut mieux que dix scripts jetables.
+Un rapport PDF n’est pas encore une donnée. Extraire. Contrôler. Rapprocher. Puis faire valider. Un extracteur réutilisable vaut mieux que dix scripts jetables.
+
+Écrire ce que fait l’outil. Pour qu’il continue sans moi.
 
 ### 07. assumer ce que l’on automatise
 
-7. assumer ce que l’on automatise. Le problème n’était pas l’outil. C’était la question. Supprimer une tâche répétitive ne supprime pas la responsabilité de celui qui l’effectuait.
+7. assumer ce que l’on automatise. Un contrôle automatique coche des cases. Il ne signe pas à ma place. Supprimer une tâche répétitive ne supprime pas la responsabilité de celui qui l’effectuait.
 
-Une défaillance en cache rarement une seule. Un plan de prévention doit protéger quelqu’un. Pas seulement exister.
+Je cale la roue.
+
+Une défaillance en cache rarement une seule. Mode, effet, criticité : chercher ce qui tombe ensuite. Un plan de prévention doit protéger quelqu’un. Pas seulement exister.
+
+J’ai déplacé une seule chose.
 
 ### 08. automatiser avec le terrain, pas à côté
 
-Le script tourne. Quelqu’un regarde. Ce n’est pas encore une amélioration. Une mauvaise décision automatisée reste une mauvaise décision. Elle est simplement prise plus vite. Aller voir dedans.
+Regarder un flux tourner, ce n’est pas encore l’améliorer. Une mauvaise méthode automatisée reste une mauvaise méthode. Elle est simplement appliquée plus vite. Il faut ouvrir le processus.
+
+Le tampon fonctionne.
+
+On a toujours fait comme ça.
 
 ### 09. essayer, sérieusement
 
@@ -92,23 +124,27 @@ J’ai construit un jeu pour apprendre l’ISO 45001. Ce n’était pas une dist
 
 ### 10. penser et construire
 
-Qualité d’un côté. Code de l’autre. Le mur n’existe que dans l’organigramme. Moitié qualité. Moitié code. Entièrement le même problème.
+Méthodes d’un côté. Données de l’autre. Sur le terrain, c’est le même problème. La technologie sert le processus. Le processus donne un sens à la technologie. Je préfère comprendre pourquoi un système fonctionne plutôt que constater qu’il marche.
 
 ## ce que j’essaie d’arrêter
 
-- attendre que ce soit « prêt »
+- lancer un outil sans repreneur
 - automatiser avant d’avoir compris
 - confondre un indicateur et une preuve
-- garder un outil dans ma tête plutôt que dans une documentation
+- garder un outil dans ma tête
 - répondre « on verra » à une échéance
 
 ## ce que j’essaie de faire plus
 
-- montrer la version imparfaite plus tôt
+- relire l’historique avant de planifier
 - aller voir sur le terrain avant de modéliser
-- poser la question naïve en réunion
+- demander à l’équipe de nuit ce qui bloque
 - écrire la procédure de reprise
 - chiffrer le coût de ne rien faire
+
+Un bonsaï ne s’améliore pas en une fois. Un processus non plus. On revient. On entretient.
+
+Je peux quitter la pièce.
 
 ## conclusion
 

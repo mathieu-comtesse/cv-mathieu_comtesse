@@ -38,7 +38,7 @@ const measures = {};
 for (const [w, h, m] of VIEWPORTS) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: !!m, hasTouch: !!m });
   const p = await ctx.newPage();
-  await p.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
+  await p.goto(`http://localhost:${PORT}/?v1`, { waitUntil: 'load' }); // carte du premier film ; la v2 a SCROLL_TIMELINES.json
   await p.waitForFunction(() => document.documentElement.dataset.film === 'ready');
   measures[`${w}x${h}`] = await p.evaluate(() => {
     const F = window.__BMD.film;

@@ -1,8 +1,10 @@
-// BUILD.md v2 (refonte narrative, ?v2) : film calé sur la référence photographique.
+// BUILD.md v2 (refonte narrative, accueil par défaut) : film calé sur la référence photographique.
 // Vérifie, en 1440×900 et 390×844 : démarrage sans erreur ; durée et étiquettes du film d'origine (timelines.gen.js) ;
 // couche photographique active, aucune image hors registre, aucune tête d'origine ; un bloc de texte par créneau ;
 // à des instants clés, le texte attendu visible (dont la séquence obligatoire du conformisme) et la rangée d'hommes
-// identiques démultipliée ; réversibilité (même état après un aller-retour) ; lien direct ; carte finale.
+// identiques démultipliée ; réversibilité (même état après un aller-retour) ; lien direct ; carte finale ;
+// inserts de studio (fond et état chargés, décor d'origine figé, texte, retour arrière) ; profil en clair ;
+// texte obligatoire mot pour mot ; garde-fou contre toute ligne calquée sur le manifeste d'origine.
 // Usage : node tools/build-md/test-v2.mjs
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -18,14 +20,31 @@ const fails = []; let n = 0;
 const check = (name, ok, detail = '') => { n++; console.log((ok ? '  ok  ' : '  ÉCHEC ') + name + (ok ? '' : ` — ${detail}`)); if (!ok) fails.push(name); };
 const S = Object.fromEntries(TIMELINES.sequences.map((s) => [s.id, s]));
 const blocks = TIMELINES.sequences.reduce((k, s) => k + s.lines.length, 0);
-const plain = (t) => [].concat(t).map((x) => x.replace(/^[>~+#]/, '').replace(/\*/g, '')).join(' ');
+// espaces insécables (typographie française) ramenées à des espaces, comme dans le texte affiché normalisé
+const plain = (t) => [].concat(t).map((x) => x.replace(/^[>~+#]/, '').replace(/\*/g, '')).join(' ').replace(/\s+/g, ' ');
+const fs = await import('node:fs');
+const narr = await import(pathToFileURL(path.join(ROOT, 'bmd/js/narrative.js')).href);
+
+// récit : texte obligatoire, garde-fou d'originalité, profil en clair dans le mode lecture
+{
+  const seqTxt = (id) => plain(narr.SEQUENCES.find((x) => x.id === id).lines);
+  const norm = (x) => x.replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+  check('texte obligatoire du conformisme, mot pour mot', norm([seqTxt('S08'), seqTxt('S09'), seqTxt('S10')].join(' ')) === norm('On m’a appris à respecter les règles. Ce qui ne veut pas dire que je les considère toutes comme pertinentes. La conformité m’intéresse. Le conformisme, beaucoup moins. Il y a une différence.'));
+  const all = narr.SEQUENCES.flatMap((x) => x.lines || []).join(' ') + ' ' + Object.values(narr.READ_V2).flat().join(' ');
+  const banned = ['texte brut', 'invité invisible', 'au même mot', 'version imparfaite', 'question naïve', 'c’est la surface', 'je l’ai *ratée*', 'que ce soit « prêt »'];
+  const hits = banned.filter((b) => all.toLowerCase().includes(b.toLowerCase()));
+  check('aucune ligne calquée sur le manifeste d’origine (garde-fou)', !hits.length, hits.join(', '));
+  check(`${narr.SEQUENCES.length} séquences, dont ${(TIMELINES.inserts || []).length} inserts de studio`, narr.SEQUENCES.length >= 30 && (TIMELINES.inserts || []).length === narr.SEQUENCES.filter((x) => x.insert).length);
+  const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  check('mode lecture : profil en clair (formation, certifications, CV)', /read__profile/.test(idx) && /Master 2 MQSE/.test(idx) && /Yellow Belt/.test(idx) && /cv-ats-mathieu-comtesse\.pdf/.test(idx));
+}
 
 for (const [vw, vh, mobile] of [[1440, 900, false], [390, 844, true]]) {
   const tag = `${vw}x${vh}`;
   const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, isMobile: mobile, hasTouch: mobile });
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', (e) => errs.push(String(e).slice(0, 160)));
-  await p.goto(`http://localhost:${PORT}/?v2`);
+  await p.goto(`http://localhost:${PORT}/`);
   await p.waitForFunction(() => document.documentElement.dataset.film === 'ready', null, { timeout: 60000 });
   await p.waitForFunction(() => window.__BMD && window.__BMD.photo, null, { timeout: 30000 }).catch(() => {});
   const info = await p.evaluate(() => ({ dur: window.__BMD.film.duration, labels: window.__BMD.film.labels.map((l) => l.name), v2: document.documentElement.classList.contains('is-v2'), blocks: document.querySelectorAll('.v2-line').length, photo: !!window.__BMD.photo }));
@@ -44,6 +63,43 @@ for (const [vw, vh, mobile] of [[1440, 900, false], [390, 844, true]]) {
     const seen = await p.evaluate(() => [...document.querySelectorAll('.v2-line')].filter((b) => getComputedStyle(b).visibility !== 'hidden' && +getComputedStyle(b).opacity > 0.5).map((b) => b.textContent.replace(/\s+/g, ' ').trim()).join(' | '));
     check(`${tag} · ${id} ${S[id].name} : texte visible`, seen.includes(want), `${want} / ${seen.slice(0, 120)}`);
   }
+  // inserts de studio : à leur place, fond et état chargés, décor d'origine figé (repères), texte de la séquence
+  for (const I of TIMELINES.inserts || []) {
+    const t = I.f0 + I.dur * 0.8;
+    await p.evaluate((t) => window.__BMD.film.seek(t), t);
+    const shown = (codex) => [...document.querySelectorAll(`.v2-ins__shot[data-insert="${codex}"]:not([hidden]) img`)].filter((i) => i.style.visibility === 'visible');
+    await p.waitForFunction(new Function('codex', `const shown = ${shown.toString()}; const l = shown(codex); return l.length >= 1 && l.every((i) => i.complete && i.naturalWidth > 0);`), I.codex, { timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(600);
+    const r = await p.evaluate(({ codex, ref, src }) => {
+      const shown = new Function('codex', `return (${src})(codex);`);
+      const shot = document.querySelector(`.v2-ins__shot[data-insert="${codex}"]`);
+      const imgs = shown(codex);
+      return { vis: !!shot && !shot.hidden, n: imgs.length, ok: imgs.length >= 1 && imgs.every((i) => i.complete && i.naturalWidth > 0),
+        state: imgs.map((i) => i.dataset.asset).join(','), frozen: Math.abs(window.__BMD.photo.refTime(window.__BMD.film.time) - ref) < 0.05,
+        text: [...document.querySelectorAll('.v2-line')].filter((b) => getComputedStyle(b).visibility !== 'hidden' && +getComputedStyle(b).opacity > 0.5).map((b) => b.textContent.replace(/\s+/g, ' ').trim()).join(' | ') };
+    }, { codex: I.codex, ref: I.ref, src: shown.toString() });
+    const line = S[I.id].lines.at(-1);
+    const want = line && plain(line.text).slice(0, 16);
+    check(`${tag} · insert ${I.codex} (${S[I.id].name}) : fond et état chargés, décor d'origine figé, ${want ? 'texte' : 'silence'}`,
+      r.vis && r.ok && r.frozen && (want ? r.text.includes(want) : !r.text), JSON.stringify(r).slice(0, 220));
+    if (I === TIMELINES.inserts[0]) {
+      await p.evaluate((t) => window.__BMD.film.seek(t), I.f0 - 3); await p.waitForTimeout(600);
+      await p.evaluate((t) => window.__BMD.film.seek(t), t); await p.waitForTimeout(900);
+      const back = await p.evaluate(({ codex, src }) => new Function('codex', `return (${src})(codex);`)(codex).map((i) => i.dataset.asset).join(','), { codex: I.codex, src: shown.toString() });
+      check(`${tag} · insert ${I.codex} réversible (même cran après un retour arrière)`, back === r.state, `${back} / ${r.state}`);
+    }
+  }
+  // profil en clair : accessible depuis l'index, jamais pendant le film
+  if (!mobile) {
+    await p.evaluate(() => window.__BMD.film.seek(120)); await p.waitForTimeout(500);
+    await p.keyboard.press('i'); await p.waitForTimeout(700);
+    await p.locator('button:has-text("Profil"), a:has-text("Profil")').first().click(); await p.waitForTimeout(900);
+    const prof = await p.evaluate(() => { const s = document.querySelector('.sheet'); return s ? s.textContent.replace(/\s+/g, ' ') : ''; });
+    check(`${tag} · profil en clair depuis l'index (formation, certifications, CV)`, /Master 2 MQSE/.test(prof) && /Yellow Belt/.test(prof) && /en préparation/.test(prof) && /CV/.test(prof), prof.slice(0, 160));
+    await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+    const closed = await p.evaluate(() => !document.body.classList.contains('panel-open'));
+    if (!closed) { await p.keyboard.press('Escape'); await p.waitForTimeout(400); }
+  }
   // séquence obligatoire : rangée d'hommes identiques démultipliée (plusieurs copies de la même image)
   await p.evaluate(() => window.__BMD.film.seek(42.2)); await p.waitForTimeout(900);
   const avg = await p.evaluate(() => [...document.querySelectorAll('.photolayer__img[data-asset="c1s-avg-stand"]')].filter((i) => i.style.visibility === 'visible').length);
@@ -54,9 +110,10 @@ for (const [vw, vh, mobile] of [[1440, 900, false], [390, 844, true]]) {
   check(`${tag} · aucune image hors registre, aucune tête d'origine`, !reg.unknown.length && !reg.protag.length, JSON.stringify(reg));
   // réversibilité : même texte visible au même instant après un passage plus loin
   const snap = () => p.evaluate(() => [...document.querySelectorAll('.v2-line')].filter((b) => getComputedStyle(b).visibility !== 'hidden' && +getComputedStyle(b).opacity > 0.5).map((b) => b.dataset.seq).join(','));
-  await p.evaluate(() => window.__BMD.film.seek(88)); await p.waitForTimeout(900); const a = await snap();
-  await p.evaluate(() => window.__BMD.film.seek(150)); await p.waitForTimeout(700);
-  await p.evaluate(() => window.__BMD.film.seek(88)); await p.waitForTimeout(900); const b = await snap();
+  const tr = S.S18.lines[0].t0 + 0.9; // un instant où un bloc de texte est affiché (temps du film)
+  await p.evaluate((t) => window.__BMD.film.seek(t), tr); await p.waitForTimeout(900); const a = await snap();
+  await p.evaluate((t) => window.__BMD.film.seek(t), tr + 60); await p.waitForTimeout(700);
+  await p.evaluate((t) => window.__BMD.film.seek(t), tr); await p.waitForTimeout(900); const b = await snap();
   check(`${tag} · réversibilité (aller-retour)`, a === b && a.length > 0, `${a} / ${b}`);
   // carte finale
   await p.evaluate(() => window.__BMD.film.seekLabel('md')); await p.waitForTimeout(1200);
@@ -68,10 +125,10 @@ for (const [vw, vh, mobile] of [[1440, 900, false], [390, 844, true]]) {
 // lien direct
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage();
-  await p.goto(`http://localhost:${PORT}/?v2#ch7`); await p.waitForFunction(() => document.documentElement.dataset.film === 'ready');
+  await p.goto(`http://localhost:${PORT}/#ch7`); await p.waitForFunction(() => document.documentElement.dataset.film === 'ready');
   await p.waitForTimeout(1500);
   const cur = await p.evaluate(() => window.__BMD.film.labelAt().name);
-  check('lien direct /?v2#ch7', cur === 'ch7', cur);
+  check('lien direct /#ch7', cur === 'ch7', cur);
   await ctx.close();
 }
 await browser.close(); server.close();

@@ -73,3 +73,22 @@ Limites et pistes :
 - **Premier chargement.** Il passe au-dessus du budget de 2 Mo en local, car `layer.json` réunit les deux variantes (paysage et portrait). Piste : un fichier par variante, l'autre chargé seulement en tournant l'appareil (environ −190 Ko compressés), ou un découpage par chapitre si la couche grossit avec les têtes validées.
 - **Têtes à venir.** Les têtes validées remplaceront des images existantes, aux mêmes dimensions. Elles n'ajoutent ni piste ni requête.
 - **Durées d'image.** Les mesures headless (environ 180 images/s, sans GPU) ne reflètent pas la fluidité perçue.
+
+## v2 (2.0.0-beta, 30/11/2026) : accueil v2
+
+Mesures `perf.mjs` sur l'accueil v2 avec les 20 inserts (troisième cycle de Codex compris ; détail : `perf.json`), Chrome headless, serveur local.
+
+| Poste | Budget | 1440×900 | 390×844 | Commentaire |
+|---|---|---|---|---|
+| Film prêt | ≤ 1 s en local | 270 ms | 287 ms | 341 et 293 ms avant |
+| Premier chargement | ≤ 2 Mo | 4,6 Mo, 50 requêtes | 4,6 Mo, 47 requêtes | 4,3 Mo avant ; dont `layer.json` 2,8 Mo non compressé (inchangé, environ 380 Ko servis compressés) |
+| dont JavaScript | ≤ 400 Ko | 347 Ko | 347 Ko | dans le budget après D25 (466 Ko au premier essai de la v2) |
+| dont images | ≤ 1,2 Mo | 1,18 Mio (1,23 Mo décimaux) | 1,15 Mio | à la limite : textures de l'ouverture chargées d'emblée (+270 Ko) |
+| Lecture continue 40 s, CPU ×4 | 0 tâche longue | 0 ; image p95 11,1 ms | 0 ; image p95 11 ms | |
+| Mémoire JS en lecture | ≤ 50 Mo | 14 Mo | 15 Mo | |
+| Images de la couche présentes au plus | | 154 | 156 | 107 en v1 : la v2 rejoue le film d'origine en entier |
+| Mémoire décodée estimée au plus | | 257 Mo | 248 Mo | plafond (voir plus haut) ; 215 Mo en v1 |
+
+Ce qui a changé : profil dans son module, scènes du premier film chargées seulement avec `?v1`, calage servi allégé (D25) ; l'ouverture et les inserts libèrent leurs images à plus de 8 s de film (même règle que la couche) ; les inserts ne sont chargés qu'à l'approche (5 s avant).
+
+Pistes, par ordre d'effet : un `layer.json` par variante (environ −190 Ko compressés) ; textures de l'ouverture chargées après le premier affichage ; calage `timelines.gen.js` encore allégeable (les boîtes portrait et paysage y sont toutes deux). La mémoire graphique réelle reste à mesurer sur appareil (B6).

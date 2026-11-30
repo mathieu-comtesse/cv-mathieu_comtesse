@@ -2,7 +2,7 @@
 
 ## Résultat
 
-`node tools/build-md/test-build-md.mjs` : **612 vérifications sur 612 réussies** (v1.4.0, 30/11/2026 ; 608/608 en v1.3.0, 604/604 en v1.2.0, 592/592 en v1.0.0) (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
+`node tools/build-md/test-v2.mjs` : **86 vérifications sur 86 réussies** (accueil v2, 2.0.0-beta, 30/11/2026). `node tools/build-md/test-build-md.mjs` : **612 vérifications sur 612 réussies** (premier film en `?v1`, v1.4.0, 30/11/2026 ; 608/608 en v1.3.0, 604/604 en v1.2.0, 592/592 en v1.0.0) (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
 
 `node tools/build-md/build.mjs --check` : OK. 21 modules à la syntaxe valide, 44 ressources propres présentes et hachées, 658 images de la couche photographique (653 originaux autorisés et 5 équivalents texte, empreintes vérifiées), 12 projets, 14 expérimentations, manifeste de 1 123 mots, aucune mention de la source tierce dans les fichiers servis.
 

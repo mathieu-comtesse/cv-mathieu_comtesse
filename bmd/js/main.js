@@ -11,11 +11,6 @@ import { createHud } from './engine/hud.js';
 import { createIndex } from './engine/index.js';
 import { initPanel, openPanel, projectSheet, listSheet } from './engine/panel.js';
 import { h, $ } from './engine/text.js';
-import { buildOpen, buildFile } from './scenes/open.js';
-import { buildTable } from './scenes/table.js';
-import { buildChapter } from './scenes/chapters.js';
-import { buildLists } from './scenes/lists.js';
-import { buildOutro } from './scenes/outro.js';
 import { PROJECTS, EXPERIMENTS, PARCOURS_ROWS, SKILL_ROWS } from './projects.gen.js';
 import { useValidated } from './assets.js';
 import { VALIDATED } from './assets.validated.js';
@@ -24,6 +19,7 @@ import { createPhotoLayer } from './engine/photolayer.js';
 import { placeAll } from './engine/place.js';
 import { buildV2 } from './scenes/v2.js';
 import { TIMELINES } from './timelines.gen.js';
+import { PROFILE } from './profile.js';
 
 useValidated(VALIDATED);
 
@@ -49,7 +45,7 @@ function setReading(on, { push = true } = {}) {
   $('#read').setAttribute('aria-hidden', on ? 'false' : 'true');
   $('#stage').setAttribute('aria-hidden', 'true');
   if (on) { lenis && lenis.stop(); hud && hud.stopWatch(); scrollTo(0, 0); $('#read h1').focus({ preventScroll: true }); }
-  else { lenis && lenis.start(); if (!film) (V2 ? buildFilmV2 : buildFilm)(); ST.refresh(); }
+  else { lenis && lenis.start(); if (!film) startFilm(); ST.refresh(); }
   if (push) { const u = new URL(location.href); if (on) u.searchParams.set('lire', ''); else u.searchParams.delete('lire'); history.replaceState(null, '', u.toString().replace('lire=', 'lire')); }
 }
 
@@ -58,6 +54,15 @@ const openExperiment = (x, opener) => openPanel(projectSheet(x), { opener, lenis
 const rows = (arr, cls) => { const ul = h('ul', cls); for (const r of arr) { const li = h('li'); li.innerHTML = r; ul.appendChild(li); } return ul; };
 const openParcours = (opener) => openPanel(listSheet('Parcours', 'Du rail à la donnée', rows(PARCOURS_ROWS, 'sheet__rows')), { opener, lenis, room: '#f2c230' });
 const openSkills = (opener) => openPanel(listSheet('Compétences', 'Méthodes, terrain, outils, données', rows(SKILL_ROWS, 'sheet__rows sheet__rows--skills')), { opener, lenis, room: '#a9bf73' });
+const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const openProfile = (opener) => {
+  const ul = rows(PROFILE.rows.map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`), 'sheet__rows sheet__rows--profile');
+  const links = h('p', 'sheet__links');
+  links.innerHTML = `<a class="pill pill--solid" href="assets/cv-ats-mathieu-comtesse.pdf" rel="noopener" target="_blank">CV (PDF)</a> <a class="pill pill--solid" href="${META.contact}" rel="noopener" target="_blank">LinkedIn</a> <button type="button" class="pill pill--solid">projets</button>`;
+  links.querySelector('button').addEventListener('click', () => openProjects(opener));
+  const sheet = listSheet(PROFILE.title, PROFILE.kicker, ul); sheet.appendChild(links);
+  openPanel(sheet, { opener, lenis, room: '#f2ece3' });
+};
 const openProjects = (opener) => {
   const ul = h('ul', 'sheet__projects');
   for (const p of Object.values(PROJECTS)) { const li = h('li'); const b = h('button', 'sheet__project'); b.type = 'button'; b.innerHTML = `<b>${p.title}</b><span>${p.time || p.sub || ''}${p.money ? ' · ' + p.money : ''}</span>`; b.addEventListener('click', () => openProject(p.id, opener)); li.appendChild(b); ul.appendChild(li); }
@@ -78,7 +83,19 @@ const FILE_ACTIONS = [
   { text: 'version classique', href: 'classique.html' },
 ];
 
+// v2 : le profil en clair rejoint les actions du fichier (accès secondaire, jamais pendant le film)
+const FILE_ACTIONS_V2 = [...FILE_ACTIONS.slice(0, 2), { text: 'profil', action: (el) => openProfile(el) }, ...FILE_ACTIONS.slice(2)];
+
+// scènes du premier film (?v1) : chargées seulement quand on le demande ; l'accueil v2 ne les télécharge pas
+let SC = null, v1Scenes = null;
+const loadV1 = () => v1Scenes || (v1Scenes = Promise.all([import('./scenes/open.js'), import('./scenes/table.js'), import('./scenes/chapters.js'), import('./scenes/lists.js'), import('./scenes/outro.js')]).then((ms) => Object.assign({}, ...ms)));
+function startFilm() {
+  if (V2) { if (!film) buildFilmV2(); return; }
+  loadV1().then((s) => { SC = s; if (!film) buildFilm(); });
+}
+
 function buildFilm() {
+  const { buildOpen, buildFile, buildTable, buildChapter, buildLists, buildOutro } = SC;
   html.classList.add('is-film');
   initLenis();
   film = createFilm();
@@ -157,8 +174,9 @@ function buildFilm() {
 }
 
 
-// --- BUILD.md v2 : film calé sur la référence photographique (refonte narrative, ?v2) -------------------
-const V2 = params.has('v2');
+// --- BUILD.md v2 : film calé sur la référence photographique (refonte narrative) -------------------------
+// Accueil par défaut depuis le 30/11/2026 ; le premier film (dispositifs) reste servi avec ?v1.
+const V2 = !params.has('v1');
 function lum(hex) { const n = parseInt((hex || '#000').slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
 function buildFilmV2() {
   html.classList.add('is-film', 'is-v2');
@@ -167,15 +185,16 @@ function buildFilmV2() {
   const stage = $('#stage');
   const dot = createDot(film, $('#dotlayer'));
   const chapters = TIMELINES.chapters.map((c) => ({ ...c, index: c.title.charAt(0).toUpperCase() + c.title.slice(1), hud: lum(c.room) > 0.55 ? 'dark' : 'light', floor: '#f2ece3' }));
-  const v2 = buildV2({ film, stage, dot, actions: FILE_ACTIONS });
+  const v2 = buildV2({ film, stage, dot, actions: FILE_ACTIONS_V2 });
   film.start($('#scroll'), lenis);
-  if (PHOTO_LAYER) fetch(PHOTO_LAYER).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { window.__BMD.photo = createPhotoLayer(film, stage, d); film.refresh(); } }).catch(() => {});
+  if (PHOTO_LAYER) fetch(PHOTO_LAYER).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { for (const V of Object.values(d.variants || { l: d })) V.ref_labels.push(...(TIMELINES.marks || []).map((m) => ({ name: m.name, at: m.ref }))); window.__BMD.photo = createPhotoLayer(film, stage, d); v2.opening.useAssets(d.assets); film.refresh(); } }).catch(() => {});
   hud = createHud(film, { chapters, onIndex: () => index.toggle() });
   index = createIndex(film, {
     chapters,
     extras: [
       { n: '.md', title: 'Lire BUILD.md', sub: 'le texte, sans le film', room: '#0b0b0b', action: () => setReading(true) },
       { n: '↓', title: 'Télécharger', sub: 'MANIFESTE_BUILD.md', room: '#0b0b0b', href: 'MANIFESTE_BUILD.md', download: 'MANIFESTE_BUILD.md' },
+      { n: 'ⓘ', title: 'Profil', sub: 'en clair : formation, méthodes, outils', room: '#24366e', action: openProfile },
       { n: '→', title: 'Projets', sub: `${Object.keys(PROJECTS).length} outils`, room: '#24366e', action: openProjects },
       { n: '§', title: 'Parcours', sub: 'du rail à la donnée', room: '#24366e', action: openParcours },
       { n: '✓', title: 'Compétences', sub: 'méthodes et outils', room: '#24366e', action: openSkills },
@@ -220,6 +239,6 @@ $('.read-film').addEventListener('click', () => setReading(false));
 const wantsRead = params.has('lire') || location.hash === '#read' || reduced.matches;
 document.fonts.ready.then(() => {
   if (wantsRead) { setReading(true, { push: false }); body.classList.remove('is-loading'); html.dataset.film = 'reading'; }
-  else (V2 ? buildFilmV2 : buildFilm)();
+  else startFilm();
 });
 reduced.addEventListener('change', (e) => { if (e.matches && !body.classList.contains('is-reading')) setReading(true); });

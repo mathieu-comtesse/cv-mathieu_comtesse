@@ -42,3 +42,11 @@ Polices (`bmd/fonts/`), SIL Open Font License 1.1 (textes dans `bmd/fonts/OFL.tx
 La mécanique de défilement (timeline pilotée par le défilement, pauses, beats réversibles, point qui ponctue, index des pièces, mode lecture) s'inspire du site HUMAN.md (human-md.ai). Son fonctionnement a été mesuré pour en reprendre les paramètres. Le code et les textes de HUMAN.md ne sont pas repris : le moteur, les scènes et le manifeste sont écrits pour ce dépôt.
 
 Images photographiques de HUMAN.md (`bmd/img/human/`) : ressources originales reprises et adaptées avec l'autorisation déclarée par Mathieu Comtesse le 29/11/2026, couvrant la modification, le droit à l'image et la publication sur ce site. Les images de la protagoniste ne sont publiées qu'après remplacement de sa tête. La liste, les empreintes et le statut de chaque image figurent dans `bmd/img/human/assets.lock.json`. Ces images ne sont pas couvertes par la licence du code de ce dépôt.
+
+Inserts photographiques de BUILD.md (`bmd/img/inserts/`) : prises de studio produites pour BUILD.md à partir des décors originaux autorisés et des objets personnels de Mathieu Comtesse, contrôlées puis publiées par la chaîne privée (statut, droits, empreinte). Trois objets ont été reconstruits en s'appuyant sur des modèles 3D publiés sous licence Creative Commons Attribution 4.0 (<https://creativecommons.org/licenses/by/4.0/>) :
+
+- « Mamiya 645 1000S », Forpinik, <https://sketchfab.com/3d-models/mamiya-645-1000s-d258846216a14ea3893bb561d5ac7d6d> (insert R06) ;
+- « Olivetti Underwood 280 », modeldump, <https://sketchfab.com/3d-models/olivetti-underwood-280-5a942f9025b3481a9077840b690b0066> (insert R05) ;
+- « Bonsai_Tree », Mermaid (inserts R02 et R19).
+
+Ces prises sont des images nouvelles (photographie, pas de rendu 3D) ; les modèles ont servi de gabarit de forme.

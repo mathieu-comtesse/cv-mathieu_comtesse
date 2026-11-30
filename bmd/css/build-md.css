@@ -617,5 +617,27 @@ html.is-v2 #stage > .S { z-index: auto !important; }
 .v2-end__acts a, .v2-end__acts button { display: inline-block; padding: .45em .8em; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: .8em; text-decoration: none; cursor: pointer; }
 .v2-end__acts a:focus-visible, .v2-end__acts button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* téléphone : le cadre de référence est petit ; le texte garde un corps lisible et la largeur de l'écran */
-.v2-frame.is-narrow .v2-line { font-size: max(15px, calc(var(--fs) * var(--u) * 1.9)); width: min(92vw, calc(var(--bw) * 190%)); }
+.v2-frame.is-narrow .v2-line { font-size: max(15px, calc(var(--fs) * var(--u) * var(--k, 1))); width: calc(var(--bw) * 100%); }
 .v2-frame.is-narrow .v2-end { font-size: 15px; width: 86vw; }
+
+/* v2 : ouverture du fichier recomposée (textures d'origine) */
+.v2-gl { position: absolute; z-index: 60; pointer-events: none; overflow: hidden; }
+.v2-gl__grp, .v2-gl__cam { position: absolute; inset: 0; }
+.v2-gl__img { position: absolute; width: auto; max-width: none; }
+.v2-gl__cloth { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(#fbf9f5 0, #f0ebe2 22%, #f7f4ee 46%, #e6dfd3 100%); box-shadow: 0 -2px 0 rgba(0, 0, 0, .04); }
+.v2-gl__cloth::after { content: ''; position: absolute; inset: 18% 0 0; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .045) 0 2px, transparent 2px 7%, rgba(255, 255, 255, .5) 7% calc(7% + 2px), transparent calc(7% + 2px) 14%); }
+.v2-gl__img.is-plate, .v2-gl__img.is-cake, .v2-gl__img.is-lid { z-index: 2; }
+/* portrait : chaque plan est recadré comme dans la référence (cadre 1440×900 agrandi, centré sur l'action) */
+.v2-gl.is-portrait .v2-gl__grp { inset: auto; height: calc(var(--hf) * var(--vh)); width: calc(var(--hf) * var(--vh) * 1.6); left: calc(50% - var(--fx) * var(--hf) * var(--vh) * 1.6); top: calc(var(--hz) * var(--vh) - var(--fhz) * var(--hf) * var(--vh)); }
+.v2-gl.is-portrait .v2-gl__cloth { bottom: calc(-1 * var(--vh)); }
+
+/* v2 : inserts de studio (livraison de Codex), entre la couche photographique (100 + rang) et le texte (300) */
+.v2-ins { position: absolute; z-index: 250; pointer-events: none; overflow: hidden; }
+.v2-ins__shot, .v2-ins__v { position: absolute; inset: 0; }
+.v2-ins__img { position: absolute; max-width: none; }
+
+/* profil en clair (panneau et mode lecture) */
+.sheet__rows--profile span { font-size: 15px; line-height: 1.5; opacity: .85; }
+.read__profile { margin-top: 3em; padding-top: 1.2em; border-top: 1px solid currentColor; font-size: .92em; }
+.read__profile dt { font-weight: 600; margin-top: .9em; }
+.read__profile dd { margin: .2em 0 0; }

@@ -3,10 +3,10 @@
  "origin": "local",
  "viewports": {
   "1920x1080": {
-   "boot": 1209,
-   "duration": 257.23,
-   "length": 412.93,
-   "scrollHeight": 348949,
+   "boot": 1072,
+   "duration": 256.83,
+   "length": 412.53,
+   "scrollHeight": 348612,
    "labels": [
     {
      "name": "open",
@@ -80,17 +80,17 @@
     },
     {
      "name": "more",
-     "at": 235.83,
+     "at": 235.48,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 247.21,
+     "at": 246.91,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 255.23,
+     "at": 254.83,
      "crumb": "— m."
     }
    ],
@@ -420,31 +420,31 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 287,
-    "load": 304,
+    "dcl": 74,
+    "load": 74,
     "resources": 250,
-    "bytes": 13395063,
+    "bytes": 12830912,
     "byType": {
      "woff2": 120840,
-     "css": 60130,
-     "js": 467862,
-     "json": 2974056,
-     "webp": 9745224,
-     "jpg": 26701,
-     "svg": 250
+     "css": 62024,
+     "js": 489059,
+     "svg": 250,
+     "json": 2980500,
+     "webp": 9151538,
+     "jpg": 26701
     },
-    "heap": 33,
-    "domNodes": 1971,
-    "bootMs": 1209,
+    "heap": 34,
+    "domNodes": 1957,
+    "bootMs": 1072,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1440x900": {
-   "boot": 1138,
-   "duration": 257.23,
-   "length": 412.93,
-   "scrollHeight": 290794,
+   "boot": 1057,
+   "duration": 256.83,
+   "length": 412.53,
+   "scrollHeight": 290513,
    "labels": [
     {
      "name": "open",
@@ -518,17 +518,17 @@
     },
     {
      "name": "more",
-     "at": 235.83,
+     "at": 235.48,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 247.21,
+     "at": 246.91,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 255.23,
+     "at": 254.83,
      "crumb": "— m."
     }
    ],
@@ -858,31 +858,31 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 226,
-    "load": 252,
+    "dcl": 74,
+    "load": 74,
     "resources": 250,
-    "bytes": 12919227,
+    "bytes": 12826388,
     "byType": {
      "woff2": 120840,
-     "css": 60130,
-     "js": 467862,
-     "json": 2974056,
-     "webp": 9269388,
-     "jpg": 26701,
-     "svg": 250
+     "css": 62024,
+     "js": 489059,
+     "svg": 250,
+     "json": 2980500,
+     "webp": 9147014,
+     "jpg": 26701
     },
-    "heap": 33,
-    "domNodes": 1971,
-    "bootMs": 1138,
+    "heap": 25,
+    "domNodes": 1957,
+    "bootMs": 1057,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1280x720": {
-   "boot": 1129,
-   "duration": 257.23,
-   "length": 412.93,
-   "scrollHeight": 232638,
+   "boot": 1049,
+   "duration": 256.83,
+   "length": 412.53,
+   "scrollHeight": 232414,
    "labels": [
     {
      "name": "open",
@@ -956,17 +956,17 @@
     },
     {
      "name": "more",
-     "at": 235.83,
+     "at": 235.48,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 247.21,
+     "at": 246.91,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 255.23,
+     "at": 254.83,
      "crumb": "— m."
     }
    ],
@@ -1296,31 +1296,31 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 213,
-    "load": 238,
+    "dcl": 84,
+    "load": 84,
     "resources": 250,
-    "bytes": 13170917,
+    "bytes": 13117586,
     "byType": {
      "woff2": 120840,
-     "css": 60130,
-     "js": 467862,
-     "json": 2974056,
-     "webp": 9521078,
-     "jpg": 26701,
-     "svg": 250
+     "css": 62024,
+     "js": 489059,
+     "svg": 250,
+     "json": 2980500,
+     "webp": 9438212,
+     "jpg": 26701
     },
-    "heap": 47,
-    "domNodes": 1971,
-    "bootMs": 1129,
+    "heap": 25,
+    "domNodes": 1957,
+    "bootMs": 1049,
     "fpsWatch": 180
    },
    "errors": []
   },
   "390x844": {
-   "boot": 1123,
-   "duration": 257.23,
-   "length": 412.93,
-   "scrollHeight": 216939,
+   "boot": 1049,
+   "duration": 256.83,
+   "length": 412.53,
+   "scrollHeight": 216730,
    "labels": [
     {
      "name": "open",
@@ -1394,17 +1394,17 @@
     },
     {
      "name": "more",
-     "at": 235.83,
+     "at": 235.48,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 247.21,
+     "at": 246.91,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 255.23,
+     "at": 254.83,
      "crumb": "— m."
     }
    ],
@@ -1734,22 +1734,22 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 213,
-    "load": 238,
+    "dcl": 74,
+    "load": 74,
     "resources": 250,
-    "bytes": 13349615,
+    "bytes": 13648902,
     "byType": {
      "woff2": 120840,
-     "css": 60130,
-     "js": 467862,
-     "json": 2974056,
-     "webp": 9699776,
-     "jpg": 26701,
-     "svg": 250
+     "css": 62024,
+     "js": 489059,
+     "svg": 250,
+     "json": 2980500,
+     "webp": 9969528,
+     "jpg": 26701
     },
-    "heap": 46,
-    "domNodes": 1964,
-    "bootMs": 1123,
+    "heap": 32,
+    "domNodes": 1950,
+    "bootMs": 1049,
     "fpsWatch": 179
    },
    "errors": []
@@ -1772,7 +1772,7 @@
    "viewport": "1920x1080",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":912,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":912,\"d\":678}"
   },
   {
    "viewport": "1920x1080",
@@ -2516,19 +2516,19 @@
    "viewport": "1920x1080",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "5f2069ce / 5f2069ce"
+   "detail": "-76ad3b2f / -76ad3b2f"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "214ccd78 / 214ccd78"
+   "detail": "60d8d189 / 60d8d189"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "2dab0bf / 2dab0bf"
+   "detail": "-6ae82ca0 / -6ae82ca0"
   },
   {
    "viewport": "1920x1080",
@@ -2618,7 +2618,7 @@
    "viewport": "1920x1080",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "64924 → 66907"
+   "detail": "64924 → 66887"
   },
   {
    "viewport": "1920x1080",
@@ -2636,7 +2636,7 @@
    "viewport": "1920x1080",
    "name": "lien « Aller au texte » → mode lecture",
    "ok": true,
-   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":9667}"
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":9758}"
   },
   {
    "viewport": "1920x1080",
@@ -2678,7 +2678,7 @@
    "viewport": "1440x900",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":912,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":912,\"d\":678}"
   },
   {
    "viewport": "1440x900",
@@ -3422,19 +3422,19 @@
    "viewport": "1440x900",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "29dd8c7a / 29dd8c7a"
+   "detail": "73af94b1 / 73af94b1"
   },
   {
    "viewport": "1440x900",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-77e49118 / -77e49118"
+   "detail": "-1b50e286 / -1b50e286"
   },
   {
    "viewport": "1440x900",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "6b253a3 / 6b253a3"
+   "detail": "a97c60a / a97c60a"
   },
   {
    "viewport": "1440x900",
@@ -3524,7 +3524,7 @@
    "viewport": "1440x900",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "54103 → 55695"
+   "detail": "54103 → 55687"
   },
   {
    "viewport": "1440x900",
@@ -3542,7 +3542,7 @@
    "viewport": "1440x900",
    "name": "lien « Aller au texte » → mode lecture",
    "ok": true,
-   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":8845}"
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":8970}"
   },
   {
    "viewport": "1440x900",
@@ -3584,7 +3584,7 @@
    "viewport": "1280x720",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":912,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":912,\"d\":678}"
   },
   {
    "viewport": "1280x720",
@@ -4328,19 +4328,19 @@
    "viewport": "1280x720",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-6471c15a / -6471c15a"
+   "detail": "-462e90b7 / -462e90b7"
   },
   {
    "viewport": "1280x720",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-4d8ac7fc / -4d8ac7fc"
+   "detail": "-5c3e89d1 / -5c3e89d1"
   },
   {
    "viewport": "1280x720",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-12e11357 / -12e11357"
+   "detail": "-3eade3f2 / -3eade3f2"
   },
   {
    "viewport": "1280x720",
@@ -4430,7 +4430,7 @@
    "viewport": "1280x720",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "43282 → 44473"
+   "detail": "43283 → 44474"
   },
   {
    "viewport": "1280x720",
@@ -4448,7 +4448,7 @@
    "viewport": "1280x720",
    "name": "lien « Aller au texte » → mode lecture",
    "ok": true,
-   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":8028}"
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":8139}"
   },
   {
    "viewport": "1280x720",
@@ -4490,7 +4490,7 @@
    "viewport": "390x844",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":850,\"d\":658}"
+   "detail": "{\"a\":true,\"t\":850,\"d\":678}"
   },
   {
    "viewport": "390x844",
@@ -5234,19 +5234,19 @@
    "viewport": "390x844",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "60a5b980 / 60a5b980"
+   "detail": "-1832edb3 / -1832edb3"
   },
   {
    "viewport": "390x844",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-3e5fb39f / -3e5fb39f"
+   "detail": "-339bf49d / -339bf49d"
   },
   {
    "viewport": "390x844",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-54527db8 / -54527db8"
+   "detail": "-35b2ab2d / -35b2ab2d"
   },
   {
    "viewport": "390x844",
@@ -5324,7 +5324,7 @@
    "viewport": "390x844",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "40329 → 41520"
+   "detail": "40329 → 41519"
   },
   {
    "viewport": "390x844",
@@ -5342,7 +5342,7 @@
    "viewport": "390x844",
    "name": "lien « Aller au texte » → mode lecture",
    "ok": true,
-   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":10286}"
+   "detail": "{\"reading\":true,\"h1\":\"H1\",\"height\":10848}"
   },
   {
    "viewport": "390x844",
@@ -5382,7 +5382,7 @@
   },
   {
    "viewport": "reduced-motion",
-   "name": "liens du texte (28)",
+   "name": "liens du texte (30)",
    "ok": true,
    "detail": ""
   },
@@ -5390,7 +5390,7 @@
    "viewport": "reduced-motion",
    "name": "MANIFESTE_BUILD.md téléchargeable",
    "ok": true,
-   "detail": "200 7227"
+   "detail": "200 6795"
   },
   {
    "viewport": "reduced-motion",
@@ -5406,7 +5406,7 @@
   },
   {
    "viewport": "deep-link",
-   "name": "lien direct /#ch8",
+   "name": "lien direct /?v1#ch8",
    "ok": true,
    "detail": ""
   },
