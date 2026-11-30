@@ -31,6 +31,6 @@ Cochée le 29/11/2026 sur la branche `redesign/build-md`. ☑ fait et vérifié 
 - ☑ Périmètre des autorisations confirmé (modification, droit à l'image, publication).
 - ☐ Arbitrer, scène par scène, décor d'origine et dispositifs BUILD.md (DECISIONS.md, D12).
 - ☐ Fournir, s'il le souhaite, les projets non retrouvés (B5 : QR codes, gestion des stocks, Power Apps, articles).
-- ☐ Vérifier sur iPhone (Safari) et sur un Android d'entrée de gamme ; passer VoiceOver sur le mode lecture.
+- ☐ Vérifier sur iPhone (Safari) et sur un Android d'entrée de gamme ; passer VoiceOver sur le mode lecture. Protocole : `MOBILE_TEST_PROTOCOL.md` (17 manipulations, critères de réussite, mesures ; M1, M2, M4 et M16 bloquants). Les tests Playwright émulent un téléphone, ils ne remplacent pas ce passage.
 - ☐ Décider du sort de `classique.html` (conserver, renommer ou retirer).
 - ☐ Fusionner la pull request (déploiement GitHub Pages sur comtesse.me).

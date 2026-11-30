@@ -2,6 +2,9 @@
 // 1. Chargement initial sans défilement : temps, octets par type, images chargées.
 // 2. Lecture continue (« regarder ») pendant 40 s, processeur normal puis bridé ×4 : tâches longues,
 //    durée des images (p50, p95, max), mémoire JS, images en mémoire.
+// 3. Couche photographique, parcours complet à l'aller puis au retour (pas de 1 s de film) : images
+//    présentes dans le document, visibles, mémoire décodée estimée (largeur × hauteur × 4, proxy de la
+//    mémoire graphique, non mesurable sans GPU), mémoire JS après ramassage, octets téléchargés.
 // Usage : node tools/build-md/perf.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -57,6 +60,36 @@ for (const [vw, vh, mobile] of [[1440, 900], [390, 844, true]]) {
     const q = (x) => +frames[Math.min(frames.length - 1, Math.floor(frames.length * x))].toFixed(1);
     out[key].watch[`cpu_x${rate}`] = { film_seconds_played: +stats.t.toFixed(1), frames: frames.length, frame_ms_p50: q(0.5), frame_ms_p95: q(0.95), frame_ms_max: q(0.999), long_tasks: stats.long.length, long_task_max_ms: stats.long.length ? Math.max(...stats.long) : 0, js_heap_mb: stats.heap, images_holding_src: stats.imgsWithSrc };
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  }
+  // 3. couche photographique : aller-retour complet
+  const has = await p.evaluate(() => !!(window.__BMD.photo && window.__BMD.photo.stats));
+  if (has) {
+    const cdp = await ctx.newCDPSession(p);
+    const pass = async (dir) => p.evaluate(async (dir) => {
+      const F = window.__BMD.film, P = window.__BMD.photo, D = F.duration;
+      const m = { max_alive: 0, max_visible: 0, max_decoded_mb: 0, max_hidden_alive: 0, steps: 0 };
+      const t0 = performance.now();
+      for (let k = 0; k <= Math.ceil(D); k++) {
+        F.seek(dir > 0 ? Math.min(D, k) : Math.max(0, D - k));
+        await new Promise((r) => setTimeout(r, 90));
+        const st = P.stats();
+        m.max_alive = Math.max(m.max_alive, st.alive); m.max_visible = Math.max(m.max_visible, st.visible);
+        m.max_hidden_alive = Math.max(m.max_hidden_alive, st.alive - st.visible);
+        m.max_decoded_mb = Math.max(m.max_decoded_mb, +(st.decodedBytes / 1048576).toFixed(1)); m.steps++;
+      }
+      m.duration_ms = Math.round(performance.now() - t0);
+      const end = P.stats(); m.end_alive = end.alive; m.end_decoded_mb = +(end.decodedBytes / 1048576).toFixed(1);
+      return m;
+    }, dir);
+    const fwd = await pass(1);
+    await cdp.send('HeapProfiler.collectGarbage');
+    const heapFwd = await p.evaluate(() => (performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null));
+    const back = await pass(-1);
+    await cdp.send('HeapProfiler.collectGarbage');
+    const after = await p.evaluate(() => ({ heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null,
+      layer_bytes: performance.getEntriesByType('resource').filter((r) => r.name.includes('/bmd/img/human/')).reduce((n, r) => n + (r.encodedBodySize || 0), 0),
+      layer_requests: performance.getEntriesByType('resource').filter((r) => r.name.includes('/bmd/img/human/img/')).length }));
+    out[key].photolayer = { forward: { ...fwd, js_heap_mb_after_gc: heapFwd }, backward: { ...back, js_heap_mb_after_gc: after.heap }, layer_mb_downloaded: +(after.layer_bytes / 1048576).toFixed(1), layer_image_requests: after.layer_requests };
   }
   await ctx.close();
 }

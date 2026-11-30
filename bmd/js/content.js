@@ -140,7 +140,7 @@ export const CHAPTERS = [
     },
   },
   {
-    label: 'ch6', num: '06', title: 'structurer avant d’automatiser', crumb: '### 06. structurer avant d’automatiser', room: '#e4572e', floor: '#f2ece3', hud: 'light',
+    label: 'ch6', num: '06', title: 'structurer avant d’automatiser', crumb: '### 06. structurer avant d’automatiser', room: '#e4572e', photoRoom: '#cb9cf8', floor: '#f2ece3', hud: 'light',
     index: 'Structurer avant d’automatiser', guest: 'cerfa',
     read: [
       'Automatiser une incohérence ne la transforme pas en donnée fiable. Elle va juste plus vite.',
@@ -156,7 +156,7 @@ export const CHAPTERS = [
     },
   },
   {
-    label: 'ch7', num: '07', title: 'voir le risque avant l’événement', crumb: '### 07. voir le risque avant l’événement', room: '#24366e', floor: '#d9d2c4', hud: 'light',
+    label: 'ch7', num: '07', title: 'voir le risque avant l’événement', crumb: '### 07. voir le risque avant l’événement', room: '#24366e', photoRoom: '#2a4bd0', floor: '#d9d2c4', hud: 'light',
     index: 'Voir le risque avant l’événement', guest: 'pa',
     read: [
       'Ce qui n’arrive pas reste difficile à mesurer.',

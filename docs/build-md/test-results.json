@@ -1,9 +1,9 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "origin": "local",
  "viewports": {
   "1920x1080": {
-   "boot": 1073,
+   "boot": 1130,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 336313,
@@ -420,28 +420,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 207,
-    "load": 220,
+    "dcl": 236,
+    "load": 269,
     "resources": 250,
-    "bytes": 11978565,
+    "bytes": 13022786,
     "byType": {
      "woff2": 120840,
-     "css": 52273,
-     "js": 404283,
-     "json": 2878476,
-     "webp": 8495742,
+     "css": 54226,
+     "js": 411559,
+     "json": 2979686,
+     "webp": 9429524,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 43,
-    "domNodes": 2535,
-    "bootMs": 1073,
+    "heap": 32,
+    "domNodes": 1950,
+    "bootMs": 1130,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1440x900": {
-   "boot": 1066,
+   "boot": 1110,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 280264,
@@ -858,28 +858,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 195,
-    "load": 209,
+    "dcl": 230,
+    "load": 243,
     "resources": 250,
-    "bytes": 11978565,
+    "bytes": 13098764,
     "byType": {
      "woff2": 120840,
-     "css": 52273,
-     "js": 404283,
-     "json": 2878476,
-     "webp": 8495742,
+     "css": 54226,
+     "js": 411559,
+     "json": 2979686,
      "jpg": 26701,
+     "webp": 9505502,
      "svg": 250
     },
-    "heap": 39,
-    "domNodes": 2535,
-    "bootMs": 1066,
+    "heap": 44,
+    "domNodes": 1950,
+    "bootMs": 1110,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1280x720": {
-   "boot": 1064,
+   "boot": 1090,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 224214,
@@ -1296,28 +1296,28 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 192,
-    "load": 207,
+    "dcl": 213,
+    "load": 228,
     "resources": 250,
-    "bytes": 11978565,
+    "bytes": 13524520,
     "byType": {
      "woff2": 120840,
-     "css": 52273,
-     "js": 404283,
-     "json": 2878476,
-     "webp": 8495742,
+     "css": 54226,
+     "js": 411559,
+     "json": 2979686,
+     "webp": 9931258,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 42,
-    "domNodes": 2535,
-    "bootMs": 1064,
+    "heap": 38,
+    "domNodes": 1950,
+    "bootMs": 1090,
     "fpsWatch": 180
    },
    "errors": []
   },
   "390x844": {
-   "boot": 1070,
+   "boot": 1093,
    "duration": 242.23,
    "length": 397.93,
    "scrollHeight": 209090,
@@ -1734,22 +1734,22 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 199,
-    "load": 214,
+    "dcl": 209,
+    "load": 222,
     "resources": 250,
-    "bytes": 12355705,
+    "bytes": 13621004,
     "byType": {
      "woff2": 120840,
-     "css": 52273,
-     "js": 404283,
-     "json": 2878476,
-     "webp": 8872882,
+     "css": 54226,
+     "js": 411559,
+     "json": 2979686,
+     "webp": 10027742,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 40,
-    "domNodes": 2511,
-    "bootMs": 1070,
+    "heap": 30,
+    "domNodes": 1947,
+    "bootMs": 1093,
     "fpsWatch": 180
    },
    "errors": []
@@ -1772,7 +1772,7 @@
    "viewport": "1920x1080",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":634,\"d\":644}"
+   "detail": "{\"a\":true,\"t\":641,\"d\":658}"
   },
   {
    "viewport": "1920x1080",
@@ -1785,6 +1785,12 @@
    "name": "aucune image de la protagoniste d’origine publiée",
    "ok": true,
    "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "aucune image à texte d’origine publiée (équivalents BUILD.md seulement)",
+   "ok": true,
+   "detail": "{\"n\":5,\"bad\":[]}"
   },
   {
    "viewport": "1920x1080",
@@ -2504,19 +2510,19 @@
    "viewport": "1920x1080",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-768f239e / -768f239e"
+   "detail": "-57f095ca / -57f095ca"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "2722237d / 2722237d"
+   "detail": "-151e9da0 / -151e9da0"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-4f84b1f3 / -4f84b1f3"
+   "detail": "-2ae667c5 / -2ae667c5"
   },
   {
    "viewport": "1920x1080",
@@ -2606,7 +2612,7 @@
    "viewport": "1920x1080",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "64924 → 66914"
+   "detail": "64924 → 66905"
   },
   {
    "viewport": "1920x1080",
@@ -2666,7 +2672,7 @@
    "viewport": "1440x900",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":634,\"d\":644}"
+   "detail": "{\"a\":true,\"t\":641,\"d\":658}"
   },
   {
    "viewport": "1440x900",
@@ -2679,6 +2685,12 @@
    "name": "aucune image de la protagoniste d’origine publiée",
    "ok": true,
    "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "aucune image à texte d’origine publiée (équivalents BUILD.md seulement)",
+   "ok": true,
+   "detail": "{\"n\":5,\"bad\":[]}"
   },
   {
    "viewport": "1440x900",
@@ -3398,19 +3410,19 @@
    "viewport": "1440x900",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "6c6b9f12 / 6c6b9f12"
+   "detail": "-12c8f8a5 / -12c8f8a5"
   },
   {
    "viewport": "1440x900",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "7b66cc25 / 7b66cc25"
+   "detail": "-1f2348 / -1f2348"
   },
   {
    "viewport": "1440x900",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-149b8b53 / -149b8b53"
+   "detail": "-78c27571 / -78c27571"
   },
   {
    "viewport": "1440x900",
@@ -3560,7 +3572,7 @@
    "viewport": "1280x720",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":634,\"d\":644}"
+   "detail": "{\"a\":true,\"t\":641,\"d\":658}"
   },
   {
    "viewport": "1280x720",
@@ -3573,6 +3585,12 @@
    "name": "aucune image de la protagoniste d’origine publiée",
    "ok": true,
    "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "aucune image à texte d’origine publiée (équivalents BUILD.md seulement)",
+   "ok": true,
+   "detail": "{\"n\":5,\"bad\":[]}"
   },
   {
    "viewport": "1280x720",
@@ -4292,19 +4310,19 @@
    "viewport": "1280x720",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "30a130f9 / 30a130f9"
+   "detail": "7cd42bb0 / 7cd42bb0"
   },
   {
    "viewport": "1280x720",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "559905bc / 559905bc"
+   "detail": "168a9e0c / 168a9e0c"
   },
   {
    "viewport": "1280x720",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-2c827bf4 / -2c827bf4"
+   "detail": "-38da4ed9 / -38da4ed9"
   },
   {
    "viewport": "1280x720",
@@ -4394,7 +4412,7 @@
    "viewport": "1280x720",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "43282 → 44476"
+   "detail": "43282 → 44473"
   },
   {
    "viewport": "1280x720",
@@ -4454,7 +4472,7 @@
    "viewport": "390x844",
    "name": "couche photographique active (ressources originales autorisées)",
    "ok": true,
-   "detail": "{\"a\":true,\"t\":601,\"d\":644}"
+   "detail": "{\"a\":true,\"t\":620,\"d\":658}"
   },
   {
    "viewport": "390x844",
@@ -4467,6 +4485,12 @@
    "name": "aucune image de la protagoniste d’origine publiée",
    "ok": true,
    "detail": ""
+  },
+  {
+   "viewport": "390x844",
+   "name": "aucune image à texte d’origine publiée (équivalents BUILD.md seulement)",
+   "ok": true,
+   "detail": "{\"n\":5,\"bad\":[]}"
   },
   {
    "viewport": "390x844",
@@ -5186,19 +5210,19 @@
    "viewport": "390x844",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "7ca772a8 / 7ca772a8"
+   "detail": "20e7875d / 20e7875d"
   },
   {
    "viewport": "390x844",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-656aa6f4 / -656aa6f4"
+   "detail": "-3038309d / -3038309d"
   },
   {
    "viewport": "390x844",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-349403a2 / -349403a2"
+   "detail": "5ccc047b / 5ccc047b"
   },
   {
    "viewport": "390x844",
@@ -5276,7 +5300,7 @@
    "viewport": "390x844",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "40329 → 41523"
+   "detail": "40329 → 41517"
   },
   {
    "viewport": "390x844",
@@ -5383,8 +5407,8 @@
  ],
  "failures": [],
  "summary": {
-  "passed": 604,
+  "passed": 608,
   "failed": 0,
-  "total": 604
+  "total": 608
  }
 }

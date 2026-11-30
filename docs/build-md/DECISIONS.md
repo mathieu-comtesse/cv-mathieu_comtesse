@@ -88,3 +88,25 @@ La session n'expose pas de réglage dynamique du niveau de raisonnement. Le trav
   - Les textes et dispositifs de BUILD.md passent au-dessus des images.
   - Le portrait provisoire de Mathieu reste en place jusqu'aux premières têtes validées.
 - **Révise D1 et D3** pour les ressources autorisées.
+
+## D14. Équivalents BUILD.md des images à texte (30/11/2026)
+
+- **Constat.** Sur les 7 images classées « texte », seules les 5 lettres en relief de la scène `file` portent un texte. Le bloc-notes (`skhub-notepad`) et l'œuf à hublot (`skhub-ticket`) avaient été classés sur leur seul nom. Une revue visuelle les reclasse en décor : originaux autorisés, publiés sans modification.
+- **Lettres.** Le mot d'origine est remplacé par « texte », tiré de la scène (« Un rappel, en texte brut… »). Son profil de lettres (étroite, large, moyenne, étroite, moyenne) épouse les 5 emplacements. Chaque lettre garde la toile de l'emplacement d'origine (dimensions, ligne de base, centrage), donc les pistes mesurées (position, taille, animation) s'appliquent sans changement.
+- **Rendu.** Rendu local et déterministe, sans appel payant (`03_IMAGE_PRODUCTION/pipeline/text_equivalents.py`, espace privé) :
+  - glyphe Instrument Serif Italic (police OFL de BUILD.md), épaissi en gardant ses contre-formes ;
+  - relief gonflé par champ de distance ;
+  - matière céramique crème proche de l'original, avec reflets et occlusion des creux.
+- **Publication.** Droits propres (`rights: 'own'`, `text_equivalent: true`, empreinte de l'image remplacée dans `replaces_sha256`). Un test vérifie à chaque format qu'aucune image à texte d'origine n'est publiée.
+
+## D15. Visibilité réelle des images de la référence (30/11/2026)
+
+- **Constat.** Le relevé des compositions ne voyait que les images. Il ignorait le décor HTML et SVG opaque de la référence (pages, murs, panneaux) qui en recouvrait certaines, et les rognages (`overflow`, `clip-path`). La couche rejouait donc des images que la référence cachait : bloc-notes sur la page des listes, objets de la table sous les pièces des chapitres, barre du chapitre 2 sur l'œuf.
+- **Correction.** Relevé v2 (`compositions.mjs`, `VIS=1`) : une grille de points par image, testée avec `elementsFromPoint`. Un point compte comme visible si l'image y est touchée (pas de rognage) et qu'aucun élément opaque du décor n'est au-dessus. Les autres images de la couche ne comptent pas : leur ordre est déjà relevé. Chaque image porte sa part visible `v` et, si elle est partielle, sa zone visible.
+- **Rendu.** Sous 12 % de part visible, l'image devient transparente. Partiellement visible, elle est rognée (`clip-path: inset`). Les pistes jamais visibles ne sont plus publiées.
+- **Limite.** Une occlusion de forme quelconque (non rectangulaire) n'est pas reproduite : l'image reste entière si plus de 12 % en est visible.
+
+## D16. Libération de la mémoire graphique de la couche (30/11/2026)
+
+- Fenêtre glissante dans les deux sens. Une image est créée (préchargée) 4 s de film avant sa première apparition, ou 4 s après sa dernière quand on remonte. Elle est retirée du document au-delà de 8 s, et le navigateur libère alors sa texture.
+- `photolayer.stats()` donne les images présentes, les images visibles et la mémoire décodée estimée. `perf.mjs` mesure un aller-retour complet.

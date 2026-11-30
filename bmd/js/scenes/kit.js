@@ -26,9 +26,11 @@ export function span(film, el, t0, t1) {
 }
 
 // Mur + sol, avec ombre de contact et grain.
-export function room(parent, { wall, floor, horizon = 0.72, cls = '' }) {
+export function room(parent, { wall, floor, horizon = 0.72, cls = '', photo = null }) {
   const r = h('div', `room ${cls}`);
   r.style.setProperty('--wall', wall);
+  // couleur de la pièce photographique de la référence, appliquée seulement avec la couche (build-md.css)
+  if (photo) { r.style.setProperty('--wall-photo', photo); r.classList.add('has-photo-room'); }
   r.style.setProperty('--floor', floor);
   r.style.setProperty('--hz', horizon);
   r.innerHTML = '<i class="room__wall"></i><i class="room__floor"></i><i class="room__sh"></i>';
@@ -70,9 +72,10 @@ export function dotAt(film, at, el, opts) { film.anchor(at, () => endOf(el, opts
 export function dotOn(film, at, el, ox = 0.5, oy = 0.5, extra = {}) { film.anchor(at, () => ({ ...centerOf(el, ox, oy), ...extra })); }
 
 // Iris : la pièce suivante s'ouvre depuis le point (cercle qui grandit), défilement lié et réversible.
-export function iris(film, stage, dot, at, dur, color, { z = 40, fromDot = true } = {}) {
+export function iris(film, stage, dot, at, dur, color, { z = 40, fromDot = true, photo = null } = {}) {
   const el = h('div', 'iris');
   el.style.setProperty('--c', color);
+  if (photo) { el.style.setProperty('--c-photo', photo); el.classList.add('has-photo-room'); }
   el.style.zIndex = z;
   stage.appendChild(el);
   const st = { r: 0 };

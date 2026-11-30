@@ -159,7 +159,8 @@ emit('MANIFESTE_BUILD.md', md.join('\n'));
 
 // --- couche photographique (ressources originales autorisées, CLEARED) -------------------
 // Source : 03_IMAGE_PRODUCTION/integration/public (espace privé, filtré par pipeline/layer.py : ressources
-// CLEARED, sans la protagoniste d'origine ni les images à texte). Recopiée dans bmd/img/human/ ; en CI,
+// CLEARED, sans la protagoniste d'origine ; images à texte remplacées par leurs équivalents BUILD.md, droits
+// propres). Recopiée dans bmd/img/human/ ; en CI,
 // seule la cohérence est vérifiée (chaque image déclarée existe et correspond à son empreinte).
 {
   const pub = path.join(ROOT, '..', '03_IMAGE_PRODUCTION', 'integration', 'public');
@@ -169,7 +170,7 @@ emit('MANIFESTE_BUILD.md', md.join('\n'));
     const lockH = {};
     for (const [id, a] of Object.entries(layer.assets)) {
       const buf = fs.readFileSync(path.join(pub, 'img', `${id}.webp`));
-      lockH[id] = { src: a.src, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), w: a.w, h: a.h, rights: 'cleared', protagonist_head: !!a.head, edited: layer.protagonist.includes(id) };
+      lockH[id] = { src: a.src, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), w: a.w, h: a.h, rights: a.text ? 'own' : 'cleared', protagonist_head: !!a.head, edited: layer.protagonist.includes(id), ...(a.text ? { text_equivalent: true, replaces_sha256: a.replaces } : {}) };
       const target = R(a.src);
       if (!check && (!fs.existsSync(target) || !fs.readFileSync(target).equals(buf))) { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, buf); changed.push(a.src); }
     }

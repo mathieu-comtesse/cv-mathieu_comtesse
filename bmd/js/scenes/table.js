@@ -88,6 +88,7 @@ export function buildTable({ film, stage, loader, chapter, chapters }) {
     api.pan(k, t, 1.8);
     t += 1.5;
     film.label(c.label, t, { crumb: c.crumb });
+    st._t0 = t;
     const ch = h('p', 'tb-chap say--head');
     ch.innerHTML = `<b class="md">###</b> <span class="tb-chap__n">${c.num}.</span> `;
     ch.appendChild(words(c.title));
@@ -98,9 +99,41 @@ export function buildTable({ film, stage, loader, chapter, chapters }) {
     film.beat(t - 0.3, () => gsap.timeline().to(st._guest, { y: -40, duration: 0.22, ease: 'power2.out' }).to(st._guest, { y: 0, duration: 0.5, ease: 'bounce.out' }));
     film.anchor(t, () => ({ ...centerOf(st._card.querySelector('.tb-card__dot')), r: dot0R() }));
     film.hold(t, 1.8);
+    st._at = t;
     t += 0.5;
     film.tl.set(ch, { autoAlpha: 0 }, t + 1.6);
     return { t, ch };
+  };
+
+  // Avec la couche photographique, l'invité d'origine occupe la station : la machine du projet est posée
+  // sur la nappe, comme les objets d'origine sur leurs assiettes, dans l'espace libre le moins encombré
+  // à l'instant de l'arrêt (boîtes des images visibles). Elle reste derrière les images (plan de la table).
+  api.placeGuests = (photo) => {
+    const W = innerWidth, H = innerHeight, portrait = W < H;
+    const yb = H * (portrait ? 0.79 : 0.765);
+    for (const st of stations.slice(1)) {
+      if (st._at == null || !st._guest) continue;
+      // union des boîtes sur toute la durée de l'arrêt (la caméra de la référence bouge pendant l'arrêt)
+      const t0 = st._t0 ?? st._at, t1 = st._at + 2;
+      const boxes = [];
+      for (let k = 0; k <= 6; k++) boxes.push(...photo.boxesAt(t0 + ((t1 - t0) * k) / 6).filter((b) => b.w * b.h < 0.6 * W * H));
+      let best = null;
+      for (let wm = Math.min(portrait ? 0.42 * W : 0.19 * W, 320); wm >= Math.min(0.1 * W, 140); wm *= 0.85) {
+        const hm = wm * 600 / 840;
+        for (let cx = wm / 2 + 0.03 * W; cx <= W - wm / 2 - 0.03 * W; cx += 0.01 * W) {
+          const x0 = cx - wm / 2, y0 = yb - hm;
+          let ov = 0;
+          for (const b of boxes) ov += Math.max(0, Math.min(x0 + wm, b.x + b.w) - Math.max(x0, b.x)) * Math.max(0, Math.min(yb, b.y + b.h) - Math.max(y0, b.y));
+          const score = ov / (wm * hm) + Math.abs(cx - 0.72 * W) / W * 0.05;
+          if (!best || score < best.score) best = { score, cx, wm, ov: ov / (wm * hm) };
+        }
+        if (best && best.ov < 0.12) break;
+      }
+      if (!best) continue;
+      Object.assign(st._guest.style, { left: `${best.cx.toFixed(1)}px`, bottom: `${(H - yb).toFixed(1)}px`, width: `${best.wm.toFixed(1)}px` });
+      st._guest.dataset.overlap = best.ov.toFixed(3);
+      st._guest.classList.add('is-placed');
+    }
   };
   return api;
 }

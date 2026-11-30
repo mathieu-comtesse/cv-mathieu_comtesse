@@ -9,7 +9,7 @@
 1. **Texte.** La seule source est `bmd/js/content.js`. Ne jamais modifier à la main le bloc `#read` d'`index.html`, `MANIFESTE_BUILD.md`, `bmd/js/projects.gen.js` ni `bmd/assets.lock.json` : `node tools/build-md/build.mjs` les régénère.
 2. **Faits.** Aucune expérience, aucun chiffre ni aucun outil absent du dépôt (`js/projects-data.js`, `classique.html`). Les gains gardent leur qualification : mesuré, constaté ou estimé.
 3. **Ressources.** Uniquement des ressources propres au dépôt, déclarées dans `bmd/js/assets.js` (`rights: 'own'`). Aucune image, aucun texte ni aucun code d'un site tiers. `build.mjs` refuse toute mention de la source d'inspiration dans les fichiers servis.
-4. **Photographies.** Décision du 29/11/2026 : ressources originales de la référence conservées, seule la tête de la protagoniste est remplacée. Droits confirmés le 29/11/2026 (`CLEARED`). `bmd/img/human/` (couche photographique, `bmd/js/engine/photolayer.js`) est **généré** par `build.mjs` depuis l'espace privé : ne jamais y ajouter d'image à la main ; la protagoniste d'origine n'y entre jamais, seules ses têtes éditées et validées. Ne jamais publier la photographie de référence personnelle.
+4. **Photographies.** Décision du 29/11/2026 : ressources originales de la référence conservées, seule la tête de la protagoniste est remplacée. Les images à texte de la référence sont remplacées par des équivalents BUILD.md rendus localement (`text_equivalent: true` dans `assets.lock.json`, droits propres). Droits confirmés le 29/11/2026 (`CLEARED`). `bmd/img/human/` (couche photographique, `bmd/js/engine/photolayer.js`) est **généré** par `build.mjs` depuis l'espace privé : ne jamais y ajouter d'image à la main ; la protagoniste d'origine n'y entre jamais, seules ses têtes éditées et validées. Ne jamais publier la photographie de référence personnelle.
 5. **Réversibilité.** Toute animation liée au défilement passe par `film.tl` (scrub) ou `film.beat()` (déclenchée, rejouée à l'envers). Pas d'animation à sens unique dans le film.
 6. **Coordonnées.** Remplacer une image ne doit pas changer la mise en page : les dimensions viennent du registre.
 7. **Données SNCF.** Aucune donnée confidentielle, aucun rapport réel, aucun identifiant interne. Les démonstrations utilisent des données fictives signalées.
@@ -19,6 +19,7 @@
 - `bmd/js/engine/` : film (timeline, pauses, beats, labels, saut direct), point, chargement progressif, HUD, index, panneaux, physique (Matter.js à la demande), texte.
 - `bmd/js/scenes/` : ouverture, table, dix chapitres, listes, fin. Une scène reçoit un instant de départ et renvoie son instant de fin.
 - `bmd/css/build-md.css` : jetons typographiques (échelle en `clamp()`), HUD, scènes, mobile.
+- Empilement avec la couche photographique : pièces 10–30, images de la couche 100 + rang relevé sur la référence, textes et dispositifs 300, iris et rideaux 400. Un dispositif se place entre deux images avec `data-depth` (rang) et `--depth`.
 - `bmd/vendor/` (GSAP, ScrollTrigger, Lenis, Matter.js) et `bmd/fonts/` (OFL) : versions figées, licences jointes.
 
 ### Commandes

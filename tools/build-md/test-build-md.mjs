@@ -91,13 +91,17 @@ async function runViewport(browser, vp) {
   const photo = await page.evaluate(async () => {
     const lock = await (await fetch('bmd/img/human/assets.lock.json')).json().catch(() => ({}));
     const loaded = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.includes('/bmd/img/human/img/')).map((u) => u.split('/').pop().replace('.webp', ''));
-    const unknown = loaded.filter((n) => !lock[n] || lock[n].rights !== 'cleared');
+    const unknown = loaded.filter((n) => !lock[n] || !(lock[n].rights === 'cleared' || (lock[n].rights === 'own' && lock[n].text_equivalent)));
     const protag = Object.keys(lock).filter((n) => lock[n].protagonist_head && !lock[n].edited);
-    return { active: !!window.__BMD.photo, tracks: window.__BMD.photo ? window.__BMD.photo.tracks : 0, declared: Object.keys(lock).length, unknown, protag };
+    // images à texte de l'original : seuls leurs équivalents BUILD.md (droits propres, empreinte différente) sont publiés
+    const textq = Object.keys(lock).filter((n) => lock[n].text_equivalent);
+    const textBad = Object.keys(lock).filter((n) => (/^wf-letter-/.test(n) && !lock[n].text_equivalent) || (lock[n].text_equivalent && (!lock[n].replaces_sha256 || lock[n].replaces_sha256 === lock[n].sha256 || lock[n].rights !== 'own')));
+    return { active: !!window.__BMD.photo, tracks: window.__BMD.photo ? window.__BMD.photo.tracks : 0, declared: Object.keys(lock).length, unknown, protag, textq: textq.length, textBad };
   });
   check('couche photographique active (ressources originales autorisées)', photo.active && photo.tracks > 100 && photo.declared > 100, JSON.stringify({ a: photo.active, t: photo.tracks, d: photo.declared }));
   check('aucune image chargée hors du registre autorisé', photo.unknown.length === 0, photo.unknown.slice(0, 5).join(', '));
   check('aucune image de la protagoniste d’origine publiée', photo.protag.length === 0, photo.protag.slice(0, 5).join(', '));
+  check('aucune image à texte d’origine publiée (équivalents BUILD.md seulement)', photo.textq === 5 && photo.textBad.length === 0, JSON.stringify({ n: photo.textq, bad: photo.textBad }));
   check('polices chargées (Bricolage, Instrument Serif)', info.fonts.some((f) => f.startsWith('Bricolage')) && info.fonts.some((f) => f.startsWith('Instrument Serif')), info.fonts.join(', '));
   results.viewports[vp.name] = { boot, duration: info.duration, length: +info.length.toFixed(2), scrollHeight: info.scrollHeight, labels: info.labels, chapters: {} };
 
