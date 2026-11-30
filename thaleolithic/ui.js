@@ -150,7 +150,7 @@ export function createUI(campaign, world) {
       sp.innerHTML = `<span class="who">${esc(who)}</span><p class="line"></p>`;
       speeches.clear(); speeches.set(key, sp);
       const run = world.talk?.say(sp.querySelector('.line'), clean(text), { voice: voiceOf(who, campaign.data.characters) });
-      if (run) { sp.classList.add('busy'); run.cb = () => { sp.classList.remove('busy'); body.querySelectorAll('.wait').forEach((b) => b.classList.remove('wait')); }; }
+      if (run && !run.instant) { sp.classList.add('busy'); run.cb = () => { sp.classList.remove('busy'); body.querySelectorAll('.wait').forEach((b) => b.classList.remove('wait')); }; }
       else sp.querySelector('.line').textContent = clean(text);
     }
     return sp;
@@ -187,7 +187,7 @@ export function createUI(campaign, world) {
     }
     const card = a.cards[p.card];
     const extra = [card.object && `<b>Objet</b> : ${esc(card.object)}`, card.before && `<b>Avant</b> : ${esc(card.before)}<br><b>Après</b> : ${esc(card.after)}`].filter(Boolean).join('<br>');
-    body.insertAdjacentHTML('beforeend', `<p class="count">Carte ${p.card + 1} / ${a.cards.length}</p><div class="card"><p>${esc(card.question)}</p>${extra ? `<p class="small">${extra}</p>` : ''}</div>`);
+    body.insertAdjacentHTML('beforeend', `<p class="count">Carte ${p.card + 1} / ${a.cards.length}</p><div class="card"><p>${esc(card.question).replace(/\n/g, '<br>')}</p>${extra ? `<p class="small">${extra}</p>` : ''}</div>`);
     const row = document.createElement('div'); row.className = 'choices ' + a.mode;
     card.choices.forEach((c, i) => row.append(btn((a.mode === 'swipe' ? ico('arrow', 's' + (i === 0 ? ' left' : '')) : '') + esc(c), () => campaign.submit(i))));
     body.append(row); body.insertAdjacentHTML('beforeend', fb);
@@ -213,7 +213,7 @@ export function createUI(campaign, world) {
   }
   function differences(a, p, fb) {
     const st = campaign.differencesStatus();
-    body.insertAdjacentHTML('beforeend', `<p class="count">Différences expliquées : ${st.found} / ${a.cards.length}, minimum ${st.minimum}, critiques ${st.critical ? ico('check', 's') : 'à trouver'}, notions ${st.concepts ? ico('check', 's') : 'à trouver'}</p>`);
+    body.insertAdjacentHTML('beforeend', `<p class="count">Changements réels expliqués : ${st.found} / ${st.real}, minimum ${st.minimum} ; attention, certaines différences ne sont que décoratives, critiques ${st.critical ? ico('check', 's') : 'à trouver'}, notions ${st.concepts ? ico('check', 's') : 'à trouver'}</p>`);
     const grid = document.createElement('div'); grid.className = 'diffs';
     a.cards.forEach((c, i) => { const done = p.answers.includes(c.id); const b = btn(`${done ? ico('check', 's') : i + 1 + '. '}${esc(c.question)}`, () => campaign.observe(i), done ? 'done' : p.observed && p.card === i ? 'sel' : ''); b.disabled = done; grid.append(b); });
     body.append(grid);
@@ -275,7 +275,7 @@ export function createUI(campaign, world) {
   }
   function renderDuel() {
     const d = campaign.duel, s = d.s; if (!s) return close();
-    const fighting = s.phase === 'combat' || s.phase === 'defeat' || s.phase === 'victory';
+    const fighting = s.phase === 'combat' || s.phase === 'defeat' || s.phase === 'victory' || s.phase === 'carve';
     root.classList.toggle('away', fighting); root.classList.toggle('full', !fighting); fightEl.hidden = !fighting; document.body.classList.add('dueling');
     if (fighting) { fightHud(s); body.innerHTML = ''; return; }
     body.innerHTML = `<p class="kicker">ISO 45001 5.1 à 5.4, Leadership</p><h2>LA POLITIQUE DU MENHIR</h2>`;
@@ -509,10 +509,13 @@ export function createUI(campaign, world) {
   $('prompt').onclick = act;
   for (const [id, m] of [['btn-people', 'people'], ['btn-map', 'map'], ['btn-inventory', 'inventory'], ['btn-tech', 'tech'], ['btn-quests', 'quest'], ['btn-journal', 'journal']]) $(id).onclick = () => open(m);
 
-  let refresh = 0;
+  let refresh = 0, lastNow = 0;
   hud();
   return {
     step(dt) {
+      // the game's clocks follow real time: when the frame rate drops, the render step is clamped and a timed
+      // mini-game would run in slow motion; a fixed-step capture (no real time passing) keeps its own steps
+      const now = performance.now(); dt = Math.max(dt, lastNow ? Math.min(0.25, (now - lastNow) / 1000) : dt); lastNow = now;
       campaign.tick(dt); campaign.duel.tick(dt); stepLanes(dt);
       if (mode === 'duel' && !fightEl.hidden && campaign.duel.s) fightHud(campaign.duel.s);   // the fight's bars and its call follow every frame
       if (campaign.state.dialogue && mode !== 'dialogue') open('dialogue');
