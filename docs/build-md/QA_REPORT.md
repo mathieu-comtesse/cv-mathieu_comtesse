@@ -64,7 +64,7 @@ Pipeline photographique (espace privé) : `test_pipeline.py` **18/18**, dont les
 
 ## CI de la PR
 
-Au vert : BUILD.md (build `--check` et tests de bout en bout), Site integrity, THALEOLITHIC Web publication. Deux régressions venaient de la branche (`test-entrypoints`, `test-project-scroll`, qui visaient l'ancien accueil dans `index.html`) : corrigées en visant `classique.html`. « Scene smoke check » et « Machines 3D » échouent à l'identique sur `main` depuis le 23/11/2026 : les pages qu'ils testent ont été supprimées par `main` (DECISIONS.md, D18). Ces deux tests ne sont pas modifiés.
+Au vert : BUILD.md (build `--check` et tests de bout en bout), Site integrity, THALEOLITHIC Web publication. Deux régressions venaient de la branche (`test-entrypoints`, `test-project-scroll`, qui visaient l'ancien accueil dans `index.html`) : corrigées en visant `classique.html`. « Scene smoke check » et « Machines 3D » échouaient à l'identique sur `main` depuis le 23/11/2026, parce que `main` a supprimé les pages qu'ils testaient. Ils sont reciblés vers l'accueil actuel, sans désactivation : `test-ux` 44/44 en local, `test-annual-gains-browser` au vert en local (DECISIONS.md, D18).
 
 ## Ce que les tests ne couvrent pas
 

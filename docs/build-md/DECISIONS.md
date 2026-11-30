@@ -125,12 +125,26 @@ La session n'expose pas de réglage dynamique du niveau de raisonnement. Le trav
   - La roue PDCA roule devant l'invité de ch04.
   - Les panneaux opaques (fenêtres, compteurs, carte finale) restent au-dessus du décor.
 
-## D18. Échecs de CI hérités de `main` : conservés tels quels (30/11/2026)
+## D18. Échecs de CI hérités de `main` : tests reciblés vers l'accueil actuel (30/11/2026)
 
 - **Constat.** Deux jobs échouent sur la PR comme sur `main` : « Scene smoke check » (job `runtime`, `test-annual-gains-browser`) et « Machines 3D » (job `ux`, `test-ux`). Sur `main`, ils échouent à chaque exécution depuis le 23/11/2026 (runs 45194841875 et 45194842072 sur 7cf6fed, 45196678708 et 45196678488 sur fc3ad6a, 46166162615 et 46166162556 sur 9ac469b).
 - **Cause.** Le commit f1769fb (`main`) a supprimé 45 pages de l'ancien site.
   - `test-annual-gains-browser` vise `gains.html`, supprimée. La tirelire 3D n'est plus affichée nulle part : sur l'accueil, `#work` porte `data-no-piggy` et le tableau des gains se réduit à sa console.
   - `test-ux` ouvre les onze fiches `projet-*.html`, supprimées. Leur moteur (`refonte/post.js` : dock `.rf-cb-dock`, crochets `__rfTest`) n'est plus chargé par aucune page ; l'accueil réimplémente « Voir la magie » et « Explorer la machine » autrement (vue agrandie, `.cv-magic3d`, `.cv-explore3d`).
-- **Décision.** Ne pas modifier ces deux tests sur cette branche. Les faire passer exigerait de retirer leurs assertions (interdit : aucun test désactivé) ou d'écrire de nouveaux tests pour l'accueil de `main`, ce qui relève de `main` et non de BUILD.md. Ils restent identiques à `main`, et leur échec n'est pas une régression de cette branche.
-- **Régressions réelles de la branche** : corrigées (`test-entrypoints`, `test-project-scroll`, recâblés vers `classique.html`).
-- **Suite proposée.** Porter ces deux tests vers le contrat actuel de l'accueil, dans une PR séparée sur `main`.
+- **Décision révisée (même jour).** Les deux tests sont reciblés vers les fonctionnalités telles qu'elles existent sur l'accueil, sans désactivation :
+  - `test-ux` : les onze machines de l'accueil. Explorer, panneau ou tiroir à crans, capsule, inspection, démonstration guidée (légende, temps, pause, reprise), sortie, réouverture, mouvements réduits, grand écran : 44/44 en local.
+  - `test-annual-gains-browser` : la console des gains. Chiffres exacts, rythme d'une pièce égal au calcul, jours et heures qui le modifient, unité, mois, absence de débordement.
+  - Les vérifications des fonctionnalités supprimées par `main` (« Voir la magie », tirelire 3D, crochets des fiches) sont marquées « Retiré », avec leur justification, selon la convention du dépôt.
+- **Défaut réel corrigé au passage.** À la fermeture de la vue agrandie d'une machine, le focus retombait sur le `body` ; il revient au bouton « Explorer la machine » (`classique.html`).
+
+## D19. Refonte narrative et photographique : la référence devient le médium (30/11/2026)
+
+- **Direction de Mathieu.** BUILD.md n'est plus un portfolio : c'est un manifeste personnel photographique et cinématographique, dans le langage de la référence. On réutilise au maximum les ressources, compositions et mouvements d'origine, et on abandonne les dispositifs des anciens portfolios sans fonction narrative.
+- **Construction (v2, `?v2`).**
+  - Le film reprend la durée (291,35 s), les étiquettes et les 244 pauses du film d'origine (`SCROLL_TIMELINES.json`). La couche photographique y rejoue chaque image à sa vitesse d'origine.
+  - BUILD.md y pose les pièces peintes en CSS par la référence, d'après un calendrier calé sur les repères mesurés, et le texte de Mathieu, créneau par créneau : même boîte, même corps, même style.
+- **Récit.** 33 séquences (`bmd/js/narrative.js`, source unique), chacune avec ses quatre questions, ses ressources, ses têtes et sa transition. Textes originaux à la première personne, sans copie ni traduction de l'original.
+- **Séquence obligatoire.** Le conformisme (S08 à S10) est synchronisé sur les gestes mesurés de la rangée d'hommes identiques, avec le texte de Mathieu mot pour mot.
+- **Production photographique.** Le registre couvre toutes les séquences. Aucune création n'est demandée : 10 retouches de tête et 2 compositions faites en code (`IMAGE_CREATION_JOBS.json`, espace privé).
+- **Correctif de la couche (v1 et v2).** Les copies simultanées d'une même image ont désormais une piste chacune (101 images concernées).
+- **Bascule.** La v1 reste l'accueil jusqu'à ce que la v2 soit complète : passage WebGL recomposé, têtes, version de lecture.

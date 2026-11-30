@@ -1,5 +1,13 @@
 # BUILD.md : journal des modifications
 
+## 2.0.0-alpha (30/11/2026) : refonte narrative et photographique (`?v2`)
+
+- Film v2 calé sur la référence photographique : durée, étiquettes et pauses d'origine ; images rejouées à leur vitesse d'origine ; pièces et texte de Mathieu posés par BUILD.md (`bmd/js/scenes/v2.js`, `bmd/js/timelines.gen.js`).
+- Récit en 33 séquences (`bmd/js/narrative.js`), séquence obligatoire du conformisme synchronisée sur la rangée d'hommes identiques.
+- Livrables : `NARRATIVE_SCENE_MAP.md`, `STORYBOARD_BUILD_MD.md`, `SCROLL_TIMELINES.json`, `MANIFESTE_BUILD_V2.md`, `NARRATIVE_QA_REPORT.md`, `VISUAL_PARITY_REPORT.md` ; dans l'espace privé : `VISUAL_REUSE_MAP.csv`, `IMAGE_CREATION_JOBS.json`, `IMAGE_CREATION_PROMPTS.md`, planche du storyboard.
+- Couche photographique : une piste par copie simultanée d'une même image (rangée d'hommes, cadres, étoiles).
+- Tests : `test-v2.mjs` (39/39), ajouté au workflow BUILD.md ; film v1 inchangé (612/612).
+
 ## 1.4.0 (30/11/2026) : ancrage cinématographique
 
 - Texte des pièces des chapitres à l'échelle de la référence quand la couche est active : il loge dans le mur, au-dessus des personnages d'origine (D17).

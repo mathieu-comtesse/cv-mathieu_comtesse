@@ -4,7 +4,8 @@
 // piste par interpolation entre les étiquettes de même nom.
 //
 // Format : { variants: { landscape: V, portrait?: V }, assets: { id: { src, w, h } } }
-//   V = { ref_viewport: [w, h], ref_labels: [{ name, at }], tracks: [{ n, z, s: [[t, x, y, w, h, o(, x0, y0, x1, y1)], …] }] }
+//   V = { ref_viewport: [w, h], ref_labels: [{ name, at }], tracks: [{ n, a?, z, s: [[t, x, y, w, h, o(, x0, y0, x1, y1)], …] }] }
+//   n identifie la piste ; a (facultatif) est l'image quand plusieurs copies d'une même image sont à l'écran.
 //   x, y, w, h en fractions de l'écran de référence ; o = 0 quand le décor de la référence cachait l'image ;
 //   x0…y1 (facultatif) : partie visible de l'image (rognage relevé sur la référence), en fractions de l'image. La scène de référence est inscrite dans l'écran
 //   courant sans déformation (mise à l'échelle uniforme, centrée) : les proportions sont conservées.
@@ -30,7 +31,7 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
       const vis = []; let a = null, b = null;
       tr.s.forEach((x) => { if (x[5] > 0) { if (a === null || x[0] - b > 1) { if (a !== null) vis.push(a, b); a = x[0]; } b = x[0]; } });
       if (a !== null) vis.push(a, b);
-      return { n: tr.n, z: tr.z, f, t, count: n, vis: Float32Array.from(vis) };
+      return { n: tr.n, a: tr.a || tr.n, z: tr.z, f, t, count: n, vis: Float32Array.from(vis) };
     });
   }
   const prepared = {};
@@ -73,12 +74,12 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
     return s1;
   }
   function make(tr) {
-    const a = data.assets[tr.n];
+    const a = data.assets[tr.a];
     if (!a) return null;
     const img = document.createElement('img');
     img.src = a.src; img.alt = ''; img.decoding = 'async'; img.draggable = false;
     img.className = 'photolayer__img';
-    img.dataset.asset = tr.n;
+    img.dataset.asset = tr.a;
     img.style.zIndex = 100 + tr.z; // rang relevé sur la référence, dans l'empilement commun (voir build-md.css)
     img.style.visibility = 'hidden';
     root.appendChild(img);
@@ -134,7 +135,7 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
       if (!s || s[5] < minO) continue;
       const [, x, y, w, h, , c0, c1, c2, c3] = s;
       const X = ox + x * rw * sc, Y = oy + y * rh * sc, Wd = w * rw * sc, Ht = h * rh * sc;
-      out.push({ n: tr.n, x: X + c0 * Wd, y: Y + c1 * Ht, w: (c2 - c0) * Wd, h: (c3 - c1) * Ht });
+      out.push({ n: tr.a, x: X + c0 * Wd, y: Y + c1 * Ht, w: (c2 - c0) * Wd, h: (c3 - c1) * Ht });
     }
     return out;
   }
