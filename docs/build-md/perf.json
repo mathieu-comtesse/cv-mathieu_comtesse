@@ -2,17 +2,17 @@
  "date": "2026-11-30",
  "note": "serveur local, sans réseau réel ; les durées absolues dépendent de la machine de mesure",
  "1440x900": {
-  "film_ready_ms": 310,
+  "film_ready_ms": 341,
   "initial": {
-   "dcl_ms": 230,
-   "load_ms": 244,
-   "fcp_ms": 316,
-   "requests": 51,
-   "bytes": 4319629,
+   "dcl_ms": 244,
+   "load_ms": 272,
+   "fcp_ms": 320,
+   "requests": 52,
+   "bytes": 4324762,
    "by_type": {
     "woff2": 120840,
-    "css": 54226,
-    "js": 328083,
+    "css": 56002,
+    "js": 331440,
     "json": 2807041,
     "webp": 962458,
     "jpg": 26701,
@@ -21,30 +21,30 @@
    "images_loaded": 21,
    "images_total": 65,
    "long_tasks_ms": [
-    156
+    168
    ]
   },
   "watch": {
    "cpu_x1": {
     "film_seconds_played": 49.3,
-    "frames": 7120,
+    "frames": 7121,
     "frame_ms_p50": 5.6,
     "frame_ms_p95": 5.7,
-    "frame_ms_max": 16.8,
+    "frame_ms_max": 16.7,
     "long_tasks": 0,
     "long_task_max_ms": 0,
-    "js_heap_mb": 12,
+    "js_heap_mb": 11,
     "images_holding_src": 63
    },
    "cpu_x4": {
     "film_seconds_played": 49.5,
-    "frames": 6044,
+    "frames": 5857,
     "frame_ms_p50": 5.6,
     "frame_ms_p95": 11.2,
     "frame_ms_max": 22.2,
     "long_tasks": 0,
     "long_task_max_ms": 0,
-    "js_heap_mb": 11,
+    "js_heap_mb": 10,
     "images_holding_src": 63
    }
   },
@@ -54,8 +54,8 @@
     "max_visible": 48,
     "max_decoded_mb": 214.8,
     "max_hidden_alive": 95,
-    "steps": 244,
-    "duration_ms": 22873,
+    "steps": 259,
+    "duration_ms": 24302,
     "end_alive": 23,
     "end_decoded_mb": 34.6,
     "js_heap_mb_after_gc": 10
@@ -65,28 +65,28 @@
     "max_visible": 54,
     "max_decoded_mb": 214.8,
     "max_hidden_alive": 97,
-    "steps": 244,
-    "duration_ms": 22825,
+    "steps": 259,
+    "duration_ms": 24234,
     "end_alive": 6,
     "end_decoded_mb": 3.8,
     "js_heap_mb_after_gc": 10
    },
    "layer_mb_downloaded": 12.8,
-   "layer_image_requests": 201
+   "layer_image_requests": 200
   }
  },
  "390x844": {
-  "film_ready_ms": 278,
+  "film_ready_ms": 293,
   "initial": {
-   "dcl_ms": 206,
-   "load_ms": 220,
+   "dcl_ms": 208,
+   "load_ms": 223,
    "fcp_ms": 60,
-   "requests": 48,
-   "bytes": 4296321,
+   "requests": 49,
+   "bytes": 4301454,
    "by_type": {
     "woff2": 120840,
-    "css": 54226,
-    "js": 328083,
+    "css": 56002,
+    "js": 331440,
     "json": 2807041,
     "webp": 939150,
     "jpg": 26701,
@@ -95,7 +95,7 @@
    "images_loaded": 18,
    "images_total": 62,
    "long_tasks_ms": [
-    137
+    141
    ]
   },
   "watch": {
@@ -107,18 +107,18 @@
     "frame_ms_max": 11.1,
     "long_tasks": 0,
     "long_task_max_ms": 0,
-    "js_heap_mb": 16,
+    "js_heap_mb": 12,
     "images_holding_src": 62
    },
    "cpu_x4": {
     "film_seconds_played": 49.7,
-    "frames": 6200,
+    "frames": 6078,
     "frame_ms_p50": 5.6,
     "frame_ms_p95": 11.2,
     "frame_ms_max": 22.2,
     "long_tasks": 0,
     "long_task_max_ms": 0,
-    "js_heap_mb": 12,
+    "js_heap_mb": 11,
     "images_holding_src": 62
    }
   },
@@ -128,8 +128,8 @@
     "max_visible": 48,
     "max_decoded_mb": 212.6,
     "max_hidden_alive": 99,
-    "steps": 244,
-    "duration_ms": 22951,
+    "steps": 259,
+    "duration_ms": 24315,
     "end_alive": 16,
     "end_decoded_mb": 21.7,
     "js_heap_mb_after_gc": 10
@@ -139,14 +139,14 @@
     "max_visible": 54,
     "max_decoded_mb": 212.6,
     "max_hidden_alive": 97,
-    "steps": 244,
-    "duration_ms": 22939,
+    "steps": 259,
+    "duration_ms": 24362,
     "end_alive": 3,
     "end_decoded_mb": 3,
     "js_heap_mb_after_gc": 10
    },
-   "layer_mb_downloaded": 12.4,
-   "layer_image_requests": 201
+   "layer_mb_downloaded": 12.3,
+   "layer_image_requests": 200
   }
  }
 }

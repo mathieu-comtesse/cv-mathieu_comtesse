@@ -101,6 +101,10 @@ async function runViewport(browser, vp) {
   check('couche photographique active (ressources originales autorisées)', photo.active && photo.tracks > 100 && photo.declared > 100, JSON.stringify({ a: photo.active, t: photo.tracks, d: photo.declared }));
   check('aucune image chargée hors du registre autorisé', photo.unknown.length === 0, photo.unknown.slice(0, 5).join(', '));
   check('aucune image de la protagoniste d’origine publiée', photo.protag.length === 0, photo.protag.slice(0, 5).join(', '));
+  // dispositifs ancrés dans les décors d'origine : machines des projets sur la nappe ; fenêtres de projet placées
+  // dans l'espace libre en paysage (en portrait, elles gardent leur place)
+  const anchor = await page.evaluate(() => ({ guests: document.querySelectorAll('.tb-guest.is-placed').length, wins: document.querySelectorAll('.ch-win').length, placed: document.querySelectorAll('.ch-win.is-placed').length, land: innerWidth > innerHeight }));
+  check('dispositifs ancrés dans les décors d’origine (machines sur la table, fenêtres en espace libre)', anchor.guests === 10 && (anchor.land ? anchor.placed === anchor.wins && anchor.wins > 0 : anchor.placed === 0), JSON.stringify(anchor));
   check('aucune image à texte d’origine publiée (équivalents BUILD.md seulement)', photo.textq === 5 && photo.textBad.length === 0, JSON.stringify({ n: photo.textq, bad: photo.textBad }));
   check('polices chargées (Bricolage, Instrument Serif)', info.fonts.some((f) => f.startsWith('Bricolage')) && info.fonts.some((f) => f.startsWith('Instrument Serif')), info.fonts.join(', '));
   results.viewports[vp.name] = { boot, duration: info.duration, length: +info.length.toFixed(2), scrollHeight: info.scrollHeight, labels: info.labels, chapters: {} };

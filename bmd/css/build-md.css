@@ -559,3 +559,28 @@ html.has-photolayer .o-title { left: 19.5vw; }
   html.has-photolayer .f-half .ln { max-width: 20ch; }
   html.has-photolayer .f-arg, html.has-photolayer .f-this { left: 44vw; top: 75%; font-size: var(--fs-head); max-width: min(52vw, 24ch); }
 }
+
+/* pièces des chapitres avec la couche photographique : échelle de texte de la référence (le texte loge dans le
+   mur, au-dessus des personnages d'origine, au lieu de les recouvrir) */
+html.has-photolayer .S-ch .say--word { font-size: clamp(30px, 3.6vw, 64px); }
+html.has-photolayer .S-ch .say--say { font-size: clamp(21px, 2.3vw, 40px); }
+html.has-photolayer .S-ch .say--cap { font-size: clamp(17px, 1.55vw, 28px); }
+html.has-photolayer .S-ch .c-lead, html.has-photolayer .S-ch .c-top { max-width: min(46vw, 26ch); }
+html.has-photolayer .S-ch .say--cap.c-lead, html.has-photolayer .S-ch .say--cap.c-top { max-width: min(44vw, 40ch); }
+
+/* ancrage des textes dans les décors d'origine (paysage, couche photographique) : chaque déplacement libère
+   un personnage ou un objet d'origine que le texte recouvrait (mesure fidelity.mjs, PARITY_REPORT section 9) */
+@media (min-aspect-ratio: 1/1) {
+  html.has-photolayer .o-title { left: 25vw; }                                  /* ouverture : à droite de la fougère et du tabouret */
+  html.has-photolayer .S-ch .c-low { top: var(--top); bottom: auto; }           /* ch02 à ch05 : dans le mur, plus sur les caisses ni la chaise */
+  html.has-photolayer .S-ch1 .c1-answer { padding-left: 0; margin-top: .3em; font-size: var(--fs-cap); } /* ch01 : la réplique sous l'escalier, au-dessus des vêtements */
+  html.has-photolayer .S-ch4 .c-lead, html.has-photolayer .S-ch4 .c-low { left: 46vw; max-width: min(30vw, 24ch); } /* ch04 : entre le ballon et l'invité */
+  html.has-photolayer .S-ch7 .c7-count { bottom: auto; top: var(--top); }      /* ch07 : la liste au-dessus des personnages */
+  html.has-photolayer .S-ch10 .c10-verb { font-size: clamp(30px, 3.8vw, 66px); } /* ch10 : les trois verbes au-dessus des têtes */
+  html.has-photolayer .o2-lines { top: calc(var(--top) + 8vh); }              /* fin : sous la lampe */
+}
+@media (max-aspect-ratio: 1/1) {
+  html.has-photolayer .S-ch .c-low { top: var(--top); bottom: auto; }           /* ch03 : la question dans le mur, plus sur l'invité */
+  html.has-photolayer .S-ch7 .c7-count { bottom: auto; top: calc(var(--top) + 16vh); } /* ch07 : la liste sous le texte, hors des personnages */
+  html.has-photolayer .o2-lines { top: calc(var(--top) + 22vh); }             /* fin : sous la lampe, plus longue en portrait */
+}

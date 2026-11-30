@@ -42,23 +42,25 @@ Parcours complet (chaque chapitre visité deux fois) : environ 8 Mo transférés
 - À mesurer sur appareil réel : mémoire graphique en fin de parcours complet. Les images de la couche ne sont pas encore libérées après leur dernière apparition, contrairement à celles des scènes BUILD.md.
 - Mémoire JS : avec la couche gardée en tableaux ordinaires, le parcours complet des tests montait à 52–63 Mo, au-delà du budget de 50 Mo. Les pistes sont maintenant compactées en tableaux typés (`Float32Array`, 6 valeurs par échantillon). Mesure après un passage par tous les chapitres : **11 Mo**. Parcours complet des tests (exécution finale, `test-results.json`) : **39 à 43 Mo** selon le format, sous le budget de 50 Mo.
 
-## v1.3.0 (30/11/2026) : visibilité réelle et libération des images
+## v1.3.0 et v1.4.0 (30/11/2026) : visibilité réelle et libération des images
+
+La v1.4.0 allonge le film de 15 s (257 s au lieu de 242 s, D17). Les mesures ci-dessous sont celles de la v1.4.0, sauf mention contraire.
 
 Mesures `perf.mjs` (détail : `perf.json`), Chrome headless, serveur local.
 
 | Poste | 1440×900 | 390×844 | Commentaire |
 |---|---|---|---|
 | Lecture continue 40 s, CPU ×1 et ×4 | 0 tâche longue ; image p95 5,7 ms (×1) et 11,2 ms (×4) | identique | inchangé |
-| Mémoire JS en lecture | 12 Mo | 16 Mo | budget 50 Mo |
+| Mémoire JS en lecture | 11 Mo | 12 Mo | budget 50 Mo |
 | Mémoire JS après aller-retour complet et ramassage | 10 Mo | 10 Mo | |
-| Mémoire JS en fin de parcours complet des tests | 30 à 44 Mo selon le format (25 à 40 Mo à l'exécution précédente) | | 39 à 43 Mo en v1.2.0 ; budget 50 Mo |
+| Mémoire JS en fin de parcours complet des tests | 25 à 42 Mo selon le format (v1.4.0 ; 25 à 44 Mo selon les exécutions) | | 39 à 43 Mo en v1.2.0 ; budget 50 Mo |
 | Images de la couche présentes au plus (aller / retour) | 107 / 104 | 107 / 103 | 133 avant les intervalles visibles (D16) |
 | Images de la couche visibles au plus | 48 / 54 | 48 / 54 | |
 | Mémoire décodée estimée au plus (largeur × hauteur × 4) | 215 Mo | 213 Mo | plafond, voir ci-dessous ; 269 Mo avant |
 | Images présentes en fin d'aller | 23 (35 Mo) | 16 (22 Mo) | 42 (113 Mo) avant |
 | Images présentes en fin de retour | 6 (3,8 Mo) | 3 (3 Mo) | libérées en remontant |
-| Couche téléchargée sur un aller-retour complet | 12,8 Mo, 201 images | 12,4 Mo, 201 images | à la demande |
-| Premier chargement (4 s après le démarrage) | 4,3 Mo, 51 requêtes | 4,3 Mo, 48 requêtes | dont `layer.json` non compressé (2,8 Mo) ; 381 Ko compressé tel que servi par GitHub Pages, soit environ 1,9 Mo réels |
+| Couche téléchargée sur un aller-retour complet | 12,8 Mo, 200 images | 12,3 Mo, 200 images | à la demande |
+| Premier chargement (4 s après le démarrage) | 4,3 Mo, 52 requêtes | 4,3 Mo, 49 requêtes | dont `layer.json` non compressé (2,8 Mo) ; 381 Ko compressé tel que servi par GitHub Pages, soit environ 1,9 Mo réels |
 
 Ce qui a changé :
 

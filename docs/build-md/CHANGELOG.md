@@ -1,5 +1,15 @@
 # BUILD.md : journal des modifications
 
+## 1.4.0 (30/11/2026) : ancrage cinématographique
+
+- Texte des pièces des chapitres à l'échelle de la référence quand la couche est active : il loge dans le mur, au-dessus des personnages d'origine (D17).
+- `engine/place.js` : placement des dispositifs en espace libre, calculé sur leur intervalle d'apparition. Fenêtres de projet placées en paysage.
+- Ancrages ciblés en paysage et en portrait : titre d'ouverture, réplique de ch01, questions du bas de ch02 à ch05, phrase de ch04, liste de ch07, verbes de ch10, texte de fin.
+- Mesure : 36 instants sur 119 avec collision avant (texte nu et panneaux confondus) ; texte nu sur photo ramené à 4 en 1440×900 (tous voulus) et à 8 en 390×844 (écarts acceptés, PARITY_REPORT section 9).
+- Rythme : ch07 et ch09 reçoivent 12 et 3 s de film pour retrouver leur durée relative dans la référence ; le film passe de 242 à 257 s.
+- Test : dispositifs ancrés dans les décors d'origine (10 machines sur la table, fenêtres placées en paysage), à chaque format.
+- `SCENE_MAP.json` et `PARITY_REPORT.md` (sections 3, 4, 8 et 9) mis à jour.
+
 ## 1.3.0 (30/11/2026) : visibilité réelle, équivalents texte, profondeur, mémoire
 
 - Équivalents BUILD.md des images à texte (D14) : le mot en relief de la scène `file` devient « texte ». Rendu local à partir d'Instrument Serif Italic, dimensions et pistes inchangées. Le bloc-notes et l'œuf (sans texte) sont publiés comme décor. Test : aucune image à texte d'origine publiée.

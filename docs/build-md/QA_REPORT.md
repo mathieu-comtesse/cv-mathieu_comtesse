@@ -2,7 +2,7 @@
 
 ## Résultat
 
-`node tools/build-md/test-build-md.mjs` : **608 vérifications sur 608 réussies** (v1.3.0, 30/11/2026 ; 604/604 en v1.2.0, 592/592 en v1.0.0) (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
+`node tools/build-md/test-build-md.mjs` : **612 vérifications sur 612 réussies** (v1.4.0, 30/11/2026 ; 608/608 en v1.3.0, 604/604 en v1.2.0, 592/592 en v1.0.0) (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
 
 `node tools/build-md/build.mjs --check` : OK. 21 modules à la syntaxe valide, 44 ressources propres présentes et hachées, 658 images de la couche photographique (653 originaux autorisés et 5 équivalents texte, empreintes vérifiées), 12 projets, 14 expérimentations, manifeste de 1 123 mots, aucune mention de la source tierce dans les fichiers servis.
 
@@ -48,7 +48,7 @@ Tests existants du dépôt (workflow « Site integrity ») : `seo-build --check`
 
 Défaut D-QA-13 : la mémoire JS dépassait le budget (52–63 Mo) avec les pistes en tableaux ordinaires. Les pistes sont maintenant compactées en tableaux typés : 39–43 Mo.
 
-Depuis la v1.3.0, une quatrième vérification par format : aucune image à texte d'origine n'est publiée. Les 5 équivalents BUILD.md ont des droits propres et une empreinte différente de l'image remplacée.
+Depuis la v1.3.0, une quatrième vérification par format : aucune image à texte d'origine n'est publiée. Depuis la v1.4.0, une cinquième : les dispositifs sont ancrés dans les décors d'origine (10 machines posées sur la table ; fenêtres de projet placées en espace libre en paysage, à leur place d'origine en portrait). Les 5 équivalents BUILD.md ont des droits propres et une empreinte différente de l'image remplacée.
 
 | # | Défaut | Cause | Preuve | Correction | Résultat |
 |---|---|---|---|---|---|
@@ -57,6 +57,8 @@ Depuis la v1.3.0, une quatrième vérification par format : aucune image à text
 | D-QA-16 | La couche passait de la table à la pièce avant l'iris de BUILD.md | recalage limité aux débuts de chapitre | captures ch02 | 20 repères intermédiaires par format (`film.mark`) | transitions alignées |
 | D-QA-17 | Machines des projets absentes de la table quand la couche est active | `.tb-guest` masqué pour éviter le doublon avec les invités d'origine | captures des 10 arrêts | machines posées sur la nappe dans l'espace libre (`table.placeGuests`) | 10 machines visibles, derrière les personnages d'origine |
 | D-QA-18 | Mémoire graphique : images de la couche jamais libérées | préchargement en avant seulement | `photolayer.stats()` | fenêtre glissante dans les deux sens (D16) | mémoire JS en fin de tests : 25–44 Mo selon l'exécution (39–43 avant) |
+| D-QA-19 | Texte BUILD.md posé sur les personnages et objets d'origine | échelle de texte de BUILD.md (jusqu'à 92 px) bien plus grande que celle de la référence ; fenêtres de projet à place fixe | mesure de collision à 7 instants par scène (alpha lu sur les images) | texte des pièces à l'échelle de la référence, fenêtres en espace libre, ancrages par scène (D17) | texte nu sur photo : 4 instants en 1440×900 (tous voulus), 8 en 390×844 (écarts acceptés) |
+| D-QA-20 | Décor photographique de ch07 rejoué 2,3 fois trop vite | chapitre BUILD.md de 17 s contre 40 s dans la référence | mesure du rythme par scène | 12 s de film ajoutées à ch07, 3 s à ch09 | parts de film à 0,96 % près en moyenne |
 
 Pipeline photographique (espace privé) : `test_pipeline.py` **18/18**, dont les cinq nouvelles vérifications de l'import : identification par contenu, recomposition, archivage d'une tentative précédente, page de revue, idempotence.
 

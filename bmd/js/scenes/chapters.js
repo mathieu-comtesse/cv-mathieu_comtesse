@@ -2,6 +2,7 @@
 // Chaque chapitre : arrêt à la table, iris vers sa pièce, une idée forte par séquence, un dispositif
 // propre, une fenêtre narrative vers le projet qui l'illustre, puis retour à la table.
 
+import { placeable } from '../engine/place.js';
 import { h, words, $, $$ } from '../engine/text.js';
 import { section, room, lines, popWords, pop, out, dotAt, dotOn, iris, guest, windowCard, focusableWhile, fitLines, EASE } from './kit.js';
 import { endOf, centerOf } from '../engine/dot.js';
@@ -27,6 +28,10 @@ function projectWindow(ctx, s, id, cls, t0) {
   const w = windowCard(s, { title: p.title, sub: p.time ? `${p.time} · ${p.money || ''}` : p.sub || '', img, badge: p.badge, cls, onOpen: (el) => ctx.openProject(id, el) });
   return w;
 }
+
+// temps de film ajouté (s) : rapproche la durée de chaque chapitre de sa part dans la référence (mesure de rythme,
+// PARITY_REPORT section 9), pour que le décor photographique ne soit pas rejoué en accéléré
+const PACE = { ch7: 12, ch9: 3 };
 
 const DEVICES = {
   // 01 · observer : l'arête d'Ishikawa se dessine, puis les cinq pourquoi descendent l'escalier
@@ -337,7 +342,9 @@ const DEVICES = {
     film.tl.fromTo(yawn, { letterSpacing: '0em' }, { letterSpacing: '0.12em', duration: 1.6, ease: 'sine.inOut' }, t);
     dotAt(film, t, art.ps[2]);
     film.hold(t, 2.4);
-    t += 1.8; out(film, t, [art.box, hub]);
+    // le hublot reste ouvert pendant que la pièce d'origine s'anime : le chapitre retrouve la durée relative
+    // de la référence (13,7 % du film contre 7,2 %), les animations du décor ne sont plus accélérées
+    t += 1.8 + PACE.ch7; out(film, t, [art.box, hub]);
     return t + 0.4;
   },
 
@@ -407,7 +414,7 @@ const DEVICES = {
     t = sayHold(film, t, less, 2);
     out(film, t, [less.box, kit]); t += 0.3;
     const person = lines(s, F.person, 'c-lead say--say');
-    t = sayHold(film, t, person, 2.2);
+    t = sayHold(film, t, person, 2.2) + PACE.ch9; // même raison qu'en 07 : durée relative de la référence
     const nis = projectWindow(ctx, s, 'nisaru', 'c9-win');
     if (nis) { pop(film, t - 2, nis, { from: { autoAlpha: 0, y: 60 } }); focusableWhile(film, nis, t - 2, t + 0.4); }
     out(film, t, [person.box].concat(nis ? [nis] : []));
@@ -481,6 +488,11 @@ export function buildChapter(ctx, k, c, t) {
   // la fenêtre de l'invité
   const w = projectWindow(local, s, c.guest, 'ch-win');
   if (w) {
+    // en paysage, avec la couche photographique : la fenêtre se pose dans l'espace libre du décor d'origine
+    placeable(w, t, t + 1.6, (W, H, ww, hh) => {
+      const pad = Math.max(16, W * 0.024), hud = Math.max(H * 0.14, 96);
+      return [[W - pad - ww, H * 0.88 - hh], [pad, H * 0.88 - hh], [W - pad - ww, (H - hh) / 2], [pad, (H - hh) / 2], [W - pad - ww, hud], [(W - ww) / 2, H * 0.88 - hh], [(W - ww) / 2, hud], [pad, hud]];
+    }, { when: (W, H) => W > H });
     pop(film, t, w, { from: { autoAlpha: 0, y: 80, rotate: 3 } });
     film.anchor(t + 0.3, () => centerOf(w, 0.06, 0.05));
     film.hold(t + 0.4, 2.2);

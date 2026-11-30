@@ -3,10 +3,10 @@
  "origin": "local",
  "viewports": {
   "1920x1080": {
-   "boot": 1130,
-   "duration": 242.23,
-   "length": 397.93,
-   "scrollHeight": 336313,
+   "boot": 1147,
+   "duration": 257.23,
+   "length": 412.93,
+   "scrollHeight": 348949,
    "labels": [
     {
      "name": "open",
@@ -60,37 +60,37 @@
     },
     {
      "name": "ch8",
-     "at": 157.3,
+     "at": 169.3,
      "crumb": "### 08. interroger l’immobilisme"
     },
     {
      "name": "ch9",
-     "at": 175.44,
+     "at": 187.44,
      "crumb": "### 09. transmettre ce qui fonctionne"
     },
     {
      "name": "ch10",
-     "at": 193.91,
+     "at": 208.91,
      "crumb": "### 10. expérimenter"
     },
     {
      "name": "stop",
-     "at": 209.11,
+     "at": 224.11,
      "crumb": "## ce que j’essaie d’arrêter"
     },
     {
      "name": "more",
-     "at": 220.83,
+     "at": 235.83,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 232.21,
+     "at": 247.21,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 240.23,
+     "at": 255.23,
      "crumb": "— m."
     }
    ],
@@ -420,31 +420,31 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 236,
-    "load": 269,
+    "dcl": 231,
+    "load": 313,
     "resources": 250,
-    "bytes": 13022786,
+    "bytes": 13169705,
     "byType": {
      "woff2": 120840,
-     "css": 54226,
-     "js": 411559,
+     "css": 56002,
+     "js": 414916,
      "json": 2979686,
-     "webp": 9429524,
+     "webp": 9571310,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 32,
+    "heap": 25,
     "domNodes": 1950,
-    "bootMs": 1130,
+    "bootMs": 1147,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1440x900": {
-   "boot": 1110,
-   "duration": 242.23,
-   "length": 397.93,
-   "scrollHeight": 280264,
+   "boot": 1114,
+   "duration": 257.23,
+   "length": 412.93,
+   "scrollHeight": 290794,
    "labels": [
     {
      "name": "open",
@@ -498,37 +498,37 @@
     },
     {
      "name": "ch8",
-     "at": 157.3,
+     "at": 169.3,
      "crumb": "### 08. interroger l’immobilisme"
     },
     {
      "name": "ch9",
-     "at": 175.44,
+     "at": 187.44,
      "crumb": "### 09. transmettre ce qui fonctionne"
     },
     {
      "name": "ch10",
-     "at": 193.91,
+     "at": 208.91,
      "crumb": "### 10. expérimenter"
     },
     {
      "name": "stop",
-     "at": 209.11,
+     "at": 224.11,
      "crumb": "## ce que j’essaie d’arrêter"
     },
     {
      "name": "more",
-     "at": 220.83,
+     "at": 235.83,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 232.21,
+     "at": 247.21,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 240.23,
+     "at": 255.23,
      "crumb": "— m."
     }
    ],
@@ -858,31 +858,31 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 230,
-    "load": 243,
+    "dcl": 218,
+    "load": 231,
     "resources": 250,
-    "bytes": 13098764,
+    "bytes": 13281367,
     "byType": {
      "woff2": 120840,
-     "css": 54226,
-     "js": 411559,
+     "css": 56002,
+     "js": 414916,
      "json": 2979686,
+     "webp": 9682972,
      "jpg": 26701,
-     "webp": 9505502,
      "svg": 250
     },
-    "heap": 44,
+    "heap": 25,
     "domNodes": 1950,
-    "bootMs": 1110,
+    "bootMs": 1114,
     "fpsWatch": 180
    },
    "errors": []
   },
   "1280x720": {
-   "boot": 1090,
-   "duration": 242.23,
-   "length": 397.93,
-   "scrollHeight": 224214,
+   "boot": 1104,
+   "duration": 257.23,
+   "length": 412.93,
+   "scrollHeight": 232638,
    "labels": [
     {
      "name": "open",
@@ -936,37 +936,37 @@
     },
     {
      "name": "ch8",
-     "at": 157.3,
+     "at": 169.3,
      "crumb": "### 08. interroger l’immobilisme"
     },
     {
      "name": "ch9",
-     "at": 175.44,
+     "at": 187.44,
      "crumb": "### 09. transmettre ce qui fonctionne"
     },
     {
      "name": "ch10",
-     "at": 193.91,
+     "at": 208.91,
      "crumb": "### 10. expérimenter"
     },
     {
      "name": "stop",
-     "at": 209.11,
+     "at": 224.11,
      "crumb": "## ce que j’essaie d’arrêter"
     },
     {
      "name": "more",
-     "at": 220.83,
+     "at": 235.83,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 232.21,
+     "at": 247.21,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 240.23,
+     "at": 255.23,
      "crumb": "— m."
     }
    ],
@@ -1296,31 +1296,31 @@
    "axeRead": [],
    "axeFilm": [],
    "perf": {
-    "dcl": 213,
-    "load": 228,
+    "dcl": 212,
+    "load": 225,
     "resources": 250,
-    "bytes": 13524520,
+    "bytes": 13116219,
     "byType": {
      "woff2": 120840,
-     "css": 54226,
-     "js": 411559,
+     "css": 56002,
+     "js": 414916,
      "json": 2979686,
-     "webp": 9931258,
+     "webp": 9517824,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 38,
+    "heap": 42,
     "domNodes": 1950,
-    "bootMs": 1090,
-    "fpsWatch": 180
+    "bootMs": 1104,
+    "fpsWatch": 179
    },
    "errors": []
   },
   "390x844": {
-   "boot": 1093,
-   "duration": 242.23,
-   "length": 397.93,
-   "scrollHeight": 209090,
+   "boot": 1107,
+   "duration": 257.23,
+   "length": 412.93,
+   "scrollHeight": 216939,
    "labels": [
     {
      "name": "open",
@@ -1374,37 +1374,37 @@
     },
     {
      "name": "ch8",
-     "at": 157.3,
+     "at": 169.3,
      "crumb": "### 08. interroger l’immobilisme"
     },
     {
      "name": "ch9",
-     "at": 175.44,
+     "at": 187.44,
      "crumb": "### 09. transmettre ce qui fonctionne"
     },
     {
      "name": "ch10",
-     "at": 193.91,
+     "at": 208.91,
      "crumb": "### 10. expérimenter"
     },
     {
      "name": "stop",
-     "at": 209.11,
+     "at": 224.11,
      "crumb": "## ce que j’essaie d’arrêter"
     },
     {
      "name": "more",
-     "at": 220.83,
+     "at": 235.83,
      "crumb": "## ce que j’essaie de faire plus"
     },
     {
      "name": "outro",
-     "at": 232.21,
+     "at": 247.21,
      "crumb": "— m."
     },
     {
      "name": "md",
-     "at": 240.23,
+     "at": 255.23,
      "crumb": "— m."
     }
    ],
@@ -1735,21 +1735,21 @@
    "axeFilm": [],
    "perf": {
     "dcl": 209,
-    "load": 222,
+    "load": 226,
     "resources": 250,
-    "bytes": 13621004,
+    "bytes": 13409321,
     "byType": {
      "woff2": 120840,
-     "css": 54226,
-     "js": 411559,
+     "css": 56002,
+     "js": 414916,
      "json": 2979686,
-     "webp": 10027742,
+     "webp": 9810926,
      "jpg": 26701,
      "svg": 250
     },
-    "heap": 30,
+    "heap": 35,
     "domNodes": 1947,
-    "bootMs": 1093,
+    "bootMs": 1107,
     "fpsWatch": 180
    },
    "errors": []
@@ -1785,6 +1785,12 @@
    "name": "aucune image de la protagoniste d’origine publiée",
    "ok": true,
    "detail": ""
+  },
+  {
+   "viewport": "1920x1080",
+   "name": "dispositifs ancrés dans les décors d’origine (machines sur la table, fenêtres en espace libre)",
+   "ok": true,
+   "detail": "{\"guests\":10,\"wins\":10,\"placed\":10,\"land\":true}"
   },
   {
    "viewport": "1920x1080",
@@ -2510,19 +2516,19 @@
    "viewport": "1920x1080",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-57f095ca / -57f095ca"
+   "detail": "2eef9e67 / 2eef9e67"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-151e9da0 / -151e9da0"
+   "detail": "1f3a4cc1 / 1f3a4cc1"
   },
   {
    "viewport": "1920x1080",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-2ae667c5 / -2ae667c5"
+   "detail": "4994d202 / 4994d202"
   },
   {
    "viewport": "1920x1080",
@@ -2612,7 +2618,7 @@
    "viewport": "1920x1080",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "64924 → 66905"
+   "detail": "64924 → 66904"
   },
   {
    "viewport": "1920x1080",
@@ -2685,6 +2691,12 @@
    "name": "aucune image de la protagoniste d’origine publiée",
    "ok": true,
    "detail": ""
+  },
+  {
+   "viewport": "1440x900",
+   "name": "dispositifs ancrés dans les décors d’origine (machines sur la table, fenêtres en espace libre)",
+   "ok": true,
+   "detail": "{\"guests\":10,\"wins\":10,\"placed\":10,\"land\":true}"
   },
   {
    "viewport": "1440x900",
@@ -3410,19 +3422,19 @@
    "viewport": "1440x900",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "-12c8f8a5 / -12c8f8a5"
+   "detail": "-8f9763a / -8f9763a"
   },
   {
    "viewport": "1440x900",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-1f2348 / -1f2348"
+   "detail": "7986ad90 / 7986ad90"
   },
   {
    "viewport": "1440x900",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-78c27571 / -78c27571"
+   "detail": "-1e7c8967 / -1e7c8967"
   },
   {
    "viewport": "1440x900",
@@ -3512,7 +3524,7 @@
    "viewport": "1440x900",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "54103 → 55691"
+   "detail": "54103 → 55687"
   },
   {
    "viewport": "1440x900",
@@ -3585,6 +3597,12 @@
    "name": "aucune image de la protagoniste d’origine publiée",
    "ok": true,
    "detail": ""
+  },
+  {
+   "viewport": "1280x720",
+   "name": "dispositifs ancrés dans les décors d’origine (machines sur la table, fenêtres en espace libre)",
+   "ok": true,
+   "detail": "{\"guests\":10,\"wins\":10,\"placed\":10,\"land\":true}"
   },
   {
    "viewport": "1280x720",
@@ -4310,19 +4328,19 @@
    "viewport": "1280x720",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "7cd42bb0 / 7cd42bb0"
+   "detail": "-1115a7bd / -1115a7bd"
   },
   {
    "viewport": "1280x720",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "168a9e0c / 168a9e0c"
+   "detail": "-543ca715 / -543ca715"
   },
   {
    "viewport": "1280x720",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "-38da4ed9 / -38da4ed9"
+   "detail": "-4705b69 / -4705b69"
   },
   {
    "viewport": "1280x720",
@@ -4488,6 +4506,12 @@
   },
   {
    "viewport": "390x844",
+   "name": "dispositifs ancrés dans les décors d’origine (machines sur la table, fenêtres en espace libre)",
+   "ok": true,
+   "detail": "{\"guests\":10,\"wins\":10,\"placed\":0,\"land\":false}"
+  },
+  {
+   "viewport": "390x844",
    "name": "aucune image à texte d’origine publiée (équivalents BUILD.md seulement)",
    "ok": true,
    "detail": "{\"n\":5,\"bad\":[]}"
@@ -5210,19 +5234,19 @@
    "viewport": "390x844",
    "name": "réversible ch3 ↔ ch5",
    "ok": true,
-   "detail": "20e7875d / 20e7875d"
+   "detail": "56c02426 / 56c02426"
   },
   {
    "viewport": "390x844",
    "name": "réversible file ↔ ch2",
    "ok": true,
-   "detail": "-3038309d / -3038309d"
+   "detail": "37f562cf / 37f562cf"
   },
   {
    "viewport": "390x844",
    "name": "réversible ch10 ↔ outro",
    "ok": true,
-   "detail": "5ccc047b / 5ccc047b"
+   "detail": "-8a558e5 / -8a558e5"
   },
   {
    "viewport": "390x844",
@@ -5300,7 +5324,7 @@
    "viewport": "390x844",
    "name": "« regarder » fait défiler seul",
    "ok": true,
-   "detail": "40329 → 41517"
+   "detail": "40329 → 41523"
   },
   {
    "viewport": "390x844",
@@ -5407,8 +5431,8 @@
  ],
  "failures": [],
  "summary": {
-  "passed": 608,
+  "passed": 612,
   "failed": 0,
-  "total": 608
+  "total": 612
  }
 }

@@ -2,8 +2,8 @@
  "project": "BUILD.md",
  "branch": "redesign/build-md",
  "updated": "2026-11-30",
- "version": "1.3.0",
- "overall": "fonctionnel et testé ; couche photographique à visibilité réelle (653 originaux autorisés, 5 équivalents texte) ; import des têtes prêt ; têtes en cours d'édition chez Mathieu",
+ "version": "1.4.0",
+ "overall": "fonctionnel et testé ; décors d'origine à visibilité réelle ; dispositifs et textes ancrés (texte nu sur photo : 4 instants voulus en paysage) ; import des têtes prêt ; têtes en cours d'édition chez Mathieu",
  "definition_of_done": {
   "scenes_functional": true,
   "content_adapted": true,
@@ -22,11 +22,13 @@
   "no_hidden_blocker": true,
   "branch_clean": true,
   "preview_available": "locale : node tools/build-md/serve.mjs 4173 ; privée avec couche photographique : --private <espace de travail>",
-  "pull_request_ready": "brouillon"
+  "pull_request_ready": "brouillon",
+  "devices_integrated": "oui : machines sur la table, fenêtres en espace libre, textes à l'échelle de la référence, ancrages par scène (D17) ; écarts acceptés documentés",
+  "scenes_checked": "17 scènes à 7 instants, 2 formats, référence et BUILD.md côte à côte ; rythme par scène mesuré"
  },
  "evidence": {
-  "build": "node tools/build-md/build.mjs --check → OK (21 modules, 44 ressources propres, 658 images de couche : 653 originaux autorisés + 5 équivalents texte, 1 123 mots)",
-  "tests": "docs/build-md/test-results.json → 608/608 (dont, par format : couche active, registre autorisé, aucune tête d’origine, aucune image à texte d’origine)",
+  "build": "node tools/build-md/build.mjs --check → OK (22 modules, 44 ressources propres, 658 images de couche : 653 originaux autorisés + 5 équivalents texte, 1 123 mots)",
+  "tests": "docs/build-md/test-results.json → 612/612 (par format : couche active, registre autorisé, aucune tête d’origine, aucune image à texte d’origine, dispositifs ancrés)",
   "repository_tests": [
    "seo-build --check",
    "test-site-consistency",
@@ -37,9 +39,9 @@
    "test-project-scroll (recâblé vers classique.html)"
   ],
   "pipeline_tests": "espace privé : test_pipeline.py 18/18 (dont import idempotent)",
-  "performance": "docs/build-md/perf.json (aller-retour de la couche, mémoire JS 10–16 Mo, 0 tâche longue à ×4)",
+  "performance": "docs/build-md/perf.json (0 tâche longue à ×1 et ×4 ; mémoire JS 11–12 Mo en lecture, 25–42 Mo en fin de tests ; au plus 107 images de couche présentes)",
   "scene_map": "docs/build-md/SCENE_MAP.json",
-  "parity": "docs/build-md/PARITY_REPORT.md (sections 8 et 9 : intégration des dispositifs, fidélité à 7 instants par scène)"
+  "parity": "docs/build-md/PARITY_REPORT.md (sections 3 et 4 remesurées ; 8 : matrice des dispositifs ; 9 : fidélité à 7 instants par scène, collisions, rythme)"
  },
  "blockers": [
   {
@@ -102,7 +104,6 @@
  },
  "next": [
   "déposer les retours de ChatGPT Image dans 03_IMAGE_PRODUCTION/returns/ puis import_returns.py ; revue dans QA/index.html ; recompose.py validate ; layer.py ; build.mjs",
-  "arbitrer l'ancrage des dispositifs restants dans les pièces des chapitres (PARITY_REPORT.md, sections 8 et 9)",
   "dérouler MOBILE_TEST_PROTOCOL.md sur iPhone et Android",
   "fusion de la PR après validation photographique finale seulement"
  ],
@@ -112,7 +113,8 @@
   "protagonist": "exclue jusqu’aux têtes validées (test automatique)",
   "private_preview": "node tools/build-md/serve.mjs 4174 --private <espace de travail>",
   "depth": "z = 100 + rang relevé ; dispositifs 300 ; data-depth pour s’insérer entre deux images",
-  "devices_on_table": "10 machines des projets posées sur la nappe (table.placeGuests)"
+  "devices_on_table": "10 machines des projets posées sur la nappe (table.placeGuests)",
+  "anchoring": "engine/place.js, table.placeGuests, règles html.has-photolayer (échelle du texte, ancrages) ; temps de film ajouté à ch07 (12 s) et ch09 (3 s) ; film de 257 s"
  },
  "ci": {
   "pr": 247,
@@ -124,8 +126,8 @@
    "syntax"
   ],
   "inherited_failures": {
-   "runtime": "test-annual-gains-browser : gains.html supprimée sur main (échec identique sur main)",
-   "ux": "test-ux : fiches projet-*.html supprimées sur main (échec identique sur main)"
+   "runtime": "test-annual-gains-browser : vise gains.html, supprimée sur main (f1769fb) ; sur l'accueil actuel de main, #work porte data-no-piggy et la tirelire n'est plus affichée. Échec identique sur main ; le corriger demanderait de retirer ses assertions ou de réintroduire la fonctionnalité.",
+   "ux": "test-ux : ouvre les fiches projet-*.html, supprimées sur main (f1769fb). Échec identique sur main."
   },
   "fixed_regressions": [
    "syntax : test-entrypoints visait l’ancien accueil dans index.html",

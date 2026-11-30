@@ -110,3 +110,17 @@ La session n'expose pas de réglage dynamique du niveau de raisonnement. Le trav
 
 - Fenêtre glissante dans les deux sens. Une image est créée (préchargée) 4 s de film avant sa première apparition, ou 4 s après sa dernière quand on remonte. Elle est retirée du document au-delà de 8 s, et le navigateur libère alors sa texture.
 - `photolayer.stats()` donne les images présentes, les images visibles et la mémoire décodée estimée. `perf.mjs` mesure un aller-retour complet.
+
+## D17. Ancrage des textes et dispositifs dans les décors d'origine (30/11/2026)
+
+- **Mesure.** `fidelity.mjs` (privé) relève, à 7 instants par scène, le texte BUILD.md posé sur des pixels opaques des images de la couche (alpha lu sur l'image). Il distingue le **texte nu**, problème de lisibilité, du **texte d'un panneau opaque** (fenêtre, carte, compteur), simple chevauchement de composition.
+- **Échelle du texte.** Dans les pièces des chapitres, quand la couche est active, le texte prend l'échelle de la référence (environ 21 à 40 px au lieu de 30 à 92 px). Il loge dans le mur, au-dessus des personnages d'origine, au lieu de les recouvrir.
+- **Placement en espace libre.** `engine/place.js` : un dispositif déclare son intervalle d'apparition et des positions candidates. Il prend la moins encombrée par les images visibles sur tout l'intervalle. Les fenêtres de projet l'utilisent en paysage ; les machines de la table suivent le même principe (`table.placeGuests`).
+- **Ancrages ciblés** (paysage et portrait) : titre d'ouverture, réplique de ch01, questions du bas de ch02 à ch05 remontées dans le mur, phrase de ch04 entre le ballon et l'invité, liste de ch07 au-dessus des personnages, verbes de ch10, texte de fin sous la lampe.
+- **Résultat (1440×900).** Avant : 36 instants sur 119 avec collision, texte nu et panneaux confondus. Texte nu seul : 13 après la mise à l'échelle et le placement des fenêtres, puis 4 après les ancrages (8 en 390×844). Les 4 restants sont voulus : la main d'origine qui barre et surligne les listes, comme dans la référence, et le bloc « difficulté » tiré de la pile vers le dentier.
+- **Rythme.** ch07 et ch09 reçoivent du temps de film (12 et 3 s) pour retrouver leur durée relative dans la référence. Sans cela, le décor photographique y était rejoué 2,3 fois plus vite. Le film passe de 242 à 257 s ; l'écart moyen de part par scène est de 0,96 %.
+- **Chevauchements acceptés.**
+  - Les cartes de la fosse de ch10 tombent au sol devant les personnages, comme les légumes de la référence.
+  - Le graphe de ch02 relie les statues.
+  - La roue PDCA roule devant l'invité de ch04.
+  - Les panneaux opaques (fenêtres, compteurs, carte finale) restent au-dessus du décor.
