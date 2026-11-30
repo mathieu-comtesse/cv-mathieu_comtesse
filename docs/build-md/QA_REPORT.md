@@ -62,6 +62,10 @@ Depuis la v1.3.0, une quatrième vérification par format : aucune image à text
 
 Pipeline photographique (espace privé) : `test_pipeline.py` **18/18**, dont les cinq nouvelles vérifications de l'import : identification par contenu, recomposition, archivage d'une tentative précédente, page de revue, idempotence.
 
+## CI de la PR
+
+Au vert : BUILD.md (build `--check` et tests de bout en bout), Site integrity, THALEOLITHIC Web publication. Deux régressions venaient de la branche (`test-entrypoints`, `test-project-scroll`, qui visaient l'ancien accueil dans `index.html`) : corrigées en visant `classique.html`. « Scene smoke check » et « Machines 3D » échouent à l'identique sur `main` depuis le 23/11/2026 : les pages qu'ils testent ont été supprimées par `main` (DECISIONS.md, D18). Ces deux tests ne sont pas modifiés.
+
 ## Ce que les tests ne couvrent pas
 
 - Appareils réels (Safari iOS, Android d'entrée de gamme), lecteurs d'écran réels (VoiceOver, NVDA) : à faire avant la mise en ligne.

@@ -124,3 +124,13 @@ La session n'expose pas de réglage dynamique du niveau de raisonnement. Le trav
   - Le graphe de ch02 relie les statues.
   - La roue PDCA roule devant l'invité de ch04.
   - Les panneaux opaques (fenêtres, compteurs, carte finale) restent au-dessus du décor.
+
+## D18. Échecs de CI hérités de `main` : conservés tels quels (30/11/2026)
+
+- **Constat.** Deux jobs échouent sur la PR comme sur `main` : « Scene smoke check » (job `runtime`, `test-annual-gains-browser`) et « Machines 3D » (job `ux`, `test-ux`). Sur `main`, ils échouent à chaque exécution depuis le 23/11/2026 (runs 45194841875 et 45194842072 sur 7cf6fed, 45196678708 et 45196678488 sur fc3ad6a, 46166162615 et 46166162556 sur 9ac469b).
+- **Cause.** Le commit f1769fb (`main`) a supprimé 45 pages de l'ancien site.
+  - `test-annual-gains-browser` vise `gains.html`, supprimée. La tirelire 3D n'est plus affichée nulle part : sur l'accueil, `#work` porte `data-no-piggy` et le tableau des gains se réduit à sa console.
+  - `test-ux` ouvre les onze fiches `projet-*.html`, supprimées. Leur moteur (`refonte/post.js` : dock `.rf-cb-dock`, crochets `__rfTest`) n'est plus chargé par aucune page ; l'accueil réimplémente « Voir la magie » et « Explorer la machine » autrement (vue agrandie, `.cv-magic3d`, `.cv-explore3d`).
+- **Décision.** Ne pas modifier ces deux tests sur cette branche. Les faire passer exigerait de retirer leurs assertions (interdit : aucun test désactivé) ou d'écrire de nouveaux tests pour l'accueil de `main`, ce qui relève de `main` et non de BUILD.md. Ils restent identiques à `main`, et leur échec n'est pas une régression de cette branche.
+- **Régressions réelles de la branche** : corrigées (`test-entrypoints`, `test-project-scroll`, recâblés vers `classique.html`).
+- **Suite proposée.** Porter ces deux tests vers le contrat actuel de l'accueil, dans une PR séparée sur `main`.
