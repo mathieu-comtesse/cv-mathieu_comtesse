@@ -1,7 +1,7 @@
 // Images de projet attachées à leur cadre pendant le défilement.
 //  Ancien contrat : la galerie de processus de la page d'accueil (.process-gallery, js/project-dioramas.js) ; initProjectDioramas n'est plus appelée par aucune page depuis la refonte du 20 octobre 2026
 //  (le code vivait dans js/home.js, que plus aucune page ne charge) : la galerie n'existe plus.
-//  Contrat actuel : les fenêtres de vitrine (refonte/showcase*, [data-showcase]) des cadres du parcours (index.html) portent des images réelles ; pendant le défilement chaque image reste dans sa fenêtre
+//  Contrat actuel : les fenêtres de vitrine (refonte/showcase*, [data-showcase]) des cadres du parcours (classique.html, ancien accueil déplacé par la refonte BUILD.md) portent des images réelles ; pendant le défilement chaque image reste dans sa fenêtre
 //  et dans son cadre, sans dérive, et n'est jamais vide.   node tools/test-project-scroll.mjs
 import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -16,7 +16,7 @@ page.on('pageerror', (e) => { errors.push(e.message); console.log('PAGE_ERROR', 
 /* les visuels sont réécrits vers https://comtesse.me/assets/... : servis depuis le dépôt (indépendant du déploiement) */
 await context.route('https://comtesse.me/assets/**', (route) => { const f = path.join(root, new URL(route.request().url()).pathname); fs.existsSync(f) ? route.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' }) : route.fulfill({ status: 404, body: '' }); });
 try {
-  await page.goto(`http://localhost:${srv.address().port}/index.html?uxtest`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`http://localhost:${srv.address().port}/${fs.existsSync(path.join(root, 'classique.html')) ? 'classique.html' : 'index.html'}?uxtest`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => window.__scTest, null, { timeout: 120000 }); await page.waitForTimeout(6000);
   const seen = [];
   for (const y of [3400, 5200, 7000, 9000, 11000, 13000, 15000]) {
