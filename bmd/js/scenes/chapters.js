@@ -470,10 +470,11 @@ export function buildChapter(ctx, k, c, t) {
   t = stop.t;
   const s = section(stage, `S-ch S-${c.label}`, c.label);
   s.style.zIndex = 25;
-  room(s, { wall: c.room, floor: c.floor, horizon: 0.8 });
+  room(s, { wall: c.room, floor: c.floor, horizon: 0.8, photo: c.photoRoom });
   const n = h('p', 'ch-num', `<b class="md">###</b> ${c.num}`);
   s.appendChild(n);
-  t = iris(film, stage, dot, t, 1.3, c.room);
+  t = iris(film, stage, dot, t, 1.3, c.room, { photo: c.photoRoom });
+  film.mark(`${c.label}:room`, t); // la pièce est ouverte (repère de recalage de la couche photographique)
   film.tl.set(s, { autoAlpha: 1 }, t);
   const local = { ...ctx, g };
   t = DEVICES[c.label](local, s, c, t + 0.2);
@@ -488,6 +489,7 @@ export function buildChapter(ctx, k, c, t) {
     out(film, t, w);
     t += 0.3;
   }
+  film.mark(`${c.label}:table`, t + 0.55); // la table réapparaît
   t = iris(film, stage, dot, t, 1.1, table.section.style.getPropertyValue('--wall') || '#c99a2e');
   film.tl.set(s, { autoAlpha: 0 }, t);
   film.tl.set(stop.ch, { autoAlpha: 0 }, t);

@@ -392,11 +392,14 @@ html.is-eco .grain, body.is-reading .grain { animation: none; }
 .o2-file__a { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .o2-file .pill { background: var(--paper); color: var(--ink); height: 38px; font-size: 14px; }
 
-.photolayer { position: absolute; inset: 0; z-index: 36; pointer-events: none; }
+/* la couche ne forme pas de plan à part : chaque image prend z = 100 + son rang relevé sur la référence, dans le
+   même empilement que les scènes ; un dispositif BUILD.md peut ainsi s'insérer entre deux images (data-depth). */
+.photolayer { position: absolute; inset: 0; pointer-events: none; }
 .photolayer__img { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
 /* la couche photographique (ressources originales) reprend la table, ses invités, le mobilier d'ouverture
    et la main qui écrit dans le carnet ; le portrait provisoire de Mathieu ne s'efface qu'avec ses têtes validées */
-html.has-photolayer .tb-guest, html.has-photolayer .tb-card, html.has-photolayer .o-plinth, html.has-photolayer .nb-pencil { visibility: hidden !important; }
+html.has-photolayer .tb-guest:not(.is-placed), html.has-photolayer .tb-card, html.has-photolayer .o-plinth, html.has-photolayer .nb-pencil { visibility: hidden !important; }
+/* machine du projet posée sur la nappe (table.placeGuests) : son ombre de contact est celle du composant guest */
 html.has-protagonist .o-frame, html.has-protagonist .tb-host, html.has-protagonist .o2-frame { visibility: hidden !important; }
 /* empilement avec la couche : fonds des pièces (10 à 30) < images d'origine (36) < textes et dispositifs (50) < iris (60).
    Les sections ne forment plus de contexte d'empilement pour que leurs enfants s'intercalent avec la couche. */
@@ -409,8 +412,13 @@ html.has-photolayer .S-lists .nb-paper { background-color: #f5f0e6; }
 html.has-photolayer .S-outro::before { content: ''; position: absolute; inset: 0; z-index: 27; background: inherit; }
 html.has-photolayer .o2-set { z-index: 28; }
 html.has-photolayer .o-set { z-index: 30; }
-html.has-photolayer #stage .S > :not(.room):not(.tb-world):not(.f-cam):not(.o-set):not(.o2-set):not(.nb-paper):not(.nb-margin) { z-index: 50; }
-html.has-photolayer #stage > .iris, html.has-photolayer #stage > .wipe { z-index: 60 !important; }
+html.has-photolayer #stage .S > :not(.room):not(.tb-world):not(.f-cam):not(.o-set):not(.o2-set):not(.nb-paper):not(.nb-margin) { z-index: 300; }
+/* profondeur explicite : data-depth = rang parmi les images de la couche (devant le rang k : k + 1) */
+html.has-photolayer #stage .S > [data-depth] { z-index: calc(100 + var(--depth, 0)) !important; }
+html.has-photolayer #stage > .iris, html.has-photolayer #stage > .wipe { z-index: 400 !important; }
+/* pièces dont la couleur diffère de la pièce photographique de la référence (ch06, ch07) : la couleur d'origine prend le relais */
+html.has-photolayer .iris.has-photo-room { background: var(--c-photo); }
+html.has-photolayer .room.has-photo-room .room__wall { background: var(--wall-photo); }
 /* la référence n'affiche le titre de chapitre que dans le fil d'Ariane : la table reste aux invités */
 html.has-photolayer .tb-chap { visibility: hidden !important; }
 /* titre d'ouverture calé sur la composition de la référence (tabouret et fougère à gauche) */
@@ -542,4 +550,12 @@ html.has-photolayer .o-title { left: 19.5vw; }
 @media (prefers-reduced-motion: reduce) {
   .grain, .o-hint i, .tb-cup .steam { animation: none; }
   * { scroll-behavior: auto !important; }
+}
+
+/* scène file avec la couche photographique (paysage) : les lettres en relief occupent le haut de l'écran ;
+   les fragments, affichés un à un, prennent la place du texte d'origine, dans le bas du caisson */
+@media (min-aspect-ratio: 1/1) {
+  html.has-photolayer .f-half { --k: 0 !important; left: 44vw; top: 73%; font-size: var(--fs-say); }
+  html.has-photolayer .f-half .ln { max-width: 20ch; }
+  html.has-photolayer .f-arg, html.has-photolayer .f-this { left: 44vw; top: 75%; font-size: var(--fs-head); max-width: min(52vw, 24ch); }
 }

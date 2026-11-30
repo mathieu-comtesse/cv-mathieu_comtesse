@@ -4,8 +4,9 @@
 // piste par interpolation entre les étiquettes de même nom.
 //
 // Format : { variants: { landscape: V, portrait?: V }, assets: { id: { src, w, h } } }
-//   V = { ref_viewport: [w, h], ref_labels: [{ name, at }], tracks: [{ n, z, s: [[t, x, y, w, h, o], …] }] }
-//   x, y, w, h en fractions de l'écran de référence. La scène de référence est inscrite dans l'écran
+//   V = { ref_viewport: [w, h], ref_labels: [{ name, at }], tracks: [{ n, z, s: [[t, x, y, w, h, o(, x0, y0, x1, y1)], …] }] }
+//   x, y, w, h en fractions de l'écran de référence ; o = 0 quand le décor de la référence cachait l'image ;
+//   x0…y1 (facultatif) : partie visible de l'image (rognage relevé sur la référence), en fractions de l'image. La scène de référence est inscrite dans l'écran
 //   courant sans déformation (mise à l'échelle uniforme, centrée) : les proportions sont conservées.
 
 export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } = {}) {
@@ -17,12 +18,19 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
   html.classList.add('has-photolayer');
   if (data.protagonist) html.classList.add('has-protagonist');
   const variants = data.variants || { landscape: data };
-  // pistes compactées en tableaux typés (6 valeurs par échantillon) : la mémoire JS reste sous le budget
+  // pistes compactées en tableaux typés (K valeurs par échantillon, rognage par défaut : image entière) :
+  // la mémoire JS reste sous le budget
+  const K = 10, FULL = [0, 0, 1, 1];
   for (const V of Object.values(variants)) {
     V.tracks = V.tracks.map((tr) => {
-      const n = tr.s.length, f = new Float32Array(n * 6), t = new Float32Array(n);
-      tr.s.forEach((x, i) => { f.set(x, i * 6); t[i] = x[0]; });
-      return { n: tr.n, z: tr.z, f, t, count: n };
+      const n = tr.s.length, f = new Float32Array(n * K), t = new Float32Array(n);
+      tr.s.forEach((x, i) => { f.set(x, i * K); if (x.length < K) f.set(FULL, i * K + 6); t[i] = x[0]; });
+      // intervalles où l'image est réellement visible (o > 0) : la fenêtre de chargement s'y limite,
+      // une image cachée par le décor d'origine n'occupe pas la mémoire graphique
+      const vis = []; let a = null, b = null;
+      tr.s.forEach((x) => { if (x[5] > 0) { if (a === null || x[0] - b > 1) { if (a !== null) vis.push(a, b); a = x[0]; } b = x[0]; } });
+      if (a !== null) vis.push(a, b);
+      return { n: tr.n, z: tr.z, f, t, count: n, vis: Float32Array.from(vis) };
     });
   }
   const prepared = {};
@@ -31,13 +39,13 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
     const V = variants[key];
     const byName = Object.fromEntries(V.ref_labels.map((l) => [l.name, l.at]));
     const tracks = V.tracks.map((tr) => ({ ...tr, el: null, key })).sort((a, b) => a.t[0] - b.t[0]);
-    return (prepared[key] = { V, byName, tracks, next: 0 });
+    return (prepared[key] = { V, byName, tracks });
   }
   const pick = () => (innerWidth < innerHeight && variants.portrait ? 'portrait' : 'landscape');
   let cur = prep(pick());
 
   function refTime(t, P) {
-    const labs = film.labels.filter((l) => l.name in P.byName);
+    const labs = (P.labs ||= [...film.labels, ...(film.marks || [])].filter((l) => l.name in P.byName).sort((a, b) => a.at - b.at));
     if (!labs.length) return t;
     let i = 0;
     for (let k = 0; k < labs.length; k++) if (labs[k].at <= t) i = k;
@@ -56,9 +64,9 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
     if (lo > 0 && Math.abs(arr[lo - 1] - tr0) < Math.abs(arr[lo] - tr0)) best = lo - 1;
     if (Math.abs(arr[best] - tr0) > step * 1.25) return null;
     const k2 = arr[best] <= tr0 ? best + 1 : best - 1;
-    const s1 = tr.f.subarray(best * 6, best * 6 + 6);
+    const s1 = tr.f.subarray(best * K, best * K + K);
     if (k2 >= 0 && k2 < n && Math.abs(arr[k2] - arr[best]) <= step * 1.6) {
-      const s2 = tr.f.subarray(k2 * 6, k2 * 6 + 6);
+      const s2 = tr.f.subarray(k2 * K, k2 * K + K);
       const u = Math.max(0, Math.min(1, (tr0 - s1[0]) / (s2[0] - s1[0] || 1)));
       return Array.from(s1, (v, i) => (i ? v + (s2[i] - v) * u : v));
     }
@@ -71,15 +79,19 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
     img.src = a.src; img.alt = ''; img.decoding = 'async'; img.draggable = false;
     img.className = 'photolayer__img';
     img.dataset.asset = tr.n;
-    img.style.zIndex = tr.z;
+    img.style.zIndex = 100 + tr.z; // rang relevé sur la référence, dans l'empilement commun (voir build-md.css)
     img.style.visibility = 'hidden';
     root.appendChild(img);
     return (tr.el = img);
   }
+  // libération : une image sortie de la fenêtre [t − keep, t + keep] (temps de la référence) est retirée
+  // du document ; le navigateur libère alors sa texture. Elle est recréée (préchargée) en revenant.
+  const keep = ahead * 2;
+  function release(tr) { if (tr.el) { tr.el.remove(); tr.el = null; } }
   function update(t) {
     const key = pick();
     if (cur.V !== variants[key]) {
-      for (const tr of cur.tracks) if (tr.el) tr.el.style.visibility = 'hidden';
+      for (const tr of cur.tracks) release(tr);
       cur = prep(key);
     }
     const P = cur;
@@ -88,25 +100,50 @@ export function createPhotoLayer(film, stage, data, { step = 0.16, ahead = 4 } =
     const W = innerWidth, H = innerHeight;
     const sc = Math.min(W / rw, H / rh);
     const ox = (W - rw * sc) / 2, oy = (H - rh * sc) / 2;
-    // préchargement : les images qui apparaîtront dans les prochaines secondes
-    while (P.next < P.tracks.length && P.tracks[P.next].t[0] <= tr0 + ahead) { const tr = P.tracks[P.next++]; if (!tr.el) make(tr); }
+    const near = (tr, d) => { const v = tr.vis; for (let i = 0; i < v.length; i += 2) if (v[i] <= tr0 + d && v[i + 1] >= tr0 - d) return true; return false; };
     for (const tr of P.tracks) {
-      if (tr.t[0] > tr0 + step * 2) continue;
+      const t0 = tr.t[0];
+      // fenêtre glissante dans les deux sens, sur les intervalles visibles : préchargement à l'approche,
+      // libération à distance
+      if (near(tr, ahead)) { if (!tr.el) make(tr); }
+      else if (tr.el && !near(tr, keep)) { release(tr); continue; }
+      if (t0 > tr0 + step * 2) { if (tr.el && tr.el.style.visibility !== 'hidden') tr.el.style.visibility = 'hidden'; continue; }
       const s = sample(tr, tr0);
-      if (!s) { if (tr.el && tr.el.style.visibility !== 'hidden') tr.el.style.visibility = 'hidden'; continue; }
+      if (!s || s[5] <= 0.004) { if (tr.el && tr.el.style.visibility !== 'hidden') tr.el.style.visibility = 'hidden'; continue; }
       const el = tr.el || make(tr);
       if (!el) continue;
-      const [, x, y, w, h, o] = s;
+      const [, x, y, w, h, o, c0, c1, c2, c3] = s;
       const st = el.style;
-      st.visibility = 'visible';
+      st.visibility = o > 0.004 ? 'visible' : 'hidden';
       st.transform = `translate3d(${(ox + x * rw * sc).toFixed(1)}px, ${(oy + y * rh * sc).toFixed(1)}px, 0)`;
       st.width = (w * rw * sc).toFixed(1) + 'px';
       st.height = (h * rh * sc).toFixed(1) + 'px';
       st.opacity = o;
+      const clip = c0 > 0.001 || c1 > 0.001 || c2 < 0.999 || c3 < 0.999 ? `inset(${(c1 * 100).toFixed(1)}% ${((1 - c2) * 100).toFixed(1)}% ${((1 - c3) * 100).toFixed(1)}% ${(c0 * 100).toFixed(1)}%)` : '';
+      if (el._clip !== clip) { el._clip = clip; st.clipPath = clip; }
     }
-    // retour en arrière : les pistes futures redeviennent invisibles
-    for (let k = P.tracks.length - 1; k >= 0; k--) { const tr = P.tracks[k]; if (tr.t[0] <= tr0 + step * 2) break; if (tr.el && tr.el.style.visibility !== 'hidden') tr.el.style.visibility = 'hidden'; }
+  }
+  // boîtes (px, écran courant) des images visibles à l'instant t du film : placement des dispositifs BUILD.md
+  function boxesAt(t, minO = 0.3) {
+    const P = prep(pick()), tr0 = refTime(t, P), [rw, rh] = P.V.ref_viewport;
+    const W = innerWidth, H = innerHeight, sc = Math.min(W / rw, H / rh), ox = (W - rw * sc) / 2, oy = (H - rh * sc) / 2;
+    const out = [];
+    for (const tr of P.tracks) {
+      if (tr.t[0] > tr0 + step * 2 || tr.t[tr.count - 1] < tr0 - step * 2) continue;
+      const s = sample(tr, tr0);
+      if (!s || s[5] < minO) continue;
+      const [, x, y, w, h, , c0, c1, c2, c3] = s;
+      const X = ox + x * rw * sc, Y = oy + y * rh * sc, Wd = w * rw * sc, Ht = h * rh * sc;
+      out.push({ n: tr.n, x: X + c0 * Wd, y: Y + c1 * Ht, w: (c2 - c0) * Wd, h: (c3 - c1) * Ht });
+    }
+    return out;
+  }
+  // mesures (tests et performance) : images présentes dans le document, et mémoire décodée estimée (RGBA)
+  function stats() {
+    const imgs = [...root.children];
+    const loaded = imgs.filter((i) => i.complete && i.naturalWidth);
+    return { alive: imgs.length, visible: imgs.filter((i) => i.style.visibility === 'visible').length, decodedBytes: loaded.reduce((n, i) => n + i.naturalWidth * i.naturalHeight * 4, 0) };
   }
   film.onUpdate(update);
-  return { root, get tracks() { return cur.tracks.length; }, variant: () => pick(), refTime: (t) => refTime(t, cur) };
+  return { root, get tracks() { return cur.tracks.length; }, variant: () => pick(), refTime: (t) => refTime(t, cur), stats, boxesAt };
 }

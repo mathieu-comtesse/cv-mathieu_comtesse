@@ -2,9 +2,9 @@
 
 ## Résultat
 
-`node tools/build-md/test-build-md.mjs` : **604 vérifications sur 604 réussies** (v1.2.0, couche photographique active ; 592/592 en v1.0.0) (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
+`node tools/build-md/test-build-md.mjs` : **608 vérifications sur 608 réussies** (v1.3.0, 30/11/2026 ; 604/604 en v1.2.0, 592/592 en v1.0.0) (résultats bruts : `test-results.json`). Formats 1920×1080, 1440×900, 1280×720 et 390×844 (tactile), plus mouvement réduit, téléphone couché, lien direct et page classique.
 
-`node tools/build-md/build.mjs --check` : OK. 19 modules à la syntaxe valide, 44 ressources présentes et hachées, 12 projets, 14 expérimentations, manifeste de 1 123 mots, aucune mention de la source tierce dans les fichiers servis.
+`node tools/build-md/build.mjs --check` : OK. 21 modules à la syntaxe valide, 44 ressources propres présentes et hachées, 658 images de la couche photographique (653 originaux autorisés et 5 équivalents texte, empreintes vérifiées), 12 projets, 14 expérimentations, manifeste de 1 123 mots, aucune mention de la source tierce dans les fichiers servis.
 
 Tests existants du dépôt (workflow « Site integrity ») : `seo-build --check`, `test-site-consistency` (3 pages), `test-annual-gains`, `test-project-metadata`, `test-indicators` passent.
 
@@ -48,8 +48,21 @@ Tests existants du dépôt (workflow « Site integrity ») : `seo-build --check`
 
 Défaut D-QA-13 : la mémoire JS dépassait le budget (52–63 Mo) avec les pistes en tableaux ordinaires. Les pistes sont maintenant compactées en tableaux typés : 39–43 Mo.
 
+Depuis la v1.3.0, une quatrième vérification par format : aucune image à texte d'origine n'est publiée. Les 5 équivalents BUILD.md ont des droits propres et une empreinte différente de l'image remplacée.
+
+| # | Défaut | Cause | Preuve | Correction | Résultat |
+|---|---|---|---|---|---|
+| D-QA-14 | Images d'origine visibles alors que la référence les cachait (bloc-notes sur la page des listes, objets de la table sous les pièces, barre sur l'œuf du chapitre 02) | relevé limité aux images, aveugle au décor HTML opaque et aux rognages | captures aux mêmes instants ; 27 % des apparitions relevées étaient cachées | relevé v2 avec visibilité réelle (D15) | défauts disparus aux mêmes instants |
+| D-QA-15 | Mot en relief de la scène `file` sur la phrase « Entièrement le même problème » | texte placé en haut, là où montent les lettres | capture et mesure de collision | fragments placés sous la rampe des cames, comme le texte d'origine | 0 collision mesurée dans la scène |
+| D-QA-16 | La couche passait de la table à la pièce avant l'iris de BUILD.md | recalage limité aux débuts de chapitre | captures ch02 | 20 repères intermédiaires par format (`film.mark`) | transitions alignées |
+| D-QA-17 | Machines des projets absentes de la table quand la couche est active | `.tb-guest` masqué pour éviter le doublon avec les invités d'origine | captures des 10 arrêts | machines posées sur la nappe dans l'espace libre (`table.placeGuests`) | 10 machines visibles, derrière les personnages d'origine |
+| D-QA-18 | Mémoire graphique : images de la couche jamais libérées | préchargement en avant seulement | `photolayer.stats()` | fenêtre glissante dans les deux sens (D16) | mémoire JS en fin de tests : 25–44 Mo selon l'exécution (39–43 avant) |
+
+Pipeline photographique (espace privé) : `test_pipeline.py` **18/18**, dont les cinq nouvelles vérifications de l'import : identification par contenu, recomposition, archivage d'une tentative précédente, page de revue, idempotence.
+
 ## Ce que les tests ne couvrent pas
 
 - Appareils réels (Safari iOS, Android d'entrée de gamme), lecteurs d'écran réels (VoiceOver, NVDA) : à faire avant la mise en ligne.
-- Comparaison visuelle aux ressources photographiques validées : il n'en existe pas (BLOCKERS.md, B1 à B3).
+- Comparaison visuelle aux têtes validées : il n'en existe pas encore (BLOCKERS.md, B2).
+- Fidélité scène par scène : mesurée à 7 instants par scène (PARITY_REPORT.md, section 9), sans seuil bloquant ; les collisions restantes sont à arbitrer.
 - Le contrôle « aucun mot hors cadre » porte sur la largeur ; les chevauchements verticaux entre lignes et objets sont vérifiés par lecture des planches, pas par un test automatique.

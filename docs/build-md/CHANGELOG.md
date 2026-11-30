@@ -1,5 +1,14 @@
 # BUILD.md : journal des modifications
 
+## 1.3.0 (30/11/2026) : visibilité réelle, équivalents texte, profondeur, mémoire
+
+- Équivalents BUILD.md des images à texte (D14) : le mot en relief de la scène `file` devient « texte ». Rendu local à partir d'Instrument Serif Italic, dimensions et pistes inchangées. Le bloc-notes et l'œuf (sans texte) sont publiés comme décor. Test : aucune image à texte d'origine publiée.
+- Visibilité réelle (D15) : la couche ne montre plus les images que la référence cachait derrière son décor opaque ou rognait. Les images partiellement visibles sont rognées, et les pistes jamais visibles ne sont plus publiées.
+- Profondeur : les images de la couche entrent dans l'empilement commun des scènes (z = 100 + rang relevé). Un dispositif BUILD.md peut s'insérer entre deux images (`data-depth`).
+- Mémoire graphique (D16) : fenêtre glissante dans les deux sens (préchargement et libération) ; `photolayer.stats()` ; mesures d'aller-retour dans `perf.mjs`.
+- `MOBILE_TEST_PROTOCOL.md` : protocole de test sur iPhone et Android réels.
+- CI : tests de l'ancien accueil recâblés vers `classique.html` (`test-entrypoints`, `test-project-scroll`).
+
 ## 1.2.0 (29/11/2026) : ressources originales publiées
 
 - Couche photographique publiée : 644 images originales autorisées sans modification (`bmd/img/human/`), pistes en variantes paysage et portrait, empreintes dans `assets.lock.json`.

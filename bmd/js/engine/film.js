@@ -23,6 +23,7 @@ export function createFilm() {
   const beats = [];
   const holds = [];
   const labels = [];
+  const marks = []; // repères intermédiaires (recalage de la couche photographique), hors fil d'Ariane
   const anchors = [];
   const updaters = [];
   const waits = [];
@@ -103,7 +104,7 @@ export function createFilm() {
     get duration() { return tl.duration(); },
     get st() { return st; },
     get lenis() { return lenis; },
-    labels, holds, beats,
+    labels, marks, holds, beats,
     seeking: false,
 
     // Animation jouée au passage de l'instant at (réversible).
@@ -120,6 +121,7 @@ export function createFilm() {
       return at;
     },
     label(name, at, extra = {}) { labels.push({ name, at, ...extra }); labels.sort((a, b) => a.at - b.at); },
+    mark(name, at) { marks.push({ name, at }); marks.sort((a, b) => a.at - b.at); },
     labelAt(t = current.t) { let r = labels[0] || null; for (const l of labels) if (l.at <= t + 1e-6) r = l; return r; },
     // Ancre du point : fn(t) → {x, y, r?, rigid?} pour t ≥ at.
     anchor(at, fn) { anchors.push({ at, fn }); anchors.sort((a, b) => a.at - b.at); },

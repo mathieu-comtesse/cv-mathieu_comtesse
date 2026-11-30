@@ -108,3 +108,93 @@ Ce que la mesure ne dit pas :
 - Le recalage temporel est linéaire entre deux étiquettes. Un geste dont l'instant compte (une main qui se pose au moment d'un mot) peut tomber légèrement avant ou après le mot correspondant de BUILD.md.
 - Dans les pièces de chapitre, les dispositifs de BUILD.md se superposent aux décors d'origine. C'est un arbitrage scène par scène (DECISIONS.md, D12 et D13).
 - La protagoniste, cœur de la référence, manque jusqu'aux premières têtes validées. Le portrait provisoire de Mathieu tient sa place.
+
+## 8. Intégration des dispositifs BUILD.md dans les décors d'origine (P1, v1.3.0)
+
+Mécanismes mis en place :
+
+- **Empilement commun.** Les images de la couche ne forment plus un plan à part. Chacune prend `z = 100 + rang` relevé sur la référence, dans l'empilement des scènes. Un dispositif se place entre deux images avec `data-depth` (rang) et `--depth`. Sans cela, il passe devant toutes les images (`z = 300`).
+- **Visibilité réelle** (D15). Les images que la référence cachait derrière son décor HTML opaque, ou rognait, ne sont plus montrées. Cela supprime les superpositions fantômes : objets de la table sous les pièces des chapitres, bloc-notes sous la page des listes, barre du chapitre 2 sur l'œuf.
+- **Machines des projets posées sur la table.** À chaque arrêt de la table, la machine du projet (illustration isométrique) est posée sur la nappe, à la hauteur des assiettes d'origine. Sa place est l'espace libre le moins encombré, calculé sur toute la durée de l'arrêt à partir des boîtes des images visibles (`photolayer.boxesAt`, `table.placeGuests`), et recalculé au redimensionnement. Elle reste dans le plan de la table, donc derrière les invités et les objets d'origine, avec son ombre de contact. Auparavant, ces machines étaient masquées dès que la couche était active.
+- **Couleur des pièces.** Pour ch06 et ch07, dont la couleur BUILD.md diffère de la pièce photographique d'origine, l'iris et le mur prennent la couleur d'origine quand la couche est active (`photoRoom`).
+
+| Dispositif demandé | Dans le dépôt | Scène | État avec la couche photographique | Reste à faire |
+|---|---|---|---|---|
+| Nisaru | oui | ch09 (fenêtre) | dispositif au-dessus du décor d'origine | ancrage dans le décor ch09 et rang de profondeur |
+| Ascenseur | non trouvé | — | absent | à préciser (aucune trace dans `content.js`, `projects-data.js` ni `classique.html`) |
+| Extracteur CERFA, machine à laver | oui | table, ch06 | machine posée sur la table ; machine à laver au-dessus du décor ch06 | rang de profondeur et ombre dans la pièce ch06 |
+| VRE Studio | oui | table, ch05 | machine posée sur la table | idem dans la pièce ch05 |
+| Power Automate | oui | table, ch07 | machine posée sur la table | — |
+| Power BI | oui | table, ch04, scène `file` | machine posée sur la table ; tableau de bord de la scène `file` au-dessus du décor | ancrage du tableau de bord sur le comptoir d'origine |
+| Référentiel des équipements (suivi) | oui | table, ch01 | machine posée sur la table | — |
+| Pilotage financier | oui | table, ch08 | machine posée sur la table ; compteur au-dessus du décor | ancrage du compteur |
+| Expérimentations, mini-jeux | oui | ch10 (fosse Matter.js) | fosse au-dessus du décor ch10 | sol de la fosse calé sur le parquet d'origine |
+| Hublot | oui | ch07 | volet et vidéo au-dessus du décor | rang de profondeur |
+| Machines 3D (illustrations bleues et blanches) | oui | table, ouverture | posées sur la table ; machine sur socle de l'ouverture masquée sous la couche | réintégrer la machine de l'ouverture |
+| Compétences, parcours | oui | mode lecture, fin | hors des décors photographiques | — |
+| Power Apps, gestion des stocks, QR codes, blog, articles | non | — | absents | descriptions et preuves à fournir (BLOCKERS B5) ; rien n'est inventé |
+
+Les ancrages marqués « reste à faire » demandent un arbitrage visuel scène par scène, sur la base des planches de fidélité (section 9). Les retours photographiques n'y changent rien : ils ne touchent que les têtes.
+
+## 9. Fidélité scène par scène, mesures intermédiaires (P2, v1.3.0)
+
+Outil privé `fidelity.mjs` : 7 instants par scène (5, 20, 35, 50, 65, 80 et 95 % de la scène), pris à la même fraction de la scène dans la référence rejouée et dans BUILD.md, soit 112 instants pour la référence (16 étiquettes) et 119 pour BUILD.md (17). Les 48 points précédents sont conservés (section 7). Les instants intermédiaires mesurent l'évolution dans la scène, pas seulement la présence d'une image. Planches côte à côte et mesures brutes dans l'espace privé (`04_QA/fidelity/`).
+
+Colonnes :
+- **mots** : mots de texte visibles en moyenne (référence / BUILD.md) ;
+- **centre** : écart moyen entre les centres du texte, en fraction de la diagonale ;
+- **ΔE** : écart de couleur de la pièce (CIE76, médiane ; au-delà de 10, la différence se voit) ;
+- **collisions** : nombre d'instants où un texte BUILD.md recouvre plus de 8 % de pixels opaques d'une image de la couche (alpha lu sur l'image, images de fond exclues).
+
+### 1440×900
+
+| scène | mots | centre | ΔE | collisions |
+|---|---|---|---|---|
+| open | 37 / 34 | 0.113 | 6.4 | 2/7 |
+| file | 15 / 11 | 0.18 | 61.1 | 0/7 |
+| job | 4 / 3 | 0.183 | 3.7 | 0/7 |
+| ch1 | 33 / 9 | 0.14 | 30.0 | 4/7 |
+| ch2 | 3 / 9 | 0.392 | 47.1 | 3/7 |
+| ch3 | 26 / 9 | 0.275 | 2.5 | 3/7 |
+| ch4 | 15 / 8 | 0.366 | 5.2 | 1/7 |
+| ch5 | 7 / 14 | 0.107 | 117.2 | 4/7 |
+| ch6 | 9 / 8 | 0.367 | 2.2 | 1/7 |
+| ch7 | 14 / 8 | 0.626 | 80.7 | 3/7 |
+| ch8 | 38 / 17 | 0.257 | 4.1 | 3/7 |
+| ch9 | 9 / 11 | 0.363 | 4.3 | 3/7 |
+| ch10 | 11 / 11 | 0.162 | 31.4 | 4/7 |
+| stop | 27 / 18 | 0.035 | 2.9 | 1/7 |
+| more | 33 / 25 | 0.029 | 2.9 | 2/7 |
+| outro | 9 / 9 | 0.204 | 67.0 | 2/7 |
+
+Instants avec collision : 36 sur 112.
+
+### 390×844
+
+| scène | mots | centre | ΔE | collisions |
+|---|---|---|---|---|
+| open | 37 / 34 | 0.033 | 38.1 | 1/7 |
+| file | 15 / 11 | 0.115 | 61.1 | 0/7 |
+| job | 4 / 3 | 0.191 | 3.5 | 0/7 |
+| ch1 | 33 / 8 | 0.113 | 35.1 | 3/7 |
+| ch2 | 3 / 8 | 0.273 | 64.1 | 1/7 |
+| ch3 | 26 / 8 | 0.237 | 5.6 | 2/7 |
+| ch4 | 15 / 7 | 0.231 | 6.1 | 1/7 |
+| ch5 | 7 / 13 | 0.091 | 38.5 | 2/7 |
+| ch6 | 10 / 8 | 0.283 | 20.0 | 2/7 |
+| ch7 | 14 / 7 | 0.31 | 88.3 | 4/7 |
+| ch8 | 38 / 16 | 0.312 | 3.8 | 2/7 |
+| ch9 | 9 / 9 | 0.302 | 2.7 | 3/7 |
+| ch10 | 11 / 11 | 0.192 | 39.0 | 3/7 |
+| stop | 27 / 18 | 0.039 | 5.1 | 0/7 |
+| more | 33 / 25 | 0.06 | 5.1 | 0/7 |
+| outro | 9 / 9 | 0.12 | 66.3 | 3/7 |
+
+Instants avec collision : 27 sur 112.
+
+Lecture :
+- La scène `file` n'a plus de collision : les fragments ont été déplacés sous la rampe des cames, là où la référence pose son texte.
+- Les ΔE élevés viennent des pièces que la référence peint en CSS, non rejoué : BUILD.md garde alors sa propre couleur. Pour ch06 et ch07, l'iris et le mur prennent désormais la couleur d'origine.
+- Les collisions restantes sont des dispositifs ou textes BUILD.md posés sur des personnages ou objets d'origine. Leur ancrage relève de l'arbitrage scène par scène (section 8).
+- Recalage : en plus des 17 étiquettes, 20 repères intermédiaires par format (ouverture de la pièce, retour à la table) calent la couche sur les iris de BUILD.md. Mesure sur la référence : la pièce s'ouvre 0,9 à 1 s après le début du chapitre, la table revient 2,3 à 4,2 s avant la fin.
+
