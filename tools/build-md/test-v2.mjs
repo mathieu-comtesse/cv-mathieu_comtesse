@@ -34,7 +34,8 @@ const narr = await import(pathToFileURL(path.join(ROOT, 'bmd/js/narrative.js')).
   const banned = ['texte brut', 'invité invisible', 'au même mot', 'version imparfaite', 'question naïve', 'c’est la surface', 'je l’ai *ratée*', 'que ce soit « prêt »'];
   const hits = banned.filter((b) => all.toLowerCase().includes(b.toLowerCase()));
   check('aucune ligne calquée sur le manifeste d’origine (garde-fou)', !hits.length, hits.join(', '));
-  check(`${narr.SEQUENCES.length} séquences, dont ${(TIMELINES.inserts || []).length} inserts de studio`, narr.SEQUENCES.length >= 30 && (TIMELINES.inserts || []).length === narr.SEQUENCES.filter((x) => x.insert).length);
+  const main = narr.SEQUENCES.filter((x) => !x.insert), subs = narr.SEQUENCES.filter((x) => x.insert), ids = new Set(narr.SEQUENCES.map((x) => x.id));
+  check(`${main.length} séquences (cible : environ trente) et ${subs.length} sous-séquences de studio, toutes rattachées`, main.length >= 28 && main.length <= 36 && subs.every((x) => ids.has(x.insert.after)) && (TIMELINES.inserts || []).length === subs.length, subs.filter((x) => !ids.has(x.insert.after)).map((x) => x.id).join(','));
   const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   check('mode lecture : profil en clair (formation, certifications, CV)', /read__profile/.test(idx) && /Master 2 MQSE/.test(idx) && /Yellow Belt/.test(idx) && /cv-ats-mathieu-comtesse\.pdf/.test(idx));
 }
