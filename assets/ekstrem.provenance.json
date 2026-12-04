@@ -1,0 +1,13 @@
+{
+ "asset": "assets/ekstrem.glb",
+ "derived": [
+  "assets/ekstrem-v25.glb",
+  "assets/opt/ekstrem-v25.glb"
+ ],
+ "provenance": {
+  "author": "Mathieu Comtesse",
+  "license": "propre",
+  "note": "modèle créé par Mathieu Comtesse ; confirmé le 04/12/2026"
+ },
+ "used_by": "prise de l’Ekstrem des inserts de studio (R01E, I1) : gabarit de forme"
+}
