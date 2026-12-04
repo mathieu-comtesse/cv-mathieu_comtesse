@@ -12,7 +12,7 @@ Mis à jour le 30/11/2026. Les blocages restants sont externes : les éditions d
 | B7 | **CI héritée de `main`.** « Scene smoke check » et « Machines 3D » échouaient sur `main` depuis le 23/11/2026 (pages supprimées par f1769fb). | Levé sur la branche : les deux tests sont reciblés vers l'accueil actuel (DECISIONS.md, D18 ; commit 8bb1d1b). | — | levé |
 | B6 | **Appareils réels.** Les tests automatiques émulent un téléphone ; aucun appareil physique n'a été testé. | Fluidité perçue, mémoire graphique réelle, Safari iOS et lecteurs d'écran non vérifiés. | Passage du protocole `MOBILE_TEST_PROTOCOL.md` sur un iPhone et un Android d'entrée de gamme. | ouvert |
 | B8 | **Montage des scènes d’ingénierie.** Les 15 inserts du cycle 3 sont intégrés dans le film. | Les poses AD23 et AD24 et les visages de Mathieu attendent les prises approuvées. R20 garde ses figures originales. [Dépendances photographiques](REMAINING_PHOTOGRAPHIC_DEPENDENCIES.json) | Montage validé dans Chrome. | levé pour le montage |
-| B9 | **Crédit du modèle de l'Ekstrem.** La prise de l'Ekstrem (I1) a été guidée par la géométrie de `assets/ekstrem.glb`, dont la provenance n'est pas consignée dans le dépôt (aucun fichier `.provenance.json`). | Si le modèle vient d'un tiers sous licence d'attribution, ajouter le crédit dans `NOTICES.md` ; sinon, consigner qu'il est propre. À confirmer par Mathieu. |
+| B9 | **Crédit du modèle de l'Ekstrem.** *Levé le 04/12/2026 : Mathieu confirme avoir créé lui-même `assets/ekstrem.glb` (ressource propre, aucune attribution requise ; consigné dans `assets/ekstrem.provenance.json`).* | — |
 
 ## État de la production photographique
 

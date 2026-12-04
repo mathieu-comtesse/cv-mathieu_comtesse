@@ -381,7 +381,7 @@
   {
    "what": "remplacement de pistes en S23 (Ekstrem, Olivetti à la place de la chaise et de la machine d’origine)",
    "owner": "Claude",
-   "blocks": "rien : proposition CODEX_LAYER_PROPOSALS.json, à intégrer après vérification des crédits de l’Ekstrem"
+   "blocks": "rien : proposition CODEX_LAYER_PROPOSALS.json ; crédits vérifiés (Ekstrem : modèle propre, Olivetti : attribution CC BY dans NOTICES.md)"
   },
   {
    "what": "EJ01 Le 5S à l’établi (STOP_MOTION)",
