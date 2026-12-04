@@ -1,6 +1,6 @@
 # BUILD.md v2 : rapport qualité narratif
 
-État au 30/11/2026. La v2 est l'accueil (`/`) ; le premier film, à dispositifs, reste servi avec `?v1`. 53 séquences : 33 calées sur le film d'origine et 20 inserts de studio (7 du premier lot, 13 du troisième cycle de Codex, intégrés par Codex et vérifiés ici).
+État au 30/11/2026. La v2 est l'accueil (`/`) ; le premier film, à dispositifs, reste servi avec `?v1`. 33 séquences calées sur le film d'origine (cible : environ trente) et 20 sous-séquences de studio, chacune rattachée à la séquence qui la précède (7 du premier lot, 13 du troisième cycle de Codex, intégrés par Codex et vérifiés ici).
 
 ## Tests
 
@@ -26,7 +26,7 @@
 
 ## Séquences et quatre questions
 
-Les 53 séquences de `NARRATIVE_SCENE_MAP.md` répondent chacune à : ce que voit le visiteur, ce qui change au défilement, ce que raconte la transformation, ce qu'apporte le texte.
+Les 33 séquences et 20 sous-séquences de `NARRATIVE_SCENE_MAP.md` répondent chacune à : ce que voit le visiteur, ce qui change au défilement, ce que raconte la transformation, ce qu'apporte le texte.
 
 ## Points ouverts
 

@@ -1,6 +1,6 @@
 # BUILD.md v2 : carte narrative
 
-Généré le 2026-11-30 depuis `bmd/js/narrative.js` par le générateur privé. 53 séquences : 33 calées sur le film d'origine (291.4 s) et 20 inserts photographiques de Codex (54.4 s), soit un film de 345.7 s et 249 pauses, 139 lignes dans 98 créneaux de texte.
+Généré le 2026-12-04 depuis `bmd/js/narrative.js` par le générateur privé. 33 séquences calées sur le film d'origine (291.4 s) et 20 sous-séquences de studio rattachées à leur séquence (54.4 s), soit un film de 345.7 s et 249 pauses, 139 lignes dans 98 créneaux de texte.
 
 Principe : la référence photographique est le médium (décors, cadrages, mouvements, rythme, réutilisés tels quels) ; le sujet est Mathieu Comtesse. Familles : A portrait manifeste, B assis dans un décor, C debout en pied, D documents et données, E objets et mécanismes, F personnage démultiplié. Niveaux de réutilisation : 1 scène complète, 2 textes adaptés, 3 tête remplacée, 4 réorganisation, 5 combinaison, 6 retouche locale, 7 création.
 
