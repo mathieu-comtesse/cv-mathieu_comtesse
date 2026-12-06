@@ -355,7 +355,13 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     const lights = paperLights(scene, L);
     H.lights = lights; H.post = null; H.moodBase = null;   // papercraft: the game's weather and fires drive the light at run time
     PAPER_LIGHT.leak.value.set(L.leak);      // the world's shadow colour (light.leak), more saturated than the ground, never grey (default: a warm ground's day amber; other light: assets/lights.json)
-    enableSoftShadows(lights.key, { softness: L.softness, maxPenumbra: L.maxPenumbra });
+    // the quality tier this device starts at (see TIERS below); the soft shadows' sample counts are compiled from it:
+    // 40 shadow-map reads a pixel on a fast machine, 10 on a slow one (the largest per-pixel cost of the frame)
+    const forced = Q.has('q') ? Math.max(0, Math.min(4, Number(Q.get('q')) | 0)) : Q.has('capture') ? 0 : null;   // the films always at full quality
+    const touch = matchMedia('(pointer: coarse)').matches, cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+    let tier = forced ?? (touch ? (mem <= 3 || cores <= 4 ? 3 : 2) : (cores >= 8 && mem >= 8 ? 1 : cores <= 4 || mem <= 4 ? 3 : 2));
+    const PCSS = [[16, 24], [12, 16], [8, 12], [6, 8], [4, 6]][tier];
+    enableSoftShadows(lights.key, { softness: L.softness, maxPenumbra: L.maxPenumbra, blockerSamples: PCSS[0], filterSamples: PCSS[1] });
     const post = new PaperPost(renderer, scene, camera, { haze: '#d8bf8e', hazeStart: 34, hazeEnd: 95, hazeAmount: 0.3, focusBand: 0.3, ramp: 0.3, maxBlur: 18,
       tint: [1.03, 0.985, 0.98], saturation: 0.96, greenDesat: 0.3, exposure: 0.82, contrast: 1.18, vignette: 0.03, ...lens });
     H.post = post;
@@ -578,7 +584,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       sync(); pose(dt);
       if (!moved || looking) return;                          // the authored overview until he first moves; a look() frame holds
       camFollow(dt); updateAssist(dt);
-      if (target.distanceTo(shadowAt) > 2) { shadowAt.copy(target); fitShadow(lights, shadowAt); } // keep the shadow map on the view
+      if (target.distanceTo(shadowAt) > 2) { shadowAt.copy(target); fitShadow(lights, shadowAt); stillDirty = true; } // keep the shadow map on the view
     }
     let time = 0;
     function step(dt) {
@@ -598,10 +604,12 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       view.pitch += (view.tpitch - view.pitch) * (1 - Math.exp(-dt * 6));
       placeCamera(view.yaw + aYaw + Math.sin(time * 0.21) * 0.5, view.pitch + aPitch + Math.sin(time * 0.17) * 0.3);
     }
+    let instReady = false, TIERS_EXT = null;
     let focusAt = null;            // look() focuses the lens on a point; otherwise it follows the hero
     let focusBlend = 1; const focusFrom = new THREE.Vector3(), _fg = new THREE.Vector3();
     function render() {
-      if (!auto) renderer.shadowMap.needsUpdate = true;   // a scripted step (capture, test) always has fresh shadows
+      if (!auto) { lights.key.shadow.needsUpdate = true; if (H.dynLight) H.dynLight.shadow.needsUpdate = true; }   // a scripted step (capture, test) always has fresh shadows
+      if (H.dynLight) { H.dynLight.position.copy(lights.key.position); H.dynLight.target.position.copy(lights.key.target.position); H.dynLight.target.updateMatrixWorld(); }
       const kd = view.dist / 66;
       if (focusAt) post.focus.copy(focusAt);
       else if (focus && !moved) post.focus.set(...focus);     // the overview's subject (createHarness({ focus }))
@@ -609,6 +617,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
         _fg.set(hero.group.position.x - 3 * kd, 1.8 + hero.group.position.y, hero.group.position.z - 4 * kd);
         if (focusBlend < 1) { const e = focusBlend * focusBlend * (3 - 2 * focusBlend); post.focus.lerpVectors(focusFrom, _fg, e); } else post.focus.copy(_fg);
       }
+      if (instReady) { if (!auto) scene.updateMatrixWorld(); syncInstances(); }   // the copies' matrices (live: as of the last frame; a scripted capture: exact)
       post.render(time);
     }
     function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); post.setSize(w, h); }
@@ -621,15 +630,12 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     // size and reach, shadow refresh); the start tier is guessed from the device, then measured: under ~32 fps for two
     // seconds one tier down, comfortably over 55 fps for a while one tier up. ?q=0..4 forces a tier.
     const TIERS = [
-      { pr: 2, msaa: 4, dof: 1, map: 4096, ext: 50, every: 1, lamps: true, cull: 0 },
-      { pr: 1.5, msaa: 4, dof: 0.6, map: 2048, ext: 40, every: 1, lamps: true, cull: 0 },
-      { pr: 1.15, msaa: 0, dof: 0.5, map: 2048, ext: 34, every: 2, lamps: true, cull: 0 },
-      { pr: 0.9, msaa: 0, dof: 0.45, map: 1024, ext: 30, every: 2, lamps: false, cull: 44 },
-      { pr: 0.7, msaa: 0, dof: 0.35, map: 1024, ext: 28, every: 3, lamps: false, cull: 38 },
+      { pr: 2, msaa: 4, dof: 1, map: 4096, dyn: 2048, ext: 50, every: 1, lamps: true, cull: 0 },
+      { pr: 1.5, msaa: 4, dof: 0.6, map: 2048, dyn: 1024, ext: 40, every: 1, lamps: true, cull: 0 },
+      { pr: 1.15, msaa: 0, dof: 0.5, map: 2048, dyn: 1024, ext: 34, every: 1, lamps: true, cull: 0 },
+      { pr: 0.9, msaa: 0, dof: 0.45, map: 1024, dyn: 1024, ext: 30, every: 2, lamps: false, cull: 44 },
+      { pr: 0.7, msaa: 0, dof: 0.35, map: 1024, dyn: 512, ext: 28, every: 2, lamps: false, cull: 38 },
     ];
-    const forced = Q.has('q') ? Math.max(0, Math.min(4, Number(Q.get('q')) | 0)) : Q.has('capture') ? 0 : null;   // the films always at full quality
-    const touch = matchMedia('(pointer: coarse)').matches, cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
-    let tier = forced ?? (touch ? (mem <= 3 || cores <= 4 ? 3 : 2) : (cores >= 8 && mem >= 8 ? 1 : cores <= 4 || mem <= 4 ? 3 : 2));
     const ssMul = Math.max(1, Number(Q.get('ss')) || 1);
     function setTier(i) {
       tier = i; const T = TIERS[i];
@@ -638,13 +644,25 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       post.o.dofScale = T.dof;
       const sh = lights.key.shadow, c = sh.camera;
       if (sh.mapSize.x !== T.map) { sh.mapSize.set(T.map, T.map); sh.map?.dispose(); sh.map = null; }
-      c.left = c.bottom = -T.ext; c.right = c.top = T.ext; c.updateProjectionMatrix();
+      c.left = c.bottom = -T.ext; c.right = c.top = T.ext; c.updateProjectionMatrix(); TIERS_EXT = T.ext;
       for (const L of H.lampLights) L.visible = T.lamps;   // the torches' point lights: every pixel pays for each one
-      renderer.shadowMap.needsUpdate = true; resize(); cullFar();
+      if (H.dynLight) { const d = H.dynLight.shadow, dc = d.camera; if (d.mapSize.x !== T.dyn) { d.mapSize.set(T.dyn, T.dyn); d.map?.dispose(); d.map = null; } dc.left = dc.bottom = -T.ext; dc.right = dc.top = T.ext; dc.updateProjectionMatrix(); }
+      stillDirty = true; resize(); cullFar();
     }
     // the low tiers leave out the small pieces far from what the lens looks at (blurred anyway at the top of the frame)
     function cullFar() { const R = TIERS[tier].cull; for (const h of hinges) { if (h === hero) continue; const far = R > 0 && (h.size ?? 1) < 0.35 && Math.hypot(h.group.position.x - target.x, h.group.position.z - target.z) > R; if (h.group.visible === far) h.group.visible = !far; } }
-    renderer.shadowMap.autoUpdate = false; let frameN = 0;   // the shadows are refreshed every frame or every 2nd / 3rd
+    // the shadows in two maps: the key's holds the still scenery (and the instanced copies) and is redrawn only when the
+    // view moves, the tier changes, or a few times a second for the swaying and rising cards; a zero-intensity twin of
+    // the key holds the moving casters (Dylan, the villagers, the beasts) on a smaller map redrawn every frame (every
+    // 2nd / 3rd on slow tiers). The paper lighting takes the darker of the two (paperLightsChunk).
+    let frameN = 0, stillDirty = true, stillAt = 0;
+    {
+      const k = lights.key, d = new THREE.DirectionalLight(0xffffff, 0); d.castShadow = true;
+      d.shadow.bias = k.shadow.bias; d.shadow.normalBias = k.shadow.normalBias; d.shadow.camera.near = k.shadow.camera.near; d.shadow.camera.far = k.shadow.camera.far;
+      d.shadow.camera.layers.set(2); d.shadow.autoUpdate = false; d.position.copy(k.position); d.target.position.copy(k.target.position);
+      scene.add(d, d.target); H.dynLight = d;
+      k.shadow.camera.layers.disable(2); k.shadow.autoUpdate = false;
+    }
     const perf = { frames: 0, time: 0, good: 0, calm: 0 };
     function adapt(dt) {
       if (forced != null || dt > 0.25 || document.hidden) return;   // a tab coming back, a hitch: not a measure
@@ -662,20 +680,57 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     const depthMat = new THREE.MeshBasicMaterial();
     function proxify() {
       scene.traverse((o) => {
-        if (!o.isMesh || !o.castShadow || !Array.isArray(o.material) || o.userData.shadowProxy) return;
+        if (!o.isMesh || !o.castShadow || !Array.isArray(o.material) || o.userData.shadowProxy || o.userData.instanced || o.isInstancedMesh) return;
         const g = new THREE.BufferGeometry(); g.index = o.geometry.index; for (const k in o.geometry.attributes) g.setAttribute(k, o.geometry.attributes[k]);
         g.boundingSphere = o.geometry.boundingSphere; g.boundingBox = o.geometry.boundingBox;
-        const px = new THREE.Mesh(g, depthMat); px.castShadow = true; px.receiveShadow = false; px.layers.set(1); px.userData.shadowProxy = px;
+        let moving = false; for (let q = o; q; q = q.parent) if (q.userData.dynamic || q === hero.group) { moving = true; break; }
+        const px = new THREE.Mesh(g, depthMat); px.castShadow = true; px.receiveShadow = false; px.layers.set(moving ? 2 : 1); px.userData.shadowProxy = px;
         o.userData.shadowProxy = px; o.castShadow = false; o.add(px);
       });
     }
+    // instancing: the copies of a card stamped from one print (the pines, the plants, the torches' flames...) share
+    // geometry and materials; each such set becomes ONE instanced mesh (one draw per material for all its copies,
+    // shadows included). The copies stay in the scene, invisible, and keep moving (rise, sway, fold): after each frame
+    // their world matrices are copied into the instances, a hidden or folded-away copy as a zero matrix.
+    const instSets = [], _zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    function instance() {
+      const by = new Map();
+      scene.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || !Array.isArray(o.material) || o.userData.instanced || o.userData.shadowProxy === o) return; const k = o.geometry.uuid + '|' + o.material.map((m) => m.uuid).join(','); if (!by.has(k)) by.set(k, []); by.get(k).push(o); });
+      for (const list of by.values()) {
+        if (list.length < 3) continue;
+        const im = new THREE.InstancedMesh(list[0].geometry, list[0].material, list.length);
+        im.castShadow = im.receiveShadow = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        for (const m of list) { m.userData.instanced = true; m.visible = false; m.castShadow = false; if (m.userData.shadowProxy) { m.remove(m.userData.shadowProxy); m.userData.shadowProxy = null; } }
+        scene.add(im); instSets.push({ im, list });
+      }
+    }
+    const shown = (o) => { for (let p = o.parent; p; p = p.parent) if (!p.visible) return false; return true; };
+    // only the copies that can be seen or can throw a shadow into view are drawn (packed at the front, count cut)
+    const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere();
+    function syncInstances() {
+      _fr.setFromProjectionMatrix(_pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      const ext = (TIERS_EXT ?? 50) + 4, cx = shadowAt.x, cz = shadowAt.z;
+      for (const { im, list } of instSets) {
+        if (!list[0].geometry.boundingSphere) list[0].geometry.computeBoundingSphere();
+        const bs = list[0].geometry.boundingSphere; let n = 0;
+        for (const m of list) {
+          if (!shown(m)) continue; _sp.copy(bs).applyMatrix4(m.matrixWorld);
+          if (!_fr.intersectsSphere(_sp) && (Math.abs(_sp.center.x - cx) > ext + _sp.radius || Math.abs(_sp.center.z - cz) > ext + _sp.radius)) continue;
+          im.setMatrixAt(n++, m.matrixWorld);
+        }
+        im.count = n; im.instanceMatrix.needsUpdate = true;
+      }
+    }
+    instance(); scene.updateMatrixWorld(); syncInstances(); instReady = true;
     proxify(); let proxyAt = 0;
     setTier(tier);
     H.quality = { get tier() { return tier; }, setTier };
     let last = performance.now(), auto = true;
     renderer.setAnimationLoop((now) => { if (!auto) return; const real = Math.max(0, (now - last) / 1000); step(Math.min(0.05, real)); last = now;
       if ((proxyAt += real) > 3) { proxyAt = 0; proxify(); } if (frameN % 30 === 0) cullFar();   // cards built later (a staged house, a beast) get theirs too
-      if (++frameN % TIERS[tier].every === 0) renderer.shadowMap.needsUpdate = true; render(); adapt(real); }); // dt clamped to [0, 50 ms]
+      frameN++; if (frameN % TIERS[tier].every === 0) H.dynLight.shadow.needsUpdate = true;
+      if (stillDirty || (stillAt += real) > 0.35) { lights.key.shadow.needsUpdate = true; stillDirty = false; stillAt = 0; }
+      render(); adapt(real); }); // dt clamped to [0, 50 ms]
     function restart() { // a full reset: hinges flat, the hero back at his start, the camera on its first view
       time = 0; for (const h of hinges) h.reset(0);
       heroPos.copy(HERO0); sync(); facing = 1; hero.pivot.scale.x = 1; moved = false; looking = false; view.dist = DIST0;
