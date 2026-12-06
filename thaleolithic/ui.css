@@ -427,3 +427,11 @@
   @keyframes shard { 0% { transform: translate(0, 0) rotate(0); } 45% { transform: translate(calc(var(--dx) * .8), calc(var(--up) + var(--dy) * .3)) rotate(calc(var(--r) * .6)); } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); } }
   @keyframes dust { 0% { transform: translate(0, 0) scale(.3); opacity: .9; } 100% { transform: translate(var(--dx), -20px) scale(2.6); opacity: 0; } }
   @keyframes boomtxt { 0% { transform: scale(2) rotate(-10deg); opacity: 0; } 50% { opacity: 1; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
+
+  /* the feast at the end: paper confetti falling and spinning over the whole screen */
+  #fete { position: fixed; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
+  #fete i { position: absolute; top: -6vh; width: 11px; height: 8px; background: var(--c); box-shadow: 1px 1px 0 rgb(0 0 0 / .18); animation: confetti var(--t) linear var(--d) infinite; }
+  #fete .cf1 { width: 7px; height: 13px; } #fete .cf2 { clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 12px; height: 11px; } #fete .cf3 { border-radius: 50%; width: 9px; height: 9px; }
+  @keyframes confetti { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(var(--x), 55vh) rotate(calc(var(--r) / 2)) rotateY(180deg); } 100% { transform: translate(calc(var(--x) * -0.4), 112vh) rotate(var(--r)); } }
+  .fete-msg { font: 600 17px/1.45 var(--serif); }
+  @media (prefers-reduced-motion: reduce) { #fete i { animation-duration: 12s; } }
