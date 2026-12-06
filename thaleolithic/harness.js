@@ -86,7 +86,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
   // ?ss=2 supersamples (renders at 2x and lets the browser downsample): review captures at the shipped frames' edge
   // smoothness; the live view on a retina screen gets the same from its pixel ratio
-  renderer.setPixelRatio(Math.min(3, Math.min(devicePixelRatio, 2) * Math.max(1, Number(Q.get('ss')) || 1)));
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));   // set again by the quality tier (setTier) once the lens exists
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.BasicShadowMap;     // the PCSS patch reads raw depth
   document.body.appendChild(renderer.domElement);
@@ -601,6 +601,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     let focusAt = null;            // look() focuses the lens on a point; otherwise it follows the hero
     let focusBlend = 1; const focusFrom = new THREE.Vector3(), _fg = new THREE.Vector3();
     function render() {
+      if (!auto) renderer.shadowMap.needsUpdate = true;   // a scripted step (capture, test) always has fresh shadows
       const kd = view.dist / 66;
       if (focusAt) post.focus.copy(focusAt);
       else if (focus && !moved) post.focus.set(...focus);     // the overview's subject (createHarness({ focus }))
@@ -616,8 +617,65 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     setOpen(true);
     heroPos.set(hero.group.position.x, 0, hero.group.position.z); HERO0.copy(heroPos); heading = heading0 = hero.group.rotation.y;
     if (walkArea && (heroPos.x < walkArea.x0 || heroPos.x > walkArea.x1 || heroPos.z < walkArea.z0 || heroPos.z > walkArea.z1)) console.warn('papercraft: the hero starts outside walkArea: he cannot move');
+    // ---- quality that holds 30 fps on any machine: five tiers (resolution, antialiasing, blur resolution, shadow map
+    // size and reach, shadow refresh); the start tier is guessed from the device, then measured: under ~32 fps for two
+    // seconds one tier down, comfortably over 55 fps for a while one tier up. ?q=0..4 forces a tier.
+    const TIERS = [
+      { pr: 2, msaa: 4, dof: 1, map: 4096, ext: 50, every: 1, lamps: true, cull: 0 },
+      { pr: 1.5, msaa: 4, dof: 0.6, map: 2048, ext: 40, every: 1, lamps: true, cull: 0 },
+      { pr: 1.15, msaa: 0, dof: 0.5, map: 2048, ext: 34, every: 2, lamps: true, cull: 0 },
+      { pr: 0.9, msaa: 0, dof: 0.45, map: 1024, ext: 30, every: 2, lamps: false, cull: 44 },
+      { pr: 0.7, msaa: 0, dof: 0.35, map: 1024, ext: 28, every: 3, lamps: false, cull: 38 },
+    ];
+    const forced = Q.has('q') ? Math.max(0, Math.min(4, Number(Q.get('q')) | 0)) : Q.has('capture') ? 0 : null;   // the films always at full quality
+    const touch = matchMedia('(pointer: coarse)').matches, cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+    let tier = forced ?? (touch ? (mem <= 3 || cores <= 4 ? 3 : 2) : (cores >= 8 && mem >= 8 ? 1 : cores <= 4 || mem <= 4 ? 3 : 2));
+    const ssMul = Math.max(1, Number(Q.get('ss')) || 1);
+    function setTier(i) {
+      tier = i; const T = TIERS[i];
+      renderer.setPixelRatio(Math.min(3, Math.min(devicePixelRatio, T.pr) * ssMul));
+      if (post.rtScene.samples !== T.msaa) { post.rtScene.dispose(); post.rtScene.samples = T.msaa; }
+      post.o.dofScale = T.dof;
+      const sh = lights.key.shadow, c = sh.camera;
+      if (sh.mapSize.x !== T.map) { sh.mapSize.set(T.map, T.map); sh.map?.dispose(); sh.map = null; }
+      c.left = c.bottom = -T.ext; c.right = c.top = T.ext; c.updateProjectionMatrix();
+      for (const L of H.lampLights) L.visible = T.lamps;   // the torches' point lights: every pixel pays for each one
+      renderer.shadowMap.needsUpdate = true; resize(); cullFar();
+    }
+    // the low tiers leave out the small pieces far from what the lens looks at (blurred anyway at the top of the frame)
+    function cullFar() { const R = TIERS[tier].cull; for (const h of hinges) { if (h === hero) continue; const far = R > 0 && (h.size ?? 1) < 0.35 && Math.hypot(h.group.position.x - target.x, h.group.position.z - target.z) > R; if (h.group.visible === far) h.group.visible = !far; } }
+    renderer.shadowMap.autoUpdate = false; let frameN = 0;   // the shadows are refreshed every frame or every 2nd / 3rd
+    const perf = { frames: 0, time: 0, good: 0, calm: 0 };
+    function adapt(dt) {
+      if (forced != null || dt > 0.25 || document.hidden) return;   // a tab coming back, a hitch: not a measure
+      perf.frames++; perf.time += dt; perf.calm = Math.max(0, perf.calm - dt);
+      if (perf.time < 2) return;
+      const fps = perf.frames / perf.time; perf.frames = 0; perf.time = 0;
+      if (fps < 32 && tier < TIERS.length - 1) { setTier(tier + 1); perf.good = 0; perf.calm = 12; }
+      else if (fps > 55 && tier > 0 && perf.calm <= 0) { if (++perf.good >= 4) { setTier(tier - 1); perf.good = 0; perf.calm = 6; } }
+      else perf.good = 0;
+    }
+    // shadow proxies: a card is three draws (front, back, cut edge); its shadow needs one. Each shadow caster with
+    // several materials gets a twin that shares its geometry's buffers without the groups, on layer 1, seen only by
+    // the shadow camera; the card itself stops casting. Same shadow, a third of the shadow pass's draw calls.
+    lights.key.shadow.camera.layers.enable(1);
+    const depthMat = new THREE.MeshBasicMaterial();
+    function proxify() {
+      scene.traverse((o) => {
+        if (!o.isMesh || !o.castShadow || !Array.isArray(o.material) || o.userData.shadowProxy) return;
+        const g = new THREE.BufferGeometry(); g.index = o.geometry.index; for (const k in o.geometry.attributes) g.setAttribute(k, o.geometry.attributes[k]);
+        g.boundingSphere = o.geometry.boundingSphere; g.boundingBox = o.geometry.boundingBox;
+        const px = new THREE.Mesh(g, depthMat); px.castShadow = true; px.receiveShadow = false; px.layers.set(1); px.userData.shadowProxy = px;
+        o.userData.shadowProxy = px; o.castShadow = false; o.add(px);
+      });
+    }
+    proxify(); let proxyAt = 0;
+    setTier(tier);
+    H.quality = { get tier() { return tier; }, setTier };
     let last = performance.now(), auto = true;
-    renderer.setAnimationLoop((now) => { if (!auto) return; step(Math.min(0.05, Math.max(0, (now - last) / 1000))); last = now; render(); }); // dt clamped to [0, 50 ms]
+    renderer.setAnimationLoop((now) => { if (!auto) return; const real = Math.max(0, (now - last) / 1000); step(Math.min(0.05, real)); last = now;
+      if ((proxyAt += real) > 3) { proxyAt = 0; proxify(); } if (frameN % 30 === 0) cullFar();   // cards built later (a staged house, a beast) get theirs too
+      if (++frameN % TIERS[tier].every === 0) renderer.shadowMap.needsUpdate = true; render(); adapt(real); }); // dt clamped to [0, 50 ms]
     function restart() { // a full reset: hinges flat, the hero back at his start, the camera on its first view
       time = 0; for (const h of hinges) h.reset(0);
       heroPos.copy(HERO0); sync(); facing = 1; hero.pivot.scale.x = 1; moved = false; looking = false; view.dist = DIST0;
