@@ -249,6 +249,7 @@ export function hinge(child, { at = new THREE.Vector3(), yaw = 0, open = 1, size
       if (h.pending) { h.wait -= dt; if (h.wait <= 0) { h.pending = false; if (s.set) s.set(h.open); else s.target = h.open; if (h.onStart) h.onStart(h); } }
       const p = s.step(dt);
       pivot.rotation.x = flat + (rest - flat) * p - h.sway * Math.min(1, Math.max(0, p));
+      pivot.visible = p > 0.015 || (s.target ?? 1) > 0.02;   // a card folded flat and staying so is not drawn (and casts nothing): most of the far world
       if (child.userData.follow) child.userData.follow(p); // linked parts (slotted planes, box walls) follow the parent's p
       return p;
     },
@@ -765,6 +766,8 @@ void main() {
   // the DOF pass output, with a tiny lateral chromatic aberration toward the frame edges
   vec2 ca = d * dot( d, d ) * 4.0 * uLens.w * texel;
   vec3 col = vec3( texture2D( tColor, vUv + ca ).r, texture2D( tColor, vUv ).g, texture2D( tColor, vUv - ca ).b );
+  // in focus, the full-resolution image itself (the blur pass may run at a fraction of the screen on slow machines)
+  if ( c < 1.5 ) col = mix( texture2D( tSharp, vUv ).rgb, col, smoothstep( 0.4, 1.5, c ) );
   // inside the blur: average away the gather's residual sampling noise (the references' blur is creamy)
   if ( c > 2.0 ) {
     float rr = min( c * 0.18, 3.0 ); vec3 sm = col;
@@ -891,7 +894,8 @@ export class PaperPost {
   }
   setSize(w, h) {
     const pr = this.renderer.getPixelRatio(), W = Math.round(w * pr), H = Math.round(h * pr);
-    this.rtScene.setSize(W, H); this.rtDof.setSize(W, H);
+    const k = this.o.dofScale ?? 1;   // the blur pass can run at a fraction of the screen (it is a blur: cheap to upscale)
+    this.rtScene.setSize(W, H); this.rtDof.setSize(Math.max(1, Math.round(W * k)), Math.max(1, Math.round(H * k)));
     this.dof.uniforms.uRes.value.set(W, H);
     this.H = H;
   }
