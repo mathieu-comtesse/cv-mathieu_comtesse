@@ -72,7 +72,29 @@ function paperLightsChunk() {
   if (at < 0) { console.warn('papercraft: lights chunk changed; paper shadows fall back to plain multiply'); lightsPatched = src; return src; }
   const end = src.indexOf(';', at) + 1;
   const call = src.slice(at + 'directLight.color *= '.length, end);
-  lightsPatched = src.slice(0, at) + 'gPaperShadow = ' + call + '\n#ifdef PAPERCRAFT_PCSS\ngPaperShadowT = orLitT;\n#else\ngPaperShadowT = gPaperShadow;\n#endif\n' + src.slice(end);
+  // a second shadowing directional light of zero intensity (index 1) may carry the MOVING casters on a small map
+  // refreshed every frame, while the key's map holds the still scenery and is refreshed rarely: the key's shadow is
+  // the darker of the two (a light PCF on the moving map), and every later light keeps reading the key's value
+  const dyn = `
+#if NUM_DIR_LIGHT_SHADOWS > 1
+#if UNROLLED_LOOP_INDEX == 0
+{ vec4 dc = vDirectionalShadowCoord[ 1 ]; dc.xyz /= dc.w; dc.z += directionalLightShadows[ 1 ].shadowBias;
+  if ( dc.x >= 0.0 && dc.x <= 1.0 && dc.y >= 0.0 && dc.y <= 1.0 && dc.z <= 1.0 && receiveShadow ) {
+    vec2 r = ( 0.16 * 1024.0 / 50.0 ) * ( 1.0 + 0.6 * float( directionalLightShadows[ 1 ].shadowMapSize.x > 1500.0 ) ) / directionalLightShadows[ 1 ].shadowMapSize;   // ~0.15 unit: soft like the paper's PCSS, not a hard line
+    // each tap: lit, or shadowed less and less the farther the receiver lies behind the caster (as the paper's PCSS
+    // widens and fades a long shadow), so a card's shadow is dark at its foot and melts away along the ground
+    #define ORDYN( o ) ( 1.0 - step( 0.0005, dc.z - texture2D( directionalShadowMap[ 1 ], dc.xy + o ).r ) * ( 1.0 - smoothstep( 0.004, 0.03, dc.z - texture2D( directionalShadowMap[ 1 ], dc.xy + o ).r ) ) )
+    float ds = ( ORDYN( vec2( 0.0 ) ) + ORDYN( vec2( r.x, 0.0 ) ) + ORDYN( -vec2( r.x, 0.0 ) ) + ORDYN( vec2( 0.0, r.y ) ) + ORDYN( -vec2( 0.0, r.y ) ) ) * 0.2;
+    #undef ORDYN
+    ds = mix( 1.0, ds, 0.82 * directionalLightShadows[ 1 ].shadowIntensity );
+    gPaperShadow = min( gPaperShadow, ds ); gPaperShadowT = min( gPaperShadowT, ds ); } }
+gKeyShadow = gPaperShadow; gKeyShadowT = gPaperShadowT;
+#elif UNROLLED_LOOP_INDEX == 1
+gPaperShadow = gKeyShadow; gPaperShadowT = gKeyShadowT;
+#endif
+#endif
+`;
+  lightsPatched = 'float gKeyShadow = 1.0; float gKeyShadowT = 1.0;\n' + src.slice(0, at) + 'gPaperShadow = ' + call + '\n#ifdef PAPERCRAFT_PCSS\ngPaperShadowT = orLitT;\n#else\ngPaperShadowT = gPaperShadow;\n#endif\n' + dyn + src.slice(end);
   return lightsPatched;
 }
 
@@ -127,6 +149,7 @@ export function edgeColorFor(printColor, core = '#f4e6c8') {
  *  contact    darkening toward the fold line { amount 0.1-0.14, height in units }: the card visibly touches the page
  *  back       'kraft' (55 % front colour + 45 % kraft), 'mirror' (same print mirrored, like a real die-cut) or a paint fn
  */
+const GEO_CACHE = new Map();
 export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth = 0.06, edgeColor = 'auto', ink = '#3a291c', keyline = false, contact = { amount: 0.12, height: 0.4 }, pxPerUnit = 64, backRes = 0.5, seed = 1, back = 'kraft', tone = 0.04, geomPts = null, materials = null, folds = ['bottom'], rimLight = [-0.55, 0.83], glowColor = '#ffc45a', glow = 2.2, effects = 1, holes = null } = {}) {
   // effects: 0 = print the layers flat (pieces the lens blurs: far rows, big foreground cards); builds much faster
   // rimLight: direction toward the key in the print (x right, y up): the side of the cut edge that gets the pale
@@ -138,6 +161,11 @@ export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth
   // materials: reuse the printed materials of another card cut from the same print (no second print)
   // holes: outlines cut through the card, inside its outline (a door to walk through, windows, gaps between rungs or
   // spokes): cut in the geometry, their walls get the side colour, the print rims them like the outline
+  // a card cut again from a print already made (materials given: a forest from a few prints) reuses the same geometry,
+  // so the copies can be drawn as one instanced mesh
+  const gKey = materials ? `${thickness}|${(geomPts || pts).map(([x, y]) => x.toFixed(3) + ',' + y.toFixed(3)).join(';')}|${holes ? JSON.stringify(holes) : ''}|${materials.length}` : null;
+  const cached = gKey && GEO_CACHE.get(gKey);
+  if (cached) { const m = new THREE.Mesh(cached, materials); m.castShadow = m.receiveShadow = true; return m; }
   const shapeTHREE = new THREE.Shape((geomPts || pts).map(([x, y]) => new THREE.Vector2(x, y)));
   if (holes && holes.length) shapeTHREE.holes = holes.map((h) => new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
   const geo = new THREE.ExtrudeGeometry(shapeTHREE, { depth: thickness, bevelEnabled: false, curveSegments: 1 });
@@ -151,6 +179,7 @@ export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth
   };
   if (materials) {
     if (materials.length > 2) splitLids();
+    GEO_CACHE.set(gKey, geo);
     const m = new THREE.Mesh(geo, materials); m.castShadow = m.receiveShadow = true;
     return m;
   }
@@ -298,6 +327,7 @@ export function clipBelow(pts, ymax) {
  * Without its own pts or paint, the second plane is A's print cut to the half and tinted a step darker: ONE print per
  * cross (a second print of the same art doubled the cost of every tree, lamp and post).
  */
+const HALF_MATS = new WeakMap();
 export function crossCard(pts, opts = {}) {
   opts = { back: 'mirror', halves: 'both', main: 'full', angle: 90, ...opts };   // a slotted card is printed on both faces: a kraft back reads as a brown blade
   const group = new THREE.Group();
@@ -308,7 +338,8 @@ export function crossCard(pts, opts = {}) {
   const bs = bOpts.scale ?? 1, bPts = own ? (bOpts.pts || pts).map(([x, y]) => [x * bs, y * bs]) : pts;   // scale < 1: the half hides inside A's silhouette
   const t = opts.thickness ?? 0.08;
   const sides = opts.halves === 'front' ? [1] : opts.halves === 'back' ? [-1] : [1, -1];
-  let shared = own ? null : a.material.map((mat) => { const c = cloneMaterial(mat); c.color.multiplyScalar(0.92); return c; });
+  let shared = own ? null : (opts.materials && HALF_MATS.get(opts.materials)) || a.material.map((mat) => { const c = cloneMaterial(mat); c.color.multiplyScalar(0.92); return c; });
+  if (!own && opts.materials) HALF_MATS.set(opts.materials, shared);   // every copy of a stamped cross shares its halves' materials too
   const setGlow = (v) => { if (shared && shared[0].emissiveMap) shared[0].emissiveIntensity = v; };
   const halves = sides.map((side) => {
     let geom = clipHalf(bPts, side);
