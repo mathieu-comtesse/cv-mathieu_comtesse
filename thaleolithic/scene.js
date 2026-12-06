@@ -683,6 +683,7 @@ export function buildVillage(campaign) {
   life.motes({ count: 18, colors: ['#ffb060', '#ffd080'], size: [0.05, 0.09], rise: 0.6, glow: 1, height: [0.5, 3] });
   life.flock({ size: 5, height: 4, colors: ['#3a2a3a', '#f0e0d0'] });
   life.flyers({ count: 8, colors: ['#f4ecd8', '#e9c64a', '#d88aa0'], anchors: [[-6, -3], [8, 3], [-6, -20], [18, -10], [-20, 2]], roam: 1.6 });
+  for (const a of [...HERD, ...Object.values(people).map((p) => p), ...wild.agents]) a.h.group.userData.dynamic = true;   // they move: their shadows go on the map redrawn every frame (harness)
   for (const a of HERD) life.critter(a.h.group, { behaviour: a.hd.behaviour, roam: a.hd.roam, speed: a.hd.speed ?? 0.6, home: [a.x, a.z], hero: H.hero.group.position });
   life.puffs({ at: [[SMOKER[0], 0.8, SMOKER[1]]], perEmitter: 3, life: 4, rise: 0.5, size: [0.25, 0.45], colors: ['#c8c0c8', '#b8b0b8'] });
   life.fallers({ count: 24, cut: 'leaf', colors: ['#c8402e', '#e07a3a', '#8e2f2a', '#e0a24a'], size: [0.1, 0.16], fall: [0.6, 1.0], sway: 0.6, land: 8 });
