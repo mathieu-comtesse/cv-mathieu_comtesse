@@ -50,7 +50,7 @@ export function createNav({ world, campaign, ui, cinema }) {
   const speakerId = (name) => { const n = String(name || '').toLowerCase(); return campaign.data.characters.find((c) => n.includes(String(c.name).toLowerCase()))?.id || null; };
 
   // ---- the minimap: the village seen from straight above, rendered from the scene itself -------------------------------
-  const A = H.walkArea || { x0: -58, x1: 58, z0: -53, z1: 33 }, MW = A.x1 - A.x0, MH = A.z1 - A.z0, PXW = 720, PXH = Math.round(PXW * MH / MW);
+  const A = H.walkArea || { x0: -58, x1: 58, z0: -53, z1: 33 }, MW = A.x1 - A.x0, MH = A.z1 - A.z0, PXW = 512, PXH = Math.round(PXW * MH / MW);
   const ortho = new THREE.OrthographicCamera(A.x0, A.x1, -A.z0, -A.z1, 1, 200); ortho.position.set(0, 120, 0); ortho.up.set(0, 0, -1); ortho.lookAt(0, 0, 0);
   ortho.left = A.x0; ortho.right = A.x1; ortho.top = -A.z0; ortho.bottom = -A.z1; ortho.updateProjectionMatrix();
   const rt = new THREE.WebGLRenderTarget(PXW, PXH, { colorSpace: THREE.SRGBColorSpace }), pix = new Uint8Array(PXW * PXH * 4);
@@ -83,7 +83,9 @@ export function createNav({ world, campaign, ui, cinema }) {
     const yaw = H.hero.group.rotation.y; mctx.save(); mctx.translate(W / 2, Hh / 2); mctx.rotate(-yaw + Math.PI); mctx.fillStyle = '#a83a2a'; mctx.strokeStyle = '#fbf1de'; mctx.lineWidth = 1.5; mctx.beginPath(); mctx.moveTo(0, -8); mctx.lineTo(6, 6); mctx.lineTo(0, 3); mctx.lineTo(-6, 6); mctx.closePath(); mctx.fill(); mctx.stroke(); mctx.restore();
   }
   mini?.addEventListener('click', () => ui.open('map'));
-  let shotIn = 2.5, dirty = false; campaign.on(() => { dirty = true; });
+  // a new view of the village only when it changes (a quest done, a building swapped) or once a minute: each shot
+  // renders the whole village and reads it back, a hitch worth avoiding
+  let shotIn = 2.5, dirty = false, doneN = -1; campaign.on(() => { const n = campaign.state.done.length; if (n !== doneN) { doneN = n; dirty = true; shotIn = Math.min(shotIn, 4); } });
 
   function step(t, dt) {
     const hp = H.hero.group.position, cine = cinema.playing || document.body.classList.contains('cine-on');
@@ -114,7 +116,7 @@ export function createNav({ world, campaign, ui, cinema }) {
       if (cam.k > 0) H.look(fx, fz, d, 1.7); else { H.unlook(); cam.d0 = null; }
     }
     // the minimap: a fresh view of the village now and then (and after a change), the live marks every frame
-    shotIn -= dt; if (shotIn <= 0 && !cine) { shoot(); shotIn = dirty ? 3 : 12; dirty = false; }
+    shotIn -= dt; if (shotIn <= 0 && !cine) { shoot(); shotIn = 60; dirty = false; }
     drawMini();
   }
   return { step, map, get route() { return path; }, shoot };
