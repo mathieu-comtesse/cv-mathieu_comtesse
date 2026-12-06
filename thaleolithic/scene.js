@@ -771,7 +771,7 @@ export function buildVillage(campaign) {
   // daily life leaves them there until the all-clear (p.evac); the all-clear sends them home the same way
   const walkTo = (p, g) => { p.goalPt = g; p.path = route([p.x, p.z], g).slice(1); p.target = p.routeTarget = p.path.shift(); };
   function sendToAssembly() { let k = 0; for (const p of Object.values(people)) { if (p.h.held) continue; const a = (k++ / 19) * 6.283; p.hurry = true; p.evac = true; walkTo(p, [assembly.x + Math.cos(a) * 1.8, assembly.z + Math.sin(a) * 1.4]); } burn.start(); }
-  function sendHome() { burn.stop(); for (const p of Object.values(people)) { p.evac = false; if (p.crew || (burn.douse && burn.douse.crew.includes(p.id))) continue; p.hurry = false; walkTo(p, p.home.slice()); } }
+  function sendHome() { burn.stop(true); for (const p of Object.values(people)) { p.evac = false; if (p.crew || (burn.douse && burn.douse.crew.includes(p.id))) continue; p.hurry = false; walkTo(p, p.home.slice()); } }
   // the tribe's daily life (campaign.villageStep decides, the cards walk): each villager to their goal, a slot round a site
   const ids = Object.keys(people), slotOf = (id, site) => { const s = SITES[site], a = ids.indexOf(id) * 2.4, r = site === 'foyer' ? 3.4 : 1.5; return [s.x + Math.cos(a) * r, s.z + Math.sin(a) * r * 0.8]; };   // round the great hearth, not in its flames
   const goalPoint = (id, place) => { if (place === 'home') return people[id].home; if (SITES[place]) return slotOf(id, place); if (place?.startsWith('visit:')) { const host = people[place.slice(6)]; if (host) return [host.home[0] + 1.25, host.home[1] + 0.5]; } return null; };
@@ -786,6 +786,9 @@ export function buildVillage(campaign) {
       const g = goalPoint(id, b.goal); if (g && (!p.goalPt || p.goalPt[0] !== g[0] || p.goalPt[1] !== g[1]) && !arrivedAt(id, b.goal)) { p.goalPt = g; p.path = route([p.x, p.z], g).slice(1); p.target = p.routeTarget = p.path.shift(); }
     }
   }
+  // the feast at the end of the campaign: the tribe gathers round the great hearth and dances (the puppets' beat)
+  function fete(on) { let k = 0; const all = Object.values(people).filter((p) => !p.h.held && !p.dying);
+    for (const p of all) { if (on) { const a = (k++ / all.length) * 6.283; p.busy = true; p.beat = true; p.evac = false; walkTo(p, [SITES.foyer.x + Math.cos(a) * 4.4, SITES.foyer.z + Math.sin(a) * 3.4]); } else { p.busy = false; p.beat = false; walkTo(p, p.home.slice()); } } }
   const everyoneAtAssembly = () => Object.values(people).every((p) => p.h.held || Math.hypot(p.x - assembly.x, p.z - assembly.z) < 3);
   // the stages unfold (or fold away) as their condition starts (or stops) to hold; a new game folds everything back
   // the dwellings change one after the other, west to east: the old one folds down flat like a sheet laid back on the
@@ -809,7 +812,7 @@ export function buildVillage(campaign) {
       const from = c.out.map((st) => st.slot.kind)[0], to = c.in.map((st) => st.slot.kind)[0];
       swaps.push({ x: c.slot.x, z: c.slot.z, at: t0, from, to, chief: c.slot.i === 0, who: OWN[c.slot.i]?.who || '' });
     });
-    if (ctl.burn?.on && quest('V17_EMERGENCY')()) ctl.burn.stop();
+    if (ctl.burn?.on && quest('V17_EMERGENCY')()) ctl.burn.stop(true);   // the alert over: no more fire, only soot
     const engraved = quest(MENHIR_QUEST)();
     // before the ceremony, the menhir carries the trials already won in the duel (each one cut as it is won)
     if (!engraved) { const cl = campaign.state.menhir?.cleared || []; if (!engraving.job) PICTO.forEach((_, k) => { if (!cl[k] && engraving.shown[k]) { engraving.shown[k] = false; paintGroove(k, 0); } }); }
@@ -1301,5 +1304,5 @@ export function buildVillage(campaign) {
   const fireNear = (x, z) => [...firePlaces, ...burn.lit.map((b) => [b.x, b.z, 1.6 * b.level])].reduce((m, [fx, fz, k]) => Math.max(m, Math.min(1.6, k * Math.max(0, 1 - Math.hypot(x - fx, z - fz) / 16))), 0);
   const onPath = (x, z) => Math.hypot((x - SITES.foyer.x) / 8.5, (z - SITES.foyer.z) / 5.8) < 1 || PATHS.some((pl) => P2.pathLine(pl, { step: 1 }).dist(x, z) < 1.2);
   const talkPulse = (id, d) => { const p = people[id]; if (p && !p.dying) p.talkT = Math.max(p.talkT || 0, d + 0.05); };
-  return { H, SITES, RIVER, people, hero, herds: HERD, talkPulse, accident, route, wild, burn, duelStep, weather, fireNear, riverNear, quest, deaths, bits, engraving, takeSwaps: () => swaps.splice(0), onPath, sendToAssembly, sendHome, everyoneAtAssembly, lead, arrivedAt, moving: (id) => !!people[id]?.target, sync, near: (site, r = 3.4) => { const s = SITES[site], p = H.hero.group.position; return !!s && Math.hypot(p.x - s.x, p.z - s.z) < r; }, hearth };
+  return { H, SITES, RIVER, people, hero, herds: HERD, talkPulse, accident, route, wild, burn, duelStep, weather, fireNear, riverNear, quest, deaths, bits, engraving, takeSwaps: () => swaps.splice(0), onPath, sendToAssembly, sendHome, everyoneAtAssembly, fete, lead, arrivedAt, moving: (id) => !!people[id]?.target, sync, near: (site, r = 3.4) => { const s = SITES[site], p = H.hero.group.position; return !!s && Math.hypot(p.x - s.x, p.z - s.z) < r; }, hearth };
 }
