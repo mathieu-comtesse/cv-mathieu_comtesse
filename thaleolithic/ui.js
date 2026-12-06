@@ -35,7 +35,7 @@ export function createUI(campaign, world) {
     render(); mark();
   };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; mode = null; $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); mark(); flap(false);
     root.classList.remove('in');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -135,7 +135,7 @@ export function createUI(campaign, world) {
     if (mode || !id || !world.near(site)) return;
     const kind = campaign.kindOf(id);
     if (kind === 'duel') { campaign.duel.start(); open('duel'); }
-    else if (kind === 'activity') { if (campaign.begin(id)) open('activity'); }
+    else if (kind === 'activity') { if (campaign.current?.id === id || campaign.begin(id)) open('activity'); }   // an activity left open (another screen looked at meanwhile) is picked up again
     else campaign.startAction(id);
   }
 
@@ -305,12 +305,26 @@ export function createUI(campaign, world) {
   };
   function renderEnding() {
     const tr = campaign.tier(), [title, text] = ENDINGS[tr], t = campaign.state.tally || { right: 0, wrong: 0 }, lost = campaign.state.deathLog.filter((d) => d.victim !== 'dylan').length;
-    body.innerHTML = `<p class="kicker">Fin de la campagne</p><h2>${esc(title)}</h2>
+    const party = tr !== 'delabre';   // a village that held: the feast; one that fell apart: no confetti
+    if (party) feast(true);
+    body.innerHTML = `${party ? '<p class="kicker">Fête au village des Crânes Fendus</p><h2>L’ISO 45001 est en place !</h2><p class="said fete-msg">Bravo Dylan : la politique est gravée, les risques sont maîtrisés, la tribu sait réagir et s’améliorer. Le système de management de la santé et de la sécurité des Crânes Fendus tourne tout seul. Ou presque.</p>' : '<p class="kicker">Fin de la campagne</p>'}<h3>${esc(title)}</h3>
       <p class="ending-gauge"><span>Prospérité du village</span>${meter(campaign.prosperity(), tr)}<b class="${tr}">${campaign.prosperity()} / 100</b></p>
       <p class="small">Décisions justes : ${t.right} · décisions corrigées : ${t.wrong} · villageois perdus : ${lost} · morts de Dylan : ${campaign.state.dylanDeaths}</p>`;
     body.append(speech('end:' + tr, 'Mathieu', text));
     const seen = () => { campaign.state.flags['ending:seen'] = true; campaign.save(); };
-    body.append(btn('Continuer à explorer', () => { seen(); close(); }, 'go'), btn('Nouvelle partie', () => { seen(); campaign.reset(); location.reload(); }, 'quiet'));
+    body.append(btn('Continuer à explorer', () => { seen(); feast(false); close(); }, 'go'), btn('Nouvelle partie', () => { seen(); campaign.reset(); location.reload(); }, 'quiet'));
+  }
+  // the feast: paper confetti over the screen, the tribe dancing round the hearth, drums and a chant, the lens on the square
+  let feastOn = false, drums = null;
+  function feast(on) {
+    if (on === feastOn) return; feastOn = on; const sx = world.H.sfx;
+    document.getElementById('fete')?.remove(); clearInterval(drums); world.fete?.(on);
+    if (!on) { world.H.unlook(); return; }
+    const box = document.createElement('div'); box.id = 'fete'; const cols = ['#e0a24a', '#c8402e', '#6f7fb0', '#7a8a4a', '#f4e6c6', '#9a3328', '#f0c050'];
+    for (let i = 0; i < 140; i++) { const c = document.createElement('i'); c.className = 'cf' + (i % 4); c.style.cssText = `left:${Math.random() * 100}%;--c:${cols[i % cols.length]};--d:${(-Math.random() * 6).toFixed(2)}s;--t:${(3.5 + Math.random() * 3).toFixed(2)}s;--x:${((Math.random() - 0.5) * 160).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg`; box.append(c); }
+    document.body.append(box);
+    world.H.look(0, -5, 30, 1.5); sx?.play('ending'); sx?.play('chant', { dur: 2.4 });
+    let n = 0; drums = setInterval(() => { n++; sx?.play('drum', { f: n % 4 === 0 ? 62 : n % 2 ? 96 : 80, v: n % 4 === 0 ? 0.3 : 0.15, slap: 0.4 }); if (n % 16 === 0) sx?.play('chant', { dur: 2 }); if (n > 96) clearInterval(drums); }, 320);
   }
 
   // ---- dialogues with choices (the shelter's roof) and the action in progress ----------------------------------------

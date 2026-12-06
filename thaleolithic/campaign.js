@@ -63,8 +63,43 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     DECOR('decoy_name', 'Nom du mammouth apprivoisé', 'Sans nom', 'Il s’appelle Gérard', 17),
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
+  // the right answer was nearly always the first: in the modes where the order of the choices means nothing, they are
+  // shuffled once per card (seeded by its id, so a card keeps the same order from one game to the next)
+  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing']);
+  const shuffleCard = (c, k) => { if (!Array.isArray(c.choices) || c.choices.length < 2 || c.correct == null) return c;
+    let h = 2166136261; for (const ch of (c.id || '') + '|' + (c.question || '') + '|' + k) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    h = (h ^ (h >>> 16)) >>> 0; h = Math.imul(h, 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; h = Math.imul(h, 3266489909) >>> 0; h = (h ^ (h >>> 16)) >>> 0;
+    const n = c.choices.length, at = h % n, rest = c.choices.filter((_, i) => i !== c.correct), choices = [...rest.slice(0, at), c.choices[c.correct], ...rest.slice(at)];
+    return { ...c, choices, correct: at }; };
+  // each activity's own opening line (most had none and all said the same generic sentence)
+  const INTROS = {
+    V17_SWOT: 'Forces, faiblesses, menaces, opportunités… Range-moi ça dans quatre paniers. Moi, je garde le transat.',
+    V17_PARTIES: 'Chacun attend quelque chose de nous : la tribu, les voisins, les esprits. Relie chaque besoin à qui le porte.',
+    V17_SCOPE: 'Le système couvre… tout ? Rien ? Juste mon transat ? Aide-moi à tracer la limite.',
+    V17_RISK_SILEX: 'Viens voir l’atelier. Ça taille, ça vole, ça rebondit. Dis-moi ce que tu vois avant que je perde un œil.',
+    V17_RISK_QUARRY: 'La carrière bouge un peu ces temps-ci. Rien de grave, sûrement. Jette un œil quand même.',
+    V17_RISK_FIRE: 'Le feu, c’est mon affaire. La fumée aussi, apparemment. Regarde comment je m’y prends.',
+    V17_RISK_STORAGE: 'Les réserves montent jusqu’au ciel. C’est pratique, ça fait de la place par terre. Tu en penses quoi ?',
+    V17_RISK_HUNT: 'On part chasser le mammouth avant la nuit. Les rôles ? On verra en route. Tu viens vérifier ?',
+    V17_OBJECTIVES: 'Autour du feu, la tribu choisit ses objectifs. Des objectifs mesurables, si possible. Pas « moins mourir ».',
+    V17_RESOURCES: 'Aurélien a trois coffres et beaucoup d’avis. Répartis les moyens selon les besoins, pas selon les cris.',
+    V17_SKILLS: 'Chacun son métier, et le bon métier à la bonne personne. Avant d’attribuer, regarde qui sait faire quoi.',
+    V17_BRIEFING: 'Point sécurité sous les projectiles. Transmets les messages et esquive les pierres. Oui, en même temps.',
+    V17_COMMUNICATION: 'Un bon message, c’est le bon contenu, à la bonne personne, au bon moment. Pas un cri dans la vallée.',
+    V17_DOCUMENTS: 'Des tablettes partout. À garder, à mettre à jour, à jeter ? Fais le tri, d’un geste.',
+    V17_PREPARE_FIRE: 'Avant l’alerte, on se prépare. Pas pendant. Surtout pas après. Vérifie ce qui doit être prêt.',
+    V17_EVACUATION: 'Au feu ! Réponds vite, puis rejoins le point de rassemblement. Je compte les têtes, toutes les têtes.',
+    V17_DEBRIEF_FIRE: 'Tout le monde va bien ? Alors on tire les leçons, tant que ça sent encore la fumée.',
+    V17_DASHBOARD: 'Les pierres savent compter, à condition qu’on les aligne. Lis le tableau et dis-moi ce qu’il raconte.',
+    V17_AUDIT: 'Les esprits ont convoqué leur conseil. Ils veulent des preuves, pas des promesses. Montre-leur ce qui est vérifié.',
+    V17_REVIEW: 'La revue au Grand Menhir, c’est moi qui préside. Enfin, Mathieu prépare et je préside. Aide-nous à décider.',
+    V17_CORRECTIVE: 'Quand quelque chose cloche, on corrige, puis on cherche pourquoi. Et on vérifie que ça ne revient pas.',
+    V17_IMPROVE: 'Le cycle suivant ! Encore ? Bon. Qu’est-ce qu’on améliore, cette fois ?',
+  };
   const TIMERS = { V17_SCOPE: 180, V17_BRIEFING: 30 };   // the safety briefing under the stones: 30 s, not a minute
   const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === 'V17_DIFFERENCES' ? { cards: withDecoys(a.cards) } : {}) }]));
+  for (const a of activities.values()) if (!a.intro && INTROS[a.id]) a.intro = INTROS[a.id];
+  for (const a of activities.values()) if (SHUFFLED.has(a.mode)) a.cards = a.cards.map((c, k) => shuffleCard(c, k));
   const menhirQuest = legacy.quests.find((q) => q.id === MENHIR_QUEST);
   // actions et dialogues génériques du jeu (l'abri) : leurs effets s'appliquent comme dans CampaignRuntime
   const actions = new Map(base.actions.map((a) => [a.id, a])), dialogues = new Map(base.dialogues.map((d) => [d.id, d]));
