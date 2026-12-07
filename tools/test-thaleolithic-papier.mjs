@@ -12,9 +12,10 @@ while (c.nextAction() && guard++ < 60) {
   const id = c.nextAction();
   if (id === MENHIR_ACTION) {
     c.duel.start(); c.duel.choose(1);
-    check(c.duel.s.phase === 'question', 'duel : la question doit s’afficher directement');
+    check(c.duel.s.phase === 'combat', 'duel : chaque épreuve commence par le combat');
     for (let n = 0; n < 40 && c.duel.s.phase !== 'victory'; n++) {
-      check(c.duel.s.phase === 'question', 'duel : chaque épreuve s’ouvre sur sa question');
+      for (let k = 0; k < 40 && c.duel.s.phase === 'combat'; k++) c.duel.tick(0.25);
+      check(c.duel.s.phase === 'question', 'duel : la question s’ouvre seule après le combat');
       const q = c.duel.question(), wrong = q.answers.findIndex((a) => a.quality === 0);
       // sans réessai : une mauvaise décision coûte de la vie, montre la bonne réponse, puis l'épreuve suivante vient
       if (n === 0 && wrong >= 0) { const life = c.duel.s.dylan, k = c.duel.s.question; c.duel.answer(wrong); check(c.duel.s.dylan === Math.max(8, life - 15) && c.duel.s.phase === 'verdict' && c.duel.s.cleared[k] && /bonne décision/.test(c.duel.s.feedback), 'duel : une mauvaise réponse doit être corrigée puis passer'); }

@@ -168,7 +168,10 @@ export function createUI(campaign, world) {
     }
     const p = campaign.progress(a.id), tl = a.duration ? Math.max(0, a.duration - p.seconds) : 0, timer = a.duration ? `<p class="timer">${fuse(tl / a.duration, tl, `Il reste ${Math.ceil(tl)} secondes`, a.id, 92)}</p>` : '';
     body.innerHTML = header(a) + timer;
-    if (campaign.guideOpen()) { body.append(speech('in:' + a.id, campaign.character(a.actor)?.name || 'Mathieu', a.intro || 'Observe, décide, puis vérifie sur le terrain. Les acquis restent conservés si tu t’interromps.')); body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
+    if (campaign.guideOpen()) {
+      body.append(speech('in:' + a.id, campaign.character(a.actor)?.name || 'Mathieu', a.intro || 'Observe, décide, puis vérifie sur le terrain. Les acquis restent conservés si tu t’interromps.'));
+      if (a.mode === 'briefing') body.insertAdjacentHTML('beforeend', `<div class="card rules"><p><b>Consigne</b></p><p>Des pierres grises tombent dans trois couloirs. Change de couloir avec <kbd>←</kbd> <kbd>→</kbd> (ou <kbd>Q</kbd> <kbd>D</kbd>) pour les esquiver.</p><p>En même temps, réponds aux ${a.cards.length} cartes du point sécurité, puis tiens jusqu’à la fin du minuteur (${a.duration} s). Une pierre reçue t’étourdit un instant et compte comme une erreur.</p><p class="small">Le minuteur et les pierres ne démarrent qu’au clic sur Commencer.</p></div>`);
+      body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
     const fb = campaign.feedback ? `<p class="fb${campaign.wrongLast ? ' bad' : ''}">${esc(campaign.feedback)}</p>` : '';
     if (a.mode === 'allocation') return allocation(a, p, fb);
@@ -265,9 +268,11 @@ export function createUI(campaign, world) {
     fightEl.querySelector('.line').textContent = s.caption || '';
     fightEl.querySelector('.moves').hidden = s.phase !== 'combat';
     const row = fightEl.querySelector('.go-row'), want = s.phase + (s.phase === 'combat' ? (d.canQuestion ? 1 : 0) : '');
+    const label = `L’épreuve s’ouvre dans ${Math.ceil(d.questionIn)} s${d.canQuestion ? ' · tout de suite <kbd>E</kbd>' : ''}`;
+    if (row.dataset.k === want && s.phase === 'combat' && row.firstChild && row.dataset.l !== label) { row.dataset.l = label; row.firstChild.innerHTML = label; }   // the countdown, in place
     if (row.dataset.k !== want) {
       row.dataset.k = want; row.innerHTML = '';
-      if (s.phase === 'combat') { const q = btn(d.canQuestion ? 'Répondre à l’épreuve <kbd>E</kbd>' : 'Épreuve dans un instant…', () => d.openQuestion(), 'go'); q.disabled = !d.canQuestion; row.append(q); }
+      if (s.phase === 'combat') { const q = btn(label, () => d.openQuestion(), 'go'); q.disabled = !d.canQuestion; row.dataset.l = label; row.append(q); }
       else if (s.phase === 'defeat') row.append(btn('Se relever et continuer', () => d.retry(), 'go'));
       else if (s.phase === 'victory') row.append(btn('Continuer', close, 'go'));
       if (s.phase !== 'victory') row.append(btn('Quitter le duel', () => { d.close(); close(); }, 'quiet'));
@@ -542,7 +547,10 @@ export function createUI(campaign, world) {
         campaign.validateAssembly(world.near('rassemblement', 3.6), world.everyoneAtAssembly(), Object.keys(world.people));
       } else if (world.evacuating && !a) { world.evacuating = false; world.sendHome(); }
       // timers and the duel's bars: redrawn ~3 times a second (rebuilding buttons every frame would swallow clicks)
-      if ((refresh += dt) > 0.3) { refresh = 0; hud(); if ((mode === 'activity' && (a?.mode === 'risk' || a?.duration)) || (mode === 'duel' && campaign.duel.s?.phase === 'combat') || (mode === 'people' && !picker)) render(); }
+      // the panel is redrawn only when the game's state changes (campaign.on): redrawing it on a clock replaced the buttons
+      // under the pointer and clicks were lost; on the clock only the sun-stone timer is updated, in place
+      if ((refresh += dt) > 0.3) { refresh = 0; hud();
+        if (mode === 'activity' && a?.duration && !campaign.guideOpen()) { const t = body.querySelector('.timer'), pr = campaign.progress(a.id), tl = Math.max(0, a.duration - pr.seconds); if (t) t.innerHTML = fuse(tl / a.duration, tl, `Il reste ${Math.ceil(tl)} secondes`, a.id, 92); } }
       prompt();
     },
     open, close, act, get mode() { return mode; },
