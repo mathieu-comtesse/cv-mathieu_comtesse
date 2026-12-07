@@ -34,8 +34,14 @@ export function createUI(campaign, world) {
     if (fresh) { root.classList.remove('in'); void root.offsetWidth; root.classList.add('in'); flap(true); body.scrollTop = 0; root.reseed?.(5 + (opened = (opened + 1) % 997) * 131); }   // never the same bones and feathers twice
     render(); mark();
   };
+  // one close button for every screen, top right of the sheet (it was a button at the bottom of each): an activity
+  // is set aside (its progress kept), the duel left, any other screen closed; none on a death or a dialogue
+  const xBtn = document.createElement('button'); xBtn.type = 'button'; xBtn.className = 'panel-x'; xBtn.setAttribute('aria-label', 'Fermer');
+  xBtn.innerHTML = '<svg class="ico"><use href="#i-cross"/></svg>'; root.append(xBtn);
+  xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
+  const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); mark(); flap(false);
     root.classList.remove('in');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -197,14 +203,13 @@ export function createUI(campaign, world) {
     card.choices.forEach((c, i) => row.append(btn((a.mode === 'swipe' ? ico('arrow', 's' + (i === 0 ? ' left' : '')) : '') + esc(c), () => campaign.submit(i))));
     body.append(row); body.insertAdjacentHTML('beforeend', fb);
     if (a.mode === 'briefing') body.append(lanes(a, p));
-    body.append(btn('Interrompre', suspend, 'quiet'));
   }
   function allocation(a, p, fb) {
     const names = a.cards[0].choices, left = a.budget - p.allocation.reduce((s, x) => s + x, 0);
     body.insertAdjacentHTML('beforeend', `<div class="card"><p>${esc(a.cards[0].question)}</p></div><p class="count">Moyens restants : ${left} / ${a.budget}</p>`);
     const row = document.createElement('div'); row.className = 'chests';
     names.forEach((n, i) => { const d = document.createElement('div'); d.className = 'chest'; d.innerHTML = `<b>${esc(n)}</b><span>${p.allocation[i]}</span>`; d.append(btn('−', () => campaign.allocate(i, -1)), btn('+', () => campaign.allocate(i, 1))); row.append(d); });
-    body.append(row); body.insertAdjacentHTML('beforeend', fb); body.append(btn('Valider la répartition', () => campaign.confirmAllocation(), 'go'), btn('Interrompre', suspend, 'quiet'));
+    body.append(row); body.insertAdjacentHTML('beforeend', fb); body.append(btn('Valider la répartition', () => campaign.confirmAllocation(), 'go'));
   }
   function assemble(a, p, fb) {
     const row = document.createElement('div'); row.className = 'tablets';
@@ -214,7 +219,6 @@ export function createUI(campaign, world) {
     if (card && !p.answers.includes(card.id)) { const ch = document.createElement('div'); ch.className = 'choices'; card.choices.forEach((c, i) => ch.append(btn(esc(c), () => campaign.submit(i)))); body.insertAdjacentHTML('beforeend', `<p class="small">Fonction de la tablette choisie :</p>`); body.append(ch); }
     body.insertAdjacentHTML('beforeend', fb);
     if (p.answers.length >= a.cards.length) body.append(btn('Vérifier l’ensemble du système', () => campaign.confirmAssembly(), 'go'));
-    body.append(btn('Interrompre', suspend, 'quiet'));
   }
   function differences(a, p, fb) {
     const st = campaign.differencesStatus();
@@ -224,7 +228,7 @@ export function createUI(campaign, world) {
     body.append(grid);
     if (p.observed) { const c = a.cards[p.card], ch = document.createElement('div'); ch.className = 'choices'; c.choices.forEach((x, i) => ch.append(btn(esc(x), () => campaign.submit(i)))); body.insertAdjacentHTML('beforeend', `<div class="card"><p><b>${esc(c.question)}</b></p><p class="small">Avant : ${esc(c.before)}<br>Après : ${esc(c.after)}</p></div>`); body.append(ch); }
     body.insertAdjacentHTML('beforeend', fb);
-    body.append(btn('Présenter le registre à Ouways', () => campaign.validateDifferences(), 'go'), btn('Interrompre', suspend, 'quiet'));
+    body.append(btn('Présenter le registre à Ouways', () => campaign.validateDifferences(), 'go'));
   }
   // the safety briefing under projectiles: three lanes, stones falling; ← → moves Dylan; a hit stuns him for a moment
   let laneEl = null, falling = [], nextDrop = 1.2;
@@ -360,14 +364,12 @@ export function createUI(campaign, world) {
       const done = campaign.questDone(q), now = q === f;
       body.insertAdjacentHTML('beforeend', `<div class="quest ${done ? 'done' : now ? 'now' : 'later'}"><b>${done ? ico('check', 's') : ''}${esc(q.title)}</b><span>${esc(campaign.act(q)?.title || '')} (${esc((q.iso || []).join(', '))})</span>${now ? `<p>${esc(q.description)}</p><p class="small">${esc(q.tip || '')}</p>` : ''}</div>`);
     }
-    body.append(btn('Fermer', close, 'go'));
   }
   function renderJournal() {
     const ev = campaign.state.evidence;
     body.innerHTML = `<p class="kicker">Écran Codex</p><h2>Le Carnet des Crânes</h2><p class="count">${ev.length} preuves, ${ev.filter((e) => e.stage === 3).length} vérifiées</p>`;
     if (!ev.length) body.insertAdjacentHTML('beforeend', '<p class="said">Les preuves apparaîtront ici au fil des activités : découvertes, décidées, réalisées puis vérifiées.</p>');
     for (const e of ev.slice().reverse()) body.insertAdjacentHTML('beforeend', `<details class="ev"><summary><b>${esc(e.name)}</b> <span>${esc(e.clause || '')}, ${STAGES[e.stage] || ''}</span></summary><p class="small">${esc(e.result)}</p></details>`);
-    body.append(btn('Fermer', close, 'go'));
   }
 
   // ---- Peuple (TribalPeopleView) : membres, état réel, fiche, responsabilités, repos, activités liées -----------------
@@ -409,7 +411,6 @@ export function createUI(campaign, world) {
       if (!dead && person !== 'dylan') body.append(btn(m.assignment === 'repos' ? 'Reprendre l’activité' : 'Ordonner un repos', () => campaign.rest(person), 'go'));
     }
     body.insertAdjacentHTML('beforeend', '<p class="count">La tribu : savoir et fatigue</p>'); body.append(list);
-    body.append(btn('Fermer', close, 'quiet'));
   }
   // ---- Carte (TribalMapView) : le village vu de haut, Dylan, l'objectif ; choisir un lieu pose le repère dessus ------
   // the map: the village seen from straight above (the same plate as the minimap, rendered from the scene), the route
@@ -442,7 +443,6 @@ export function createUI(campaign, world) {
     box.addEventListener('pointerup', () => { drag = null; box.style.cursor = ''; });
     body.querySelectorAll('.site').forEach((el) => { el.onclick = () => { if (moved > 6) return; world.guide = el.dataset.site; render(); }; });
     if (world.guide) body.append(btn('Revenir à l’objectif de la quête', () => { world.guide = null; render(); }));
-    body.append(btn('Fermer', close, 'quiet'));
   }
   // ---- Inventaire (TribalInventoryView) : le sac, l'objet choisi, l'atelier et les réserves de Neila -------------------
   function renderInventory() {
@@ -476,7 +476,6 @@ export function createUI(campaign, world) {
       body.append(row);
     }
     if (campaign.feedback && invTab !== 'Objet') body.insertAdjacentHTML('beforeend', `<p class="fb">${esc(campaign.feedback)}</p>`);
-    body.append(btn('Fermer', close, 'quiet'));
   }
   // ---- Technologie (TribalKnowledgeView) : l'arbre des notions par phase, missions liées, prérequis, savoir -----------
   function renderTech() {
@@ -496,7 +495,6 @@ export function createUI(campaign, world) {
       ${clause === '4.1' || clause === '4.2' ? '<p class="small">Amd 1:2024, examine la pertinence du changement climatique et les attentes associées pour les activités de la tribu.</p>' : ''}
       <p class="small">Une mesure construite doit encore être contrôlée. Les titres sont des repères pédagogiques ; ils ne constituent pas une certification.</p></div>`);
     if (qs.length) body.append(btn('Voir la mission liée', () => open('quest'), 'go'));
-    body.append(btn('Fermer', close, 'quiet'));
   }
 
   function render() {
@@ -506,7 +504,7 @@ export function createUI(campaign, world) {
     else if (mode === 'quest') renderQuests(); else if (mode === 'journal') renderJournal();
     else if (mode === 'people') renderPeople(); else if (mode === 'map') renderMap(); else if (mode === 'inventory') renderInventory(); else if (mode === 'tech') renderTech();
     for (const h of body.querySelectorAll('h2')) cutLetters(h);   // titles cut out letter by letter
-    fit();
+    fit(); markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits
   function fit() { body.style.zoom = ''; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
