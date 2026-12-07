@@ -356,9 +356,9 @@
 
   /* the minimap: a plate of the village seen from above, pinned under the tools; a click opens the big map */
   #mini { position: fixed; top: 82px; right: 16px; padding: 7px; border: 0; cursor: zoom-in; transform: rotate(1deg); z-index: 3; }
-  #mini canvas { display: block; width: 236px; height: 168px; border-radius: 3px 8px 4px 9px; box-shadow: inset 0 0 0 1px rgb(var(--sh) / .5); }
+  #mini #minimap { display: block; width: 236px; height: 168px; border-radius: 3px 8px 4px 9px; box-shadow: inset 0 0 0 1px rgb(var(--sh) / .5); }
   body.cine-on #mini { display: none; }
-  @media (max-width: 640px) { #mini { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; right: auto; transform: translateX(-50%) rotate(1deg); padding: 5px; } #mini canvas { width: 132px; height: 94px; } }
+  @media (max-width: 640px) { #mini { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; right: auto; transform: translateX(-50%) rotate(1deg); padding: 5px; } #mini #minimap { width: 132px; height: 94px; } }
   /* the big map: the same plate, zoomable and draggable */
   .bigmap { position: relative; overflow: hidden; height: min(52vh, 420px); margin: 8px 0; border-radius: 3px 8px 4px 9px; box-shadow: var(--cut), inset 0 0 0 1px rgb(var(--sh) / .4); cursor: grab; touch-action: none; background: #c8b48a; }
   .bigmap svg { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
@@ -439,3 +439,10 @@
   /* the verdict under an answer: green paper for a right one, red for a correction */
   .fb.good { background: linear-gradient(rgb(120 180 70 / .55), rgb(120 180 70 / .55)), var(--slip-t, none) #9fcb6a; box-shadow: inset 4px 0 0 #4f7f22; color: #23300f; } .fb.good::before { background: radial-gradient(circle at 35% 35%, #8fbf58, #3f6a1c 70%); }
   .fb.bad { background: linear-gradient(rgb(225 95 70 / .5), rgb(225 95 70 / .5)), var(--slip-t, none) #f19a82; box-shadow: inset 4px 0 0 #a8321f; color: #3a120c; } .fb.bad::before { background: radial-gradient(circle at 35% 35%, #e86a48, #8e2f2a 70%); }
+
+  /* the sheet's close button, top right: a cut-out paper cross on a stone tab */
+  #panel .panel-x { position: absolute; top: 12px; right: 14px; z-index: 5; width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
+    background: var(--stone-t, none) #a9a2bc; border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; box-shadow: var(--cut), 2px 3px 0 rgb(var(--sh) / .35); transform: rotate(-4deg); transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+  #panel .panel-x .ico { width: 22px; height: 22px; } #panel .panel-x:hover { transform: rotate(8deg) scale(1.1); } #panel .panel-x:active { transform: translate(1px, 2px); }
+  #panel .panel-x[hidden] { display: none; }
+  #panel-body .kicker, #panel h2 { max-width: calc(100% - 52px) !important; }   /* clear of the close button */
