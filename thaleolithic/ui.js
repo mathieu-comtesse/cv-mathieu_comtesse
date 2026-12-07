@@ -163,7 +163,8 @@ export function createUI(campaign, world) {
   function renderActivity() {
     const a = campaign.current;
     if (!a) {   // finished: the outro and what the Carnet now holds
-      body.innerHTML = `<p class="kicker">Preuve vérifiée</p><h2>Carnet des Crânes</h2><p class="said">${esc(campaign.feedback).replace(/\n/g, '<br>')}</p>`;
+      const [note, ...outro] = campaign.feedback.split('\n\n'), judged = /^(Bonne réponse|Mauvaise réponse|Répartition corrigée|Temps écoulé)/.test(note);   // the last decision's verdict, coloured, above the outro
+      body.innerHTML = `<p class="kicker">Preuve vérifiée</p><h2>Carnet des Crânes</h2>${judged ? `<p class="fb ${/^Bonne/.test(note) ? 'good' : 'bad'}">${esc(note)}</p>` : ''}<p class="said">${esc(judged ? outro.join('\n\n') : campaign.feedback).replace(/\n/g, '<br>')}</p>`;
       body.append(btn('Continuer', close, 'go')); return;
     }
     const p = campaign.progress(a.id), tl = a.duration ? Math.max(0, a.duration - p.seconds) : 0, timer = a.duration ? `<p class="timer">${fuse(tl / a.duration, tl, `Il reste ${Math.ceil(tl)} secondes`, a.id, 92)}</p>` : '';
@@ -173,7 +174,8 @@ export function createUI(campaign, world) {
       if (a.mode === 'briefing') body.insertAdjacentHTML('beforeend', `<div class="card rules"><p><b>Consigne</b></p><p>Des pierres grises tombent dans trois couloirs. Change de couloir avec <kbd>←</kbd> <kbd>→</kbd> (ou <kbd>Q</kbd> <kbd>D</kbd>) pour les esquiver.</p><p>En même temps, réponds aux ${a.cards.length} cartes du point sécurité, puis tiens jusqu’à la fin du minuteur (${a.duration} s). Une pierre reçue t’étourdit un instant et compte comme une erreur.</p><p class="small">Le minuteur et les pierres ne démarrent qu’au clic sur Commencer.</p></div>`);
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
-    const fb = campaign.feedback ? `<p class="fb${campaign.wrongLast ? ' bad' : ''}">${esc(campaign.feedback)}</p>` : '';
+    const fbCls = campaign.wrongLast ? ' bad' : /^Bonne réponse/.test(campaign.feedback) ? ' good' : '';   // red for a correction, green for a right answer
+    const fb = campaign.feedback ? `<p class="fb${fbCls}">${esc(campaign.feedback)}</p>` : '';
     if (a.mode === 'allocation') return allocation(a, p, fb);
     if (a.mode === 'assemble') return assemble(a, p, fb);
     if (a.mode === 'differences') return differences(a, p, fb);
@@ -296,7 +298,7 @@ export function createUI(campaign, world) {
     q.answers.forEach((a, i) => { const b = btn(esc(a.text), () => d.answer(i)); if (s.phase === 'verdict') { b.disabled = true; b.classList.add(a.quality === 2 ? 'right' : i === s.picked ? 'wrong' : 'other'); } row.append(b); });
     body.append(row);
     if (s.phase === 'verdict') {
-      body.insertAdjacentHTML('beforeend', `<p class="banner">${esc(s.banner)}</p><p class="fb${q.answers[s.picked]?.quality < 2 ? ' bad' : ''}">${esc(s.feedback)}</p>`);
+      body.insertAdjacentHTML('beforeend', `<p class="banner">${esc(s.banner)}</p><p class="fb${q.answers[s.picked]?.quality < 2 ? ' bad' : ' good'}">${esc(s.feedback)}</p>`);
       body.append(btn('Épreuve suivante', () => d.next(), 'go'));
     }
   }
