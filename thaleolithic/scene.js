@@ -1063,6 +1063,21 @@ export function buildVillage(campaign) {
   const splash = (x0, z0, x1, z1, n = 14) => { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(bitGeo, waterMats[i % 4]); m.scale.set(0.12 + Math.random() * 0.14, 0.12 + Math.random() * 0.1, 1); m.position.set(x0, 1.6, z0); H.scene.add(m); const T = 0.55 + Math.random() * 0.25; bits.push({ m, v: [(x1 - x0) / T + (Math.random() - 0.5) * 1.5, 5 + Math.random() * 2.5, (z1 - z0) / T + (Math.random() - 0.5) * 0.8], w: [Math.random() * 9, Math.random() * 9], life: 1.4 + Math.random() * 0.6, down: false }); } };
   const emberMat = new THREE.MeshBasicMaterial({ color: '#ffb050', toneMapped: false, side: THREE.DoubleSide }), embers = [];
   const burn = { on: false, lit: [], douse: null }; ctl.burn = burn;
+  // the blaze is heard: crackling and the roar of the flames, and now and then a villager running past screaming
+  // (a high wail that cracks, a yelp, a « ouh ouh ouh »), bobbing as they shout; quieter the farther Dylan is
+  let blazeT = 0, screamT = 2;
+  H.onStep((t, dt) => {
+    if (!burn.on || !burn.lit.length) return; const sx = H.sfx; if (!sx) return;
+    const near = Math.min(1, ...burn.lit.map((b) => Math.hypot(b.x - H.hero.group.position.x, b.z - H.hero.group.position.z) / 30)), v = 1 - near * 0.7;
+    if ((blazeT -= dt) <= 0) { blazeT = 0.18 + Math.random() * 0.25; sx.play('crackle', { v: 0.22 * v }); if (Math.random() < 0.15) sx.play('rumble', { dur: 1.2, v: 0.12 * v }); }
+    if ((screamT -= dt) <= 0) { screamT = 1.6 + Math.random() * 2.6;
+      const runners = Object.values(people).filter((p) => p.hurry && !p.dying && !p.h.held); const p = runners[Math.floor(Math.random() * runners.length)]; if (!p) return;
+      const f0 = (p.pr.f0 || 160) * (1.8 + Math.random() * 0.7), kind = Math.floor(Math.random() * 3); talkPulse(p.id, 1.2);
+      if (kind === 0) sx.play('grunt', { f0, dur: 0.9, vowel: 'a', bend: 0.45, rough: 0.5, trem: 0.06, v: 0.14 * v });
+      else if (kind === 1) sx.play('grunt', { f0: f0 * 1.2, dur: 0.25, vowel: 'i', bend: 0.3, v: 0.13 * v });
+      else for (let k = 0; k < 3; k++) setTimeout(() => sx.play('grunt', { f0: f0 * 0.9, dur: 0.16, vowel: 'u', bend: 0.2, v: 0.12 * v }), k * 190);
+    }
+  });
   const setLevel = (b, L) => { b.level = L; const k = Math.max(0.001, L); b.flames.forEach((f) => f.group.scale.setScalar(k)); b.smoke.rotation.x = L > 0.25 ? 0 : Math.PI / 2; };
   burn.start = () => {
     if (burn.on) return; burn.on = true; burn.lit = []; burn.douse = null;

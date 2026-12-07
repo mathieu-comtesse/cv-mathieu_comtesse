@@ -212,7 +212,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     if (!p.answers.includes(card.id)) p.answers.push(card.id);
     p.guideSeen = true; p.card++;
     if (a.mode === 'assemble') while (p.card < a.cards.length && p.answers.includes(a.cards[p.card].id)) p.card++;
-    const why = right ? card.explanation : `Mauvaise réponse. La bonne réponse : « ${String(card.choices[card.correct]).replace(/\.$/, '')} ». ${card.explanation}`;
+    const why = right ? `Bonne réponse ! ${card.explanation}` : `Mauvaise réponse. La bonne réponse : « ${String(card.choices[card.correct]).replace(/\.$/, '')} ». ${card.explanation}`;
     feedback = a.mode === 'assemble' ? (right ? 'Tablette reliée. ' : '') + why : why;
     setEvidence(a, 1, p.answers.join(', '));
     if (a.mode === 'differences') {
@@ -236,7 +236,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     if (current?.mode !== 'allocation') return false; const p = cur();
     const ok = [0, 1, 2].every((i) => p.allocation[i] >= current.needs[i]); state.tally[ok ? 'right' : 'wrong']++; wrongLast = !ok;
     if (!ok) { p.mistakes++; p.allocation = current.needs.slice(); }
-    p.card = current.cards.length; finish(ok ? '' : `Répartition corrigée : formation ${current.needs[0]}, stockage ${current.needs[1]}, foyer ${current.needs[2]}. Chaque objectif a ses propres besoins.`); return true;
+    p.card = current.cards.length; finish(ok ? 'Bonne réponse ! Chaque objectif reçoit les moyens dont il a besoin.' : `Répartition corrigée : formation ${current.needs[0]}, stockage ${current.needs[1]}, foyer ${current.needs[2]}. Chaque objectif a ses propres besoins.`); return true;
   }
   const workReady = () => current?.mode === 'risk' && cur().card >= current.cards.length;
   function performWork() {
@@ -295,7 +295,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     if (!state.ending) state.wallSeconds += dt;
     if (state.working && (state.working.left -= dt) <= 0) { const w = state.working; state.working = null; if (w.recipe) finishRecipe(w.id); else finishAction(w.id); }
     if (!current || guideOpen() || timedOut) return;
-    const p = cur(); p.seconds += dt; if (workReady() && p.worked) p.workSeconds += dt;
+    const p = cur(); p.seconds += dt; if (workReady() && p.worked) { const w0 = Math.ceil(3 - p.workSeconds); p.workSeconds += dt; if (Math.ceil(3 - p.workSeconds) !== w0) emit(); }   // the check's countdown: one update a second
     if (current.duration > 0 && p.seconds >= current.duration && !(current.mode === 'assemble' && p.card >= current.cards.length)) {
       if (current.mode === 'briefing' && p.card >= current.cards.length) { finish(); return; }
       // no second try: when the time is up the activity closes on what was done; every decision not taken counts as
@@ -478,13 +478,15 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   // ---- Duel des menhirs (MenhirDuel.cs) -----------------------------------------------------------------------------
   const Q = menhir.questions;
   const duelFresh = () => ({ phase: 'choose', mode: 0, question: 0, cleared: Q.map(() => false), mistakes: Q.map(() => 0), dylan: 100, chief: 100, energy: 100, combat: 0, cooldown: 0, bossAt: 5, guardUntil: 0, jumpUntil: 0, t: 0, keys: '', banner: '', caption: '', feedback: '' });
+  const DUEL_FIGHT = 7;   // seconds of fight before each trial's question
   const duel = {
     get s() { return state.menhir; },
     start() { state.menhir = state.menhir && state.menhir.phase !== 'victory' ? { ...state.menhir, phase: 'choose' } : duelFresh(); emit(); },
     choose(mode) { const s = state.menhir; if (s?.phase !== 'choose') return; s.mode = mode; this.round(); },
     // each trial opens on its question at once (players hit the chief without seeing the trial button below)
-    round() { const s = state.menhir; s.phase = 'question'; s.combat = 0; s.cooldown = 0; s.bossAt = s.t + 5; s.question = s.cleared.findIndex((c) => !c); s.banner = `ÉPREUVE ${s.question + 1} : ${Q[s.question].title}`; s.caption = 'Mathieu : « Cinq décisions. Les coups seuls ne valident aucune épreuve. »'; emit(); },
-    get canQuestion() { const s = state.menhir; return s?.phase === 'combat' && s.combat >= 4; },
+    round() { const s = state.menhir; s.phase = 'combat'; s.combat = 0; s.cooldown = 0; s.bossAt = s.t + 5; s.question = s.cleared.findIndex((c) => !c); s.banner = `ÉPREUVE ${s.question + 1} : ${Q[s.question].title}`; s.caption = 'Mathieu : « Cinq décisions. Les coups seuls ne valident aucune épreuve. »'; emit(); },
+    get canQuestion() { const s = state.menhir; return s?.phase === 'combat' && s.combat >= 2; },
+    get questionIn() { const s = state.menhir; return s?.phase === 'combat' ? Math.max(0, DUEL_FIGHT - s.combat) : 0; },
     get stage() { const c = state.menhir?.chief ?? 100; return c < 30 ? 3 : c < 65 ? 2 : 1; },
     openQuestion() { if (this.canQuestion) { state.menhir.phase = 'question'; emit(); } },
     attack(heavy) {
@@ -504,7 +506,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       state.tally[a.quality === 2 ? 'right' : 'wrong']++;
       if (a.quality < 2) s.mistakes[s.question]++;
       s.banner = a.quality === 2 ? 'DÉCISION VÉRIFIÉE' : a.quality === 1 ? 'DÉCISION PARTIELLE' : 'MAUVAISE DÉCISION';
-      s.feedback = a.quality === 2 ? q.correction : `La bonne décision : « ${best.text.replace(/\.$/, "")} ». ${q.correction}`;
+      s.feedback = a.quality === 2 ? `Bonne réponse ! ${q.correction}` : `La bonne décision : « ${best.text.replace(/\.$/, "")} ». ${q.correction}`;
       s.chief = Math.min(s.chief, 100 - s.cleared.filter(Boolean).length * 20);
       if (a.quality === 2) { s.dylan = Math.min(100, s.dylan + 12); s.energy = Math.min(100, s.energy + 30); }
       else s.dylan = Math.max(8, s.dylan - (a.quality === 1 ? 6 : 15));
@@ -521,7 +523,9 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     tick(dt) {
       const s = state.menhir; if (s?.phase === 'carve') { if ((s.carveT = (s.carveT || 0) + dt) > 2.8) this.round(); return; }
       if (!s || s.phase !== 'combat') return;
-      s.t += dt; s.combat += dt; s.cooldown = Math.max(0, s.cooldown - dt);
+      s.t += dt; const c0 = Math.ceil(DUEL_FIGHT - s.combat); s.combat += dt; s.cooldown = Math.max(0, s.cooldown - dt);
+      if (s.combat >= DUEL_FIGHT) { s.phase = 'question'; emit(); return; }   // a few seconds of fight, then the trial opens by itself (E opens it sooner)
+      if (Math.ceil(DUEL_FIGHT - s.combat) !== c0) emit();
       if (s.mode === 0 && s.t >= s.bossAt) {   // Arcade : le chef attaque toutes les 5 s ; sauter évite, la garde réduit
         s.bossAt = s.t + 5; const avoided = s.t < s.jumpUntil, guarded = s.t < s.guardUntil, damage = avoided ? 0 : guarded ? 2 : 8;
         s.dylan = Math.max(0, s.dylan - damage); s.lastBoss = s.t;
