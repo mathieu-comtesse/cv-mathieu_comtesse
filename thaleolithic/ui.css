@@ -83,7 +83,7 @@
   #work i { position: absolute; left: 13px; bottom: 11px; height: 6px; max-width: calc(100% - 26px); background: var(--accent); width: 0; z-index: 1; }
 
   /* the panel: a sheet that slides up from below, framed like an atlas plate, with a shadow ahead of its leading edge */
-  #panel { position: fixed; left: max(14px, env(safe-area-inset-left)); top: var(--top, 140px); transform: var(--tilt); width: min(520px, calc(100vw - 28px)); max-height: calc(100vh - var(--top, 140px) - 20px); display: flex; flex-direction: column; z-index: 4;
+  #panel { position: fixed; left: max(14px, env(safe-area-inset-left)); top: var(--top, 140px); transform: var(--tilt); width: min(520px, calc(100vw - 28px)); max-height: calc(100dvh - var(--top, 140px) - 20px); display: flex; flex-direction: column; z-index: 4;
     box-shadow: var(--frame), var(--cut), 1px 2px 0 var(--edge), var(--contact), var(--cast); }
   #panel-body { overflow: auto; min-height: 0; padding: 22px 26px 22px; overscroll-behavior: contain; }
   #panel.runner { top: auto; bottom: 18px; --tilt: none; max-height: 30vh; }
@@ -253,7 +253,7 @@
   /* no scroll bar anywhere in the game: a panel that would overflow is fitted (ui.js fit), the wheel still works */
   * { scrollbar-width: none; } ::-webkit-scrollbar { display: none; }
   /* the duel's decisions take the whole screen; during the fight the sheet steps aside for the HUD */
-  #panel.full { left: 50%; top: 50%; width: min(1000px, calc(100vw - 32px)); max-height: calc(100vh - 32px); --tilt: translate(-50%, -50%) rotate(-.3deg); z-index: 6; }
+  #panel.full { left: 50%; top: 50%; width: min(1000px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); --tilt: translate(-50%, -50%) rotate(-.3deg); z-index: 6; }
   #panel.full .q { font: 600 22px/1.35 var(--serif); margin: 6px 0 0; }
   #panel.full .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-top: 14px; } #panel.full .answers .btn { margin: 0; padding: 14px 18px; font-size: 16.5px; }
   #panel.full .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } #panel.full .modes .btn { margin: 0; padding: 18px; text-align: center; }
