@@ -82,6 +82,28 @@ H.onStep((t, dt) => {
 });
 
 // the welcome sheet: continue or begin anew
+// true full screen: no tabs nor address bar, kept through portrait/landscape turns. It needs a tap, so it starts
+// with the title buttons and the tools bar can toggle it. An iPhone has no such API for a page: the game installed
+// on the home screen (manifest, apple-mobile-web-app-capable) opens without any browser bar instead.
+const root = document.documentElement, canFull = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+function full(on) {
+  if (!canFull || standalone || Q.has('capture') || on === isFull()) return;
+  try {
+    const p = on ? (root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen())
+      : (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen());
+    p?.catch?.(() => {});
+  } catch { /* refused: the game simply stays in the page */ }
+}
+const fullBtn = document.getElementById('btn-full');
+fullBtn.hidden = !canFull || !!standalone; fullBtn.onclick = () => full(!isFull());
+const fullSel = () => fullBtn.classList.toggle('sel', isFull());
+// a turn of the device or a switch of full screen resizes the view; some browsers report the new size late
+const refit = () => { fullSel(); for (const t of [0, 250, 700]) setTimeout(() => dispatchEvent(new Event('resize')), t); };
+for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, refit);
+(screen.orientation || window).addEventListener?.(screen.orientation ? 'change' : 'orientationchange', refit);
+document.getElementById('ios-full').hidden = canFull || !!standalone || !/iPhone|iPod/.test(navigator.userAgent);
 const intro = document.getElementById('intro');
 const started = campaign.state.done.length > 0;
 document.getElementById('continue').hidden = !started;
@@ -90,7 +112,7 @@ document.getElementById('continue').hidden = !started;
 const struck = (b, go) => {
   b.innerHTML = [...b.textContent].map((c, i) => `<span class="pl" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
   b.onclick = () => {
-    if (b.classList.contains('hit')) return; sfx.unlock(); sfx.play('hit'); b.classList.add('hit');
+    if (b.classList.contains('hit')) return; full(true); sfx.unlock(); sfx.play('hit'); b.classList.add('hit');
     for (let k = 0; k < 14; k++) { const c = document.createElement('i'), a = Math.random() * 6.283, d = 40 + Math.random() * 70; c.className = 'chip'; c.style.cssText = `--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.7 - 20}px;--r:${(Math.random() - 0.5) * 540}deg;--c:${['#e0a24a', '#fbf1de', '#9a3328', '#a9a2bc'][k % 4]}`; b.append(c); }
     setTimeout(() => { b.classList.remove('hit'); b.querySelectorAll('.chip').forEach((c) => c.remove()); go(); }, 520);
   };
