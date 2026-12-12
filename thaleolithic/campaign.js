@@ -5,6 +5,8 @@
 // et MenhirDuel.cs (Duel des menhirs : modes, vies, énergie, qualité des réponses, défaite et reprise).
 // Données chargées telles quelles : CampaignV17.json, MenhirDuel.json, UngaBungaCampaign.json, UngaBungaQuests.json.
 
+import { CONTEXT_SORT, contextCards, contextRound, shuffle } from './context-sort.js';
+
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
 export const ITEMS = [
@@ -63,18 +65,17 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     DECOR('decoy_name', 'Nom du mammouth apprivoisé', 'Sans nom', 'Il s’appelle Gérard', 17),
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
-  // the right answer was nearly always the first: in the modes where the order of the choices means nothing, they are
-  // shuffled once per card (seeded by its id, so a card keeps the same order from one game to the next)
-  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing']);
-  const shuffleCard = (c, k) => { if (!Array.isArray(c.choices) || c.choices.length < 2 || c.correct == null) return c;
-    let h = 2166136261; for (const ch of (c.id || '') + '|' + (c.question || '') + '|' + k) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
-    h = (h ^ (h >>> 16)) >>> 0; h = Math.imul(h, 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; h = Math.imul(h, 3266489909) >>> 0; h = (h ^ (h >>> 16)) >>> 0;
-    const n = c.choices.length, at = h % n, rest = c.choices.filter((_, i) => i !== c.correct), choices = [...rest.slice(0, at), c.choices[c.correct], ...rest.slice(at)];
-    return { ...c, choices, correct: at }; };
+  // Keep the order where choices act as fixed controls (swipe, assembly, allocation, differences).
+  const SHUFFLED = new Set(['pair', 'risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing']);
+  const PARTIES = {
+    workers: ['Conditions de travail sûres au poste', 'Une répartition des primes entre ateliers', 'Le tarif de vente des silex'],
+    contractor: ['Le calendrier et le volume des livraisons', 'Les risques réciproques, les accès et la coordination', 'Les compétences des employés permanents du village'],
+    seasons: ['Anticiper les crues et préserver les accès sûrs', 'Accélérer les livraisons quand le niveau est bas', 'Revoir le prix de l’argile après chaque crue'],
+  };
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
-    V17_SWOT: 'Forces, faiblesses, menaces, opportunités… Range-moi ça dans quatre paniers. Moi, je garde le transat.',
-    V17_PARTIES: 'Chacun attend quelque chose de nous : la tribu, les voisins, les esprits. Relie chaque besoin à qui le porte.',
+    V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
+    V17_PARTIES: 'Chacun attend quelque chose de nous : la tribu, les voisins, les esprits. Écoute chaque groupe et repère ce qui compte pour la sécurité.',
     V17_SCOPE: 'Le système couvre… tout ? Rien ? Juste mon transat ? Aide-moi à tracer la limite.',
     V17_RISK_SILEX: 'Viens voir l’atelier. Ça taille, ça vole, ça rebondit. Dis-moi ce que tu vois avant que je perde un œil.',
     V17_RISK_QUARRY: 'La carrière bouge un peu ces temps-ci. Rien de grave, sûrement. Jette un œil quand même.',
@@ -99,7 +100,10 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   const TIMERS = { V17_SCOPE: 180, V17_BRIEFING: 30 };   // the safety briefing under the stones: 30 s, not a minute
   const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === 'V17_DIFFERENCES' ? { cards: withDecoys(a.cards) } : {}) }]));
   for (const a of activities.values()) if (!a.intro && INTROS[a.id]) a.intro = INTROS[a.id];
-  for (const a of activities.values()) if (SHUFFLED.has(a.mode)) a.cards = a.cards.map((c, k) => shuffleCard(c, k));
+  const context = activities.get(CONTEXT_SORT);
+  if (context) context.cards = contextCards(context.cards);
+  const parties = activities.get('V17_PARTIES');
+  if (parties) parties.cards = parties.cards.map((card) => ({ ...card, choices: PARTIES[card.id] || card.choices }));
   const menhirQuest = legacy.quests.find((q) => q.id === MENHIR_QUEST);
   // actions et dialogues génériques du jeu (l'abri) : leurs effets s'appliquent comme dans CampaignRuntime
   const actions = new Map(base.actions.map((a) => [a.id, a])), dialogues = new Map(base.dialogues.map((d) => [d.id, d]));
@@ -190,7 +194,19 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     const a = activities.get(id); if (!a) return false;
     const p = progress(id); if (p.completed) return false;
     if (a.mode === 'assemble') { p.answers = a.cards.filter((c) => p.answers.includes(c.id)).map((c) => c.id); p.card = a.cards.findIndex((c) => !p.answers.includes(c.id)); if (p.card < 0) p.card = a.cards.length; }
-    current = a; timedOut = false;
+    if (id === CONTEXT_SORT && !p.sort) {
+      p.sort = contextRound(a.cards);
+      // Old in-progress rounds used an ordered quiz. Keep their history but check the new board independently.
+      if (p.card || p.answers.length) p.guideSeen = true;
+    }
+    if (SHUFFLED.has(a.mode)) {
+      p.choiceOrders ??= a.cards.map((card) => shuffle(card.choices.map((_, i) => i)));
+      current = { ...a, cards: a.cards.map((card, i) => {
+        const order = p.choiceOrders[i];
+        return { ...card, choices: order.map((index) => card.choices[index]), correct: order.indexOf(card.correct) };
+      }) };
+    } else current = a;
+    timedOut = false;
     feedback = a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
     setEvidence(a, p.worked ? 2 : p.answers.length ? 1 : 0, p.worked ? a.measure : 'Activité observée, décisions et acquis conservés.');
     save(); emit(); return true;
@@ -199,7 +215,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut) return false;
+    if (!current || timedOut || current.id === CONTEXT_SORT) return false;
     const a = current, p = cur();
     if (a.mode === 'differences' && !p.observed) return false;
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -222,6 +238,49 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     // Finish → ValidateDifferencesInternal : les différences ne se valident que si le minimum, les critiques et les notions y sont
     const ready = a.mode !== 'differences' || (() => { const st = differencesStatus(); return st.found >= st.minimum && st.critical && st.concepts; })();
     if (p.card >= a.cards.length && !HOLD.has(a.mode) && ready) finish(right ? '' : why); else { save(); emit(); }
+    return true;
+  }
+  function placeContextCard(id, basket) {
+    if (current?.id !== CONTEXT_SORT || guideOpen()) return false;
+    const round = cur().sort;
+    if (!round.ids.includes(id) || round.checked[id] === 'ready' || (basket !== null && !round.baskets.includes(basket))) return false;
+    if (basket === null) delete round.placements[id];
+    else round.placements[id] = basket;
+    save(); emit(); return true;
+  }
+  function canCheckContext() {
+    if (current?.id !== CONTEXT_SORT || guideOpen()) return false;
+    const round = cur().sort;
+    return round.ids.every((id) => round.placements[id] != null)
+      && round.ids.some((id) => round.checked[id] !== 'ready' && round.checked[id] !== round.placements[id]);
+  }
+  function checkContext() {
+    if (!canCheckContext()) return false;
+    const p = cur(), round = p.sort;
+    round.attempts++;
+    let wrong = 0, newlyWrong = 0;
+    for (const id of round.ids) {
+      if (round.checked[id] === 'ready') continue;
+      if (round.checked[id] === round.placements[id]) { wrong++; continue; }
+      const card = current.cards.find((item) => item.id === id);
+      const right = round.placements[id] === card.correct;
+      round.checked[id] = right ? 'ready' : round.placements[id];
+      state.tally[right ? 'right' : 'wrong']++;
+      if (right && !p.answers.includes(id)) p.answers.push(id);
+      if (!right) { wrong++; newlyWrong++; }
+    }
+    p.mistakes += newlyWrong;
+    wrongLast = wrong > 0;
+    if (!wrong) {
+      const result = round.ids.map((id) => {
+        const card = current.cards.find((item) => item.id === id);
+        return card.choices[card.correct] + ' : ' + card.question;
+      }).join('\n');
+      finish('Bonne réponse ! Les quatre observations ont été classées et contrôlées.', result);
+    } else {
+      setEvidence(current, 1, 'Classement à corriger avant validation.');
+      save(); emit();
+    }
     return true;
   }
   // l'assemblage peut se faire dans n'importe quel ordre : on choisit la tablette, puis sa fonction
@@ -271,10 +330,10 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     cur().people = people; finish(); return true;
   }
   function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
-  function finish(note = '') {   // note: the correction of the last decision, kept above the outro
+  function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
     const a = current, p = cur();
     p.completed = p.verified = true;
-    setEvidence(a, 3, a.outro || 'Résultat conservé.', 'Choix et preuves contrôlés à l’étape de jeu ' + Math.round(state.wallSeconds));
+    setEvidence(a, 3, result || a.outro || 'Résultat conservé.', 'Choix et preuves contrôlés à l’étape de jeu ' + Math.round(state.wallSeconds));
     if (a.id === 'V17_DEBRIEF_FIRE') setFlag('v17:alarm', false);
     if (FINISH_FLAGS[a.id]) setFlag(FINISH_FLAGS[a.id]);
     current = null; completeAction(a.id);
@@ -545,7 +604,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     canAssignTask, queueTask, cancelTask, tasksOf, villageStep, survive, warnings, brain: (id) => brain[id],
     quantity, craft, craftCheck, useItem, transfer, rest, memberStatus, clauseQuests, clauseVerified, clauseProgress, clauseStatus,
     progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, verified,
-    begin, dismissGuide, suspend, submit, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
+    begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
     observe, validateDifferences, validateAssembly, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),

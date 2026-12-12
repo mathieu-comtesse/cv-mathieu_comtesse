@@ -105,7 +105,7 @@ for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEven
 (screen.orientation || window).addEventListener?.(screen.orientation ? 'change' : 'orientationchange', refit);
 document.getElementById('ios-full').hidden = canFull || !!standalone || !/iPhone|iPod/.test(navigator.userAgent);
 const intro = document.getElementById('intro');
-const started = campaign.state.done.length > 0;
+const started = campaign.state.done.length > 0 || Object.values(campaign.state.progress).some((p) => p.sort || p.guideSeen || p.card > 0);
 document.getElementById('continue').hidden = !started;
 // the title buttons are cut stone: hovered, the letters hop one after the other and an ember glows; clicked, the
 // slab is struck, paper chips fly, then the game goes on

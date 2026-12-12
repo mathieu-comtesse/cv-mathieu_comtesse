@@ -446,3 +446,57 @@
   #panel .panel-x .ico { width: 22px; height: 22px; } #panel .panel-x:hover { transform: rotate(8deg) scale(1.1); } #panel .panel-x:active { transform: translate(1px, 2px); }
   #panel .panel-x[hidden] { display: none; }
   #panel-body .kicker, #panel h2 { max-width: calc(100% - 52px) !important; }   /* clear of the close button */
+
+/* Aurélien’s sorting table sits under the village action, with folded-paper cards and woven drop targets. */
+#panel.context-board {
+  width: min(940px, calc(100vw - 32px)); max-height: min(64dvh, calc(100dvh - 28px));
+  left: 50%; top: auto; bottom: max(12px, env(safe-area-inset-bottom)); --tilt: translateX(-50%); z-index: 6;
+}
+#panel.context-board #panel-body { padding: 18px 26px 20px; scrollbar-width: thin; }
+#panel.context-board h2 { font-size: clamp(17px, 2.2vw, 23px); margin-bottom: 5px; }
+body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visibility: hidden; }
+.context-intent { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+.context-intent p { margin: 5px 0 7px; font-size: .9rem; }
+.context-intent span { flex: none; font-weight: bold; font-size: .82rem; }
+.context-table { display: grid; gap: 8px; }
+.context-tray, .context-baskets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.context-tray { min-height: 48px; align-items: stretch; padding: 9px; border-radius: 7px; background: #48281d22; box-shadow: inset 0 2px 6px #37241738; }
+.context-tray > p { grid-column: 1 / -1; margin: auto; font-size: .83rem; text-align: center; }
+.context-basket {
+  --band: #695539;
+  display: flex; flex-direction: column; gap: 5px; align-items: stretch; min-height: 86px; padding: 7px 8px 11px;
+  color: #28170e; border: 2px solid #674324; border-radius: 12px 12px 28% 28% / 10px 10px 16px 16px;
+  background: repeating-linear-gradient(10deg,#70482336 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(97deg,#58301855 0 2px,#e6a95980 2px 5px,#9e643c70 5px 8px), #bd8851;
+  box-shadow: inset 0 -7px 12px #59321c62, 1px 3px 0 #53321f, 0 4px 8px #3b251f40;
+}
+.context-basket[data-category="0"] { --band: #526438; }
+.context-basket[data-category="1"] { --band: #805422; }
+.context-basket[data-category="2"] { --band: #405d72; }
+.context-basket[data-category="3"] { --band: #7d332e; }
+.context-basket .context-target { background: var(--band); color: #fff4d8; margin: 0; padding: 5px 4px; min-height: 40px; }
+.context-target small, .context-paper small { display: block; font-size: .73rem; }
+.context-basket .context-target b { display: block; }
+.context-paper { background: var(--card-t, none) #f7e7bd; color: #302013; border-radius: 3px 5px 7px 4px; box-shadow: 0 2px 4px #40271e55; }
+.context-paper :is(.context-card, div) { width: 100%; height: auto; display: block; margin: 0; border-radius: inherit; padding: 6px 7px; text-align: left; font-size: .82rem; line-height: 1.24; }
+.context-paper .context-card { background: transparent; color: inherit; touch-action: none; cursor: grab; min-height: 42px; }
+.context-card:active { cursor: grabbing; }
+.context-card[aria-pressed="true"], .context-table .drop-active { outline: 3px solid #843f17; outline-offset: 1px; }
+.context-ghost { position: fixed; top: 0; left: 0; max-width: 190px; padding: 10px; color: #301911; background: #f7e7bd; box-shadow: 2px 5px 12px #2c141485; border: 1px solid #7d4b28; border-radius: 5px; pointer-events: none; z-index: 30; font-size: .85rem; }
+.context-paper small { font-weight: bold; margin-bottom: 3px; }
+.context-paper .ico { width: 18px; height: 18px; margin-right: 5px; vertical-align: middle; }
+.context-paper .context-note { margin: 0; padding: 3px 7px 5px; }
+.context-paper.filed .context-note { color: #315021; }
+.context-paper.revise .context-note { color: #76231d; }
+.context-paper.revise { outline: 2px solid #94452e; }
+.context-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.context-controls .btn { margin: 0; }
+.context-selection:empty { display: none; }
+.context-selection, .context-verdict { margin: 7px 0 0; font-size: .84rem; }
+.context-board :is(.context-card, .context-target):focus-visible { outline: 3px solid #422749; outline-offset: 2px; }
+@media (max-width: 640px) {
+  #panel.context-board { max-height: min(79dvh, calc(100dvh - 20px)); width: calc(100vw - 24px); }
+  #panel.context-board #panel-body { padding: 16px 15px; }
+  .context-tray, .context-baskets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .context-intent { align-items: center; }
+}
