@@ -57,14 +57,14 @@ async function run() {
         return { pixelX, pixelY, width: innerWidth, panelTop: document.querySelector('#panel').getBoundingClientRect().top };
       }, { site, anchor });
       const { pixelX, pixelY, width, panelTop } = result;
-      assert(pixelX > 0 && pixelX < width && pixelY > 0 && pixelY < panelTop,
-        site + ' : le point d’intérêt doit rester au-dessus du plateau ' + JSON.stringify(result));
-      console.log(site, result);
       if (process.env.THALEOLITHIC_SCENE_SHOTS) {
         const directory = process.env.THALEOLITHIC_SCENE_SHOTS;
         await fs.mkdir(directory, { recursive: true });
         await page.screenshot({ path: path.join(directory, site + '.png') });
       }
+      assert(pixelX > 0 && pixelX < width && pixelY > 0 && pixelY < panelTop,
+        site + ' : le point d’intérêt doit rester au-dessus du plateau ' + JSON.stringify(result));
+      console.log(site, result);
     }
 
     await approach('aurelien');
@@ -84,7 +84,7 @@ async function run() {
       return world.H.view.dist > 50 && !world.people.aurelien.busy;
     });
     await approach('lorette');
-    await checkFrame('lorette', 14, [0, 1.4, 0]);
+    await checkFrame('lorette', 11, [0, 1.4, 0]);
     const witnesses = page.locator('.parties-listen');
     await witnesses.first().click();
     await page.locator('.parties-pick').first().click();
