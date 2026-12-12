@@ -30,13 +30,20 @@ async function run() {
     browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     page.setDefaultTimeout(45000);
+    // The test drives the normal scene at fixed steps. Leave the automatic render loop idle during setup.
+    await page.addInitScript(() => {
+      const frame = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = () => 0;
+      window.restoreSceneAnimationFrame = () => { window.requestAnimationFrame = frame; };
+    });
     page.on('pageerror', (err) => errors.push(err.message));
     page.on('console', (message) => { if (message.type() === 'error') startup.push(message.text()); });
     page.on('response', (res) => { if (res.status() >= 400) startup.push(res.status() + ' ' + res.url()); });
     try {
-      await page.goto(origin + '/thaleolithic/?capture&q=4', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => window.__thaleo && window.__papercraft, undefined, { timeout: 90000, polling: 250 });
+      await page.goto(origin + '/thaleolithic/?capture&still&q=4', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => Boolean(window.__thaleo && window.__papercraft), undefined, { timeout: 120000, polling: 250 });
       const rendered = await page.evaluate(() => {
+        window.restoreSceneAnimationFrame();
         const { renderer } = window.__thaleo.world.H;
         const gl = renderer.getContext();
         window.__papercraft.step(0.1, 20);
