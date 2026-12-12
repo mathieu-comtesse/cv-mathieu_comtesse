@@ -201,7 +201,6 @@ async function run() {
       for (let i = 0; i < 10 && cinema.playing; i++) cinema.stop();
     });
     await page.locator('#cine').waitFor({ state: 'hidden' });
-    await page.getByRole('button', { name: 'Continuer', exact: true }).click();
     await page.evaluate(() => {
       const { campaign, world } = window.__thaleo;
       const prep = campaign.nextAction();
