@@ -2290,6 +2290,7 @@ function dress(piece,codes,im,phase,detail){
  let mass=0
  for(let y=Y+7;y<Y+24;y++)for(let x=X-6;x<=X+6;x++)if(codes[y*W+x]!==3)mass++
  if(mass<93)return
+ if(t==='q'||t==='b')Y+=4
  const front=detail==='front'||(detail!=='back'&&piece.color==='b')
  const band=(y,r,n)=>{stroke(X-r-1,y,X+r+1,y,0);stroke(X-r,y,X+r,y,n)}
  if(t==='p'){
@@ -2364,7 +2365,7 @@ function dress(piece,codes,im,phase,detail){
 function actor(piece,detail){let phase=0
  const c=document.createElement('canvas');c.width=320;c.height=256
  const ctx=c.getContext('2d'),im=ctx.createImageData(320,256),codes=new Uint8Array(320*256),pal=colors[(mono?'m':'')+piece.color]
- return {c,advance([reset,[w,h,x,y,offset]]){
+ return {c,hit:(x,y)=>x>=0&&x<320&&y>=0&&y<256&&im.data[4*(y*320+x)+3]>0,advance([reset,[w,h,x,y,offset]]){
   if(reset){codes.fill(3);im.data.fill(0)}
   const stride=(w+3)>>2
   for(let v=0;v<h;v++)for(let u=0;u<w;u++){
@@ -2477,6 +2478,16 @@ B.onclick=e=>{
  let r=B.getBoundingClientRect(),x=(e.clientX-r.left)*512/r.width,y=(e.clientY-r.top)*340/r.height,s
  for(let j=0;j<8;j++){let [l,top]=pt(0,j),[bottomL,bottom]=pt(0,j+1);if(y>=top&&y<bottom){let edge=l+(bottomL-l)*(y-top)/(bottom-top),i=Math.floor((x-edge)*8/(512-2*edge));if(i>=0&&i<8)s=files[i]+(8-j)}}
  if(!flat&&!s&&y<75&&y>0){for(let i=0;i<8;i++)if(Math.abs(x-xc[i])<22)s=files[i]+'8'}
+ // Destinations take priority. Otherwise allow selecting any visible ink
+ // on a friendly piece extending above its own square.
+ if(!flat&&pixels&&!choices.some(m=>m.to===s)&&(!s||game.get(s)?.color!==game.turn())){
+  pick:for(let row=1;row<=8;row++)for(let file of files){
+   const q=file+row,p=game.get(q)
+   if(!p||p.color!==game.turn())continue
+   const [u,v]=pos(q),actor=rests[(mono?'m':'')+p.color+p.type]
+   if(actor?.hit(Math.floor(x-u)+160,Math.floor(y-v)+150)){s=q;break pick}
+  }
+ }
  let moves=choices.filter(m=>m.to===s)
  if(moves.length>1)return popup('Promotion','',moves.map(m=>[names[m.promotion],()=>play(m)]))
  if(moves.length)return play(moves[0])
