@@ -3,6 +3,7 @@
 // Vérifie aussi quelques refus attendus (mauvaise réponse, budget, différences incomplètes, rassemblement incomplet).
 import { readFileSync } from 'node:fs';
 import { createCampaign, MENHIR_ACTION } from '../thaleolithic/campaign.js';
+import { CONTEXT_PARTIES, partiesDossier } from '../thaleolithic/context-parties.js';
 const R = (f) => JSON.parse(readFileSync(new URL('../thaleolithic/Source/Resources/' + f, import.meta.url), 'utf8'));
 const c = createCampaign({ v17: R('CampaignV17.json'), menhir: R('MenhirDuel.json'), base: R('UngaBungaCampaign.json'), legacy: R('UngaBungaQuests.json') });
 const fail = [], check = (ok, msg) => { if (!ok) fail.push(msg); };
@@ -46,6 +47,16 @@ while (c.nextAction() && guard++ < 60) {
     check(!c.checkContext() && !c.placeContextCard(others[0].id, (right(others[0]) + 1) % 4), 'contexte : revérification sans correction ou carte vérifiée modifiable');
     c.placeContextCard(first.id, right(first));
     check(c.checkContext() && c.verified(a.evidence), 'contexte : correction non vérifiée');
+  } else if (a.id === CONTEXT_PARTIES) {
+    const round = c.progress(id).consultation;
+    const { requests, witnesses } = partiesDossier(round);
+    check(requests.length === 6 && witnesses.length === 3 && !c.checkParties(), 'consultation : tirage incomplet ou vérification à vide');
+    check(!c.recordPartyRequest(requests[0].id, { witness: witnesses[0].id }), 'consultation : témoin relié sans avoir été écouté');
+    for (const w of witnesses) c.hearParty(w.id);
+    for (const [i, request] of requests.entries()) c.recordPartyRequest(request.id, { witness: request.witness, relevant: i ? request.relevant : !request.relevant });
+    check(c.checkParties() && !c.checkParties() && !c.verified(a.evidence), 'consultation : une demande mal classée n’a pas bloqué la preuve');
+    c.recordPartyRequest(requests[0].id, { relevant: requests[0].relevant });
+    check(c.checkParties() && c.verified(a.evidence), 'consultation : après correction, la preuve reste bloquée');
   } else if (a.mode === 'differences') {
     check(!c.validateDifferences(), 'différences validées sans observation');
     check(a.cards.filter((x) => x.decoy).length === 5 && a.cards.filter((x) => x.decoy).every((x) => x.correct === 1), 'différences : les 5 leurres décoratifs manquent');

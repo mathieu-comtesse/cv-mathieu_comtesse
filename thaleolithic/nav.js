@@ -5,6 +5,7 @@
 // Quand Dylan parle à quelqu'un, la caméra s'approche doucement du couple, puis recule quand la conversation finit.
 
 import { CONTEXT_SORT } from './context-sort.js';
+import { CONTEXT_PARTIES } from './context-parties.js';
 
 export function createNav({ world, campaign, ui, cinema }) {
   const { H } = world, THREE = H.THREE;
@@ -49,7 +50,7 @@ export function createNav({ world, campaign, ui, cinema }) {
 
   // ---- the conversation camera ----------------------------------------------------------------------------------------
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cam = { k: 0, d0: null, who: null, held: null };
+  const cam = { k: 0, d0: null, from: null, to: null, held: null };
   const speakerId = (name) => { const n = String(name || '').toLowerCase(); return campaign.data.characters.find((c) => n.includes(String(c.name).toLowerCase()))?.id || null; };
 
   // ---- the minimap: the village seen from straight above, rendered from the scene itself -------------------------------
@@ -108,20 +109,35 @@ export function createNav({ world, campaign, ui, cinema }) {
     const ex = cine ? [] : campaign.exposures();
     dangers.forEach((b, i) => { const x = ex[i], sp = x && world.SITES[x.site]; b.g.visible = !!sp; if (!sp) return; b.g.position.set(sp.x + 1.6, 0, sp.z - 1.2); b.orb.position.y = b.h * 0.62 + 0.2 * Math.sin(t * 2.3 + i); b.ring.scale.setScalar(1 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4 + i))); });
     // the conversation camera
-    const context = !reduceMotion.matches && !cine && ui.mode === 'activity' && campaign.current?.id === CONTEXT_SORT;
+    const activity = !reduceMotion.matches && !cine && ui.mode === 'activity' ? campaign.current : null;
+    const context = activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES;
     const dl = !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
     const framing = !!dl || context;
-    const who = context ? campaign.current.actor : dl ? speakerId(dl.speaker) : null;
+    const who = context ? activity.actor : dl ? speakerId(dl.speaker) : null;
     const p = who && world.people[who];
-    if (framing && cam.k === 0 && !cam.d0) { cam.d0 = H.view.dist; cam.from = [H.target.x, H.target.z]; }
+    if (framing && cam.d0 === null) {
+      cam.d0 = H.view.dist;
+      cam.from = [H.target.x, H.target.y, H.target.z];
+    }
     cam.k = Math.max(0, Math.min(1, cam.k + (framing ? dt / 1.1 : -dt / 0.9)));
     if (p && framing) { if (cam.held !== who) { if (cam.held && world.people[cam.held]) world.people[cam.held].busy = false; cam.held = who; p.busy = true; p.target = null; } p.face = Math.sign(hp.x - p.x) || p.face; }
     if (!framing && cam.held) { if (world.people[cam.held]) world.people[cam.held].busy = false; cam.held = null; }
-    if (cam.d0 && !cine) {
-      const e = ease(cam.k), site = context ? world.SITES[campaign.current.site] : null;
-      const mx = site ? site.x - 0.6 : p ? (hp.x + p.x) / 2 : hp.x, mz = site ? site.z + 2.1 : p ? (hp.z + p.z) / 2 : hp.z, d = cam.d0 * (1 - 0.48 * e);
-      const fx = cam.from[0] + (mx - cam.from[0]) * e - (context ? 0 : d * 0.2 * e), fz = cam.from[1] + (mz - cam.from[1]) * e;   // the pair framed right of the sheet
-      if (cam.k > 0) H.look(fx, fz, d, 1.7); else { H.unlook(); cam.d0 = null; }
+    if (cam.d0 !== null && !cine) {
+      const site = context ? world.SITES[activity.site] : null;
+      const endDistance = cam.d0 * (context ? 0.66 : 0.52);
+      if (framing) {
+        const panelOffset = activity?.id === CONTEXT_PARTIES ? (innerWidth > 640 ? 14 : 17) : (innerWidth > 640 ? 7 : 11);
+        cam.to = site
+          ? [site.x - 0.6, 0.7, site.z + panelOffset, endDistance]
+          : [(p ? (hp.x + p.x) / 2 : hp.x) - endDistance * 0.2, 1.7, p ? (hp.z + p.z) / 2 : hp.z, endDistance];
+      }
+      if (cam.k > 0) {
+        const e = ease(cam.k), [x, y, z] = cam.from, [tx, ty, tz, dist] = cam.to;
+        H.look(x + (tx - x) * e, z + (tz - z) * e, cam.d0 + (dist - cam.d0) * e, y + (ty - y) * e);
+      } else {
+        H.unlook();
+        cam.d0 = null;
+      }
     }
     // the minimap: a fresh view of the village now and then (and after a change), the live marks every frame
     if (!document.body.classList.contains('context-playing')) {

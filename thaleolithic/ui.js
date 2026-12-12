@@ -5,6 +5,7 @@
 // rassemblement, Duel des menhirs, dialogues à choix, Quêtes et Carnet des Crânes.
 import { STAGES, ITEMS, RECIPES, PRODUCTIONS, BEHAVIOUR } from './campaign.js';
 import { BASKETS, BASKET_CLUES, CONTEXT_SORT } from './context-sort.js';
+import { CONTEXT_PARTIES, partiesDossier } from './context-parties.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -21,7 +22,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function createUI(campaign, world) {
   const root = $('panel'), body = $('panel-body');
   const meter = (v, cls = '') => `<span class="meter ${cls}"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span>`;
-  let selectedContextCard = null;
+  let selectedContextCard = null, selectedRequest = null, speakingWitness = null, redrawThreads = null;
   let mode = null;          // 'activity' | 'duel' | 'dialogue' | 'quest' | 'journal' | null
   // the sheet slides up from below with a small rising flap, and slides away with the closing one; the open screen's
   // button stays marked
@@ -43,7 +44,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedContextCard = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing'); root.classList.remove('context-board'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing'); root.classList.remove('context-board', 'parties-board'); mark(); flap(false);
     root.classList.remove('in');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -183,6 +184,7 @@ export function createUI(campaign, world) {
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
     if (a.id === CONTEXT_SORT) return renderContext(a, p.sort);
+    if (a.id === CONTEXT_PARTIES) return renderParties(p.consultation);
     const fbCls = campaign.wrongLast ? ' bad' : /^Bonne réponse/.test(campaign.feedback) ? ' good' : '';   // red for a correction, green for a right answer
     const fb = campaign.feedback ? `<p class="fb${fbCls}">${esc(campaign.feedback)}</p>` : '';
     if (a.mode === 'allocation') return allocation(a, p, fb);
@@ -323,6 +325,123 @@ export function createUI(campaign, world) {
     body.append(selection, foot);
     const wrong = cards.filter((card) => Number.isInteger(round.checked[card.id])).length;
     if (wrong) body.insertAdjacentHTML('beforeend', `<p class="fb bad context-verdict" tabindex="-1">${wrong === 1 ? 'Une carte est à reprendre.' : `${wrong} cartes sont à reprendre.`} Les indices sont inscrits sur les cartes. Celles vérifiées restent en place.</p>`);
+  }
+  function renderParties(round) {
+    const { witnesses, requests } = partiesDossier(round);
+    const witnessById = new Map(witnesses.map((w) => [w.id, w]));
+    body.insertAdjacentHTML('beforeend', `<div class="context-intent">
+      <p>Écoute les témoins. Relie chaque demande à son auteur et indique si elle relève de la prévention.</p>
+      <span>${round.heard.length} / ${witnesses.length} écoutés</span></div>`);
+    const board = document.createElement('div');
+    board.className = 'parties-table';
+    board.innerHTML = '<div class="parties-witnesses" role="group" aria-label="Témoins"></div><div class="parties-requests" role="group" aria-label="Demandes"></div><svg class="parties-threads" aria-hidden="true"></svg>';
+    body.append(board);
+    const people = board.querySelector('.parties-witnesses'), list = board.querySelector('.parties-requests');
+    const focusBack = (selector) => body.querySelector(selector)?.focus({ preventScroll: true });
+    const link = (requestId, witnessId) => {
+      selectedRequest = null;
+      if (campaign.recordPartyRequest(requestId, { witness: witnessId })) {
+        focusBack(`[data-request-pick="${requestId}"]`);
+      }
+    };
+    for (const w of witnesses) {
+      const heard = round.heard.includes(w.id);
+      const tile = document.createElement('section');
+      tile.className = 'parties-witness';
+      tile.dataset.witness = w.id;
+      tile.style.setProperty('--thread', w.color);
+      const listen = btn(`${ico(w.icon)}<span><b>${esc(w.name)}</b><small>${esc(w.role)}</small></span><small>${heard ? 'Réécouter' : 'Écouter'}</small>`, () => {
+        speakingWitness = speakingWitness === w.id ? null : w.id;
+        if (!campaign.hearParty(w.id)) render();
+        focusBack(`[data-witness="${w.id}"] .parties-listen`);
+      }, 'parties-listen');
+      listen.setAttribute('aria-expanded', String(speakingWitness === w.id));
+      tile.append(listen);
+      if (speakingWitness === w.id) tile.append(speech('party:' + w.id + ':' + w.speech, w.name, w.speech));
+      if (selectedRequest && heard) {
+        const join = btn('Relier à ' + esc(w.name), () => link(selectedRequest, w.id), 'parties-link');
+        tile.append(join);
+      }
+      people.append(tile);
+    }
+    for (const request of requests) {
+      const { id } = request, decision = round.decisions[id], verdict = round.checked[id];
+      const verified = verdict === 'ready', linked = witnessById.get(decision?.witness);
+      const tile = document.createElement('section');
+      tile.className = 'parties-request' + (verified ? ' filed' : verdict ? ' revise' : '');
+      tile.dataset.request = id;
+      if (linked) tile.style.setProperty('--thread', linked.color);
+      const label = `<span>${esc(request.label)}</span>${linked ? `<small class="parties-stamp">${ico(linked.icon, 's')}${esc(linked.name)}</small>` : ''}`;
+      if (verified) {
+        tile.innerHTML = `<div class="parties-verified">${label}<small>${ico('check', 's')}${decision.relevant ? 'Retenue pour la SST' : 'Autre demande'}</small></div>`;
+      } else {
+        const pick = btn(label, () => {
+          selectedRequest = selectedRequest === id ? null : id;
+          render(); focusBack(`[data-request-pick="${id}"]`);
+        }, 'parties-pick');
+        pick.dataset.requestPick = id;
+        pick.setAttribute('aria-pressed', String(selectedRequest === id));
+        pick.setAttribute('aria-label', 'Choisir la demande. ' + request.label + (linked ? ' Reliée à ' + linked.name + '.' : ''));
+        tile.append(pick);
+        if (selectedRequest === id) {
+          const mobile = document.createElement('div');
+          mobile.className = 'parties-mobile-links';
+          const heard = witnesses.filter((w) => round.heard.includes(w.id));
+          mobile.append(...heard.map((w) => btn('Relier à ' + esc(w.name), () => link(id, w.id))));
+          tile.append(mobile);
+        }
+        const choices = document.createElement('div');
+        choices.className = 'parties-decisions';
+        for (const relevant of [true, false]) {
+          const pickDecision = btn(relevant ? 'Retenir pour la SST' : 'Autre demande', () => {
+            if (campaign.recordPartyRequest(id, { relevant })) focusBack(`[data-request="${id}"] [data-relevant="${relevant}"]`);
+          });
+          pickDecision.dataset.relevant = relevant;
+          pickDecision.setAttribute('aria-pressed', String(decision?.relevant === relevant));
+          choices.append(pickDecision);
+        }
+        tile.append(choices);
+        if (verdict) {
+          const hint = document.createElement('p');
+          hint.className = 'parties-hint';
+          hint.textContent = [!verdict.witnessRight && 'Vérifie qui a décrit cette situation.', !verdict.relevantRight && request.explanation].filter(Boolean).join(' ');
+          tile.append(hint);
+        }
+      }
+      list.append(tile);
+    }
+    const foot = document.createElement('div');
+    foot.className = 'context-controls';
+    const verify = btn(round.attempts ? 'Vérifier à nouveau' : 'Vérifier la tablette', () => {
+      if (campaign.checkParties()) (body.querySelector('.context-verdict') || body.querySelector('.go'))?.focus({ preventScroll: true });
+    }, 'go');
+    verify.disabled = !campaign.canCheckParties();
+    foot.append(verify);
+    body.append(foot);
+    if (selectedRequest) body.insertAdjacentHTML('beforeend', '<p class="parties-selection" role="status">Demande sélectionnée. Relie-la à un témoin déjà écouté.</p>');
+    if (round.attempts) body.insertAdjacentHTML('beforeend', '<p class="fb bad context-verdict" tabindex="-1">Des demandes sont à reprendre. Les indices figurent sous les cartes concernées.</p>');
+
+    const threads = board.querySelector('.parties-threads');
+    redrawThreads = () => {
+      if (!board.isConnected || !threads.getClientRects().length) return;
+      const frame = board.getBoundingClientRect();
+      threads.setAttribute('viewBox', `0 0 ${frame.width} ${frame.height}`);
+      threads.replaceChildren();
+      for (const request of requests) {
+        const w = witnessById.get(round.decisions[request.id]?.witness);
+        if (!w) continue;
+        const from = board.querySelector(`[data-witness="${w.id}"] .parties-listen`).getBoundingClientRect();
+        const to = board.querySelector(`[data-request="${request.id}"]`).getBoundingClientRect();
+        const x1 = from.right - frame.left, y1 = from.top + from.height / 2 - frame.top;
+        const x2 = to.left - frame.left, y2 = to.top + Math.min(to.height / 2, 26) - frame.top, mid = (x1 + x2) / 2;
+        const thread = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        thread.setAttribute('d', `M${x1} ${y1} C${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`);
+        thread.style.stroke = w.color;
+        if (round.checked[request.id] === 'ready') thread.classList.add('filed');
+        threads.append(thread);
+      }
+    };
+    requestAnimationFrame(() => { if (board.isConnected) redrawThreads?.(); });
   }
   function allocation(a, p, fb) {
     const names = a.cards[0].choices, left = a.budget - p.allocation.reduce((s, x) => s + x, 0);
@@ -618,8 +737,12 @@ export function createUI(campaign, world) {
   }
 
   function render() {
-    const contextBoard = mode === 'activity' && campaign.current?.id === CONTEXT_SORT && !campaign.guideOpen();
+    const activityId = mode === 'activity' && !campaign.guideOpen() ? campaign.current?.id : null;
+    const partiesBoard = activityId === CONTEXT_PARTIES, contextBoard = activityId === CONTEXT_SORT || partiesBoard;
+    const scroll = partiesBoard && root.classList.contains('parties-board') ? body.scrollTop : 0;
+    redrawThreads = null;
     root.classList.toggle('context-board', contextBoard);
+    root.classList.toggle('parties-board', partiesBoard);
     document.body.classList.toggle('context-playing', contextBoard);
     root.classList.toggle('runner', mode === 'activity' && !modal());
     if (mode !== 'duel') { fightEl.hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); }
@@ -627,11 +750,11 @@ export function createUI(campaign, world) {
     else if (mode === 'quest') renderQuests(); else if (mode === 'journal') renderJournal();
     else if (mode === 'people') renderPeople(); else if (mode === 'map') renderMap(); else if (mode === 'inventory') renderInventory(); else if (mode === 'tech') renderTech();
     for (const h of body.querySelectorAll('h2')) cutLetters(h);   // titles cut out letter by letter
-    fit(); markX();
+    fit(); if (partiesBoard) body.scrollTop = scroll; markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits
   function fit() { body.style.zoom = ''; if (root.classList.contains('context-board')) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
-  addEventListener('resize', () => { if (mode) fit(); });
+  addEventListener('resize', () => { if (mode) { fit(); redrawThreads?.(); } });
 
   // ---- keys: E acts, arrows during the briefing move the lanes, J K L Espace in the duel; WASD blocked behind a modal -
   addEventListener('keydown', (e) => {
