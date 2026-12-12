@@ -2214,158 +2214,192 @@ function* sequence(i,order){
 // The animation data remains a two-bit delta stream. Rebuild the costume only
 // after applying the complete delta, never write into the next frame's mask.
 const dyes={
- w:[0x20172e,0xfff0bc,0xffb255,0xc45c44,0x842c4d,0xf14e36,0x55ecd6,0xfffcde],
- b:[0x0c1130,0x7be6ed,0x4094c1,0x5050a1,0x352356,0xbe71ea,0xffbc53,0xdaffff]
+ w:[0x20172e,0xfff3c9,0xffba57,0xe94e35,0x972d4f,0x532345,0x39dfda,0xfffdeb],
+ b:[0x100f2b,0x9deff2,0x48bfd6,0x3e68b5,0x45377e,0x251e50,0xffb345,0xfff9d1]
 }
-function dress(piece,codes,im,phase,detail){
- const t=piece.type,p=dyes[piece.color],W=320,d=im.data
- let left=320,right=-1,top=256,base=-1
- const plot=(x,y,n)=>{
-  x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=320||y>=256)return
-  const z=(y*W+x)*4,v=p[n];d[z]=v>>16;d[z+1]=(v>>8)&255;d[z+2]=v&255;d[z+3]=255
- }
- const stroke=(x,y,X,Y,n)=>{let l=Math.max(1,Math.abs(X-x),Math.abs(Y-y));for(let h=0;h<=l;h++)plot(x+(X-x)*h/l,y+(Y-y)*h/l,n)}
- const disk=(x,y,r,n)=>{for(let v=-r;v<=r;v++){let a=Math.round(Math.sqrt(r*r-v*v));stroke(x-a,y+v,x+a,y+v,n)}}
- const gem=(x,y,r,n)=>{for(let v=-r;v<=r;v++){let a=r-Math.abs(v);stroke(x-a,y+v,x+a,y+v,n)}}
+const cuts={
+ // extra width of each garment along the vertical axis
+ b:[[0,-3],[7,2],[16,-2],[21,6],[24,5],[30,-1],[38,3],[50,-2],[59,-3],[76,4],[84,6]],
+ k:[[0,-1],[6,2],[14,-3],[17,0],[19,8],[28,4],[39,-1],[47,-3],[56,4],[68,6],[79,0],[83,-4]],
+ n:[[0,0],[7,2],[14,-1],[16,5],[23,3],[28,5],[33,0],[42,-4],[48,2],[56,0],[63,-2],[68,2],[73,0],[78,2],[81,0]],
+ p:[[0,0],[6,3],[10,0],[14,2],[21,0],[23,5],[26,3],[32,0],[39,-3],[44,1],[49,3],[54,2],[58,-1],[62,1],[68,-1],[72,2],[78,0]],
+ q:[[0,-2],[9,0],[13,5],[17,2],[21,-4],[25,4],[31,0],[39,-3],[46,4],[52,3],[59,2],[67,5],[75,8],[84,4],[87,0]],
+ r:[[0,0],[10,2],[19,1],[24,-2],[34,2],[45,-2],[53,3],[62,-2],[69,2],[75,-1],[82,2]]
+}
+function dress(piece,codes,im,pose,detail){
+ const {round:R,abs:A,min,max,floor:F}=Math,t=piece.type,p=dyes[piece.color],d=im.data
  d.fill(0)
- for(let j=0;j<codes.length;j++)if(codes[j]!==3){
-  let x=j%W,y=(j/W)|0;left=Math.min(x,left);right=Math.max(x,right);base=Math.max(base,y);top=Math.min(top,y)
+ const put=(x,y,n)=>{
+  if(x<0||x>=320||y<0||y>=256)return
+  let i=(320*y+x)*4,v=p[n];d[i]=v>>16;d[i+1]=v>>8&255;d[i+2]=v&255;d[i+3]=255
  }
- if(right<left)return
- // Find contiguous rows of the helmet, ignoring thin staves and stray pixels.
- let X=0,Y=0,threshold=t==='p'?9:t==='r'?20:11
- for(let y=top;y<=base;y++){
-  let run=0
-  for(let x=left;x<=right+1;x++){
-   if(codes[y*W+x]!==3){run++;continue}
-   if(!Y&&run>=threshold){X=x-Math.ceil(run/2);Y=y}
-   run=0
-  }
- }
- if(!Y){X=(left+right)>>1;Y=top}
- const h=base-Y
- for(let y=top;y<=base;y++){
-  for(let x=left;x<=right;x++){
-   let j=y*W+x,v=codes[j];if(v===3)continue
-   let dx=x-X,dy=y-Y,edge=codes[j-1]===3||codes[j+1]===3||codes[j-320]===3||codes[j+320]===3
-   const cape=t==='k'||t==='q'||t==='b'
-   let a=dx+dy*.18
-   let n=v===1?0:v===0?1:2
-   if(!edge&&v!==1){
-    if(cape&&dy>18&&dy<h-4){
-     let k=Math.round(Math.abs(dx)*.45+dy)
-     n=(t==='k'&&v===2)?(dx<-5?5:dx<4?3:4):v===2?3:1
-     if(k%17===2||k%17===3)n=2
-     if(k%17===4&&dx%3===0)n=6
-    }else if(t==='r'){
-     n=v===2?3:dx<0?1:2
-     if(dy%11===2)n=5
-    }else if(dy>12&&dy<h*.55){
-     n=v===2?(a>6?4:3):a>13?2:1
-     if((dy+Math.abs(dx))%13===1)n=5
-    }else n=v===2?3:dx<2?1:2
-   }
-   if(edge)n=0
-   plot(x,y,n)
-  }
- }
- if(t==='r'&&detail==='tower'){
-  X=160;Y=97
-  for(let side of [-1,1]){
-   let a=X+12*side
-   stroke(a,Y-13,a,Y+3,0);disk(a,Y-8,2,0);disk(a,Y-8,1,6)
-   for(let j=0;j<7;j++){stroke(a-j,Y+j-6,a+j,Y+j-6,0);if(j>1)stroke(a-j+1,Y+j-6,a+j-1,Y+j-6,j%3?2:5)}
-  }
-  for(let j=0;j<15;j++){
-   let w=Math.floor(j*.65)
-   stroke(X-w,Y+j-13,X+w,Y+j-13,0);if(w>1)stroke(X-w+1,Y+j-13,X+w-1,Y+j-13,j%4?1:2)
-  }
-  gem(X,Y-10,4,0);gem(X,Y-10,3,6)
-  for(let j=0;j<25;j++){let w=Math.min(9,Math.ceil(j*.7));stroke(X-w,Y+8+j,X+w,Y+8+j,0);if(w>2)stroke(X-w+1,Y+8+j,X+w-1,Y+8+j,j%4?4:3)}
-  gem(X,Y+22,6,0);gem(X,Y+22,4,6);gem(X,Y+22,2,7)
-  return
- }
- if(h<48||h>104||Y<29||Y>124||t==='r')return
- // Only add regalia when the mask still describes a head joined to shoulders.
- let mass=0
- for(let y=Y+7;y<Y+24;y++)for(let x=X-6;x<=X+6;x++)if(codes[y*W+x]!==3)mass++
- if(mass<93)return
- if(t==='q'||t==='b')Y+=4
- const front=detail==='front'||(detail!=='back'&&piece.color==='b')
- const band=(y,r,n)=>{stroke(X-r-1,y,X+r+1,y,0);stroke(X-r,y,X+r,y,n)}
- if(t==='p'){
-  // Sand courier: lined flight cap, amber lens and trailing scarf.
-  // Keep the antenna globe distinct from the moving helmet underneath it.
-  if(h>64){
-   const oldX=X
-   let lower=null
-   for(let v=Y+13;v<Y+19;v++){
-    let lo=320,hi=-1
-    for(let u=oldX-11;u<=oldX+11;u++)if(codes[v*320+u]!==3){lo=Math.min(lo,u);hi=Math.max(hi,u)}
-    if(hi-lo>=7){lower=[(hi+lo)>>1,v];break}
-   }
-   if(lower){
-    disk(oldX,Y+4,6,0);disk(oldX,Y+4,5,3);gem(oldX,Y+4,4,6);gem(oldX,Y+4,2,7)
-    stroke(oldX-8,Y+5,oldX+8,Y+3,0)
-    stroke(oldX-8,Y+6,oldX+8,Y+4,2)
-    X=lower[0];Y=lower[1]
+ const rows=[],mass=new Int32Array(320)
+ let top=256,bot=0,anchor=0
+ for(let y=0;y<256;y++){
+  let runs=rows[y]=[],i=y*320
+  for(let x=0;x<320;){
+   if(codes[i+x]===3){x++;continue}
+   let l=x
+   while(x<320&&codes[i+x]!==3)x++
+   runs.push([l,x-1])
+   if(x-l>=7){
+    top=min(top,y);bot=y
+    for(let j=l;j<x;j++)mass[j]+=min(24,x-l)
    }
   }
-  let dir=piece.color==='w'?-1:1
-  for(let i=0;i<16;i++){
-   let x=X+dir*(5+i),y=Y+12+Math.round(.28*i+2*Math.sin((i+phase)*.36))
-   stroke(x,y-2,x,y+2,0);stroke(x,y-1,x,y+1,i<11?5:3);plot(x,y-1,2)
-  }
-  disk(X,Y+4,7,0);disk(X,Y+4,6,2);disk(X-1,Y+3,5,1)
-  band(Y+2,6,5);band(Y+3,7,0)
-  if(front){band(Y+5,6,0);band(Y+6,5,0);stroke(X-4,Y+5,X+3,Y+5,6);plot(X-3,Y+5,7)}
-  else{gem(X,Y+6,4,0);gem(X,Y+6,2,6)}
-  band(Y+11,6,5);band(Y+12,7,3)
- }else if(t==='n'){
-  // A segmented sail rises from the back of the helmet.
-  for(let side of [-1,1])for(let i=0;i<4;i++){
-   const x=X+side*7,y=Y+5+i*3,u=X+side*(17-i),v=Y-8+i*5
-   for(let r=-1;r<=2;r++)stroke(x,y+r,u,v+r,0)
-   stroke(x,y,u,v,5);stroke(x,y+1,u,v+1,2)
-  }
-  disk(X,Y+6,9,0);disk(X,Y+6,8,3);disk(X-1,Y+5,7,1)
-  for(let a=-2;a<=2;a++)stroke(X+a,Y-5,X+a,Y+6,a===0?7:5)
-  band(Y+7,8,0);band(Y+8,7,0);if(front)stroke(X-5,Y+8,X+5,Y+8,6)
-  gem(X,Y+10,4,0);gem(X,Y+10,2,2)
- }else if(t==='b'){
-  // A split, jewel-inlaid mitre with a single luminous eye.
-  for(let j=0;j<25;j++){
-   let w=Math.min(10,Math.floor(j*.54));band(Y+j-7,w,0)
-   if(w>1){stroke(X-w+1,Y+j-7,X-1,Y+j-7,1);stroke(X+1,Y+j-7,X+w-1,Y+j-7,3)}
-  }
-  gem(X,Y+5,6,0);gem(X,Y+5,4,6);gem(X,Y+5,2,0);plot(X,Y+5,7)
-  band(Y+14,9,0);band(Y+15,8,5)
- }else if(t==='q'){
-  for(let side of [-1,1]){
-   for(let j=0;j<16;j++){
-    let x=X+side*(15-Math.round(Math.sqrt(j)*2)),y=Y-6+j
-    stroke(x-2,y,x+2,y,0);stroke(x-1,y,x+1,y,j%4===0?5:2)
-   }
-   gem(X+side*15,Y-5,3,0);gem(X+side*15,Y-5,2,6)
-  }
-  disk(X,Y+4,8,0);disk(X,Y+4,7,5);disk(X,Y+5,6,4)
-  gem(X,Y,7,0);gem(X,Y,6,2);gem(X,Y,3,6)
-  band(Y+8,6,0);stroke(X-4,Y+8,X+4,Y+8,front?7:5)
- }else if(t==='k'){
-  for(let j=0;j<16;j++){
-   const a=j*Math.PI/8
-   stroke(X+Math.round(11*Math.cos(a)),Y+7+Math.round(11*Math.sin(a)),X+Math.round(16*Math.cos(a)),Y+7+Math.round(16*Math.sin(a)),0)
-  }
-  disk(X,Y+7,13,0);disk(X,Y+7,12,2);disk(X,Y+7,11,0);disk(X,Y+7,10,5);disk(X,Y+7,8,0)
-  for(let j=-1;j<=1;j++){let x=X+7*j;gem(x,Y+3+Math.abs(j)*2,4,2);gem(x,Y+3+Math.abs(j)*2,2,7)}
-  band(Y+8,9,2);gem(X,Y+11,4,6);gem(X,Y+11,2,0)
  }
- if(h>60&&t!=='p'){gem(X,Y+24,5,0);gem(X,Y+24,4,2);gem(X,Y+24,2,6)}
+ for(let x=1;x<320;x++)if(mass[x]>mass[anchor])anchor=x
+ const H={b:85,k:84,n:82,p:79,q:88,r:84}[t],profile=cuts[t]
+ const morph=t==="r"&&pose>=36&&pose<=38
+ const tower=t==='r'&&(detail==='tower'||(pose>=36&&pose<=38&&bot-top<=70))
+ let wall=166
+ if(morph&&!tower){
+  for(let y=163;y>=98;y--){
+   if(!rows[y].some(([lo,hi])=>hi-lo>=33&&A(lo+hi-318)<9))break
+   wall=y
+  }
+  wall=max(wall,top+14)
+ }
+ if(tower||wall<166){
+  // Stepped observatory with a recessed sun gate
+  for(let j=0;j<79;j++)for(let u=-22;u<=22;u++){
+   let x=A(u),h=R(5+x*.66),v=j-h,a=x+ A(j-33)*.65
+   let c=u<0?1:3
+   if(j<5){if(x>j/2)continue;c=6}
+   else if(v<0)continue
+   else if(j<22){if(x>13)continue;c=v<2?0:v<4?2:x<=1?6:c}
+   else if(j<26)c=j===22||j===25?0:2
+   else if(j<65){
+    if(x>19-F((j-26)/16))continue
+    if(x>11)c=x===12?0:(j-27)%12<2?2:u<0?2:4
+    else if(a<8)c=a>6?0:a<3?7:6
+    else if(j>43&&x<min(10,(j-43)*.65))c=x>min(7,(j-45)*.65)?2:(x===0?6:5)
+    else c=x%6===4?4:c
+   }else c=j%4===0?0:j%4===1?2:u<0?1:3
+   if(tower||88+j>=wall)put(159+u,88+j,c)
+  }
+ }
+ if(!tower){
+ // Follow the moving core. Ignore narrow, detached objects when fitting the garment.
+ let center=anchor,weight=0,total=0
+ for(let y=top;y<=bot;y++)for(let [l,r] of rows[y])if(l<=anchor+4&&r>=anchor-4&&r-l>=9){
+  let w=1/(1+A(r+l-2*anchor)*.08);total+=(l+r)*w/2;weight+=w
+ }
+ if(weight)center=R(total/weight)
+ // Find a continuous narrow shaft in the actual frame, including the portion crossing the hand.
+ let shaft=-1,score=0
+ if(t==='b'||t==='p'){
+  for(let x=2;x<318;x++){
+   let n=0,streak=0
+   for(let y=max(0,top-30);y<=min(255,bot+7);y++){
+    let i=y*320+x
+    if(codes[i]===3){streak=0;continue}
+    streak++
+    if(codes[i-1]===1&&codes[i+1]===1&&codes[i]!==1)n++
+    if(n>=9&&streak>=30&&streak+n>score){shaft=x;score=n+streak}
+   }
+  }
+ }
+ let start=top
+ if(t==='p'&&bot-top>84)start=bot-78
+ const length=min(H+5,max(H-5,bot-start+1))
+ const side=({6:1,10:-1,13:1,15:-1,18:1,22:-1,26:1,30:-1,33:1,35:-1})[pose]||0
+ for(let y=0;y<256;y++){
+  if(!rows[y].length)continue
+  let j=R((y-start)*(H-1)/(length-1)),extra=0
+  for(let k=1;k<profile.length;k++){
+   let [a,b]=profile[k-1],[e,f]=profile[k]
+   if(j>=a&&j<=e){extra=R(b+(j-a)*(f-b)/(e-a));break}
+  }
+  for(let [l,r] of rows[y]){
+   let w=r-l+1,mid=(l+r)/2,gear=w<6||A(mid-center)>31||j<0||j>=H
+   let amount=gear?0:max(-F(w/5),R(extra*min(1,w/14)))
+   let L=l-amount,B=r+amount
+   if(rows[y].length>1&&w<16&&j>H*.68){
+    if(mid<center)B=r;else L=l
+   }
+   if(shaft>=l&&shaft<=r){
+    if(shaft-l<5)L=l
+    if(r-shaft<5)B=r
+   }
+   for(let x=L;x<=B;x++){
+    let src=l+R((x-L)*(w-1)/max(1,B-L)),i=y*320+src,b=codes[i],edge=min(x-L,B-x)
+    let u=x-(w>12?R(.65*mid+.35*center):center),a=A(u),shade=x>mid,metal=shade?2:1,cloth=shade?4:3,c=metal
+    let seam=b===1&&(codes[i-1]!==1||codes[i-320]!==1),rib=(x+y)%4===0
+    if(gear)c=b===1?0:b===2?2:7
+    else if(t==='p'){
+     // Courier, glass helmet, triangular gorget, padded trousers and gaiters
+     if(j<11)c=edge===1?2:j<6?metal:4
+     else if(j<23)c=j===16?7:j===17?6:j===18?0:j>18?cloth:j===15?5:metal
+     else if(j<42){
+      let z=j-F(a*.55)
+      c=z<21?2:z<23?0:z<26?1:z<28?6:edge<3?metal:cloth
+      if(a<=1&&j>30)c=2
+     }else if(j<46)c=j===42?0:a<3?6:2
+     else if(j<58)c=j>55?5:edge<2?2:edge<4?cloth:metal
+     else c=j<61||j===68?2:j<70?cloth:j===70?0:metal
+    }else if(t==='n'){
+     // Ribbed carapace with diverging vanes
+     let z=j-F(a*.8)
+     if(j<15)c=a<2?2:j===9?6:j>9?5:edge<3?3:metal
+     else if(j<47)c=a>14?((j+edge)%7<2?2:cloth):z<15?4:z<18?2:z<21?0:z<24?6:z<26?0:(z%8===0?2:metal)
+     else if(j<62)c=a<3?5:a<6?2:(a+j)%9<2?2:cloth
+     else c=j%7===0?2:j>75?cloth:metal
+    }else if(t==='b'){
+     // Pilgrim, slotted headdress, diagonal woven mantle, fluted hem
+     let z=j+F(u*.72)
+     if(j<20)c=a<2?5:edge<2?2:j===14?6:metal
+     else if(j<56)c=j<24?2:z<31?cloth:z<33?0:z<36?6:z<39?0:z<49?metal:cloth
+     else {let f=F(24*a/(B-L+1));c=j>80?2:f%6===0?2:f%6<3?cloth:metal}
+    }else if(t==='q'){
+     // Fan collar and fishtail court dress
+     let z=j+F(a*.65)
+     if(j<12)c=a<=1?6:metal
+     else if(j<24)c=j<15?2:a<5?metal:cloth
+     else if(j<47)c=a<2?6:j<28+a?metal:cloth
+     else c=z<54?2:z<56?0:a<2?1:a<5?6:a<7?5:a<11?cloth:metal
+     if(j>77&&j-F(a/3)>77)c=j-F(a/3)<80?2:4
+    }else if(t==='k'){
+     // Sunburst mantle, miniature pleats opening out from the neck
+     let f=A(x-center-side*4),z=f+A(j-36)*.65
+     if(j<17)c=j<9?metal:j<12?6:cloth
+     else if(j<27)c=j===18||j===25?0:j<21?2:metal
+     else if(z<11&&!side)c=z<3?7:z<6?6:z<8?0:2
+     else c=j>74-F(a*.3)?metal:F(13*f/(j-12))%4===1?2:cloth
+    }else{
+     let z=j-F(a*.7)
+     c=j<20?metal:z<11?2:z<14?0:z<17?6:z<22?4:(j+F(a*.45))%13<3?2:metal
+     if(j>45)c=j%9<2?2:cloth
+    }
+    if(!gear){
+     if(b===2&&rib&&c!==6)c=c===1?2:c===3?4:c
+     if(b===1&&seam)c=(codes[i+1]===2&&codes[i-1]===2)?5:0
+     else if(b===1&&c!==6)c=c===1?2:c===2?3:5
+     if(edge===0)c=0
+    }
+    if(morph&&wall<166&&y>=wall&&y<=166&&A(x-159)<=21)continue
+    put(x,y,c)
+   }
+  }
+ }
+ if(shaft>=0)for(let y=0;y<256;y++){
+  let i=y*320+shaft
+  if(codes[i-1]===1&&codes[i+1]===1&&codes[i]!==3){
+   put(shaft-1,y,0);put(shaft,y,codes[i]===1?0:2);put(shaft+1,y,0)
+  }
+ }
+ }
+ // Enclose the remeshed silhouette in a one-pixel ink contour.
+ for(let i=321;i<81599;i++)if(d[4*i+3]===255){
+  for(let h of [i-1,i+1,i-320,i+320])if(!d[h*4+3]){
+   let k=h*4;d[k]=p[0]>>16;d[k+1]=p[0]>>8&255;d[k+2]=p[0]&255;d[k+3]=254
+  }
+ }
 }
-function actor(piece,detail){let phase=0
+function actor(piece,detail){let pose=-1
  const c=document.createElement('canvas');c.width=320;c.height=256
  const ctx=c.getContext('2d'),im=ctx.createImageData(320,256),codes=new Uint8Array(320*256),pal=colors[(mono?'m':'')+piece.color]
- return {c,hit:(x,y)=>x>=0&&x<320&&y>=0&&y<256&&im.data[4*(y*320+x)+3]>0,advance([reset,[w,h,x,y,offset]]){
+ return {c,hit:(x,y)=>x>=0&&x<320&&y>=0&&y<256&&im.data[4*(y*320+x)+3]>0,advance(packet){const [reset,[w,h,x,y,offset]]=packet;if(reset)pose=film.idle.indexOf(packet[1]);
   if(reset){codes.fill(3);im.data.fill(0)}
   const stride=(w+3)>>2
   for(let v=0;v<h;v++)for(let u=0;u<w;u++){
@@ -2374,7 +2408,7 @@ function actor(piece,detail){let phase=0
    let code=codes[j],rgb=pal[code],p=j*4
    im.data[p]=rgb>>16;im.data[p+1]=rgb>>8&255;im.data[p+2]=rgb&255;im.data[p+3]=code===3?0:255
   }
-  if(!mono)dress(piece,codes,im,phase++,detail)
+  if(!mono)dress(piece,codes,im,pose,detail)
   ctx.putImageData(im,0,0)
  }}
 }
