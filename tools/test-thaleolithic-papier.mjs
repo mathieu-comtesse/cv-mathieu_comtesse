@@ -59,9 +59,20 @@ while (c.nextAction() && guard++ < 60) {
     check(c.checkParties() && c.verified(a.evidence), 'consultation : après correction, la preuve reste bloquée');
   } else if (a.mode === 'differences') {
     check(!c.validateDifferences(), 'différences validées sans observation');
-    check(a.cards.filter((x) => x.decoy).length === 5 && a.cards.filter((x) => x.decoy).every((x) => x.correct === 1), 'différences : les 5 leurres décoratifs manquent');
-    a.cards.forEach((card, i) => { c.observe(i); check(c.submit(right(card)), 'différence refusée : ' + card.id); });
-    check(c.state.done.includes(id) || c.validateDifferences(), 'différences non validées');
+    check(a.cards.filter((card) => card.decoy).length === 5 && a.cards.length === 20, 'écarts réels et leurres incomplets');
+    for (const [i, card] of a.cards.entries()) {
+      c.observe(i);
+      check(!c.submit(right(card)), 'une seule version suffit à décider : ' + card.id);
+      c.showDifferenceVersion('after');
+      if (i === 0) {
+        check(c.submit(1 - right(card)) && !c.progress(id).answers.includes(card.id) && !c.verified('difference:' + card.id), 'une erreur produit une preuve');
+        check(c.progress(id).observed, 'la correction ne reste pas sur la fiche');
+      }
+      check(c.submit(right(card)), 'différence refusée : ' + card.id);
+      check(c.verified('difference:' + card.id) === !card.decoy, 'preuve incohérente : ' + card.id);
+    }
+    check(c.differencesStatus().found === 15 && c.differencesReady() && !c.state.done.includes(id), 'la tournée doit attendre la présentation du registre');
+    check(c.validateDifferences(), 'différences non validées');
   } else if (a.mode === 'allocation') {
     c.allocate(0, 3); c.allocate(1, 3); c.allocate(2, 3); check(c.confirmAllocation() && c.progress(id).mistakes === 1 && /Répartition corrigée/.test(c.feedback), 'répartition fausse : elle doit être corrigée, comptée et validée');
   } else if (a.mode === 'assemble') {

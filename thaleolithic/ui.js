@@ -6,6 +6,7 @@
 import { STAGES, ITEMS, RECIPES, PRODUCTIONS, BEHAVIOUR } from './campaign.js';
 import { BASKETS, BASKET_CLUES, CONTEXT_SORT } from './context-sort.js';
 import { CONTEXT_PARTIES, partiesDossier } from './context-parties.js';
+import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-survey.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -44,12 +45,15 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing'); root.classList.remove('context-board', 'parties-board'); mark(); flap(false);
-    root.classList.remove('in');
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board'); mark(); flap(false);
+    root.classList.remove('in', 'survey-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
   root.addEventListener('animationend', (e) => { if (e.target === root && root.classList.contains('out')) { root.hidden = true; root.classList.remove('out'); } });
-  const modal = () => mode && !(mode === 'activity' && campaign.current?.mode === 'runner' && campaign.progress(campaign.current.id).card >= campaign.current.cards.length);
+  const surveying = () => mode === 'activity' && campaign.current?.id === FIELD_SURVEY && !campaign.guideOpen();
+  const surveyWalk = () => surveying() && !campaign.progress(FIELD_SURVEY).observed;
+  const surveyResume = () => !mode && campaign.nextAction() === FIELD_SURVEY && campaign.progress(FIELD_SURVEY).guideSeen;
+  const modal = () => mode && !surveyWalk() && !(mode === 'activity' && campaign.current?.mode === 'runner' && campaign.progress(campaign.current.id).card >= campaign.current.cards.length);
   campaign.on(() => { if (mode) render(); hud(); });
 
   // ---- HUD: act, quest, where to go, the prompt when Dylan stands at the place --------------------------------------
@@ -132,6 +136,12 @@ export function createUI(campaign, world) {
   const exposureHere = () => campaign.exposures().find((x) => world.near(x.site, 3.2)) || null;
   function prompt() {
     const el = $('prompt'), id = campaign.nextAction(), site = campaign.nextSite();
+    if (surveyWalk() || surveyResume()) {
+      const nearby = surveyWalk() ? nearbyObservation() : null;
+      el.hidden = surveyWalk() && !nearby;
+      if (!el.hidden) el.querySelector('span').textContent = nearby ? 'Examiner : ' + nearby.card.question : 'Reprendre la tournée d’Ouways';
+      return;
+    }
     if (!mode && !campaign.state.working && !campaign.state.accident && (!id || !site || !world.near(site))) { const x = exposureHere(); if (x) { el.hidden = false; el.querySelector('span').textContent = clean(x.title); return; } }
     if (mode || !id || !site || campaign.state.working || !world.near(site)) { el.hidden = true; return; }
     const kind = campaign.kindOf(id);
@@ -139,6 +149,16 @@ export function createUI(campaign, world) {
     el.querySelector('span').textContent = clean(kind === 'duel' ? 'Défier Aurélien au Grand Menhir' : kind === 'activity' ? campaign.data.activities.get(id).title : campaign.action(id).title);
   }
   function act() {
+    if (document.body.classList.contains('cine-on') || campaign.state.accident?.played) return;
+    if (surveyWalk()) {
+      const match = nearbyObservation();
+      if (match) inspectObservation(match);
+      return;
+    }
+    if (surveyResume()) {
+      if (campaign.current?.id === FIELD_SURVEY || campaign.begin(FIELD_SURVEY)) open('activity');
+      return;
+    }
     const id = campaign.nextAction(), site = campaign.nextSite();
     if (!mode && !campaign.state.accident && (!id || !site || !world.near(site))) { const x = exposureHere(); if (x) { campaign.examine(x.id); return; } }
     if (mode || !id || !world.near(site)) return;
@@ -189,7 +209,7 @@ export function createUI(campaign, world) {
     const fb = campaign.feedback ? `<p class="fb${fbCls}">${esc(campaign.feedback)}</p>` : '';
     if (a.mode === 'allocation') return allocation(a, p, fb);
     if (a.mode === 'assemble') return assemble(a, p, fb);
-    if (a.mode === 'differences') return differences(a, p, fb);
+    if (a.id === FIELD_SURVEY) return differences(a, p);
     if (p.card >= a.cards.length) {   // modes that hold after the last card
       if (a.mode === 'risk') {
         body.insertAdjacentHTML('beforeend', `<p class="said"><b>Mesure</b> : ${esc(a.measure)}<br><b>Responsable</b> : ${esc(a.responsible || '')}</p>${fb}`);
@@ -467,15 +487,115 @@ export function createUI(campaign, world) {
     body.insertAdjacentHTML('beforeend', fb);
     if (p.answers.length >= a.cards.length) body.append(btn('Vérifier l’ensemble du système', () => campaign.confirmAssembly(), 'go'));
   }
-  function differences(a, p, fb) {
+  const surveyLayer = document.createElement('div'), observationPins = new Map();
+  surveyLayer.className = 'survey-pins';
+  document.body.append(surveyLayer);
+  const markerProjection = world.H.THREE && new world.H.THREE.Vector3();
+  let surveyCache = { cards: null, done: -1, points: [] };
+  function surveyObservations() {
+    const cards = campaign.current.cards, answers = campaign.progress(FIELD_SURVEY).answers;
+    if (surveyCache.cards === cards && surveyCache.done === answers.length) return surveyCache.points;
+    const points = cards.flatMap((card, index) => {
+      const point = surveyPoint(card.id, world.SITES);
+      return point && !answers.includes(card.id) ? [{ card, index, ...point }] : [];
+    });
+    surveyCache = { cards, done: answers.length, points };
+    return points;
+  }
+  function nearbyObservation() {
+    const hero = world.H.hero.group.position;
+    let nearest = null, range = INSPECT_RANGE;
+    for (const point of surveyObservations()) {
+      const distance = Math.hypot(hero.x - point.x, hero.z - point.z);
+      if (distance <= range) { nearest = point; range = distance; }
+    }
+    return nearest;
+  }
+  function inspectObservation(point) {
+    const hero = world.H.hero.group.position;
+    if (!surveyWalk() || Math.hypot(hero.x - point.x, hero.z - point.z) > INSPECT_RANGE) return;
+    if (campaign.observe(point.index)) body.querySelector('.survey-subject')?.focus({ preventScroll: true });
+  }
+  function surveyMarkers() {
+    surveyLayer.hidden = !surveyWalk() || !markerProjection || document.body.classList.contains('cine-on');
+    if (surveyLayer.hidden) return;
+    const hero = world.H.hero.group.position;
+    for (const pin of observationPins.values()) pin.hidden = true;
+    for (const point of surveyObservations()) {
+      const distance = Math.hypot(hero.x - point.x, hero.z - point.z);
+      if (distance > REVEAL_RANGE) continue;
+      const v = markerProjection.set(point.x, 2.8, point.z).project(world.H.camera);
+      if (Math.abs(v.x) > .94 || Math.abs(v.y) > .9 || Math.abs(v.z) > 1) continue;
+      let pin = observationPins.get(point.card.id);
+      if (!pin) {
+        pin = btn(ico('codex', 's'), () => inspectObservation(point), 'survey-pin');
+        pin.setAttribute('aria-label', 'Examiner : ' + point.card.question);
+        pin.dataset.observation = point.card.id;
+        pin.title = point.card.question;
+        surveyLayer.append(pin);
+        observationPins.set(point.card.id, pin);
+      }
+      pin.hidden = false;
+      pin.disabled = distance > INSPECT_RANGE;
+      pin.style.transform = `translate(${(v.x + 1) * innerWidth / 2}px,${(1 - v.y) * innerHeight / 2}px) translate(-50%, -50%)`;
+    }
+  }
+  function differences(a, p) {
     const st = campaign.differencesStatus();
-    body.insertAdjacentHTML('beforeend', `<p class="count">Changements réels expliqués : ${st.found} / ${st.real}, minimum ${st.minimum} ; attention, certaines différences ne sont que décoratives, critiques ${st.critical ? ico('check', 's') : 'à trouver'}, notions ${st.concepts ? ico('check', 's') : 'à trouver'}</p>`);
-    const grid = document.createElement('div'); grid.className = 'diffs';
-    a.cards.forEach((c, i) => { const done = p.answers.includes(c.id); const b = btn(`${done ? ico('check', 's') : i + 1 + '. '}${esc(c.question)}`, () => campaign.observe(i), done ? 'done' : p.observed && p.card === i ? 'sel' : ''); b.disabled = done; grid.append(b); });
-    body.append(grid);
-    if (p.observed) { const c = a.cards[p.card], ch = document.createElement('div'); ch.className = 'choices'; c.choices.forEach((x, i) => ch.append(btn(esc(x), () => campaign.submit(i)))); body.insertAdjacentHTML('beforeend', `<div class="card"><p><b>${esc(c.question)}</b></p><p class="small">Avant : ${esc(c.before)}<br>Après : ${esc(c.after)}</p></div>`); body.append(ch); }
-    body.insertAdjacentHTML('beforeend', fb);
-    body.append(btn('Présenter le registre à Ouways', () => campaign.validateDifferences(), 'go'));
+    const status = `${st.found}/${st.real} changements inscrits · ${st.critical ? 'Points critiques couverts' : 'Points critiques à compléter'} · ${st.concepts ? '5 notions couvertes' : 'Notions à compléter'}`;
+    body.insertAdjacentHTML('beforeend', `<p class="survey-progress">${esc(status)}</p>`);
+    if (p.observed) {
+      const c = a.cards[p.card], after = p.surveyVersion === 'after';
+      const observations = p.surveyViews[c.id];
+      body.insertAdjacentHTML('beforeend', `<h3 class="survey-subject" tabindex="-1">${esc(c.question)}</h3>`);
+      const compare = document.createElement('div');
+      compare.className = 'survey-compare';
+      compare.setAttribute('role','group');
+      compare.setAttribute('aria-label','Comparer les deux états');
+      for (const [version, name, bit] of [['before', 'Peinture d’Ouways', 1], ['after', 'Village actuel', 2]]) {
+        const tab = btn((observations & bit ? ico('check', 's') : '') + esc(name), () => {
+          if (campaign.showDifferenceVersion(version)) body.querySelector(`[data-version="${version}"]`)?.focus();
+        });
+        tab.dataset.version = version;
+        tab.setAttribute('aria-pressed', String(p.surveyVersion === version));
+        compare.append(tab);
+      }
+      body.append(compare);
+      body.insertAdjacentHTML('beforeend', `<div class="survey-picture ${after ? 'after' : 'before'}" role="status">${ico(after ? 'map' : 'codex')}<p>${esc(after ? c.after : c.before)}</p></div>`);
+      if (observations === 3) {
+        const choices = document.createElement('div');
+        choices.className = 'survey-choices';
+        c.choices.forEach((choice, i) => choices.append(btn(esc(choice), () => campaign.submit(i), i === c.choices.indexOf('Inscrire au registre') ? 'go' : '')));
+        body.append(choices);
+      } else body.insertAdjacentHTML('beforeend', '<p class="small">Compare les deux états avant de décider.</p>');
+      body.append(btn('Retour sur le terrain', () => campaign.leaveDifference(), 'quiet'));
+    } else {
+      const route = document.createElement('div');
+      route.className = 'survey-route';
+      const destinations = [...new Set(surveyObservations().map((point) => point.site))];
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', 'Itinéraire de la tournée');
+      select.append(new Option('Choisir un secteur', ''), ...destinations.map((site) => new Option(world.SITES[site].label, site)));
+      select.value = destinations.includes(world.guide) ? world.guide : '';
+      select.onchange = () => { world.guide = select.value || null; };
+      route.append(select);
+      const ready = campaign.differencesReady();
+      const deliver = btn('Présenter le registre', () => {
+        if (world.near(a.site, INSPECT_RANGE)) { campaign.validateDifferences(); return; }
+        world.guide = a.site;
+        const message = body.querySelector('.survey-feedback');
+        message.textContent = 'Suis le ruban jusqu’à Ouways pour présenter le registre.';
+      }, ready ? 'go' : '');
+      deliver.disabled = !ready;
+      route.append(deliver);
+      body.append(route);
+      body.insertAdjacentHTML('beforeend', '<p class="small">Approche des repères. Appuie sur E ou touche un repère pour l’examiner.</p>');
+    }
+    const feedback = document.createElement('p');
+    feedback.className = 'survey-feedback' + (campaign.wrongLast ? ' bad' : '');
+    feedback.setAttribute('role','status');
+    feedback.textContent = campaign.feedback === a.intro ? '' : campaign.feedback;
+    body.append(feedback);
   }
   // the safety briefing under projectiles: three lanes, stones falling; ← → moves Dylan; a hit stuns him for a moment
   let laneEl = null, falling = [], nextDrop = 1.2;
@@ -752,7 +872,9 @@ export function createUI(campaign, world) {
     root.classList.toggle('context-board', contextBoard);
     root.classList.toggle('parties-board', partiesBoard);
     document.body.classList.toggle('context-playing', contextBoard);
-    root.classList.toggle('runner', mode === 'activity' && !modal());
+    root.classList.toggle('survey-walk', surveyWalk());
+    document.body.classList.toggle('survey-roaming', surveyWalk());
+    root.classList.toggle('runner', mode === 'activity' && !modal() && !surveyWalk());
     if (mode !== 'duel') { fightEl.hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); }
     if (mode === 'activity') renderActivity(); else if (mode === 'duel') renderDuel(); else if (mode === 'dialogue') renderDialogue(); else if (mode === 'death') renderDeath(); else if (mode === 'ending') renderEnding();
     else if (mode === 'quest') renderQuests(); else if (mode === 'journal') renderJournal();
@@ -761,7 +883,7 @@ export function createUI(campaign, world) {
     fit(); if (partiesBoard) { body.scrollTop = scroll; redrawThreads?.(); } markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits
-  function fit() { body.style.zoom = ''; if (root.classList.contains('context-board')) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
+  function fit() { body.style.zoom = ''; if (root.classList.contains('context-board') || surveyWalk()) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
   addEventListener('resize', () => { if (mode) { fit(); redrawThreads?.(); } });
 
   // ---- keys: E acts, arrows during the briefing move the lanes, J K L Espace in the duel; WASD blocked behind a modal -
@@ -774,10 +896,10 @@ export function createUI(campaign, world) {
       e.stopImmediatePropagation(); e.preventDefault(); return;
     }
     if (mode === 'activity' && campaign.current?.mode === 'briefing' && (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'KeyA' || k === 'KeyD')) { campaign.moveLane(k === 'ArrowLeft' || k === 'KeyA' ? -1 : 1); e.stopImmediatePropagation(); e.preventDefault(); return; }
-    if ((k === 'KeyE' || k === 'Enter') && !mode) { act(); e.preventDefault(); return; }
+    if ((k === 'KeyE' || k === 'Enter') && (!mode || (surveyWalk() && (k === 'KeyE' || e.target === document.body)))) { act(); e.preventDefault(); return; }
     if (!mode && (k === 'KeyI' || k === 'KeyM')) { open(k === 'KeyI' ? 'inventory' : 'map'); return; }
     if (k === 'Escape' && mode && mode !== 'dialogue' && mode !== 'death') { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); return; }
-    if (modal() && /^(Key[WASD]|Arrow)/.test(k)) e.stopImmediatePropagation();
+    if ((modal() || (surveyWalk() && e.target instanceof HTMLSelectElement)) && /^(Key[WASD]|Arrow)/.test(k)) e.stopImmediatePropagation();
   }, true);
   $('prompt').onclick = act;
   for (const [id, m] of [['btn-people', 'people'], ['btn-map', 'map'], ['btn-inventory', 'inventory'], ['btn-tech', 'tech'], ['btn-quests', 'quest'], ['btn-journal', 'journal']]) $(id).onclick = () => open(m);
@@ -805,8 +927,15 @@ export function createUI(campaign, world) {
       // under the pointer and clicks were lost; on the clock only the sun-stone timer is updated, in place
       if ((refresh += dt) > 0.3) { refresh = 0; hud();
         if (mode === 'activity' && a?.duration && !campaign.guideOpen()) { const t = body.querySelector('.timer'), pr = campaign.progress(a.id), tl = Math.max(0, a.duration - pr.seconds); if (t) t.innerHTML = fuse(tl / a.duration, tl, `Il reste ${Math.ceil(tl)} secondes`, a.id, 92); } }
+      surveyMarkers();
       prompt();
     },
-    open, close, act, get mode() { return mode; },
+    open, close, act, get surveyActive() { return surveying(); }, get surveyWalk() { return surveyWalk(); },
+    get surveyFocus() {
+      if (!surveying() || surveyWalk()) return null;
+      const card = campaign.current.cards[campaign.progress(FIELD_SURVEY).card];
+      return card ? surveyPoint(card.id, world.SITES) : null;
+    },
+    get mode() { return mode; },
   };
 }
