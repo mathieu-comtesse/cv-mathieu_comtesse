@@ -522,6 +522,7 @@ export function createUI(campaign, world) {
     const hero = world.H.hero.group.position;
     const visible = new Set();
     const width = innerWidth, height = innerHeight;
+    const panelBox = root.getBoundingClientRect();
     for (const point of surveyObservations()) {
       const distance = Math.hypot(hero.x - point.x, hero.z - point.z);
       if (distance > REVEAL_RANGE) continue;
@@ -539,7 +540,11 @@ export function createUI(campaign, world) {
       visible.add(pin);
       pin.hidden = false;
       pin.disabled = distance > INSPECT_RANGE;
-      pin.style.transform = `translate(${(v.x + 1) * width / 2}px,${(1 - v.y) * height / 2}px) translate(-50%, -50%)`;
+      const x = (v.x + 1) * width / 2, anchorY = (1 - v.y) * height / 2;
+      const covered = x + 24 > panelBox.left && x - 24 < panelBox.right && anchorY + 24 > panelBox.top;
+      const y = covered ? Math.min(anchorY, panelBox.top - 27) : anchorY;
+      pin.style.setProperty('--pin-lead', Math.max(0, anchorY - y - 22) + 'px');
+      pin.style.transform = `translate(${x}px,${y}px) translate(-50%, -50%)`;
     }
     for (const pin of observationPins.values()) if (!visible.has(pin) && !pin.hidden) pin.hidden = true;
   }
