@@ -547,6 +547,7 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
 .survey-pins .survey-pin { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 5px; margin: 0; border-radius: 50%; pointer-events: auto; background-color: #fae4ab; box-shadow: 0 0 0 2px #4f3522, 0 0 12px #f4bc60a0; }
 .survey-pins .survey-pin:disabled { opacity: .68; pointer-events: none; }
 .survey-pin .ico { width: 25px; height: 25px; }
+.survey-pin::after { content: ''; position: absolute; top: 100%; left: 50%; height: var(--pin-lead, 0); border-left: 2px dotted #e8ad58; pointer-events: none; }
 #panel.survey-walk { left: 50%; top: auto; bottom: 76px; width: min(590px, calc(100vw - 32px)); max-height: 38dvh; --tilt: translateX(-50%); }
 #panel.survey-walk #panel-body { padding: 12px 20px 14px; }
 #panel.survey-walk h2 { font-size: 19px; margin-bottom: 5px; padding: 4px 13px; }
