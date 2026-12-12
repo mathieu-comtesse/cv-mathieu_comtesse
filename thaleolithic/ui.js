@@ -208,7 +208,7 @@ export function createUI(campaign, world) {
     if (a.mode === 'briefing') body.append(lanes(a, p));
   }
   const contextPlaces = {
-    atelier: ['Atelier', 'tech'], foyer: ['Foyer', 'fire'], stockage: ['Stockage', 'bag'],
+    atelier: ['Atelier', 'tech'], foyer: ['Foyer', 'tech'], stockage: ['Stockage', 'bag'],
     berge: ['Berge', 'map'], climat: ['Sur plusieurs saisons', 'map'],
   };
   function renderContext(a, round) {
