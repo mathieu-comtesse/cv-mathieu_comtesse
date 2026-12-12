@@ -520,7 +520,8 @@ export function createUI(campaign, world) {
     surveyLayer.hidden = !surveyWalk() || !markerProjection || document.body.classList.contains('cine-on');
     if (surveyLayer.hidden) return;
     const hero = world.H.hero.group.position;
-    for (const pin of observationPins.values()) pin.hidden = true;
+    const visible = new Set();
+    const width = innerWidth, height = innerHeight;
     for (const point of surveyObservations()) {
       const distance = Math.hypot(hero.x - point.x, hero.z - point.z);
       if (distance > REVEAL_RANGE) continue;
@@ -535,14 +536,16 @@ export function createUI(campaign, world) {
         surveyLayer.append(pin);
         observationPins.set(point.card.id, pin);
       }
+      visible.add(pin);
       pin.hidden = false;
       pin.disabled = distance > INSPECT_RANGE;
-      pin.style.transform = `translate(${(v.x + 1) * innerWidth / 2}px,${(1 - v.y) * innerHeight / 2}px) translate(-50%, -50%)`;
+      pin.style.transform = `translate(${(v.x + 1) * width / 2}px,${(1 - v.y) * height / 2}px) translate(-50%, -50%)`;
     }
+    for (const pin of observationPins.values()) if (!visible.has(pin) && !pin.hidden) pin.hidden = true;
   }
   function differences(a, p) {
     const st = campaign.differencesStatus();
-    const status = `${st.found}/${st.real} changements inscrits · ${st.critical ? 'Points critiques couverts' : 'Points critiques à compléter'} · ${st.concepts ? '5 notions couvertes' : 'Notions à compléter'}`;
+    const status = `${st.found}/${st.real} changements inscrits, minimum ${st.minimum} · ${st.critical ? 'Points critiques couverts' : 'Points critiques à compléter'} · ${st.concepts ? '5 notions couvertes' : 'Notions à compléter'}`;
     body.insertAdjacentHTML('beforeend', `<p class="survey-progress">${esc(status)}</p>`);
     if (p.observed) {
       const c = a.cards[p.card], after = p.surveyVersion === 'after';
@@ -581,7 +584,7 @@ export function createUI(campaign, world) {
       route.append(select);
       const ready = campaign.differencesReady();
       const deliver = btn('Présenter le registre', () => {
-        if (world.near(a.site, INSPECT_RANGE)) { campaign.validateDifferences(); return; }
+        if (world.near(a.site, INSPECT_RANGE)) { world.guide = null; campaign.validateDifferences(); return; }
         world.guide = a.site;
         const message = body.querySelector('.survey-feedback');
         message.textContent = 'Suis le ruban jusqu’à Ouways pour présenter le registre.';
