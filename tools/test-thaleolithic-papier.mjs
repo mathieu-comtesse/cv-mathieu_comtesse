@@ -30,10 +30,23 @@ while (c.nextAction() && guard++ < 60) {
     if (c.state.dialogue) { const d = c.dialogue(); check(c.choose(d.choices.find((x) => x.id.endsWith('_C'))?.id || d.choices[0].id), 'choix refusé'); }
     check(c.state.done.includes(id), 'action non terminée : ' + id); modes.add('action'); continue;
   }
-  const a = c.data.activities.get(id); modes.add(a.mode);
-  check(c.begin(id), 'begin refusé : ' + id); c.dismissGuide();
+  if (!c.begin(id)) { fail.push('begin refusé : ' + id); break; }
+  c.dismissGuide();
+  const a = c.current;
+  modes.add(a.mode);
   const right = (card) => card.correct;
-  if (a.mode === 'differences') {
+  if (a.id === 'V17_SWOT') {
+    const { ids, baskets } = c.progress(id).sort;
+    const cards = ids.map((cardId) => a.cards.find((card) => card.id === cardId));
+    check(cards.length === 4 && cards.some((card) => card.place === 'climat') && new Set(baskets).size === 4, 'contexte : tirage incomplet');
+    check(!c.checkContext(), 'contexte : vérifié sans placement');
+    const [first, ...others] = cards;
+    for (const card of cards) c.placeContextCard(card.id, card === first ? (right(card) + 1) % 4 : right(card));
+    check(c.checkContext() && c.nextAction() === id && !c.verified(a.evidence), 'contexte : une erreur ouvre la suite ou produit une preuve');
+    check(!c.checkContext() && !c.placeContextCard(others[0].id, (right(others[0]) + 1) % 4), 'contexte : revérification sans correction ou carte vérifiée modifiable');
+    c.placeContextCard(first.id, right(first));
+    check(c.checkContext() && c.verified(a.evidence), 'contexte : correction non vérifiée');
+  } else if (a.mode === 'differences') {
     check(!c.validateDifferences(), 'différences validées sans observation');
     check(a.cards.filter((x) => x.decoy).length === 5 && a.cards.filter((x) => x.decoy).every((x) => x.correct === 1), 'différences : les 5 leurres décoratifs manquent');
     a.cards.forEach((card, i) => { c.observe(i); check(c.submit(right(card)), 'différence refusée : ' + card.id); });
