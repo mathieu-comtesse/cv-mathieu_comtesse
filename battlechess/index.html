@@ -3078,6 +3078,23 @@ function actor(piece,detail){let pose=-1
   }
   if(piece.color==='b')beast(piece,codes,im,pose,detail,packet[2],packet[3]||0)
   else dress(piece,codes,im,pose,fold?"fold":detail)
+  if(piece.color==='w'&&piece.type==='n'&&detail==='front'&&packet[4]>=62&&packet[4]<=85){
+   const piston=packet[4]%2*4
+   function plate(x,y,w,h,k){
+    const c=dyes.w[k]
+    for(let v=y;v<y+h;v++)for(let u=x;u<x+w;u++){
+     const n=(320*v+u)*4
+     im.data[n]=c>>16;im.data[n+1]=c>>8&255;im.data[n+2]=c&255;im.data[n+3]=255
+    }
+   }
+   plate(138,111,30,5,0);plate(140,112,26,2,2)
+   plate(138,114,7,48+piston,0);plate(140,116,3,44+piston,6)
+   for(let j=0;j<4;j++){
+    let y=112+piston+7*j
+    plate(133,y,17,7,0);plate(134,y+1,15,4,3);plate(135,y+1,10,2,1)
+   }
+   for(let j=0;j<7;j++)plate(135+j,157+piston+j,13-j*2,1,j===6?0:5)
+  }
   if(mono){
    const d=im.data
    for(let i=0;i<d.length;i+=4)if(d[i+3]){
@@ -3247,7 +3264,7 @@ async function combat(m,p,victim){
  await runFrames(Math.max(attack.length,defend.length),(k,visible)=>{
   if(p.color==='b'){
    if(visible)A.advance([...attackPose,[-1,-1,0,[k,finish,blows,j]]])
-  }else if(attack[k])A.advance(attack[k])
+  }else if(attack[k])A.advance(i===2&&j===5?[...attack[k],0,k]:attack[k])
   if(defend[k]){
    if(victim.color==='b'){
     if(visible)V.advance([...defensePose,[-1,-1,0,[k,finish,blows,i]]])
@@ -3260,7 +3277,11 @@ async function combat(m,p,victim){
   }
   if(visible){
    const actors=[[A,x,y,z,flip]]
-   if(k<defend.length)actors.push([V,x,y,z,flip])
+   if(k<defend.length){
+    const target=[V,x,y,z,flip]
+    if(p.color==='b'||i===2&&j===5&&k>=62&&k<=85)actors.unshift(target)
+    else actors.push(target)
+   }
    draw({from:m.from,hide,foreground:true,actors,shock:[x,y,k-lastImpact]})
    if(k-lastImpact<6)flare12(x,y,k-lastImpact,flip,i===0||i===4)
    if(i===2&&j===5&&k>=65&&k<=91){
