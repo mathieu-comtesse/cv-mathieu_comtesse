@@ -2042,7 +2042,7 @@ function xy(s){return [files.indexOf(s[0]),8-Number(s[1])]}
 function pos(s){let [i,j]=xy(s);return pt(i+.5,j+(flat?.5:.65))}
 function tile(s,col){let [i,j]=xy(s);g.beginPath();for(let a of [[i,j],[i+1,j],[i+1,j+1],[i,j+1]])g.lineTo(...pt(...a));g.closePath();g.fillStyle=col;g.fill()}
 function sprite(p,x,y,idx=0,attack=false,scale=1){
- let t=p.type,c=p.color,k=flat?'f'+'bknpqr'.indexOf(t):attack?t:c+t,arr=F[k], [u,v,w,h,l,a]=arr[idx%arr.length],z=scale*(flat?1:attack?1.24:(.535+y*.00077)*(t==='p'?.74:1));
+ let t=p.type,c=p.color,k=flat?'f'+'bknpqr'.indexOf(t):attack?t:c+t,arr=F[k], [u,v,w,h,l,a]=arr[idx%arr.length]||arr[0],z=scale*(flat?1:attack?1.24:(.535+y*.00077)*(t==='p'?.74:1));
  g.save();g.translate(x,y);if(!flat){g.fillStyle='#23193866';g.beginPath();g.ellipse(0,4,18*z,5*z,0,0,7);g.fill()}
  g.scale(z,z);if(!flat&&attack&&t==='n')g.scale(-1,1);
  let img=art[(mono?'m':'')+c];if(flat){l=-w/2;a=-h/2;if(!mono)img=art[c==='w'?'mw':'mb']}
@@ -2096,7 +2096,7 @@ async function animate(m){
  if(!reduced&&!flat){
  let duration=350+Math.hypot(u-x,v-y)*2,duelTime=victim?1550:0;
  await new Promise(resolve=>{let start=performance.now(),hit=false;function step(now){
-  let dt=now-start,t=Math.min(1,dt/duration),a=t*t*(3-2*t),d=Math.max(0,(dt-duration)/1550)
+  let dt=Math.max(0,now-start),t=Math.min(1,dt/duration),a=t*t*(3-2*t),d=Math.max(0,(dt-duration)/1550)
   draw({p,victim,from:m.from,x:x+(u-x)*a,y:y+(v-y)*a,idx:Math.floor(t*12),duel:victim&&dt>=duration,t:d})
   if(d>.57&&!hit){hit=true;beep(92,.35)}
   if(dt<duration+duelTime) requestAnimationFrame(step);else resolve()
