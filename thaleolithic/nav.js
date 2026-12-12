@@ -94,7 +94,7 @@ export function createNav({ world, campaign, ui, cinema }) {
   function step(t, dt) {
     const hp = H.hero.group.position, cine = cinema.playing || document.body.classList.contains('cine-on');
     // the goal: the place picked on the map, else the next quest's place
-    const site = world.guide || campaign.nextSite(), s = site && world.SITES[site];
+    const site = world.guide || (!ui.surveyActive && campaign.nextSite()), s = site && world.SITES[site];
     rebuildIn -= dt;
     if (s && !cine) {
       const goal = [s.x, s.z];
@@ -112,7 +112,8 @@ export function createNav({ world, campaign, ui, cinema }) {
     const activity = !reduceMotion.matches && !cine && ui.mode === 'activity' ? campaign.current : null;
     const context = activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES;
     const dl = !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
-    const framing = !!dl || context;
+    const inspection = activity ? ui.surveyFocus : null;
+    const framing = !!dl || context || !!inspection;
     const who = context ? activity.actor : dl ? speakerId(dl.speaker) : null;
     const p = who && world.people[who];
     if (framing && cam.d0 === null) {
@@ -124,10 +125,10 @@ export function createNav({ world, campaign, ui, cinema }) {
     if (!framing && cam.held) { if (world.people[cam.held]) world.people[cam.held].busy = false; cam.held = null; }
     if (cam.d0 !== null && !cine) {
       const site = context ? world.SITES[activity.site] : null;
-      const endDistance = cam.d0 * (context ? 0.66 : 0.52);
+      const endDistance = cam.d0 * (inspection ? 0.64 : context ? 0.66 : 0.52);
       if (framing) {
         const panelOffset = activity?.id === CONTEXT_PARTIES ? (innerWidth > 640 ? 11 : 14) : (innerWidth > 640 ? 7 : 11);
-        cam.to = site
+        cam.to = inspection ? [inspection.x - endDistance * 0.11, 1.25, inspection.z + 1.5, endDistance] : site
           ? [site.x - 0.6, 0.7, site.z + panelOffset, endDistance]
           : [(p ? (hp.x + p.x) / 2 : hp.x) - endDistance * 0.2, 1.7, p ? (hp.z + p.z) / 2 : hp.z, endDistance];
       }

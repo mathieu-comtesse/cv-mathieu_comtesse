@@ -540,3 +540,33 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
   .parties-mobile-links { display: flex; }
   .parties-decisions .btn, .parties-mobile-links .btn { min-height: 42px; }
 }
+
+/* The observations live in the village. Only the route slip stays open while walking. */
+.survey-pins { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+.survey-pins[hidden], .survey-pin[hidden] { display: none; }
+.survey-pins .survey-pin { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 5px; margin: 0; border-radius: 50%; pointer-events: auto; background-color: #fae4ab; box-shadow: 0 0 0 2px #4f3522, 0 0 12px #f4bc60a0; }
+.survey-pins .survey-pin:disabled { opacity: .68; pointer-events: none; }
+.survey-pin .ico { width: 25px; height: 25px; }
+#panel.survey-walk { left: 50%; top: auto; bottom: 76px; width: min(590px, calc(100vw - 32px)); max-height: 38dvh; --tilt: translateX(-50%); }
+#panel.survey-walk #panel-body { padding: 12px 20px 14px; }
+#panel.survey-walk h2 { font-size: 19px; margin-bottom: 5px; padding: 4px 13px; }
+.survey-progress { margin: 3px 0 8px; font-size: .83rem; font-weight: bold; }
+.survey-route, .survey-compare, .survey-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.survey-route .btn, .survey-compare .btn, .survey-choices .btn { margin: 0; }
+.survey-route select { max-width: 100%; padding: 6px 9px; min-height: 38px; border: 1px solid #735237; border-radius: 4px; background: #faedce; color: #382419; font: inherit; }
+.survey-feedback { margin: 7px 0 0; font-size: .85rem; }
+.survey-feedback:empty { display: none; }
+.survey-feedback.bad { color: #78251d; }
+.survey-subject { margin: 4px 0 9px; }
+.survey-compare .btn[aria-pressed="true"] { outline: 2px solid #673821; outline-offset: -2px; background-color: #f0c983; }
+.survey-picture { display: flex; gap: 10px; align-items: center; min-height: 74px; padding: 8px 13px; margin: 10px 0; color: #38251b; border: 1px solid #765132; border-radius: 4px 8px; background: var(--card-t, none) #dcbb8c; }
+.survey-picture.after { background-color: #dfe4b7; }
+.survey-picture .ico { flex: 0 0 38px; width: 38px; height: 38px; }
+.survey-picture p { margin: 0; }
+@media (max-width: 640px) {
+  #panel.survey-walk { bottom: 165px; max-height: 33dvh; }
+  .survey-route select { min-height: 42px; }
+  #panel.survey-walk .kicker { display: none; }
+}
+
+@media (pointer: coarse) { body.survey-roaming #prompt { visibility: hidden; } }

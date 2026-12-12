@@ -108,8 +108,53 @@ async function run() {
     await page.locator('.parties-link').click();
     await page.locator('.parties-threads path').waitFor({ state: 'attached' });
     assert.equal(await page.locator('.parties-threads path').count(), 1);
+    await page.getByRole('button', { name: 'Fermer', exact: true }).click();
+    await page.evaluate(() => {
+      const { campaign, world } = window.__thaleo;
+      // Enter at the chapter checkpoint after the previously tested scenes.
+      const goals = campaign.data.quests.slice(0, campaign.data.quests.findIndex((q) => q.id === 'V17_OPERATIONS'));
+      for (const id of goals.flatMap((quest) => quest.actionIds)) {
+        if (!campaign.state.done.includes(id)) campaign.state.done.push(id);
+      }
+      campaign.state.flags['verified:M_V_ABRI'] = true;
+      const { x, z } = world.SITES.nork;
+      if (!world.H.placeHero(x + 1, z + 1)) throw new Error('Dylan ne peut pas atteindre Ouways');
+      window.__papercraft.step(1, 25);
+    });
+    await page.locator('#prompt').click();
+    await page.getByRole('button', { name: 'Commencer', exact: true }).click();
+    await page.getByLabel('Itinéraire de la tournée').selectOption('foyer');
+    assert.equal(await page.evaluate(() => window.__thaleo.world.guide), 'foyer');
+    await page.evaluate(async () => {
+      const { surveyPoint } = await import('/thaleolithic/field-survey.js');
+      const { world } = window.__thaleo;
+      const { x, z } = surveyPoint('difference1', world.SITES);
+      if (!world.H.placeHero(x, z)) throw new Error('Dylan ne peut pas atteindre le foyer');
+      window.__papercraft.step(0.35, 20);
+    });
+    const fieldPin = page.locator('[data-observation="difference1"]');
+    assert(await fieldPin.isVisible() && await fieldPin.isEnabled(), 'Le foyer doit être repérable dans le village');
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'ouways-tournee.png') });
+    }
+    await page.keyboard.press('e');
+    assert(await page.getByRole('heading', { name: 'Feu dans la tente', exact: true }).isVisible());
+    assert.equal(await page.getByRole('button', { name: 'Inscrire au registre', exact: true }).count(), 0);
+    await page.getByRole('button', { name: 'Village actuel', exact: true }).click();
+    await page.evaluate(() => window.__papercraft.step(1.25, 30));
+    await page.getByRole('button', { name: 'Laisser dans le décor', exact: true }).click();
+    assert.equal(await page.evaluate(() => window.__thaleo.campaign.differencesStatus().found), 0);
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'ouways-comparaison.png') });
+    }
+    await page.getByRole('button', { name: 'Inscrire au registre', exact: true }).click();
+    assert.equal(await page.evaluate(() => window.__thaleo.campaign.differencesStatus().found), 1);
+    await page.getByRole('button', { name: 'Fermer', exact: true }).click();
+    await page.evaluate(() => window.__papercraft.step(1, 25));
+    await page.locator('#prompt').click();
+    assert.equal(await page.evaluate(() => window.__thaleo.campaign.differencesStatus().found), 1);
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, fenêtres et retour caméra des deux épreuves.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, preuve et reprise.');
   } finally {
     await browser?.close();
     server.close();

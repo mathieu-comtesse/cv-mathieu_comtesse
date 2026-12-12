@@ -7,6 +7,7 @@
 
 import { CONTEXT_SORT, contextCards, contextRound, shuffle } from './context-sort.js';
 import { CONTEXT_PARTIES, partiesDossier, partiesRound } from './context-parties.js';
+import { FIELD_SURVEY } from './field-survey.js';
 
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
@@ -66,8 +67,8 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     DECOR('decoy_name', 'Nom du mammouth apprivoisé', 'Sans nom', 'Il s’appelle Gérard', 17),
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
-  // Keep the order where choices act as fixed controls (swipe, assembly, allocation, differences).
-  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing']);
+  // Keep the order where choices act as fixed controls (swipe, assembly, allocation).
+  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing', 'differences']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
@@ -94,7 +95,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_IMPROVE: 'Le cycle suivant ! Encore ? Bon. Qu’est-ce qu’on améliore, cette fois ?',
   };
   const TIMERS = { V17_SCOPE: 180, V17_BRIEFING: 30 };   // the safety briefing under the stones: 30 s, not a minute
-  const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === 'V17_DIFFERENCES' ? { cards: withDecoys(a.cards) } : {}) }]));
+  const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === FIELD_SURVEY ? { duration: 0, intro: 'Dylan, j’ai peint les postes tels qu’ils étaient. Va voir ce qui a changé et inscris les transformations qui comptent pour la prévention dans le registre.', cards: withDecoys(a.cards).map((card) => ({ ...card, choices: ['Inscrire au registre', 'Laisser dans le décor'] })) } : {}) }]));
   for (const a of activities.values()) if (!a.intro && INTROS[a.id]) a.intro = INTROS[a.id];
   const context = activities.get(CONTEXT_SORT);
   if (context) context.cards = contextCards(context.cards);
@@ -197,6 +198,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.consultation = partiesRound();
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === FIELD_SURVEY && !p.surveyViews) { p.surveyViews = {}; p.observed = false; }
     if (SHUFFLED.has(a.mode)) {
       p.choiceOrders ??= a.cards.map((card) => shuffle(card.choices.map((_, i) => i)));
       current = { ...a, cards: a.cards.map((card, i) => {
@@ -215,7 +217,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function submit(answer) {
     if (!current || timedOut || (current.id === CONTEXT_SORT || current.id === CONTEXT_PARTIES)) return false;
     const a = current, p = cur();
-    if (a.mode === 'differences' && !p.observed) return false;
+    if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
     const card = a.cards[p.card]; if (answer < 0 || answer >= card.choices.length) return false;
     const proof = !card.requiredEvidence || verified(card.requiredEvidence);
@@ -229,13 +231,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     const why = right ? `Bonne réponse ! ${card.explanation}` : `Mauvaise réponse. La bonne réponse : « ${String(card.choices[card.correct]).replace(/\.$/, '')} ». ${card.explanation}`;
     feedback = a.mode === 'assemble' ? (right ? 'Tablette reliée. ' : '') + why : why;
     setEvidence(a, 1, p.answers.join(', '));
-    if (a.mode === 'differences') {
-      p.observed = false; const k = 'difference:' + card.id;
-      if (!card.decoy && !state.evidence.some((e) => e.id === k)) state.evidence.push({ id: k, name: card.question, clause: card.clause, source: card.source, activity: a.id, stage: 3, result: `${card.before}\n→ ${card.after}\n\n${card.dialogue || ''}\n\n${card.explanation}`, verification: 'Localisation et explication contrôlées' });
-    }
-    // Finish → ValidateDifferencesInternal : les différences ne se valident que si le minimum, les critiques et les notions y sont
-    const ready = a.mode !== 'differences' || (() => { const st = differencesStatus(); return st.found >= st.minimum && st.critical && st.concepts; })();
-    if (p.card >= a.cards.length && !HOLD.has(a.mode) && ready) finish(right ? '' : why); else { save(); emit(); }
+    if (p.card >= a.cards.length && !HOLD.has(a.mode)) finish(right ? '' : why); else { save(); emit(); }
     return true;
   }
   function placeContextCard(id, basket) {
@@ -362,9 +358,51 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function moveLane(d) { if (current) { cur().lane = Math.max(0, Math.min(2, cur().lane + d)); emit(); } }
   function projectileHit() { if (current?.mode !== 'briefing') return; cur().mistakes++; feedback = 'Dylan est brièvement étourdi. Les messages déjà transmis restent acquis.'; emit(); }
   function observe(index) {
-    if (current?.mode !== 'differences' || index < 0 || index >= current.cards.length) return false;
-    const p = cur(), card = current.cards[index]; if (p.answers.includes(card.id)) return false;
-    p.card = index; p.observed = true; feedback = card.before + '\n→ ' + card.after; emit(); return true;
+    if (current?.id !== FIELD_SURVEY || guideOpen()) return false;
+    const p = cur(), card = current.cards[index];
+    if (!card || p.answers.includes(card.id)) return false;
+    p.card = index; p.observed = true; p.surveyViews ??= {};
+    feedback = p.surveyHints?.[card.id] || '';
+    wrongLast = !!feedback;
+    showDifferenceVersion('before');
+    return true;
+  }
+  function showDifferenceVersion(version) {
+    if (current?.id !== FIELD_SURVEY || !cur().observed || !['before', 'after'].includes(version)) return false;
+    const p = cur(), card = current.cards[p.card];
+    p.surveyViews[card.id] = (p.surveyViews[card.id] || 0) | (version === 'before' ? 1 : 2);
+    p.surveyVersion = version;
+    save(); emit(); return true;
+  }
+  function leaveDifference() {
+    if (current?.id !== FIELD_SURVEY || !cur().observed) return false;
+    cur().observed = false; feedback = ''; wrongLast = false;
+    save(); emit(); return true;
+  }
+  function classifyDifference(answer) {
+    const a = current, p = cur(), card = a.cards[p.card];
+    if (!p.observed || !card || p.answers.includes(card.id) || p.surveyViews?.[card.id] !== 3 || !Number.isInteger(answer) || card.choices[answer] == null) return false;
+    if (card.requiredEvidence && !verified(card.requiredEvidence)) {
+      feedback = 'Vérifie d’abord l’abri sur le terrain avant d’inscrire sa reconstruction au registre.';
+      wrongLast = true; emit(); return false;
+    }
+    const right = answer === card.correct;
+    wrongLast = !right;
+    state.tally[right ? 'right' : 'wrong']++;
+    if (!right) {
+      p.mistakes++;
+      p.surveyHints ??= {};
+      feedback = p.surveyHints[card.id] = card.explanation;
+    } else {
+      p.answers.push(card.id);
+      if (p.surveyHints) delete p.surveyHints[card.id];
+      setEvidence(a, 1, differencesStatus().found + ' changements inscrits.');
+      if (!card.decoy) state.evidence.push({ id: 'difference:' + card.id, name: card.question, clause: card.clause, source: card.source, activity: a.id, stage: 3,
+        result: card.before + '\n→ ' + card.after + '\n\n' + card.explanation, verification: 'Observations avant/après comparées et inscription vérifiée' });
+      feedback = card.decoy ? 'La retouche reste dans le décor.' : 'Changement inscrit au registre : ' + card.question + '.';
+      p.observed = false;
+    }
+    save(); emit(); return true;
   }
   function differencesStatus() {
     const a = current, p = cur();
@@ -372,9 +410,20 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       concepts: (a.requiredConcepts || []).every((c) => a.cards.some((card) => card.concept === c && p.answers.includes(card.id))) };
   }
   function validateDifferences() {
-    if (current?.mode !== 'differences') return false; const s = differencesStatus();
-    if (s.found < s.minimum || !s.critical || !s.concepts) { feedback = 'Complète les observations critiques et les notions : élimination, changements, interventions, achats et externalisation.'; emit(); return false; }
-    finish(); return true;
+    if (current?.id !== FIELD_SURVEY || guideOpen() || !differencesReady()) {
+      if (current?.id === FIELD_SURVEY) {
+        feedback = 'Le registre doit couvrir au moins douze changements, tous les points critiques et les cinq notions.';
+        wrongLast = true; emit();
+      }
+      return false;
+    }
+    const cards = current.cards.filter((c) => !c.decoy && cur().answers.includes(c.id));
+    finish('Bonne réponse ! Ouways valide le registre.', cards.map((c) => c.question + ' : ' + c.after).join('\n'));
+    return true;
+  }
+  function differencesReady() {
+    const s = differencesStatus();
+    return s.found >= s.minimum && s.critical && s.concepts;
   }
   // la course : toutes les cartes répondues, puis Dylan au point de rassemblement avec toutes les personnes attendues
   function validateAssembly(nearAssembly, everyoneThere, people = []) {
@@ -412,7 +461,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       if (current.mode === 'briefing' && p.card >= current.cards.length) { finish(); return; }
       // no second try: when the time is up the activity closes on what was done; every decision not taken counts as
       // missed against the village (the evacuation: an incomplete gathering counts as one)
-      const a = current, need = a.mode === 'differences' ? (a.minimum || a.cards.length) : a.cards.length, missed = Math.max(0, need - (a.mode === 'differences' ? differencesStatus().found : p.answers.length)) + (a.mode === 'runner' && p.card >= a.cards.length ? 1 : 0);
+      const a = current, missed = Math.max(0, a.cards.length - p.answers.length) + (a.mode === 'runner' && p.card >= a.cards.length ? 1 : 0);
       state.tally.wrong += missed; p.mistakes += missed; wrongLast = missed > 0;
       finish(missed ? `Temps écoulé : ${a.mode === 'runner' && p.card >= a.cards.length ? 'le rassemblement n’était pas complet à la fin du décompte' : missed + (missed > 1 ? ' décisions non prises, comptées comme manquées' : ' décision non prise, comptée comme manquée')}.` : '');
     }
@@ -656,9 +705,9 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     get state() { return state; }, get current() { return current; }, get feedback() { return feedback; }, get timedOut() { return timedOut; },
     canAssignTask, queueTask, cancelTask, tasksOf, villageStep, survive, warnings, brain: (id) => brain[id],
     quantity, craft, craftCheck, useItem, transfer, rest, memberStatus, clauseQuests, clauseVerified, clauseProgress, clauseStatus,
-    progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, verified,
+    progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, differencesReady, verified,
     begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
-    observe, validateDifferences, validateAssembly, retryTimer, tick, duel, reset, save,
+    observe, showDifferenceVersion, leaveDifference, validateDifferences, validateAssembly, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),
     character: (id) => characters.find((c) => c.id === id),
