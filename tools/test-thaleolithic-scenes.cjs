@@ -41,7 +41,13 @@ async function run() {
     page.on('response', (res) => { if (res.status() >= 400) startup.push(res.status() + ' ' + res.url()); });
     try {
       await page.goto(origin + '/thaleolithic/?capture&still&q=4', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => Boolean(window.__thaleo && window.__papercraft), undefined, { timeout: 120000, polling: 250 });
+      const deadline = Date.now() + 120000;
+      let ready = false;
+      while (!ready && Date.now() < deadline) {
+        ready = await page.evaluate(() => Boolean(window.__thaleo && window.__papercraft));
+        if (!ready) await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+      assert(ready, 'Initialisation de la scène incomplète');
       const rendered = await page.evaluate(() => {
         window.restoreSceneAnimationFrame();
         const { renderer } = window.__thaleo.world.H;
@@ -135,7 +141,7 @@ async function run() {
       // The checkpoint may unfold houses for earlier quests that the fixture has marked complete.
       for (let i = 0; i < 10 && cinema.playing; i++) cinema.stop();
     });
-    await page.waitForFunction(() => !document.body.classList.contains('cine-on'), undefined, { polling: 100 });
+    await page.locator('#cine').waitFor({ state: 'hidden' });
     await page.getByRole('button', { name: 'Commencer', exact: true }).click();
     await page.getByLabel('Itinéraire de la tournée').selectOption('foyer');
     assert.equal(await page.evaluate(() => window.__thaleo.world.guide), 'foyer');
