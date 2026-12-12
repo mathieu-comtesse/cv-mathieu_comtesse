@@ -1,37 +1,53 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { createServer } = require('node:http');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '..');
-const origin = 'http://thaleolithic.test';
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 
 async function run() {
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const errors = [];
+  const server = createServer(async (req, res) => {
+    const { pathname } = new URL(req.url, 'http://localhost');
+    const file = path.resolve(root, '.' + decodeURIComponent(pathname)
+      + (pathname.endsWith('/') ? 'index.html' : ''));
+    if (!file.startsWith(root + path.sep)) return res.writeHead(404).end();
+    try {
+      const body = await fs.readFile(file);
+      res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' }).end(body);
+    } catch { res.writeHead(404).end(); }
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const errors = [], startup = [];
+  let browser;
   try {
+    browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     page.setDefaultTimeout(45000);
     page.on('pageerror', (err) => errors.push(err.message));
-    await page.route('**/*', async (route) => {
-      const url = new URL(route.request().url());
-      if (url.origin !== origin) return route.abort();
-      const file = path.resolve(root, '.' + decodeURIComponent(url.pathname)
-        + (url.pathname.endsWith('/') ? 'index.html' : ''));
-      if (!file.startsWith(root + path.sep)) return route.fulfill({ status: 404 });
-      try {
-        return await route.fulfill({ contentType: mime[path.extname(file)] || 'application/octet-stream', body: await fs.readFile(file) });
-      } catch {
-        return route.fulfill({ status: 404 });
-      }
-    });
+    page.on('console', (message) => { if (message.type() === 'error') startup.push(message.text()); });
+    page.on('response', (res) => { if (res.status() >= 400) startup.push(res.status() + ' ' + res.url()); });
     try {
       await page.goto(origin + '/thaleolithic/?capture&q=4', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => window.__thaleo?.world.H.renderer.info.render.calls > 0, { timeout: 90000 });
+      await page.waitForFunction(() => window.__thaleo && window.__papercraft, undefined, { timeout: 90000 });
+      const rendered = await page.evaluate(() => {
+        const { renderer } = window.__thaleo.world.H;
+        const gl = renderer.getContext();
+        window.__papercraft.step(0.1, 20);
+        const live = gl instanceof WebGL2RenderingContext && !gl.isContextLost();
+        window.__papercraft.resume();
+        return live && renderer.info.render.frame > 0;
+      });
+      assert(rendered, 'Aucune image WebGL calculée');
     } catch (error) {
-      throw new Error('Démarrage WebGL impossible : ' + errors.join(' | '), { cause: error });
+      const status = await page.evaluate(() => ({ game: !!window.__thaleo, renderer: !!window.__papercraft, canvases: document.querySelectorAll('canvas').length }));
+      throw new Error('Démarrage WebGL impossible : ' + JSON.stringify({ status, errors, startup }), { cause: error });
     }
 
     async function approach(site) {
@@ -94,7 +110,8 @@ async function run() {
     assert.deepEqual(errors, []);
     console.log('PASS : WebGL, fenêtres et retour caméra des deux épreuves.');
   } finally {
-    await browser.close();
+    await browser?.close();
+    server.close();
   }
 }
 
