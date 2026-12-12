@@ -56,5 +56,5 @@ jobs:
           node-version: 24
       - name: Playwright (Chromium)
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
-      - name: "Onze fiches (bureau et mobile) : une seule démonstration, CTA, légende, pause, Explorer, sortie"
+      - name: "Onze machines de l'accueil (bureau et mobile) : Explorer, tiroir, démonstration, pause, sortie, focus"
         run: node tools/test-ux.mjs

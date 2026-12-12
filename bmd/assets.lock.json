@@ -1,0 +1,442 @@
+{
+ "portrait": {
+  "src": "assets/portrait.jpg",
+  "bytes": 26701,
+  "sha256": "fc7478480a2c9506c503df4c476824edeb6a49733434c9c9225794d602f45657",
+  "w": 435,
+  "h": 480,
+  "rights": "own",
+  "status": "interim",
+  "role": "protagonist"
+ },
+ "hand": {
+  "src": "assets/figures/main-agent.webp",
+  "bytes": 14012,
+  "sha256": "a323be87a372a2ec35f9ea93b0f7b5206b025f7de52f230cc3265436c2bdadf7",
+  "w": 360,
+  "h": 192,
+  "rights": "own",
+  "status": "final",
+  "role": "prop"
+ },
+ "fig-cerfa": {
+  "src": "assets/figures/cerfa-light.webp",
+  "bytes": 61420,
+  "sha256": "9c79b43d74bcfd79127a2b278769e36fe154b8a3d4ddd603c39d547f00af5919",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-finance": {
+  "src": "assets/figures/finance-light.webp",
+  "bytes": 39086,
+  "sha256": "7c727d13e2218ed44aca9e2db01feee3f4d67688eb43aec196da1168db7676cf",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-gares": {
+  "src": "assets/figures/gares-light.webp",
+  "bytes": 80174,
+  "sha256": "44df1659d25002b32d5415c6292e9fedecd03bb7c02601992e0a016efa53c2eb",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-moteur44": {
+  "src": "assets/figures/moteur-light.webp",
+  "bytes": 64714,
+  "sha256": "a727add2e297fbee95caa3960287a7f4289bf29b0651becd5921c194fbabfeac",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-powerbi": {
+  "src": "assets/figures/powerbi-light.webp",
+  "bytes": 54900,
+  "sha256": "1256c825ac578e4fafa39f235c219f6f418aa7af29cfc292686e9a057882895b",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-pa": {
+  "src": "assets/figures/pp-light.webp",
+  "bytes": 53010,
+  "sha256": "573df9db98efc7719bfd6010329ba311274eebb6c3ba9cd6995f82bb2a325a3d",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-studio": {
+  "src": "assets/figures/studio-light.webp",
+  "bytes": 53052,
+  "sha256": "1c1163bee23b94e8b7a2ca5e79b4e0e95338d55ed977b4c7f8b90a94ba06d9f8",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-suivi": {
+  "src": "assets/figures/suivi-light.webp",
+  "bytes": 57790,
+  "sha256": "30cbc02e9dd76978b38c82b540724384be8fb34794c1420587bfe02a2b803034",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-vmvre": {
+  "src": "assets/figures/vm-light.webp",
+  "bytes": 55126,
+  "sha256": "46ba06d6972d801b5a60cfc2fe33217851dc1be353ba2b41aa4562538ac9e259",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-vre": {
+  "src": "assets/figures/vre-light.webp",
+  "bytes": 48354,
+  "sha256": "1e200c7b35506be368f07ccb1b332d874ef40900addf91355b9fc2b1903e9b77",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-vrestudio": {
+  "src": "assets/figures/vrestudio-light.webp",
+  "bytes": 32312,
+  "sha256": "fa14133d519a94ef5b505354d12a87af54de4bb0eb5f9db1c2e4a96e5f448838",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "fig-musicbox": {
+  "src": "assets/figures/vrestudio-musicbox-light.webp",
+  "bytes": 43972,
+  "sha256": "1043c9e88b6b61660f464b90bb269ecbcffcc0c7421eb86cf9846f9f6c9424f2",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": "guest"
+ },
+ "dio-cerfa": {
+  "src": "bmd/img/dioramas/cerfa.webp",
+  "bytes": 24272,
+  "sha256": "d27c3ac6c784f6a88c0b64e3302e5faa2586efba2fa7557f78cf02dc3cbb157f",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-finance": {
+  "src": "bmd/img/dioramas/finance.webp",
+  "bytes": 24146,
+  "sha256": "22da61a1f730c05edda0761a241a267e2877dd698f4733ceedf76db8dce56897",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-gares": {
+  "src": "bmd/img/dioramas/gares.webp",
+  "bytes": 20622,
+  "sha256": "265009c3d0eb17815b647e1d0ad4523283d3b2339480df05053f194e8732756c",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-moteur44": {
+  "src": "bmd/img/dioramas/moteur44.webp",
+  "bytes": 34698,
+  "sha256": "5fceaf6e5979cf59ffd77f00ef891a41fee6ff4d2f84d07c972f65defed88db8",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-pa": {
+  "src": "bmd/img/dioramas/pa.webp",
+  "bytes": 28888,
+  "sha256": "2eaab4e128df8f91a56b30dbdd6a0e710b823da273c5bc4669c117bfedad36a3",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-powerbi": {
+  "src": "bmd/img/dioramas/powerbi.webp",
+  "bytes": 14426,
+  "sha256": "c277c86c717c29cbabcc7389474948d65607a238cf5ba766b7df29eaf7d5d8e0",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-studio": {
+  "src": "bmd/img/dioramas/studio.webp",
+  "bytes": 23392,
+  "sha256": "fe13c09b289f5359ba080e17da2591405eef99c61e71145c029f649df59e94c1",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-suivi": {
+  "src": "bmd/img/dioramas/suivi.webp",
+  "bytes": 17558,
+  "sha256": "3722e6eeb1cac31c5c3bfbf851c3e8b054c40c5fb22ffa13ad512002cb61f92b",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-vmvre": {
+  "src": "bmd/img/dioramas/vmvre.webp",
+  "bytes": 26356,
+  "sha256": "fa499280a71475edc224d0c9aa75adddcbbb39fa9d896b55cea4c7f350262160",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "dio-vre": {
+  "src": "bmd/img/dioramas/vre.webp",
+  "bytes": 11882,
+  "sha256": "adc351ae7a2043016c796bee4c7a3e9a1578399a985c0e15a4a0c5f94c6acbf8",
+  "w": 720,
+  "h": 560,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "shot-nisaru": {
+  "src": "assets/showcase/lecteur-vre/apprentissage.webp",
+  "bytes": 38094,
+  "sha256": "781e033e9aa488f15f643001e9985869e8093499b3cd29517c1e969e99089842",
+  "w": 1100,
+  "h": 687,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "shot-talas": {
+  "src": "thaleolithic/thaleolithic-accueil.webp",
+  "bytes": 218846,
+  "sha256": "1752b98e695862d09a25141ea1792df32a122e3798ac5382c744135f64520481",
+  "w": 1672,
+  "h": 941,
+  "rights": "own",
+  "status": "final",
+  "role": "window"
+ },
+ "shot-arene": {
+  "src": "assets/screenshots/arene-v52.webp",
+  "bytes": 22924,
+  "sha256": "55975a147cb354cc2e4f8616766fe18669886a87e039414940d933b5160b9e09",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-gouache": {
+  "src": "assets/screenshots/gouache-v52.webp",
+  "bytes": 65836,
+  "sha256": "2e83735747dd52420c597598b4db62e8e64d2b6409788f937a2af60df0449919",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-labyrinthe": {
+  "src": "assets/screenshots/labyrinthe-v52.webp",
+  "bytes": 120706,
+  "sha256": "7160b8e75ebd8198958605e0de45d805132c8ab06a81f1e5460199d83c98e564",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-lettres": {
+  "src": "assets/screenshots/lettres-v2.webp",
+  "bytes": 26370,
+  "sha256": "71866dec89721ecce001eb649c4c8b77f0db24198c59ceb01bf9dd08095cccaa",
+  "w": 960,
+  "h": 540,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-ligne": {
+  "src": "assets/screenshots/ligne-controle-v1.webp",
+  "bytes": 43214,
+  "sha256": "8b1748ab84505bfd41ca0f8038b9ccd0c1149f91a71ffc97cc266b036c9d4fb7",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-limen": {
+  "src": "assets/screenshots/limen-v1.webp",
+  "bytes": 94748,
+  "sha256": "aa00daf870fa54643b4f45b7758356a236ed00d727441ea1276c2b8816c14086",
+  "w": 960,
+  "h": 540,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-atlas": {
+  "src": "assets/screenshots/nacre-v1.webp",
+  "bytes": 71938,
+  "sha256": "6d8b73a4ef285a4073739ac216976fb9f068da19a7cf7236a263f1b4b094fa71",
+  "w": 960,
+  "h": 662,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-pixels": {
+  "src": "assets/screenshots/pixels-v52.webp",
+  "bytes": 21922,
+  "sha256": "3729ad3db9d09d6cf58c12b0a1b4646d20cdcae7a0e169ebd2ddc5a0dff12db7",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-route": {
+  "src": "assets/screenshots/route-v52.webp",
+  "bytes": 46968,
+  "sha256": "bcf281ed3867d08d399b209f90c81acd4c62793ac294b672d88c933631a16e3a",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-rubik": {
+  "src": "assets/screenshots/rubik-v52.webp",
+  "bytes": 18202,
+  "sha256": "c8b659104d58c3ad6ebe8477b1a33f7771dfa90b82002c80b8d7c5b2af7fec08",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-sandboard": {
+  "src": "assets/screenshots/sandboard-v52.webp",
+  "bytes": 33928,
+  "sha256": "66b89383365f9df1c2497100d8c15b57c845c00d028d1f2891a1080394c58975",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-timber": {
+  "src": "assets/screenshots/timber-v52.webp",
+  "bytes": 58646,
+  "sha256": "5ec8072e8cb9174f390a403d3de7d8b72d4f8042ec1dd72a7d8f0b15e6c535c5",
+  "w": 640,
+  "h": 480,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "shot-villepliee": {
+  "src": "assets/screenshots/ville-pliee-v1.webp",
+  "bytes": 36630,
+  "sha256": "db1091b6ff53af07cf0fad42a261cdaa7fa5b84cbb4f5d03436ceaa1b80b6799",
+  "w": 840,
+  "h": 600,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "hub-outer": {
+  "src": "assets/hublot/window-outer-frame.webp",
+  "bytes": 74032,
+  "sha256": "aa8c8d3ad1fa4d2b2150fdeef8e269ac53d6e41e8899818da3883e8b5c3b4616",
+  "w": 1403,
+  "h": 1070,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "hub-inner": {
+  "src": "assets/hublot/window-inner-frame.webp",
+  "bytes": 51256,
+  "sha256": "bccfa864da7705c0364ae46a45676c2b71a45bff6cdc454e59c2cb6c436bd64e",
+  "w": 1300,
+  "h": 915,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "hub-shutter": {
+  "src": "assets/hublot/window-shutter.webp",
+  "bytes": 62252,
+  "sha256": "f36c177e849e872afa27490b3b0393b3e6081d81ba5fd73eb99717e714321dfd",
+  "w": 1409,
+  "h": 932,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "hub-poster": {
+  "src": "assets/hublot/paysage-poster.webp",
+  "bytes": 5278,
+  "sha256": "f2539fc102a4de6b112f2bc9bcbb620406432ea8746eb8cc97dd1a7080b79d1c",
+  "w": 576,
+  "h": 432,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ },
+ "hub-video": {
+  "src": "assets/hublot/paysage-redresse.mp4",
+  "bytes": 1682689,
+  "sha256": "c0ab14af1fbe5d41942bba0029e428249394a41960935295c798ab2ed8ea432d",
+  "w": 576,
+  "h": 432,
+  "rights": "own",
+  "status": "final",
+  "role": null
+ }
+}

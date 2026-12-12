@@ -1,0 +1,43 @@
+domaine;competence;niveau;preuves (EXPERIENCE_EVIDENCE_MATRIX);sequences_du_film;formulation_ou_remarque
+A. Méthodes;Analyse des processus;APPLIED;P11 P01;S11 S24;Un processus peut être parfaitement documenté. Et assez mal compris.
+A. Méthodes;Cartographie des flux, SIPOC;APPLIED;P11 E05;S24 S17;Dessiner le processus avant l’outil (fournisseurs, entrées, étapes, sorties, clients).
+A. Méthodes;Standardisation;DEVELOPED;P05 P07;S13 I1;Standardiser une méthode ne devrait pas standardiser la pensée.
+A. Méthodes;Analyse des dysfonctionnements, analyse des causes (Ishikawa, 5 pourquoi);ACADEMIC;E05 E03;S12;« On a toujours fait comme ça. » Ce n’est pas une cause. C’est le début de l’enquête.
+A. Méthodes;PDCA, DMAIC, Pareto, QQOQCP;ACADEMIC;E05 E03;profil;(cités dans le profil, pas mis en scène)
+A. Méthodes;Lean Management;ACADEMIC;E05;I6 S20;Le même geste, à chaque tour. Le répéter ne le rend pas utile.
+A. Méthodes;Six Sigma;ACADEMIC;E05 E06;profil;"Yellow Belt obtenue ; Green Belt en préparation"
+A. Méthodes;5S;TO_VERIFY;;EJ01 (à produire);scène de l’établi (fiche EJ01)
+A. Méthodes;Optimisation des processus de pilotage;APPLIED;P08 P10;S21 S18;Un indicateur n’est pas le système qu’il représente.
+B. Maintenance et fiabilité;Maintenance préventive;APPLIED;P08 E01;I4;Une panne se remarque. Une panne évitée, beaucoup moins.
+B. Maintenance et fiabilité;Maintenance réglementaire, plans de maintenance (PAM SSI);APPLIED;E01 P03;S06;équipements, ordres de travail, historiques
+B. Maintenance et fiabilité;Criticité;APPLIED;P08;S27;Mode, effet, criticité : chercher ce qui tombe ensuite.
+B. Maintenance et fiabilité;Analyse des défaillances, AMDEC;TO_VERIFY;V06;S27 EJ02;Une défaillance en cache rarement une seule.
+B. Maintenance et fiabilité;Fiabilité, disponibilité, maintenabilité, MTBF, MTTR;TO_VERIFY;V06;I2 S23 EJ03;Une rayure, c’est déjà une donnée. Une pièce disponible mais introuvable n’est pas disponible.
+B. Maintenance et fiabilité;Maintenance corrective, conditionnelle, prédictive;TO_VERIFY;V06;;(non revendiquées)
+B. Maintenance et fiabilité;Analyse des historiques;DEVELOPED;P01 P09;S32;relire l’historique avant de planifier
+B. Maintenance et fiabilité;Suivi des non-conformités, levée des anomalies;APPLIED;P06 P08;S16;La machine trie. Une personne valide.
+C. GMAO et patrimoine;Identification des équipements, rapprochement rapports et équipements, traçabilité;APPLIED;P01 P03 P09;S15 I3;Le rapport existait. L’équipement aussi. Il restait à les présenter l’un à l’autre.
+C. GMAO et patrimoine;Ordres de travail, historique des interventions;APPLIED;P01 P09;S06 S14;Où est le rapport ? … Aucun ne dit lequel fait foi.
+C. GMAO et patrimoine;Suivi des échéances;APPLIED;P07;S27 S31;répondre « on verra » à une échéance (à arrêter)
+C. GMAO et patrimoine;Référentiel équipements, gestion du patrimoine technique;DEVELOPED;P09 V01;S18;Plusieurs systèmes décrivent le même patrimoine.
+C. GMAO et patrimoine;Pièces de rechange, stocks;TO_VERIFY;V02;S23 EJ04;conviction, pas un projet revendiqué
+C. GMAO et patrimoine;Intégration des nouveaux équipements;TO_VERIFY;;;
+D. Multitechnique et Facility Management;Installations électriques basse tension, éclairage de sécurité, candélabres;APPLIED;P01 P03;profil;rôle méthodes et données, pas technicien de la spécialité
+D. Multitechnique et Facility Management;Fluides frigorigènes (équipements de climatisation);APPLIED;P06;S16;rôle de contrôle documentaire
+D. Multitechnique et Facility Management;Vérifications réglementaires, gestion documentaire;APPLIED;E01 P01 P05;S14 S15;
+D. Multitechnique et Facility Management;Prévention des risques, coactivité;APPLIED;E01 E02 P07;S27 S22;Un plan de prévention doit protéger quelqu’un. Pas seulement exister.
+D. Multitechnique et Facility Management;Coordination et pilotage des interventions;TO_VERIFY;E01;S18;"coordination oui (P11) ; pilotage d’interventions non attesté"
+E. Data et digitalisation;Collecte, extraction documentaire, structuration;APPLIED;P01 P03 P05 P06;S25;Un rapport PDF n’est pas encore une donnée.
+E. Data et digitalisation;Qualité des données, nettoyage, déduplication, rapprochement;APPLIED;P01 P06;S25 EJ06;Extraire. Contrôler. Rapprocher. Puis faire valider.
+E. Data et digitalisation;Visualisation, aide à la décision (Power BI, DAX);APPLIED;P07 P08;S21;
+E. Data et digitalisation;Automatisation des flux (Power Automate, Office Scripts, VM);APPLIED;P01 P07 P10;S28 I6;Une mauvaise méthode automatisée reste une mauvaise méthode.
+E. Data et digitalisation;Intelligence artificielle appliquée (OCR, modèles multimodaux, agents LLM);DEVELOPED;P04 P05;S26;Un contrôle automatique coche des cases. Il ne signe pas à ma place.
+E. Data et digitalisation;Excel, SharePoint, Power BI, DAX, Power Automate;APPLIED;P01 à P10;profil;
+E. Data et digitalisation;Python, SQL (PostgreSQL), VBA, Git, HTML, CSS, JavaScript;DEVELOPED;"P14 ; CV";profil;"déclarés au CV ; usage professionnel de Python et SQL à préciser"
+E. Data et digitalisation;Power Apps, Docker, Rust, NoSQL;TO_VERIFY;V04 V05;;(non présentés)
+F. Management transversal;Compréhension des besoins métiers, communication avec les équipes opérationnelles;APPLIED;P11 P09;S18 S32;demander à l’équipe de nuit ce qui bloque
+F. Management transversal;Coordination, arbitrages;APPLIED;P11;S18;Nous avions toutes les informations. Il fallait simplement les réunir.
+F. Management transversal;Accompagnement du changement, appropriation des outils;APPLIED;P09;S28;14 utilisateurs d’une interface unique
+F. Management transversal;Documentation, transmission, pérennisation;DEVELOPED;P01 P12;I5 S33 S31;Écrire ce que fait l’outil. Pour qu’il continue sans moi.
+F. Management transversal;Maintien en fonctionnement des solutions;IN_PROGRESS;P01;S33;architecture de reprise entre deux VM à concevoir (js/data.js)
+F. Management transversal;Désignation de référents;TO_VERIFY;;;(non revendiqué)
