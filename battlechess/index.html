@@ -2469,9 +2469,16 @@ function beast(piece,codes,im,pose,detail,track,beat=0){
  }
  // Creature choreography follows the sound cues, independent of the human sprite masks.
  const [frame,end,blows,other]=track?.[3]||[0,90,[24,54],3]
+ const act=track?.[4]
  const loss=v?min(1,max(0,(frame-end+17)/16)):0
  let charge=0,hit=0,kick=0,drill=!v&&t==='n'&&other===5&&frame>=62&&frame<=85
- if(fight){
+ if(act){
+  side=act.S;front=0;charge=act.charge;hit=act.hit
+  beat=frame*.32
+  beat*=min(1,frame/6)
+  beat=sin(beat)*1.45*min(1,act.pulse*5)
+  open=1
+ }else if(fight){
   for(const cue of blows){
    let a=frame-cue
    if(a<0&&a>=-10)charge=max(charge,sin((10+a)*PI/11))
@@ -2561,6 +2568,7 @@ function beast(piece,codes,im,pose,detail,track,beat=0){
  }else if(t==='n'){
   // Galloping desert hound with a hooked head, long spine and two pairs of legs.
   let s=side>.25?1:-1,h=34+bob,u=s*(13+R(10*hit))
+  if(act)u=R(u*(1-hit)+(act.tx-s*8)*hit)
   for(let z of [-1,1])for(let a of [-1,1]){
    let m=step*z*a,fx=a*12+z*4,rear=a===s?R(20*charge+10*hit):0
    leg(fx,h-2,fx+s*(a===s?4:-5)+R(m*3),18+R(m*3)+rear,fx+R(m*6)+s*R(16*hit),rear+max(0,R(m*9))+(z===1?0:4))
@@ -2571,6 +2579,7 @@ function beast(piece,codes,im,pose,detail,track,beat=0){
   poly(2,s*2,h-6,-s*4,h+11,s*3,h+28,s*13,h+32,s*15,h+16,s*10,h)
   for(let j=0;j<4;j++)line(s*3,h+6+j*4,s*10,h+10+j*4,5)
   let a=h+27+breath-R(11*hit)
+  if(act){a=R(a*(1-hit)+(act.ty+6)*hit);bar(s*6,h+19,u,a,5,3)}
   poly(4,u-s*9,a,u-s*17,a+12,u-s*2,a+7,u+s*4,a+5,u+s*10,a-5,u+s*7,a-10,u-s*2,a-6)
   poly(2,u-s*6,a+6,u-s*11,a+14,u+s*3,a+7)
   line(u+s*2,a-4,u+s*8,a-7,0);eye(u,a+1,3)
@@ -2587,10 +2596,11 @@ function beast(piece,codes,im,pose,detail,track,beat=0){
   }
   oval(0,h,10,11,1);oval(-s*3,h+3,7,8,4)
   let h2=h+29+breath-R(24*hit)
+  if(act)h2=R(h2*(1-hit)+(act.ty+13)*hit)
   bar(s*4,h+4,s*10,h+14,4,3);bar(s*10,h+14,0,h2-2,3,4)
   for(let j=0;j<3;j++)line(s*(8-j*2),h+16+j*3,s*(12-j*2),h+18+j*3,6)
   poly(2,-s*6,h2-4,-s*13,h2+12,s*2,h2+4,s*9,h2-3,0,h2-9)
-  poly(7,s*3,h2+1,s*16,h2-3,s*(20+12*hit),h2-13,s*13,h2-7,s*4,h2-6)
+  poly(7,s*3,h2+1,s*16,h2-3,act?s*20+(act.tx-s*20)*hit:s*(20+12*hit),h2-13,s*13,h2-7,s*4,h2-6)
   for(let j=0;j<4;j++)line(-s*(6+j*2),h+4-j*3,-s*(10+j*2),h-8-j*4,j%2?3:5)
   eye(0,h2,3)
  }else if(t==='q'){
@@ -2656,8 +2666,23 @@ function beast(piece,codes,im,pose,detail,track,beat=0){
    poly(2,s*5,cy+3,s*u,v,s*(u-1),cy-7,s*12,h+9,s*4,h+9)
    line(s*(u-2),v-6,s*(u-4),cy-3,5)
    if(open>.3){
+    if(act&&s===act.S){
+     // Humerus, elbow and hydraulic pincer. Track the victim through the lift.
+     const ext=hit+act.lock*(1-hit)
+     const u=s*22+(act.tx-s*22)*ext-s*5*charge
+     const z=cy-5+(act.ty-(cy-5))*ext+14*charge+R(s*step*5)*(1-ext)+(act.round%2?7:-7)*sin(PI*ext)
+     const ex=(s*9+u)/2,ez=(cy+z)/2-8+charge*12
+     bar(s*9,cy,ex,ez,4,3);pin(ex,ez,4);bar(ex,ez,u,z,3,4)
+     const gap=R(5+10*charge+7*ext-10*act.lock)
+     for(let q of [-1,1]){
+      poly(2,u-s*3,z+q*2,u+s*6,z+q*(gap+4),u+s*15,z+q*gap,u+s*18,z+q*(gap-4),u+s*7,z+q*(gap-1),u,z)
+      line(u+s*5,z+q*(gap+2),u+s*14,z+q*gap,5)
+     }
+     pin(u,z,4)
+    }else{
     let u=s*R(9+open*13+hit*14),h=cy-5+R(s*step*5+charge*14-hit*9)
     bar(s*10,cy,u,h,3,4);claw(s,u,h,14-R(hit*13))
+    }
    }
   }
   poly(1,-15,cy+4,0,cy+17,15,cy+4,11,cy-15,0,h+7,-11,cy-15)
@@ -2665,40 +2690,56 @@ function beast(piece,codes,im,pose,detail,track,beat=0){
   for(let s of [-1,1])for(let j=0;j<4;j++)line(s*9,cy-2-j*3,s*13,cy+2-j*3,4)
   eye(0,cy+2,8)
  }
- if(fight&&!v){
-  let power=max(charge,hit),dist=[31,28,15,20,24,19][other]+x0-160
-  if(t==='p'&&power){
-   for(let s of [-1,1])bar(s*6,48+bob,-10+s*11,64+charge*6,1,5)
-   oval(-7,40+bob,2+R(power*5),4,8)
-   if(hit){line(-7,40+bob,-dist,26,2,2);line(-7,40+bob,-dist,26,7,1);line(-7,40+bob,-dist,26,8)}
+ if(act){
+  const {S,tx,ty,delta,drill,frame,round,final}=act
+  
+  const energy=max(hit,charge)
+  function ray(x,y,u,v){
+   line(x,y,u,v,1,2);line(x,y,u,v,5,1);line(x,y,u,v,6)
   }
-  if(t==='b'&&power){
-   const a=-11-R(power*6),h=52+bob
-   for(let j=0;j<4;j++){
-    let u=a-j*3-hit*14,z=h+(j-2)*9-charge*10
-    poly(3,-4,h,u,z,u-4,z+7)
-    line(-5,h,u-2,z+4,6)
+  if(t==='p'){
+   // Fold both aerials onto the pupil, then discharge a collimated beam.
+   let h=40+bob+R(hit*4-charge*6)
+   for(let s of [-1,1])if(charge>.1)line(s*14+breath+R(s*charge*5),h+21+s*breath,look,h,charge>.6?6:5)
+   if(energy>.05)oval(look,h,1+R(5*energy),1+R(4*energy),8)
+   if(delta>=-3&&delta<=2){
+    let u=min(1,(delta+4)/4),v=max(0,delta/3)
+    ray(look+(tx-look)*v,h+(ty-h)*v,look+(tx-look)*u,h+(ty-h)*u)
    }
   }
-  if(t==='q'&&power){
-   for(let j=-1;j<2;j++){
-    let x=-12-charge*8-hit*(dist-14),h=43+j*14+sin(beat+j)*5-hit*12
-    poly(5,x-6,h,x,h+4,x+5,h,x,h-4);line(x-3,h,x+3,h,6)
+  if(t==='b'&&energy>.02){
+   // Fan the flight feathers to brace the downward beak strike.
+   for(let n=0;n<4;n++){
+    let u=-S*(10+n*3+9*energy),z=43+n*8*energy
+    poly(n%2?2:3,0,40,u,z,u-S*4,z+7)
+    line(0,40,u,z+4,5)
    }
   }
-  if(t==='k'&&power){
-   for(let j=0;j<7;j++){
-    let a=beat+j*2*PI/7
-    let x=-hit*dist+cos(a)*(20-hit*10),h=57-hit*27+sin(a)*20
-    oval(x,h,3,3,7)
+  if(t==='q'&&delta>=-10&&delta<=3){
+   // Converging shards leave the wing veins in an arc.
+   for(let j=-1;j<=1;j++){
+    const u=max(0,min(1,(delta+10)/10)),a=(1-u)*PI
+    let x=S*11*(1-u)+tx*u,y=55*(1-u)+ty*u+sin(a)*j*22
+    let r=R(5*min(1,(delta+11)/3,(4-delta)/4))
+    poly(5,x-r,y,x,y+r*.7,x+r,y,x,y-r*.7);line(x-r*.5,y,x+r*.5,y,6)
    }
-   if(hit)line(0,57,-dist,27,6,1)
   }
-  if(t==='n'&&drill){
-   let x=-19-(x0-160),z=48+(frame%2)*6
-   bar(-7,40,x,z,3,3);bar(x,z,x,0,2,6)
-   for(let h=15;h<z;h+=7)bar(x-5,h,x+5,h,2,7)
-   poly(4,x-5,10,x, -6,x+5,10)
+  if(t==='k'&&energy>.02){
+   // The astrolabe closes around the defender.
+   for(let n=0;n<9;n++){
+    let a=beat+n*PI*2/9,r=18-9*hit
+    const u=tx*hit+cos(a)*r,z=57+(ty-57)*hit+sin(a)*r
+    oval(u,z,1+R(2*energy),1+R(2*energy),7)
+   }
+   if(delta>=0&&delta<=2)ray(look,57,tx,ty)
+  }
+  if(t==='n'&&drill>0){
+   const u=R(S*12+(tx-S*12)*drill),z=R(44+drill*(10+(frame%2)*5))
+   bar(S*7,40,u,z,3,3)
+   const tip=R(z-drill*(z+13+(frame%2)*4))
+   bar(u,z,u,tip,2,6)
+   for(let h=tip+12;h<z;h+=7)bar(u-5,h,u+5,h,2,7)
+   poly(4,u-5,tip+10,u,tip-3,u+5,tip+10)
   }
  }
  if(loss>0){
@@ -3069,7 +3110,21 @@ function dress(piece,codes,im,pose,detail,track){
 function actor(piece,detail){let pose=-1
  const c=document.createElement('canvas');c.width=320;c.height=256
  const ctx=c.getContext('2d'),im=ctx.createImageData(320,256),codes=new Uint8Array(320*256),pal=colors[(mono?'m':'')+piece.color]
- return {c,hit:(x,y)=>x>=0&&x<320&&y>=0&&y<256&&im.data[4*(y*320+x)+3]>0,advance(packet,fold=false){const [reset,[w,h,x,y,offset]]=packet;if(reset)pose=film.idle.indexOf(packet[1]);
+ return {c,breakUp(f,source,S){
+  const dst=im.data,src=dst.slice()
+  dst.fill(0)
+  for(let y=5;y<215;y++)for(let x=85;x<235;x++){
+   let k=(y*320+x)*4
+   if(!src[k+3])continue
+   const shard=((x>>2)*13+(y>>2)*7)%19,heavy=source===5||source===2
+   if(shard/19<f*f)continue
+   let u=x+Math.round((shard-9)*f*1.6+S*5*f)
+   let v=y+Math.round(heavy?(165-y)*f-(shard%5)*Math.sin(Math.PI*f)*2:-(shard%6)*f*5)
+   let b=(320*v+u)*4
+   if(b>=0&&b<dst.length)dst.set(src.subarray(k,k+4),b)
+  }
+  ctx.putImageData(im,0,0)
+ },hit:(x,y)=>x>=0&&x<320&&y>=0&&y<256&&im.data[4*(y*320+x)+3]>0,advance(packet,fold=false){const [reset,[w,h,x,y,offset]]=packet;if(reset)pose=film.idle.indexOf(packet[1]);
   if(reset){codes.fill(3);im.data.fill(0)}
   const stride=(w+3)>>2
   for(let v=0;v<h;v++)for(let u=0;u<w;u++){
@@ -3114,12 +3169,16 @@ function paintActor(a,x,y,scale,mirror=false){
 }
 async function runFrames(n,paint){
  await new Promise((resolve,reject)=>{
-  let origin=null,last=-1
+  let due=null,last=-1
   function loop(now){
-   if(origin===null)origin=now
-   const frame=Math.min(n-1,Math.floor(Math.max(0,now-origin)/tick))
-   try{while(last<frame){last++;paint(last,last===frame)}}catch(e){reject(e);return}
-   if(now-origin>=n*tick)resolve();else requestAnimationFrame(loop)
+   if(due===null)due=now
+   if(now>=due){
+    if(last+1>=n){resolve();return}
+    try{paint(++last,true)}catch(e){reject(e);return}
+    // Never discard poses after a blocked frame or a background tab.
+    due=Math.max(due+tick,now+tick*.8)
+   }
+   requestAnimationFrame(loop)
   }
   requestAnimationFrame(loop)
  })
@@ -3180,6 +3239,10 @@ function arena(m,p,v){
  const X=Math.max(3-l,Math.min(x,508-r)),Y=Math.max(3-t,Math.min(y,319-b))
  const start=[X+sign*[12,15,15,14,14,12][i],Y+[1,-2,-8,-6,0,-6][i]]
  const other=[X-sign*[31,28,15,20,24,19][j],Y+12]
+ if(p.color==='b'){
+  start[0]=X+sign*28;other[0]=X-sign*30
+  start[1]=Y;other[1]=Y+5
+ }
  return {X,Y,flip,hide,start,other}
 }
 function facing(p,from,to){
@@ -3201,7 +3264,7 @@ function prepareTarget(v){
 }
 async function settle(m,p,stage){
  const i=types.indexOf(p.type),south=[1,4,2,4,4,2][i],a=actor(p)
- const steps=p.color==='w'?facing(p,south,0):[]
+ const steps=p.color==='w'?facing(p,south,0):facing(p,nightFacing(i,stage.flip),south)
  if(!steps.length)steps.push([true,film.idle[[1,8,14,20,28,34][i]]])
  const [x,y]=pos(m.to),[u,v]=stage.start,n=Math.max(5,steps.length)
  await runFrames(n,(k,visible)=>{
@@ -3231,7 +3294,7 @@ async function march(m,p,end,hide,stage,victim){
  const trans=[...sequence(block,[p.color==='w'?16:17])]
  finish.push(...trans,[true,film.idle[p.color==='w'?38:36]])
  }
- if(stage)finish.push(...facing(p,dir,[1,4,2,4,4,2][i]))
+ if(stage)finish.push(...facing(p,dir,p.color==='b'?nightFacing(i,stage.flip):[1,4,2,4,4,2][i]))
  const all=[...intro,...moving,...finish],lane=clearance(m)
  await runFrames(all.length,(k,visible)=>{
   a.advance(all[k],k>=foldAt);if(visible&&k>=intro.length&&k<intro.length+moving.length)stepSound(i,k-intro.length)
@@ -3254,6 +3317,66 @@ async function march(m,p,end,hide,stage,victim){
   }
  })
 }
+// Plan each exchange around one contact frame. Both performers share this clock.
+function nightFacing(i,flip){
+ return (flip?1:3)*([4,8,4,8,8,4][i]/4)
+}
+async function nightDuel(m,p,victim,attack,defend,events){
+ const i=types.indexOf(p.type),j=types.indexOf(victim.type)
+ const {start:[ax,ay],other:[bx,by],flip,hide}=arena(m,p,victim)
+ const S=flip?1:-1,A=actor(p,'front'),V=actor(victim,'guard')
+ const base=[1,8,14,20,28,34][i],ready=[0,4,12,16,24,32][j]
+ const {round:R,max,min,sin,PI}=Math
+ const smooth=t=>(t=min(1,max(0,t)),t*t*(3-2*t))
+ const total=max(attack.length,defend.length),hammer=i===2&&j===5
+ const last=hammer?81:total-21
+ const count=hammer?3:max(1,R((last-5)/26))
+ const beats=hammer?[21,44,81]:Array.from({length:count},(_,q)=>last-R((count-1-q)*(last-18)/max(1,count-1)))
+ const guards=[...sequence(12+j,[0])]
+ const height=[43,43,38,35,48,42][j]
+ let impact=-60,tipX=bx,tipY=by
+ await runFrames(total,k=>{
+  let round=beats.findIndex(b=>k<=b+10)
+  if(round<0)round=count-1
+  const delta=k-beats[round],final=round===count-1
+  const ease=(a,b)=>smooth((delta-a)/(b-a))
+  const brace=ease(-13,-6)*(1-ease(-6,-1))
+  const thrust=ease(-6,0)*(1-ease(final?5:1,10))
+  const lock=final&&i===5?ease(-2,1)*(1-ease(6,10)):0
+  const lift=lock*ease(0,4)*(1-ease(4,7))
+  const drill=hammer?smooth((k-54)/10)*(1-smooth((k-85)/9)):0
+  const strike=hammer&&final?0:thrust
+  const contact=hammer&&final?64:beats[round]+(final&&i===5?7:0)
+  const age=k-contact
+  const recoil=age<0?0:smooth((age+1)/3)*(1-smooth((age-2)/7))
+  const death=hammer?smooth((k-68)/21):smooth((k-last-(i===5?7:1))/12)
+  const dx=R(S*(strike*[16,1,18,0,2,6][i]-brace*(1-drill)*5))
+  const dy=R(-strike*[1,2,11,0,7,0][i]+brace*(1-drill)*3)
+  const rx=R(S*(recoil*(j===5?3:7)-lift*9+death*5))
+  const ry=R(-lift*18-recoil*3+(hammer&&k>=64&&k<=84?k%2*3:0))
+  const aimX=bx+rx,aimY=by+ry+15-height+R(15*death)+(final?0:round%2?7:-6)
+  const motion={S,charge:brace*(1-drill),hit:strike,lock,lift,drill,delta,round,final,
+   tx:aimX-(ax+dx)-S*7,ty:ay+dy+15-aimY,
+   pulse:sin(PI*k/(total-1)),frame:k}
+  A.advance([true,film.idle[base],[-1,-1,0,[k,defend.length,[],j],motion]])
+  const phase=R((brace*.25*(1-drill)+recoil*.35)*(guards.length-1))
+  if(phase){
+   for(let h=0;h<=phase;h++)V.advance(guards[h])
+  }else V.advance([true,film.idle[ready]])
+  if(death>0)V.breakUp(death,i,S)
+  for(const e of events.get(k)||[])audioEvent(...e)
+  if(k===contact||hammer&&k>=65&&k<=84&&k%4===0){
+   impact=k;tipX=aimX-S*6;tipY=hammer&&final?by+7:aimY
+   if(!events.has(k))tone([440,120,105,660,520,85][i],.10,.12,0,65)
+  }
+  const actors=[]
+  if(death<1)actors.push([V,bx+rx,by+ry,1])
+  actors.push([A,ax+dx,ay+dy,1])
+  draw({from:m.from,hide,foreground:true,actors,shock:[tipX,tipY,k-impact]})
+  if(k-impact<6)flare12(tipX+(flip?-6:6),tipY+25,k-impact,flip,[0,1,4].includes(i))
+ })
+}
+
 async function combat(m,p,victim){
  const i=types.indexOf(p.type),j=types.indexOf(victim.type),offense=36+6*i+j,defense=6*j+i
  const A=actor(p,'front'),V=actor(victim,'back'),attack=[...sequence(i+6,film.orders[offense])],defend=[...sequence(j,film.orders[defense])]
@@ -3262,18 +3385,17 @@ async function combat(m,p,victim){
   if(!events.has(frame))events.set(frame,[])
   events.get(frame).push([id,level])
  }
+ if(p.color==='b')return nightDuel(m,p,victim,attack,defend,events)
  const finish=defend.length,blows=[]
  for(const cue of [...events.keys()].sort((a,b)=>a-b)){
   if(cue>8&&cue<finish-11&&cue-(blows.at(-1)??-20)>12)blows.push(cue)
  }
  for(let at=16;at<finish-12;at+=23)if(blows.every(b=>Math.abs(b-at)>13))blows.push(at)
  blows.push(finish-15)
- const attackPose=[true,film.idle[[1,8,14,20,28,34][i]]],defensePose=[true,film.idle[[1,8,14,20,28,34][j]]]
+ const defensePose=[true,film.idle[[1,8,14,20,28,34][j]]]
  let lastImpact=-50
  await runFrames(Math.max(attack.length,defend.length),(k,visible)=>{
-  if(p.color==='b'){
-   if(visible)A.advance([...attackPose,[-1,-1,0,[k,finish,blows,j]]])
-  }else if(attack[k])A.advance(i===2&&j===5?[...attack[k],0,k]:attack[k])
+  if(attack[k])A.advance(i===2&&j===5?[...attack[k],0,k]:attack[k])
   if(defend[k]){
    if(victim.color==='b'){
     if(visible)V.advance([...defensePose,[-1,-1,0,[k,finish,blows,i]]])
@@ -3288,7 +3410,7 @@ async function combat(m,p,victim){
    const actors=[[A,x,y,z,flip]]
    if(k<defend.length){
     const target=[V,x,y,z,flip]
-    if(p.color==='b'||i===2&&j===5&&k>=62&&k<=85)actors.unshift(target)
+    if(i===2&&j===5&&k>=62&&k<=85)actors.unshift(target)
     else actors.push(target)
    }
    draw({from:m.from,hide,foreground:true,actors,shock:[x,y,k-lastImpact]})
