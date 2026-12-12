@@ -26,22 +26,37 @@ body.opening>header,body.opening>main,body.opening>footer,body.opening>#sky{disp
 #enter canvas{display:block;width:100%;height:auto}#enter [hidden]{display:none}
 #classic button{font-size:clamp(12px,2.1vw,24px)}
 @media(max-width:550px){#classic button{font-size:12px}}
+body{display:block;overflow:hidden;background:black}
+body>header,body>footer,body.opening #playfield,body:not(.opening) #enter{display:none}
+#playfield{width:100%;aspect-ratio:8/5;position:relative;background:#ffebbe}
+#board{width:100%;height:100%;display:block;image-rendering:pixelated}
+#enter{aspect-ratio:8/5;overflow:hidden}
+#line{position:absolute;display:flex;justify-content:space-between;align-items:center;bottom:0;height:4.7%;background:#ffedc4;border-top:1px solid #211732;padding:0 2%;width:100%;pointer-events:none}
+#status,#last{background:none;color:#20172e;font-size:clamp(8px,min(1.45vw,2.1vh),17px);margin:0;padding:0;letter-spacing:0}
+#drop{max-height:calc(100% - 34px);overflow:auto}
+@media(max-width:540px){#drop button{font-size:13px;padding:4px 9px}}
+#classic #volume{margin-left:auto;padding:0 1%;display:flex;align-items:center}
+#volume #off,#volume[aria-pressed=true] #bars{display:none}
+#volume[aria-pressed=true] #off{display:block}
+#bars{opacity:.33}
+#volume[data-v="1"] #bars{opacity:.55}
+#volume[data-v="2"] #bars{opacity:.8}
+#volume:is([data-v="3"],[data-v="4"]) #bars{opacity:1;fill:#d94927}
+@media(max-width:480px){#volume svg{width:20px}}
 </style>
 <body class="opening"><div id="intro">
  <div class="screen">
  <nav id="classic" aria-label="Menu principal">
- <button data-menu="About" aria-label="À propos"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 4Q8 1 11 0Q11 3 8 4M8 5Q3 2 2 7Q1 11 5 15Q6 16 8 15Q10 14 11 15Q13 15 15 11Q10 9 14 6Q12 3 8 5"/></svg></button>
  <button data-menu="File">File</button><button data-menu="Edit">Edit</button><button data-menu="Move">Move</button><button data-menu="Settings">Settings</button><button data-menu="Level">Level</button><button data-menu="Modem">Modem</button>
+ <button id="volume" aria-label="Couper le son" title="Couper le son" aria-pressed="false"><svg viewBox="0 0 23 14" width="30" height="17" shape-rendering="crispEdges" fill="currentColor"><path d="M1 5h4l5-4v12L5 9H1z"/><path id="off" d="M14 4l6 6m-6 0 6-6" fill="none" stroke="currentColor" stroke-width="2"/><g id="bars"><path d="M13 6h1v5h-1zM16 4h1v7h-1zM19 2h1v9h-1z"/></g></svg></button>
  </nav>
  <div id="drop" hidden></div>
  <button id="enter" aria-label="Jouer à Battle Chess"><canvas id="titlePixels" width="512" height="320" hidden></canvas><img id="coverSource" fetchpriority="high" src="accueil.jpg" width="1586" height="992" alt="Battle Chess — Interplay"></button>
+ <div id="playfield"><canvas width="512" height="340" id="board" aria-label="Échiquier, blancs en bas"></canvas><div id="line"><span id="last"></span><span id="status" role="status"></span></div></div>
  </div>
 </div>
-<canvas id="sky"></canvas>
-<header><button id="homeBtn" title="Écran titre">Battle Chess</button><nav><button id="restart">Nouvelle partie</button><button id="undo">Annuler</button><button id="redo">Rejouer</button><button id="hint">Conseil</button><button id="log">Coups</button></nav><select id="mode" aria-label="Adversaire"><option value="mac">Contre le Mac</option><option value="two">Deux joueurs</option></select></header>
-<main><h1>Les deux soleils</h1>
-<canvas width="512" height="340" id="board" aria-label="Échiquier, blancs en bas"></canvas><div id="status" role="status"></div></main>
-<footer><span id="last">Blancs · Noirs</span><nav><button id="flat">Vue 2D</button><button id="tone">Noir et blanc</button><button id="sound">Son activé</button><button id="help">Aide</button></nav></footer>
+<header><button id="homeBtn" title="Écran titre">Battle Chess</button><nav><button id="restart">Nouvelle partie</button><button id="undo">Annuler</button><button id="redo">Rejouer</button><button id="hint">Conseil</button><button id="log">Coups</button></nav><select id="mode" aria-label="Adversaire"><option value="mac">Contre l’ordinateur</option><option value="two">Deux joueurs</option></select></header>
+<footer><nav><button id="flat">Vue 2D</button><button id="tone">Noir et blanc</button><button id="sound">Son activé</button><button id="help">Aide</button></nav></footer>
 <dialog id="modal"></dialog>
 <script src="motion0.js"></script><script src="motion1.js"></script><script>
 /*
@@ -2039,29 +2054,6 @@ const Chess = function (fen) {
 
 </script><script>
 const $=id=>document.getElementById(id),B=$('board'),g=B.getContext('2d'),F={"wb":[[0,0,34,85,-14,-70],[34,0,35,85,-14,-70],[69,0,36,85,-14,-70],[105,0,37,84,-14,-69],[142,0,37,84,-14,-69],[179,0,35,85,-14,-70],[214,0,34,85,-14,-70],[248,0,33,85,-14,-70],[281,0,31,85,-13,-70],[312,0,31,85,-13,-70],[343,0,30,85,-13,-70],[373,0,33,85,-14,-70],[406,0,34,85,-14,-70]],"bb":[[440,0,39,90,-17,-70],[479,0,39,92,-17,-70],[518,0,40,94,-18,-70],[558,0,41,92,-19,-69],[599,0,41,92,-19,-69],[640,0,41,89,-19,-70],[681,0,40,87,-18,-70],[721,0,40,88,-18,-70],[761,0,39,87,-17,-70],[800,0,39,90,-17,-70],[839,0,39,90,-17,-70],[878,0,39,92,-17,-70],[917,0,40,94,-18,-70]],"wk":[[957,0,45,84,-23,-68],[1002,0,43,86,-22,-68],[1045,0,43,87,-22,-68],[1088,0,43,86,-22,-68],[1131,0,43,86,-22,-68],[1174,0,43,86,-22,-68],[1217,0,43,87,-22,-68],[1260,0,43,86,-22,-68],[1303,0,43,86,-22,-68],[1346,0,45,84,-23,-68],[1391,0,45,84,-23,-68],[1436,0,43,86,-22,-68],[1479,0,43,87,-22,-68]],"bk":[[1522,0,45,83,-23,-68],[1567,0,46,84,-23,-68],[1613,0,46,85,-23,-68],[1659,0,46,84,-23,-68],[1705,0,46,83,-23,-68],[1751,0,46,84,-23,-68],[1797,0,46,85,-23,-68],[1843,0,46,84,-23,-68],[1889,0,46,83,-23,-68],[1935,0,45,83,-23,-68],[1980,0,45,83,-23,-68],[0,94,46,84,-23,-68],[46,94,46,85,-23,-68]],"wn":[[92,94,44,82,-23,-66],[136,94,43,84,-24,-66],[179,94,48,84,-26,-65],[227,94,43,85,-24,-66],[270,94,43,85,-24,-66],[313,94,44,82,-23,-66],[357,94,45,83,-23,-66],[402,94,47,83,-25,-65],[449,94,45,84,-23,-66],[494,94,45,84,-23,-66],[539,94,44,82,-23,-66],[583,94,43,84,-24,-66],[626,94,48,84,-26,-65]],"bn":[[674,94,44,82,-23,-66],[718,94,43,82,-21,-66],[761,94,46,79,-22,-65],[807,94,43,84,-21,-66],[850,94,43,84,-21,-66],[893,94,44,82,-23,-66],[937,94,46,81,-25,-66],[983,94,48,79,-26,-65],[1031,94,46,84,-25,-66],[1077,94,46,84,-25,-66],[1123,94,44,82,-23,-66],[1167,94,43,82,-21,-66],[1210,94,46,79,-22,-65]],"wp":[[1256,94,37,105,-16,-90],[1293,94,37,101,-16,-86],[1330,94,37,103,-16,-85],[1367,94,36,103,-15,-85],[1403,94,37,101,-16,-86],[1440,94,37,105,-16,-90],[1477,94,36,107,-16,-92],[1513,94,35,108,-15,-90],[1548,94,33,108,-14,-90],[1581,94,36,107,-16,-92],[1617,94,37,105,-16,-90],[1654,94,37,101,-16,-86],[1691,94,37,103,-16,-85]],"bp":[[1728,94,39,102,-21,-86],[1767,94,39,101,-22,-83],[1806,94,40,101,-22,-77],[1846,94,39,101,-22,-77],[1885,94,39,101,-22,-83],[1924,94,39,102,-21,-86],[1963,94,35,104,-20,-88],[1998,94,33,103,-19,-85],[0,202,33,103,-19,-85],[33,202,35,103,-20,-87],[68,202,39,102,-21,-86],[107,202,39,101,-22,-83],[146,202,40,101,-22,-77]],"wq":[[186,202,37,88,-17,-71],[223,202,36,89,-16,-71],[259,202,36,91,-16,-71],[295,202,36,91,-16,-71],[331,202,36,90,-16,-71],[367,202,36,88,-16,-71],[403,202,36,91,-16,-71],[439,202,36,91,-16,-71],[475,202,36,90,-16,-71],[511,202,36,88,-16,-71],[547,202,36,91,-16,-71],[583,202,36,91,-16,-71],[619,202,36,90,-16,-71]],"bq":[[655,202,37,88,-22,-71],[692,202,37,88,-22,-71],[729,202,37,88,-22,-71],[766,202,37,88,-22,-71],[803,202,37,88,-22,-71],[840,202,37,88,-22,-71],[877,202,37,88,-22,-71],[914,202,37,88,-22,-71],[951,202,37,88,-22,-71],[988,202,37,88,-22,-71],[1025,202,37,88,-22,-71],[1062,202,37,88,-22,-71],[1099,202,37,88,-22,-71]],"wr":[[1136,202,66,84,-33,-68],[1202,202,66,84,-33,-67],[1268,202,65,83,-32,-65],[1333,202,65,84,-32,-65],[1398,202,65,85,-32,-67],[1463,202,66,84,-33,-67],[1529,202,67,84,-34,-67],[1596,202,65,83,-33,-65],[1661,202,65,84,-33,-65],[1726,202,65,85,-33,-67],[1791,202,67,84,-34,-67]],"br":[[1858,202,64,85,-34,-68],[1922,202,63,82,-33,-67],[1985,202,63,78,-32,-65],[0,305,63,77,-32,-65],[63,305,63,88,-32,-67],[126,305,63,85,-33,-67],[189,305,64,81,-33,-67],[253,305,66,77,-34,-65],[319,305,66,78,-34,-65],[385,305,66,88,-33,-67],[451,305,64,86,-33,-67]],"b":[[515,305,39,90,-7,-71],[554,305,39,90,-7,-71],[593,305,39,90,-7,-71],[632,305,40,90,-7,-71],[672,305,45,90,-7,-71],[717,305,44,89,-6,-70],[761,305,44,89,-6,-70],[805,305,61,85,-23,-70],[866,305,43,89,-6,-70],[909,305,82,89,-32,-70],[991,305,82,89,-27,-70],[1073,305,82,89,-27,-70],[1155,305,82,89,-27,-70],[1237,305,82,90,-27,-71],[1319,305,82,90,-27,-71],[1401,305,82,90,-27,-71],[1483,305,82,90,-27,-71],[1565,305,82,89,-27,-70],[1647,305,82,90,-27,-71],[1729,305,82,89,-27,-70]],"k":[[1811,305,45,83,-7,-68],[1856,305,46,84,-5,-68],[1902,305,45,83,-7,-68],[1947,305,46,84,-5,-68],[1993,305,47,84,-6,-68],[0,395,47,84,-6,-68],[47,395,47,84,-6,-68],[94,395,47,84,-6,-68],[141,395,46,84,-5,-68],[187,395,46,84,-5,-68],[233,395,46,84,-5,-68],[279,395,46,84,-5,-68],[325,395,46,84,-5,-68],[371,395,44,84,-3,-68],[415,395,44,84,-3,-68],[459,395,44,84,-3,-68],[503,395,44,84,-3,-68],[547,395,44,84,-3,-68],[591,395,46,84,-5,-68],[637,395,46,84,-5,-68],[683,395,46,84,-5,-68],[729,395,59,84,-18,-68],[788,395,59,84,-18,-68],[847,395,59,84,-18,-68],[906,395,58,84,-18,-68],[964,395,58,84,-18,-68],[1022,395,58,84,-18,-68],[1080,395,59,84,-18,-68],[1139,395,59,84,-18,-68]],"n":[[1198,395,44,82,-7,-74],[1242,395,44,82,-7,-74],[1286,395,46,80,-6,-74],[1332,395,46,80,-6,-74],[1378,395,44,83,-8,-74],[1422,395,45,83,-11,-74],[1467,395,54,83,-20,-74],[1521,395,59,83,-25,-74],[1580,395,51,83,-17,-74],[1631,395,51,83,-17,-74],[1682,395,51,83,-17,-74],[1733,395,51,83,-17,-74],[1784,395,51,83,-17,-74],[1835,395,51,83,-17,-74],[1886,395,51,83,-17,-74],[1937,395,51,83,-17,-74],[1988,395,51,83,-17,-74],[0,479,51,83,-17,-74],[51,479,51,83,-17,-74],[102,479,51,83,-17,-74],[153,479,51,83,-17,-74],[204,479,50,86,-16,-77],[254,479,51,87,-16,-78],[305,479,49,85,-13,-76],[354,479,56,99,-19,-90],[410,479,54,83,-19,-74],[464,479,50,83,-16,-74],[514,479,51,83,-17,-74],[565,479,51,83,-17,-74],[616,479,51,83,-17,-74],[667,479,51,83,-17,-74],[718,479,51,83,-17,-74],[769,479,51,83,-17,-74],[820,479,50,83,-16,-74],[870,479,51,83,-16,-74],[921,479,53,83,-16,-74],[974,479,51,83,-16,-74],[1025,479,51,83,-16,-74],[1076,479,50,83,-17,-74]],"p":[[1126,479,39,102,-7,-92],[1165,479,35,104,-5,-95],[1200,479,31,105,-3,-95],[1231,479,29,105,-3,-95],[1260,479,28,105,-2,-95],[1288,479,33,105,-7,-95],[1321,479,46,101,-20,-91],[1367,479,62,91,-28,-81],[1429,479,72,86,-29,-78],[1501,479,72,87,-27,-77],[1573,479,72,87,-27,-77],[1645,479,64,81,-12,-71],[1709,479,63,90,-7,-80],[1772,479,82,109,-26,-99],[1854,479,53,87,-26,-77],[1907,479,34,99,-7,-89],[1941,479,43,91,-15,-81],[0,588,72,87,-27,-77],[72,588,72,87,-27,-77],[144,588,72,87,-27,-77],[216,588,72,87,-27,-77],[288,588,72,87,-27,-77],[360,588,94,81,-40,-71]],"q":[[454,588,37,88,-5,-71],[491,588,37,88,-5,-71],[528,588,37,88,-5,-71],[565,588,37,88,-5,-71],[602,588,32,88,-1,-71],[634,588,63,88,-15,-71],[697,588,32,88,-1,-71],[729,588,81,88,-24,-71],[810,588,69,88,-19,-71],[879,588,69,88,-19,-71],[948,588,69,88,-19,-71],[1017,588,51,92,-9,-75],[1068,588,81,92,-24,-75],[1149,588,51,92,-9,-75],[1200,588,69,88,-19,-71],[1269,588,69,95,-19,-78],[1338,588,69,88,-19,-71],[1407,588,33,95,-1,-78],[1440,588,51,108,-9,-91],[1491,588,33,108,-1,-91],[1524,588,69,108,-19,-91],[1593,588,33,95,-1,-78],[1626,588,69,110,-19,-93],[1695,588,69,116,-19,-99],[1764,588,69,115,-19,-98],[1833,588,69,116,-19,-99],[1902,588,43,116,-7,-99]],"r":[[1945,588,64,85,-20,-74],[0,704,64,84,-14,-73],[64,704,64,84,-14,-73],[128,704,64,84,-14,-73],[192,704,62,84,-11,-74],[254,704,58,84,-8,-74],[312,704,56,83,-7,-73],[368,704,56,83,-7,-73],[424,704,56,83,-7,-73],[480,704,56,83,-7,-75],[536,704,56,86,-7,-74],[592,704,57,86,-9,-74],[649,704,60,86,-12,-74],[709,704,60,86,-12,-74],[769,704,60,86,-12,-74],[829,704,60,86,-12,-74],[889,704,60,86,-12,-74],[949,704,60,86,-12,-74],[1009,704,60,86,-12,-74],[1069,704,60,86,-12,-74],[1129,704,60,86,-12,-74],[1189,704,60,86,-12,-74],[1249,704,60,86,-12,-74],[1309,704,60,86,-12,-74],[1369,704,60,86,-12,-74],[1429,704,60,86,-12,-74],[1489,704,60,86,-12,-74],[1549,704,60,86,-12,-74],[1609,704,60,86,-12,-74],[1669,704,57,86,-9,-74],[1726,704,57,86,-9,-74],[1783,704,56,86,-7,-74],[1839,704,56,83,-7,-75],[1895,704,56,83,-7,-73],[1951,704,56,83,-7,-73],[0,790,58,84,-8,-74],[58,790,62,84,-11,-74],[120,790,64,84,-14,-73]],"f0":[[184,790,28,33,-14,-17]],"f1":[[212,790,29,34,-14,-18]],"f2":[[241,790,28,34,-14,-18]],"f3":[[269,790,24,27,-12,-11]],"f4":[[293,790,30,31,-15,-15]],"f5":[[323,790,27,29,-13,-13]],"bg17":874,"bg18":1214},src=new Image(),ink='#27213c';
-function landscape(){
- const c=$('sky'),W=c.width=Math.round(440*innerWidth/innerHeight),H=c.height=440,x=c.getContext('2d'),w=W*900/H;
- x.scale(H/900,H/900);let seed=9,r=()=>((seed=seed*16807%2147483647)/2147483647);
- const grad=x.createLinearGradient(0,0,0,900);['#73ced6','#f8eabd','#ffb085','#d06e77'].forEach((a,i)=>grad.addColorStop(i/3,a));x.fillStyle=grad;x.fillRect(0,0,w,900);
- function path(a,f,s=ink,l=1){x.beginPath();for(let i=0;i<a.length;i+=2)x.lineTo(a[i],a[i+1]);if(f){x.closePath();x.fillStyle=f;x.fill()}if(s){x.lineWidth=l;x.strokeStyle=s;x.stroke()}}
- function oval(a,b,u,v,f,s=ink,rot=0){x.beginPath();x.ellipse(a,b,u,v,rot,0,7);if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=s;x.stroke()}}
- for(let i=0;i<120;i++)oval(r()*w,400*r(),r()*1.7,1,'#fffae0',null)
- let a=w*.155,b=236,R=Math.min(w*.114,145);oval(a,b,R,R,'#ffd57d');x.save();x.clip();oval(a-R*.32,b-R*.2,R*1.15,R,'#fff2b0',null);
- for(let i=0;i<32;i++){let y=r()*R*2+b-R;path([a-R,y,a-R+r()*R*1.7,y],null,'#e88d60',.7)}x.restore();
- oval(.84*w,174,R*.41,R*.41,'#fa795f');oval(.84*w,174,R*.76,R*.07,null,ink,-.32)
- for(let i=0;i<33;i++){let u=r()*w,y=220+r()*230,l=r()*160+22;path([u-l,y,u-l*.43,y-4,u-l*.3,y-9,u,y-10,u+6,y-7,u+l,y], '#fff0c7','#996b68',.65)}
- for(let j=0;j<4;j++){let pts=[-1,910];for(let i=-1;i<w+16;i+=12){let h=428+j*94+42*Math.sin(i/116+j)+r()*21;pts.push(i,h)}path([...pts,w+20,910],['#ecaa82','#d78371','#a26479','#664d74'][j],'#59405b')}
- function tower(u,y,l,h,col){
- let t=y-h;path([u-l,y,u-l*.7,t+24,u,t,u+l*.7,t+24,u+l,y],col);path([u,t,u+l*.7,t+24,u+l,y,u+.33*l,y], '#584b71');path([u,t+7,u,t-52,u+1,t-21],null,ink);oval(u,t-19,3,4,'#ffae65');
- for(let i=0;i<4;i++){let v=t+27+i*8;oval(u,v,l*.86,5,col);path([u-l*.83,v,u+.7*l,v],null,ink,.65)}
- for(let i=0;i<38;i++){let v=t+62+r()*(h-68),z=u+(r()-.53)*l*1.31;path([z,v,z,v+5],null,ink,.7)}
- }
- for(let side of [0,1]){x.save();if(side){x.translate(w,0);x.scale(-1,1)}
- for(let i=0;i<24;i++)tower(r()*w*.24,690+r()*65,5+r()*14,125+r()*188,'#edac83')
- tower(w*.068,772,42,side?494:380,'#f9c679');tower(w*.13,790,23,side?375:440,'#f88664');
- for(let j=0;j<9;j++){let u=r()*w*.31,l=20+r()*92,y=630+r()*210;path([u-l,920,u-l*.68,y+22,u-l*.39,y,u+l*.2,y-14,u+l*.5,y+5,u+l,920],j<5?'#bd6367':'#6a4b70');for(let i=0;i<27;i++){let v=y+r()*158,z=u+r()*l*.81-l*.43;path([z,v,z+3,v+8,z+2,v+17],null,ink,.65)}}x.restore()}
-}
-window.onresize=landscape;landscape()
 let game=new Chess(),sel=null,choices=[],history=[],future=[],flat=false,mono=false,muted=false,busy=false,advice=null,context,ready=false,art={},mode='mac';
 const names={p:'Pion',q:'Dame',r:'Tour',k:'Roi',b:'Fou',n:'Cavalier'},files='abcdefgh',delay=t=>new Promise(r=>setTimeout(r,t));
 function palette(key,colors){
@@ -2082,7 +2074,7 @@ function sprite(p,x,y,idx=0,attack=false,scale=1){
  if(!flat&&pixels){
   const key=(mono?'m':'')+c+t
   if(!rests[key]){
-   const a=actor(p),id=(c==='w'?[0,4,12,16,24,38]:[1,8,14,20,28,36])[types.indexOf(t)]
+   const a=actor(p,t==='r'?'tower':undefined),id=(c==='w'?[0,4,12,16,24,38]:[1,8,14,20,28,36])[types.indexOf(t)]
    a.advance([true,film.idle[id]]);rests[key]=a
   }
   paintActor(rests[key],x,y,1);return
@@ -2108,7 +2100,6 @@ function draw(motion){
  if(motion)for(let actor of motion.actors)pieces.push([null,actor[1],actor[2],0,'',actor])
  for(let [p,x,y,i,s,actor] of pieces.sort((a,b)=>a[2]-b[2])){if(actor){paintActor(...actor);continue}sprite(p,x,y,i);if(s&&s===sel){g.fillStyle=ink;g.fillRect(x-9,y+7,18,2)}}
 }
-function beep(f,d=.12){if(muted||!context)return;let o=context.createOscillator(),gain=context.createGain();o.connect(gain);gain.connect(context.destination);o.type='triangle';o.frequency.value=f;gain.gain.setValueAtTime(.14,context.currentTime);gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+d);o.start();o.stop(context.currentTime+d)}
 function update(){
  let white=game.turn()==='w',side=white?'Blancs':'Noirs'
  $('status').textContent=game.in_checkmate()?'Échec et mat · Victoire des '+(white?'Noirs':'Blancs'):game.in_stalemate()?'Pat · Partie nulle':game.in_draw()?'Partie nulle':busy?'Tour des '+side+'…':advice?names[advice.piece]+' · '+advice.from+' → '+advice.to:(game.in_check()?'Échec · ':'')+'Trait aux '+side+(sel?' · '+names[game.get(sel).type]+' '+sel:'')
@@ -2148,11 +2139,69 @@ const bank=(async()=>{
 let pixels;const rests={}
 const colors={w:[0xfff7ce,0x29203c,0xffac45],b:[0x87e5e3,0x1a1739,0x8367c1],mw:[0xffffff,0,0xffffff],mb:[0,0,0xffffff]}
 bank.then(bytes=>{pixels=bytes;if(ready&&!busy)draw()})
-function audioEvent(id,volume=80){
- if(!context||muted||!pixels||!film.sounds[id-1])return
- const [start,n]=film.sounds[id-1],buf=context.createBuffer(1,n,11025),s=buf.getChannelData(0)
- for(let i=0;i<n;i++)s[i]=(pixels[start+i]-128)*volume/52000
- const node=context.createBufferSource();node.buffer=buf;node.connect(context.destination);node.start()
+let meter,probing=false
+function watchSound(){
+ if(!meter||probing)return
+ probing=true
+ let last=context.currentTime,bytes=new Uint8Array(512)
+ function read(){
+  meter.getByteTimeDomainData(bytes)
+  let peak=0;for(let x of bytes)peak=Math.max(peak,Math.abs(x-128))
+  const value=muted?0:Math.min(4,Math.ceil(peak/9))
+  if(peak>1)last=context.currentTime
+  $('volume').dataset.v=String(value)
+  if(context.state==='running'&&!muted&&context.currentTime-last<.55)setTimeout(read,75)
+  else{probing=false;$('volume').dataset.v='0'}
+ }
+ setTimeout(read,45)
+}
+let master,compressor
+const samples=new Map()
+function unlock(){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext
+  if(!Audio)return
+  if(!context||context.state==='closed'){
+   context=new Audio();samples.clear()
+   master=context.createGain();master.gain.value=muted?0:.78
+   compressor=context.createDynamicsCompressor();compressor.threshold.value=-12;compressor.ratio.value=5
+   meter=context.createAnalyser();meter.fftSize=512
+   master.connect(compressor);compressor.connect(meter);meter.connect(context.destination)
+  }
+  if(context.state!=='running')context.resume().catch(()=>{})
+ }catch(e){console.warn('Audio indisponible',e)}
+}
+document.addEventListener('pointerdown',unlock,true)
+document.addEventListener('keydown',unlock,true)
+function tone(freq,duration,volume,offset=0,end=freq,type='triangle'){
+ if(!master||muted)return
+ const v=context.createGain(),o=context.createOscillator(),t=context.currentTime+offset
+ o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(end,t+duration)
+ v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(volume,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+duration)
+ o.connect(v);v.connect(master);watchSound();o.start(t);o.stop(t+duration+.01)
+}
+function audioEvent(id,volume=80,rate=1,span=0){
+ if(!master||muted||!pixels||!film.sounds[id-1])return
+ if(!samples.has(id)){
+  const [start,n]=film.sounds[id-1],buf=context.createBuffer(1,n,11025),s=buf.getChannelData(0)
+  let power=0
+  for(let i=0;i<n;i++){s[i]=(pixels[start+i]-128)/128;power+=s[i]*s[i]}
+  const norm=Math.min(2.4,.21/Math.max(.01,Math.sqrt(power/n)))
+  for(let i=0;i<n;i++)s[i]*=norm*Math.min(1,i/50,(n-i)/110)
+  samples.set(id,buf)
+ }
+ const node=context.createBufferSource(),gain=context.createGain(),t=context.currentTime
+ node.buffer=samples.get(id);node.playbackRate.value=rate
+ gain.gain.value=volume/100;node.connect(gain);gain.connect(master)
+ if(span){gain.gain.setValueAtTime(volume/100,t);gain.gain.exponentialRampToValueAtTime(.001,t+span);}
+ watchSound();node.start();if(span)node.stop(t+span+.01)
+}
+function stepSound(i,k){
+ const period=[6,5,4,5,6,6][i]
+ if(k%period)return
+ let f=[212,96,132,180,302,61][i],alt=(k/period)%2
+ tone(f+alt*14,.145,.32,0,f*.37)
+ audioEvent(10,i===5?67:42,[1.15,.84,.93,1.32,1.45,.65][i]+alt*.06,.135)
 }
 function* sequence(i,order){
  const [base,deltas,seq]=film.blocks[i]
@@ -2162,7 +2211,157 @@ function* sequence(i,order){
   for(let offset of changes)yield [false,deltas[offset]||[0,0,0,0,0]]
  }
 }
-function actor(piece){
+// The animation data remains a two-bit delta stream. Rebuild the costume only
+// after applying the complete delta, never write into the next frame's mask.
+const dyes={
+ w:[0x20172e,0xfff0bc,0xffb255,0xc45c44,0x842c4d,0xf14e36,0x55ecd6,0xfffcde],
+ b:[0x0c1130,0x7be6ed,0x4094c1,0x5050a1,0x352356,0xbe71ea,0xffbc53,0xdaffff]
+}
+function dress(piece,codes,im,phase,detail){
+ const t=piece.type,p=dyes[piece.color],W=320,d=im.data
+ let left=320,right=-1,top=256,base=-1
+ const plot=(x,y,n)=>{
+  x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=320||y>=256)return
+  const z=(y*W+x)*4,v=p[n];d[z]=v>>16;d[z+1]=(v>>8)&255;d[z+2]=v&255;d[z+3]=255
+ }
+ const stroke=(x,y,X,Y,n)=>{let l=Math.max(1,Math.abs(X-x),Math.abs(Y-y));for(let h=0;h<=l;h++)plot(x+(X-x)*h/l,y+(Y-y)*h/l,n)}
+ const disk=(x,y,r,n)=>{for(let v=-r;v<=r;v++){let a=Math.round(Math.sqrt(r*r-v*v));stroke(x-a,y+v,x+a,y+v,n)}}
+ const gem=(x,y,r,n)=>{for(let v=-r;v<=r;v++){let a=r-Math.abs(v);stroke(x-a,y+v,x+a,y+v,n)}}
+ d.fill(0)
+ for(let j=0;j<codes.length;j++)if(codes[j]!==3){
+  let x=j%W,y=(j/W)|0;left=Math.min(x,left);right=Math.max(x,right);base=Math.max(base,y);top=Math.min(top,y)
+ }
+ if(right<left)return
+ // Find contiguous rows of the helmet, ignoring thin staves and stray pixels.
+ let X=0,Y=0,threshold=t==='p'?9:t==='r'?20:11
+ for(let y=top;y<=base;y++){
+  let run=0
+  for(let x=left;x<=right+1;x++){
+   if(codes[y*W+x]!==3){run++;continue}
+   if(!Y&&run>=threshold){X=x-Math.ceil(run/2);Y=y}
+   run=0
+  }
+ }
+ if(!Y){X=(left+right)>>1;Y=top}
+ const h=base-Y
+ for(let y=top;y<=base;y++){
+  for(let x=left;x<=right;x++){
+   let j=y*W+x,v=codes[j];if(v===3)continue
+   let dx=x-X,dy=y-Y,edge=codes[j-1]===3||codes[j+1]===3||codes[j-320]===3||codes[j+320]===3
+   const cape=t==='k'||t==='q'||t==='b'
+   let a=dx+dy*.18
+   let n=v===1?0:v===0?1:2
+   if(!edge&&v!==1){
+    if(cape&&dy>18&&dy<h-4){
+     let k=Math.round(Math.abs(dx)*.45+dy)
+     n=(t==='k'&&v===2)?(dx<-5?5:dx<4?3:4):v===2?3:1
+     if(k%17===2||k%17===3)n=2
+     if(k%17===4&&dx%3===0)n=6
+    }else if(t==='r'){
+     n=v===2?3:dx<0?1:2
+     if(dy%11===2)n=5
+    }else if(dy>12&&dy<h*.55){
+     n=v===2?(a>6?4:3):a>13?2:1
+     if((dy+Math.abs(dx))%13===1)n=5
+    }else n=v===2?3:dx<2?1:2
+   }
+   if(edge)n=0
+   plot(x,y,n)
+  }
+ }
+ if(t==='r'&&detail==='tower'){
+  X=160;Y=97
+  for(let side of [-1,1]){
+   let a=X+12*side
+   stroke(a,Y-13,a,Y+3,0);disk(a,Y-8,2,0);disk(a,Y-8,1,6)
+   for(let j=0;j<7;j++){stroke(a-j,Y+j-6,a+j,Y+j-6,0);if(j>1)stroke(a-j+1,Y+j-6,a+j-1,Y+j-6,j%3?2:5)}
+  }
+  for(let j=0;j<15;j++){
+   let w=Math.floor(j*.65)
+   stroke(X-w,Y+j-13,X+w,Y+j-13,0);if(w>1)stroke(X-w+1,Y+j-13,X+w-1,Y+j-13,j%4?1:2)
+  }
+  gem(X,Y-10,4,0);gem(X,Y-10,3,6)
+  for(let j=0;j<25;j++){let w=Math.min(9,Math.ceil(j*.7));stroke(X-w,Y+8+j,X+w,Y+8+j,0);if(w>2)stroke(X-w+1,Y+8+j,X+w-1,Y+8+j,j%4?4:3)}
+  gem(X,Y+22,6,0);gem(X,Y+22,4,6);gem(X,Y+22,2,7)
+  return
+ }
+ if(h<48||h>104||Y<29||Y>124||t==='r')return
+ // Only add regalia when the mask still describes a head joined to shoulders.
+ let mass=0
+ for(let y=Y+7;y<Y+24;y++)for(let x=X-6;x<=X+6;x++)if(codes[y*W+x]!==3)mass++
+ if(mass<93)return
+ const front=detail==='front'||(detail!=='back'&&piece.color==='b')
+ const band=(y,r,n)=>{stroke(X-r-1,y,X+r+1,y,0);stroke(X-r,y,X+r,y,n)}
+ if(t==='p'){
+  // Sand courier: lined flight cap, amber lens and trailing scarf.
+  // Keep the antenna globe distinct from the moving helmet underneath it.
+  if(h>64){
+   const oldX=X
+   let lower=null
+   for(let v=Y+13;v<Y+19;v++){
+    let lo=320,hi=-1
+    for(let u=oldX-11;u<=oldX+11;u++)if(codes[v*320+u]!==3){lo=Math.min(lo,u);hi=Math.max(hi,u)}
+    if(hi-lo>=7){lower=[(hi+lo)>>1,v];break}
+   }
+   if(lower){
+    disk(oldX,Y+4,6,0);disk(oldX,Y+4,5,3);gem(oldX,Y+4,4,6);gem(oldX,Y+4,2,7)
+    stroke(oldX-8,Y+5,oldX+8,Y+3,0)
+    stroke(oldX-8,Y+6,oldX+8,Y+4,2)
+    X=lower[0];Y=lower[1]
+   }
+  }
+  let dir=piece.color==='w'?-1:1
+  for(let i=0;i<16;i++){
+   let x=X+dir*(5+i),y=Y+12+Math.round(.28*i+2*Math.sin((i+phase)*.36))
+   stroke(x,y-2,x,y+2,0);stroke(x,y-1,x,y+1,i<11?5:3);plot(x,y-1,2)
+  }
+  disk(X,Y+4,7,0);disk(X,Y+4,6,2);disk(X-1,Y+3,5,1)
+  band(Y+2,6,5);band(Y+3,7,0)
+  if(front){band(Y+5,6,0);band(Y+6,5,0);stroke(X-4,Y+5,X+3,Y+5,6);plot(X-3,Y+5,7)}
+  else{gem(X,Y+6,4,0);gem(X,Y+6,2,6)}
+  band(Y+11,6,5);band(Y+12,7,3)
+ }else if(t==='n'){
+  // A segmented sail rises from the back of the helmet.
+  for(let side of [-1,1])for(let i=0;i<4;i++){
+   const x=X+side*7,y=Y+5+i*3,u=X+side*(17-i),v=Y-8+i*5
+   for(let r=-1;r<=2;r++)stroke(x,y+r,u,v+r,0)
+   stroke(x,y,u,v,5);stroke(x,y+1,u,v+1,2)
+  }
+  disk(X,Y+6,9,0);disk(X,Y+6,8,3);disk(X-1,Y+5,7,1)
+  for(let a=-2;a<=2;a++)stroke(X+a,Y-5,X+a,Y+6,a===0?7:5)
+  band(Y+7,8,0);band(Y+8,7,0);if(front)stroke(X-5,Y+8,X+5,Y+8,6)
+  gem(X,Y+10,4,0);gem(X,Y+10,2,2)
+ }else if(t==='b'){
+  // A split, jewel-inlaid mitre with a single luminous eye.
+  for(let j=0;j<25;j++){
+   let w=Math.min(10,Math.floor(j*.54));band(Y+j-7,w,0)
+   if(w>1){stroke(X-w+1,Y+j-7,X-1,Y+j-7,1);stroke(X+1,Y+j-7,X+w-1,Y+j-7,3)}
+  }
+  gem(X,Y+5,6,0);gem(X,Y+5,4,6);gem(X,Y+5,2,0);plot(X,Y+5,7)
+  band(Y+14,9,0);band(Y+15,8,5)
+ }else if(t==='q'){
+  for(let side of [-1,1]){
+   for(let j=0;j<16;j++){
+    let x=X+side*(15-Math.round(Math.sqrt(j)*2)),y=Y-6+j
+    stroke(x-2,y,x+2,y,0);stroke(x-1,y,x+1,y,j%4===0?5:2)
+   }
+   gem(X+side*15,Y-5,3,0);gem(X+side*15,Y-5,2,6)
+  }
+  disk(X,Y+4,8,0);disk(X,Y+4,7,5);disk(X,Y+5,6,4)
+  gem(X,Y,7,0);gem(X,Y,6,2);gem(X,Y,3,6)
+  band(Y+8,6,0);stroke(X-4,Y+8,X+4,Y+8,front?7:5)
+ }else if(t==='k'){
+  for(let j=0;j<16;j++){
+   const a=j*Math.PI/8
+   stroke(X+Math.round(11*Math.cos(a)),Y+7+Math.round(11*Math.sin(a)),X+Math.round(16*Math.cos(a)),Y+7+Math.round(16*Math.sin(a)),0)
+  }
+  disk(X,Y+7,13,0);disk(X,Y+7,12,2);disk(X,Y+7,11,0);disk(X,Y+7,10,5);disk(X,Y+7,8,0)
+  for(let j=-1;j<=1;j++){let x=X+7*j;gem(x,Y+3+Math.abs(j)*2,4,2);gem(x,Y+3+Math.abs(j)*2,2,7)}
+  band(Y+8,9,2);gem(X,Y+11,4,6);gem(X,Y+11,2,0)
+ }
+ if(h>60&&t!=='p'){gem(X,Y+24,5,0);gem(X,Y+24,4,2);gem(X,Y+24,2,6)}
+}
+function actor(piece,detail){let phase=0
  const c=document.createElement('canvas');c.width=320;c.height=256
  const ctx=c.getContext('2d'),im=ctx.createImageData(320,256),codes=new Uint8Array(320*256),pal=colors[(mono?'m':'')+piece.color]
  return {c,advance([reset,[w,h,x,y,offset]]){
@@ -2174,6 +2373,7 @@ function actor(piece){
    let code=codes[j],rgb=pal[code],p=j*4
    im.data[p]=rgb>>16;im.data[p+1]=rgb>>8&255;im.data[p+2]=rgb&255;im.data[p+3]=code===3?0:255
   }
+  if(!mono)dress(piece,codes,im,phase++,detail)
   ctx.putImageData(im,0,0)
  }}
 }
@@ -2217,14 +2417,14 @@ async function march(m,p,end,hide){
  }
  const all=[...intro,...moving,...finish]
  await runFrames(all.length,(k,visible)=>{
-  a.advance(all[k])
+  a.advance(all[k]);if(visible&&k>=intro.length&&k<intro.length+moving.length)stepSound(i,k-intro.length)
   const f=Math.min(1,Math.max(0,(k-intro.length)/Math.max(1,moving.length-1)))
   if(visible)draw({from:m.from,hide,actors:[[a,x+(u-x)*f,y+(v-y)*f,1]]})
  })
 }
 async function combat(m,p,victim){
  const i=types.indexOf(p.type),j=types.indexOf(victim.type),offense=36+6*i+j,defense=6*j+i
- const A=actor(p),V=actor(victim),attack=[...sequence(i+6,film.orders[offense])],defend=[...sequence(j,film.orders[defense])]
+ const A=actor(p,'front'),V=actor(victim,'back'),attack=[...sequence(i+6,film.orders[offense])],defend=[...sequence(j,film.orders[defense])]
  const [x,y]=pos(m.to),flip=pos(m.from)[0]<x,z=1,events=new Map()
  for(let n of [defense,offense])for(let [frame,id,level] of film.events[n]){
   if(!events.has(frame))events.set(frame,[])
@@ -2257,7 +2457,8 @@ async function animate(m){
   }catch(err){console.error(err)}
  }
  let made=game.move(m);if(made)history.push(made)
- if(flat||!pixels)beep(game.in_check()?690:320)
+ tone(game.in_check()?740:330,.18,.2,0,game.in_check()?523:165)
+ if(game.in_checkmate()){tone(392,.4,.22,.16);tone(262,.7,.25,.38)}
 }
 async function play(m){
  busy=true;future=[];clearSelection();update()
@@ -2271,15 +2472,15 @@ function popup(title,body,buttons){
 }
 B.onclick=e=>{
  if(!ready||busy||game.game_over())return
- if(!context&&window.AudioContext)context=new AudioContext()
- context?.resume()
+ if(!menu.hidden){closeMenus();return}
+ unlock()
  let r=B.getBoundingClientRect(),x=(e.clientX-r.left)*512/r.width,y=(e.clientY-r.top)*340/r.height,s
  for(let j=0;j<8;j++){let [l,top]=pt(0,j),[bottomL,bottom]=pt(0,j+1);if(y>=top&&y<bottom){let edge=l+(bottomL-l)*(y-top)/(bottom-top),i=Math.floor((x-edge)*8/(512-2*edge));if(i>=0&&i<8)s=files[i]+(8-j)}}
  if(!flat&&!s&&y<75&&y>0){for(let i=0;i<8;i++)if(Math.abs(x-xc[i])<22)s=files[i]+'8'}
  let moves=choices.filter(m=>m.to===s)
  if(moves.length>1)return popup('Promotion','',moves.map(m=>[names[m.promotion],()=>play(m)]))
  if(moves.length)return play(moves[0])
- if(s&&s!==sel&&game.get(s)?.color===game.turn()){sel=s;advice=null;choices=game.moves({square:s,verbose:true})}else clearSelection()
+ if(s&&s!==sel&&game.get(s)?.color===game.turn()){sel=s;tone(540,.115,.18,0,815);advice=null;choices=game.moves({square:s,verbose:true})}else clearSelection()
  update()
 }
 $('undo').onclick=()=>{clearSelection();let batch=[];do{batch.unshift(history.pop());game.undo()}while(mode==='mac'&&history.length&&game.turn()==='b');future.push(batch);update()}
@@ -2287,9 +2488,9 @@ $('redo').onclick=async()=>{clearSelection();busy=true;update();try{for(let m of
 $('hint').onclick=()=>{clearSelection();advice=choose();update()}
 $('flat').onclick=()=>{flat=!flat;$('flat').textContent=flat?'Vue 3D':'Vue 2D';update()}
 $('tone').onclick=()=>{mono=!mono;document.body.classList.toggle('mono',mono);$('tone').textContent=mono?'Couleur':'Noir et blanc';update()}
-$('sound').onclick=()=>{muted=!muted;$('sound').textContent=muted?'Son coupé':'Son activé'}
+$('sound').onclick=()=>{unlock();muted=!muted;const v=$('volume');v.setAttribute('aria-pressed',String(muted));v.title=muted?'Activer le son':'Couper le son';v.setAttribute('aria-label',v.title);if(master)master.gain.setTargetAtTime(muted?0:.78,context.currentTime,.006);if(!muted)tone(660,.25,.3);$('sound').textContent=muted?'Son coupé':'Son activé'}
 $('log').onclick=()=>popup('Feuille de partie','<div id="moves">'+(history.map((m,i)=>(i%2?' ':'<br>'+(i/2+1)+'. ')+m.san).join('')||'Aucun coup joué.')+'</div>',[['Fermer']])
-$('help').onclick=()=>popup('Battle Chess','<p>Choisis une pièce en touchant sa case, puis sa destination. Les cases orangées indiquent le dernier coup. Pour roquer, déplace le roi de deux cases.</p><p>En solo, tu joues les blancs. À deux, passe la main après chaque coup. La vue 2D et la préférence système de réduction des animations permettent de jouer sans attendre les duels.</p><p>Adaptation web du jeu d’Interplay et MacPlay. Graphismes et séquences issus du disque original. Les mouvements et les combats sont rejoués sur le plateau à partir des séquences du disque. Lettrage reconstitué à partir des menus du manuel. Règles par chess.js (Jeff Hlywa, BSD).</p>',[['Fermer']])
+$('help').onclick=()=>popup('Battle Chess','<p>Choisis une pièce en touchant sa case, puis sa destination. Les cases orangées indiquent le dernier coup. Pour roquer, déplace le roi de deux cases.</p><p>En solo, tu joues les blancs. À deux, passe la main après chaque coup. Le menu File permet de revenir à l’accueil. Le son se règle dans Settings. La vue 2D et la préférence système de réduction des animations permettent de jouer sans attendre les duels.</p><p>Adaptation web du jeu d’Interplay et MacPlay. Graphismes et séquences issus du disque original. Les mouvements et les combats sont rejoués sur le plateau à partir des séquences du disque. Lettrage reconstitué à partir des menus du manuel. Règles par chess.js (Jeff Hlywa, BSD).</p>',[['Fermer']])
 function restart(next){
  function reset(){mode=next;$('mode').value=mode;history=[];future=[];game.reset();clearSelection();update()}
  $('mode').value=mode
@@ -2299,33 +2500,39 @@ $('mode').onchange=e=>restart(e.target.value);$('restart').onclick=()=>restart(m
 const intro=$('intro'),menu=$('drop')
 function closeMenus(){menu.hidden=true;for(let el of $('classic').children)el.classList.remove('on')}
 function enterGame(){
- closeMenus();intro.hidden=true;document.body.classList.remove('opening');landscape();update()
+ const start=document.body.classList.contains('opening')
+ closeMenus();document.body.classList.remove('opening')
+ unlock()
+ if(start){tone(262,.25,.24);tone(392,.28,.21,.08);tone(523,.4,.18,.16)}
+ update()
 }
-function showTitle(){if(busy)return;intro.hidden=false;document.body.classList.add('opening');closeMenus()}
-$('homeBtn').onclick=showTitle
+function showTitle(){if(busy)return;document.body.classList.add('opening');closeMenus()}
 $('enter').onclick=enterGame
 document.addEventListener('keydown',e=>{
- if(intro.hidden||$('modal').open)return
- if(e.key==='Escape')closeMenus()
- if(e.key==='Enter'&&e.target===document.body)enterGame()
+ if($('modal').open)return
+ if(e.key==='Escape'){if(!menu.hidden)closeMenus();else if(!busy)showTitle()}
+ if(e.key==='Enter'&&e.target===document.body&&document.body.classList.contains('opening'))enterGame()
 })
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#classic,#drop,#board')&&!menu.hidden)closeMenus()})
 function setup(opponent){enterGame();restart(opponent)}
 function control(id){return ()=>{enterGame();$(id).click()}}
 $('classic').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
+ if(b.id==='volume'){closeMenus();$('sound').click();return}
  const prev=b.classList.contains('on');closeMenus();if(prev)return
+ unlock();tone(690,.07,.11)
+ const opening=document.body.classList.contains('opening')
  const menus={
- About:[['About Battle Chess…',()=>$('help').click()]],
- File:[[history.length?'Resume':'Play',enterGame],['New Game',()=>setup(mode)],['Two Players',()=>setup('two')]],
+ File:[[opening?(history.length?'Resume':'Play'):'Title Screen',opening?enterGame:showTitle],['New Game',()=>setup(mode)],['Two Players',()=>setup('two')],['About Battle Chess…',()=>$('help').click()]],
  Edit:[['Take Back',control('undo'),!history.length],['Replay',control('redo'),!future.length]],
  Move:[['Suggest Move',control('hint'),game.game_over()],['Moves…',control('log')]],
- Settings:[[muted?'Turn Sound On':'Turn Sound Off',()=>$('sound').click()],[flat?'3D Board':'2D Board',control('flat')],[mono?'Color':'Black & White',control('tone')],['Human Black',()=>setup('two')],['Mac Black',()=>setup('mac')]],
+ Settings:[[muted?'Turn Sound On':'Turn Sound Off',()=>$('sound').click(),false,true],[flat?'3D Board':'2D Board',control('flat')],[mono?'Color':'Black & White',control('tone')],['Human Black',()=>setup('two')],['Computer Black',()=>setup('mac')]],
  Level:[['Novice',()=>{level=0;setup('mac')}],['Level 1',()=>{level=1;setup('mac')}],['Level 2',()=>{level=2;setup('mac')}]],
  Modem:[['Dial Number…',null,true],['Two Players · Local',()=>setup('two')]]
  }
  menu.replaceChildren()
- for(let [label,action,off] of menus[b.dataset.menu]){
-  const item=document.createElement('button');item.textContent=label;item.disabled=!!off
+ for(let [label,action,off,during] of menus[b.dataset.menu]){
+  const item=document.createElement('button');item.textContent=label;item.disabled=!!off||(busy&&!during)
   item.onclick=()=>{closeMenus();action?.()};menu.append(item)
  }
  b.classList.add('on');menu.hidden=false;menu.style.left=Math.max(0,Math.min(b.offsetLeft,intro.firstElementChild.clientWidth-menu.offsetWidth-5))+'px'
