@@ -40,7 +40,7 @@ async function run() {
     page.on('console', (message) => { if (message.type() === 'error') startup.push(message.text()); });
     page.on('response', (res) => { if (res.status() >= 400) startup.push(res.status() + ' ' + res.url()); });
     try {
-      await page.goto(origin + '/thaleolithic/?capture&still&q=4', { waitUntil: 'domcontentloaded' });
+      await page.goto(origin + '/thaleolithic/?capture&q=4', { waitUntil: 'domcontentloaded' });
       const deadline = Date.now() + 120000;
       let ready = false;
       while (!ready && Date.now() < deadline) {
@@ -150,7 +150,7 @@ async function run() {
       const { world } = window.__thaleo;
       const { x, z } = surveyPoint('difference1', world.SITES);
       if (!world.H.placeHero(x - 0.9, z + 1.1)) throw new Error('Dylan ne peut pas atteindre le foyer');
-      window.__papercraft.step(0.35, 20);
+      window.__papercraft.step(1, 25);
     });
     const fieldPin = page.locator('[data-observation="difference1"]');
     assert(await fieldPin.isVisible() && await fieldPin.isEnabled(), 'Le foyer doit être repérable dans le village');
