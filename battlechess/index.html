@@ -2080,7 +2080,82 @@ function tile(s,col){
   g.closePath();g.stroke();g.strokeStyle='#000';g.lineWidth=2;g.stroke();g.restore();return
  }
  let [i,j]=xy(s);g.beginPath();for(let a of [[i,j],[i+1,j],[i+1,j+1],[i,j+1]])g.lineTo(...pt(...a));g.closePath();g.fillStyle=col;g.fill()}
-function sprite(p,x,y){
+// Sparse, phase-shifted cycles. Only one cached drawing per distinct pose.
+const poses12=new Map()
+function idleForm(p,x,y,s,shock){
+ const stamp=Math.floor(performance.now()/100)
+ const seed=(s.charCodeAt(0)*31+Number(s[1])*73)%97
+ const n=types.indexOf(p.type),dark=p.color==='b'
+ const a=rests[(mono?'m':'')+p.color+p.type]
+ const turn=(stamp+seed*3)%(43+seed%39)
+ let phase=dark?Math.floor((stamp+seed*17)/(p.type==='q'?1:3))%12:0
+ let recoil=0
+ if(shock){
+  const [u,v,k]=shock,dist=Math.hypot((u-x)/53,(v-y)/31)
+  if(dist<2.35&&k<6){
+   recoil=Math.round(Math.sign(x-u)*Math.max(0,5-k)*(.9-dist*.2))
+   phase=(phase+Math.max(0,4-k))%12
+  }
+ }
+ if(!dark&&p.type!=='r'&&(turn<10||recoil)){
+  phase=recoil?Math.min(4,Math.abs(recoil)):Math.min(turn,9-turn)
+ }
+ if(!phase&&!recoil){paintActor(a,x,y,1);return}
+ let key=[mono,p.color,n,phase].join('/')
+ if(!poses12.has(key)){
+  let b=actor(p,p.type==='r'?'tower':undefined)
+  if(dark)b.advance([true,film.idle[[1,8,14,20,28,36][n]],null,phase*Math.PI/6])
+  else if(p.type!=='r'){
+   let seq=[...sequence(n+12,[0])]
+   for(let j=0;j<=Math.min(phase,seq.length-1);j++)b.advance(seq[j])
+  }else b=a
+  // Trim the unused part of each canvas before storing it.
+  let c=document.createElement('canvas');c.width=86;c.height=122
+  c.getContext('2d').drawImage(b.c,117,49,86,122,0,0,86,122)
+  poses12.set(key,c)
+ }
+ g.drawImage(poses12.get(key),Math.round(x+recoil)-43,Math.round(y)-101-Math.floor(Math.abs(recoil)/2))
+}
+function skyFlight(){
+ if(flat||still())return
+ const tick=Math.floor(performance.now()/100)
+ const ink=mono?'#000':'#32234d'
+ // A small flock crosses the skyline. A much larger shadow sweeps the sand.
+ for(let i=0;i<3;i++){
+  const t=tick+i*8,x=560-(t*3%900)
+  if(x<-45||x>545)continue
+  const y=15+i*8+Math.round(4*Math.sin(t*.12)),flap=Math.sin(t*.66)
+  g.fillStyle=ink
+  for(let j=-10;j<13;j++)g.fillRect(x+j,y+Math.round(j>4?Math.sin((j+t)*.36)*2:j<-6?-2:0),1,j<4&&j>-5?3:1)
+  for(let j=0;j<14;j++){
+   let rise=Math.round(6*Math.sin(j/14*Math.PI)+flap*j*.62)
+   g.fillRect(x-2+Math.floor(j*.65),y-rise,Math.max(1,7-Math.floor(j*.48)),2)
+   g.fillRect(x+2-Math.floor(j*.54),y-rise,Math.max(1,4-Math.floor(j*.24)),2)
+  }
+  g.fillStyle=mono?'white':'#ffc775';g.fillRect(x-8,y-2,1,1)
+  if(i===0){
+   g.fillStyle='#37204333'
+   for(let j=-33;j<=33;j++){
+    const taper=1-Math.abs(j)/34
+    g.fillRect(x+Math.round(Math.abs(j)*.67+flap*j*.22),171+j+Math.round(Math.sin(x*.024)*16),Math.round(16*taper+2),1)
+   }
+  }
+ }
+}
+function flare12(x,y,age,flip,magic){
+ const {round:R,cos,sin}=Math
+ const u=x+(flip?6:-6),v=y-25
+ for(let j=0;j<12;j++){
+  const angle=j*2.4,r=4+age*(2+j%5)
+  let a=R(u+cos(angle)*r),b=R(v+sin(angle)*r*.85+age*age*.45)
+  g.fillStyle=mono?j%2?'white':'black':magic?j%2?'#75fff6':'#bf87ff':j%2?'#ffcd57':'#fffdda'
+  if(age<4||j%2===0){
+   g.fillRect(a-1,b,3,1);g.fillRect(a,b-1,1,3)
+   if(age<2)g.fillRect(a-1,b-1,2,2)
+  }
+ }
+}
+function sprite(p,x,y,s,shock){
  if(!pixels)return
  const key=(mono?'m':'')+p.color+p.type
  if(!rests[key]){
@@ -2089,9 +2164,9 @@ function sprite(p,x,y){
   rests[key]=a
  }
  if(flat){
-  const h=p.type==='p'?101:90
+  const h=p.type==='p'&&p.color==='w'?101:90
   g.drawImage(rests[key].c,125,166-h,70,h,Math.round(x)-12,Math.round(y)-16,24,32)
- }else paintActor(rests[key],x,y,1)
+ }else if(s&&!still())idleForm(p,x,y,s,shock);else paintActor(rests[key],x,y,1)
 }
 const sand=new Image()
 sand.onload=()=>{if(ready&&!busy)draw()}
@@ -2176,7 +2251,7 @@ function draw(motion){
  g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,512,340);
  if(sand.naturalWidth)desert()
  else g.drawImage(art[mono?'paper':'board'],0,0)
- gusts(false)
+ skyFlight();gusts(false)
  let last=history.at(-1);if(last)for(let s of [last.from,last.to])tile(s,'#ff903688')
  if(advice)for(let s of [advice.from,advice.to])tile(s,'#deff4cbd')
  if(sel)tile(sel,'#6cf1d5')
@@ -2184,7 +2259,7 @@ function draw(motion){
  let pieces=[];game.board().forEach((row,j)=>row.forEach((p,i)=>{if(!p)return;let s=files[i]+(8-j);if(p.type==='k'&&game.in_check()&&p.color===game.turn())tile(s,'#ff4f45');if(s!==motion?.from&&s!==motion?.hide)pieces.push(motion?.aside?.get(s)??[p,...pos(s),0,s])}))
  if(motion)for(let actor of motion.actors)pieces.push([null,actor[1],motion.foreground?500:actor[2],0,'',actor])
  for(let [p,x,y,i,s,actor] of pieces)footprint(x,actor?actor[2]:y,p?.type==='p'?12:17)
- for(let [p,x,y,i,s,actor] of pieces.sort((a,b)=>a[2]-b[2])){if(actor){paintActor(...actor);continue}sprite(p,x,y,i);if(s&&s===sel){g.fillStyle=mono?"#000":ink;g.fillRect(x-9,y+7,18,2)}}
+ for(let [p,x,y,i,s,actor] of pieces.sort((a,b)=>a[2]-b[2])){if(actor){paintActor(...actor);continue}sprite(p,x,y,s,motion?.shock);if(s&&s===sel){g.fillStyle=mono?"#000":ink;g.fillRect(x-9,y+7,18,2)}}
  gusts(true)
 }
 function update(){
@@ -2294,8 +2369,8 @@ function* sequence(i,order){
  const [base,deltas,seq]=film.blocks[i]
  for(let j of order){
   const [id,changes]=seq[j]
-  yield [true,id>=128?film.idle[id-128]:base[id]]
-  for(let offset of changes)yield [false,deltas[offset]]
+  yield [true,id>=128?film.idle[id-128]:base[id],[i,j,0]]
+  for(let k=0;k<changes.length;k++)yield [false,deltas[changes[k]],[i,j,(k+1)/changes.length]]
  }
 }
 // The animation data remains a two-bit delta stream. Rebuild the costume only
@@ -2313,6 +2388,239 @@ const cuts={
  q:[[0,-2],[9,0],[13,5],[17,2],[21,-4],[25,4],[31,0],[39,-3],[46,4],[52,3],[59,2],[67,5],[75,8],[84,4],[87,0]],
  r:[[0,-3],[7,1],[11,4],[18,1],[20,4],[26,0],[31,-3],[36,2],[45,3],[49,-2],[53,2],[61,-2],[66,2],[73,-1],[77,3],[82,1]]
 }
+// Coordinates in this rig are local pixel units, measured upward from the ground.
+const nightInk=[0x100f27,0x211944,0x42347e,0x5355a6,0x2373a5,0x33cbd0,0xafffec,0xff9638,0xffef99,0xc86abb]
+function beast(piece,codes,im,pose,detail,track,beat=0){
+ const {round:R,abs:A,min,max,sin,cos,PI}=Math,t=piece.type,id=types.indexOf(t),d=im.data
+ const fight=detail==='front'||detail==='back',v=detail==='back'
+ const [block,seq,f]=track||[-1,-1,0],n=[4,8,4,8,8,4][id]
+ const walking=block>=12&&seq<n,turn=block>=12&&seq>=n&&seq<3*n
+ let direction=pose-[0,4,12,16,24,32][id]
+ if(block>=12)direction=turn?seq%n+(seq<2*n?f:-f):seq%n
+ let theta=direction*2*PI/n+(t==='b'?PI/4:0)
+ let side=sin(theta),front=-cos(theta)
+ const morph=t==='r'&&block===17&&seq>=14
+ let open=morph?seq>=16?1-f:f:t==='r'&&(detail==='tower'||pose>=36)?0:1
+ if(morph){open=min(1,max(0,(open-.06)*1.13));side=0;front=seq%2?1:-1}
+ let x0=159,ground=165,squash=1,lean=0,reach=0,strike=0
+ const height=[85,84,82,79,88,84][id]
+ d.fill(0)
+ const dot=(x,y,k)=>{
+  if(x<0||x>=320||y<0||y>=256)return
+  let i=4*(y*320+x),c=nightInk[k]
+  d[i]=c>>16;d[i+1]=c>>8&255;d[i+2]=c&255;d[i+3]=255
+ }
+ if(fight){
+  // Track the original body independently from flying debris and moving props.
+  const pivot=160+(v?[-29,-28,-15,-20,-24,-19]:[12,15,15,14,14,12])[id]
+  let mass=0,sum=0,lo=256,hi=-1,span=0,amount=0
+  for(let y=20;y<225;y++){
+   let w=0,total=0
+   for(let x=pivot-22;x<=pivot+22;x++)if(codes[y*320+x]!==3){w++;total+=x}
+   if(w>7){
+    lo=min(lo,y);hi=max(hi,y);sum+=total;mass+=w;span++
+   }
+  }
+  x0=mass?R(sum/mass):pivot
+  ground=hi>=0?hi:150
+  squash=min(1.02,max(.06,(hi-lo+3)/height),max(.1,span/(height*.7)))
+  side=v?.85:-.85;front=v?-.55:.55
+  lean=min(6,max(-6,(x0-pivot)*.6))
+  const pad=[17,22,20,16,17,27][id]
+  let best=0
+  for(let y=0;y<256;y++)for(let x=0;x<320;x++){
+   let i=y*320+x,b=codes[i]
+   if(b===3)continue
+   let dx=x-x0,h=ground-y
+   let external=A(dx)>pad||y<lo-2||y>hi+2
+   if(span<14||external&&(A(dx)>pad||h>height+5||y>hi+2)){
+    if(t==='p'&&span>=28&&h>55&&A(dx)<18)continue
+    dot(x,y,b===1?0:b===2?4:6)
+    if(dx*side>0&&h>15&&h<height+10&&A(dx)>best&&codes[i+1]!==3){
+     best=A(dx);strike=h;reach=dx
+    }
+   }
+   amount++
+  }
+  if(span<14||amount<270)return
+  // Follow the reach and recoil of the original motion track.
+  lean+=R(reach*.075)
+  beat=(strike+reach)*.12
+  if(v&&squash<.62)lean+=R(11*(1-squash))
+ }
+ const cycle=walking?f*PI*2:0
+ const step=sin(cycle),bob=walking?R(A(step)*3):R(sin(beat)*1.2)
+ const look=R(side*5+sin(beat)*2),tilt=R(lean+side*2),breath=R(2*sin(beat))
+ function X(x,h){return R(x0+x+lean*h/80)}
+ function Y(h){return ground-R(h*squash)}
+ function line(x,h,u,j,k,w=0){
+  let a=X(x,h),b=Y(h),c=X(u,j),e=Y(j),l=max(A(c-a),A(b-e),1)
+  for(let i=0;i<=l;i++){
+   let ix=R(a+(c-a)*i/l),iy=R(b+(e-b)*i/l)
+   for(let dy=-w;dy<=w;dy++)for(let dx=-w;dx<=w;dx++)if(dx*dx+dy*dy<=w*w+1)dot(ix+dx,iy+dy,k)
+  }
+ }
+ function poly(k,...q){
+  let points=[],lo=256,hi=0
+  for(let i=0;i<q.length;i+=2){let y=Y(q[i+1]);points.push([X(q[i],q[i+1]),y]);lo=min(lo,y);hi=max(hi,y)}
+  for(let y=lo;y<=hi;y++){
+   let list=[]
+   for(let a=0,b=points.length-1;a<points.length;b=a++){
+    let [x1,y1]=points[b],[x2,y2]=points[a]
+    if((y1>y)!==(y2>y))list.push(R(x1+(y-y1)*(x2-x1)/(y2-y1)))
+   }
+   list.sort((a,b)=>a-b)
+   for(let i=0;i<list.length;i+=2)for(let x=list[i];x<=list[i+1];x++)dot(x,y,k)
+  }
+  for(let i=0;i<q.length;i+=2)line(q[i],q[i+1],q[(i+2)%q.length],q[(i+3)%q.length],0)
+ }
+ function oval(x,y,r,h,k,border=0){
+  const u=X(x,y),v=Y(y),b=max(1,R(h*squash))
+  for(let j=-b;j<=b;j++){
+   let l=R(r*Math.sqrt(1-j*j/(b*b)))
+   for(let a=-l;a<=l;a++)dot(u+a,v+j,A(a)===l||A(j)===b?border:k)
+  }
+ }
+ function bar(x,y,u,v,r,k){line(x,y,u,v,0,r);line(x,y,u,v,k,max(0,r-1))}
+ function pin(x,h,r=3){oval(x,h,r,r,4);line(x-1,h+1,x,h+1,6);dot(X(x,h),Y(h),0)}
+ function eye(x,h,r){
+  oval(x,h,r+2,r+1,0)
+  oval(x,h,r,max(1,R(r*.72)),7)
+  if(front>-.8){line(x,h-r*.45,x,h+r*.45,0);line(x-1,h+1,x-1,h+2,8)}
+  else line(x-r+1,h,x+r-1,h,5)
+ }
+ function leg(a,h,b,j,c,k,w=2){
+  bar(a,h,b,j,w+1,2);bar(b,j,c,k+3,w,4);pin(b,j,w+1)
+  poly(1,c-3,k,c-1,k+6,c+1,k+5,c+4,k);line(c-1,k+4,c,k+2,5)
+ }
+ function claw(s,x,h,q){
+  poly(2,x-s*3,h+3,x+s*4,h+6,x+s*8,h+q,x+s*6,h-6,x+s*2,h-9,x+s*3,h-2,x,h)
+  line(x+s*4,h+4,x+s*6,h+q-2,5);pin(x,h)
+ }
+ if(t==='p'){
+  // One optical pod, three individually pivoted stilts, no humanoid trunk.
+  let h=40+bob
+  for(let s of [-1,1])leg(s*6,h-6,s*17,23+R(s*step*4),s*13+R(3*step),max(0,R(s*step*7)))
+  leg(0,h-8,look-3,17,look+2,2+R(A(step)*5),1)
+  for(let s of [-1,1]){
+   let a=s*14+breath
+   line(s*6,h+8,a,h+21+s*breath,0,1);line(s*6,h+8,a,h+21+s*breath,5)
+   oval(a,h+21+s*breath,2,2,7)
+  }
+  oval(0,h,15,13,2);oval(-1,h+3,13,10,4)
+  poly(1,-19,h+4,-11,h+8,11,h+8,19,h+4,10,h-8,-10,h-8)
+  line(-14,h+4,12,h+4,5);eye(look,h,7)
+  for(let s of [-1,1]){
+   line(s*8,h+9,s*11,h+6,6)
+   line(s*12,h+2,s*15,h+3,4)
+   line(s*9,h-5,s*13,h-2,3)
+  }
+  for(let j=0;j<3;j++)line(-6+j,h-9-j*2,6-j,h-9-j*2,j===1?5:3)
+ }else if(t==='n'){
+  // Galloping desert hound with a hooked head, long spine and two pairs of legs.
+  let s=side>.25?1:-1,h=34+bob,u=s*13
+  for(let z of [-1,1])for(let a of [-1,1]){
+   let m=step*z*a,fx=a*12+z*4
+   leg(fx,h-2,fx+s*(a===s?4:-5)+R(m*3),18+R(m*3),fx+R(m*6),max(0,R(m*9))+(z===1?0:4))
+  }
+  bar(-s*11,h,-s*22,h+9+breath,2,3);bar(-s*22,h+9+breath,-s*21,h+22+breath,1,5)
+  oval(0,h,19,10,1)
+  for(let k=-13;k<=8;k+=6)poly(3,s*k,h+4,s*(k-6),h+17,s*(k+5),h+10,s*(k+7),h-4)
+  poly(2,s*2,h-6,-s*4,h+11,s*3,h+28,s*13,h+32,s*15,h+16,s*10,h)
+  for(let j=0;j<4;j++)line(s*3,h+6+j*4,s*10,h+10+j*4,5)
+  let a=h+27+breath
+  poly(4,u-s*9,a,u-s*17,a+12,u-s*2,a+7,u+s*4,a+5,u+s*10,a-5,u+s*7,a-10,u-s*2,a-6)
+  poly(2,u-s*6,a+6,u-s*11,a+14,u+s*3,a+7)
+  line(u+s*2,a-4,u+s*8,a-7,0);eye(u,a+1,3)
+  for(let a of [-1,1])for(let q=0;q<4;q++)line(a*8+q,h+3,a*6+q,h-4,q===0?5:3)
+  pin(s*9,h,6);pin(-s*10,h,5)
+ }else if(t==='b'){
+  // Articulated ibis. A splayed fan of quills counterbalances its beak.
+  let s=side<-.2?-1:1,h=39+bob
+  for(let z of [-1,1])leg(z*4,h,z*6-4*s,21+R(z*step*6),z*8+R(step*3),max(0,R(z*step*7)),1)
+  for(let j=0;j<4;j++){
+   let x=-s*(10+j*3)
+   poly(j%2?3:2,0,h+8,x,h+22-j*6+breath,x+s*4,h-16-j*2,0,h-5)
+   line(x+s*2,h+12-j*6,x+s*4,h-10-j*2,5)
+  }
+  oval(0,h,10,11,1);oval(-s*3,h+3,7,8,4)
+  let h2=h+29+breath
+  bar(s*4,h+4,s*10,h+14,4,3);bar(s*10,h+14,0,h2-2,3,4)
+  for(let j=0;j<3;j++)line(s*(8-j*2),h+16+j*3,s*(12-j*2),h+18+j*3,6)
+  poly(2,-s*6,h2-4,-s*13,h2+12,s*2,h2+4,s*9,h2-3,0,h2-9)
+  poly(7,s*3,h2+1,s*16,h2-3,s*20,h2-13,s*13,h2-7,s*4,h2-6)
+  for(let j=0;j<4;j++)line(-s*(6+j*2),h+4-j*3,-s*(10+j*2),h-8-j*4,j%2?3:5)
+  eye(0,h2,3)
+ }else if(t==='q'){
+  // Suspended moth with four membranous wings and a segmented abdomen.
+  let h=47+bob,W=R(22-5*A(side)+2*sin(beat+step))
+  for(let s of [-1,1]){
+   poly(2,s*3,h+4,s*W,h+27+breath,s*(W-2),h+5,s*13,h-6,s*4,h-4)
+   poly(3,s*4,h-3,s*19,h-1,s*15,h-21,s*19,h-35,s*9,h-24)
+   line(s*5,h+2,s*(W-2),h+22+breath,5);line(s*6,h-6,s*14,h-19,5)
+   for(let j=0;j<3;j++)line(s*6,h-4,s*(13+j*2),h-9-j*4,j===0?6:4)
+   oval(s*(W-6),h+9,3,5,5);oval(s*(W-6),h+9,1,3,1)
+   bar(s*2,h+15,s*9+breath,h+32,1,4);oval(s*9+breath,h+32,2,3,7)
+  }
+  for(let j=6;j>=0;j--){
+   let x=R(sin(beat*.8+j*.56)*j*.76)
+   oval(x,h-j*6,7-Math.floor(j/2),5,j%2?2:4)
+   line(x-1,h-j*6+2,x+1,h-j*6+2,6)
+  }
+  oval(look,h+12,7,9,1);eye(look,h+13,4)
+  poly(5,look-2,h+21,look,h+29,look+2,h+21,look,h+17)
+ }else if(t==='k'){
+  // A disembodied monarch inside a tilting astrolabe on a litter.
+  let h=35+bob
+  for(let s of [-1,1])for(let a of [0,1])leg(s*(5+a*7),h-5,s*(8+a*11),18+R(s*step*3),s*(5+a*12)+R(step*4),max(0,R(s*(a?-1:1)*step*6)))
+  oval(0,h,22,9,2);oval(0,h+4,21,6,4)
+  for(let i=-14;i<=14;i+=7)oval(i,h,2,2,7)
+  const cy=h+22
+  for(let j=0;j<72;j++){
+   let a=j*PI/36
+   line(18*cos(a),cy+19*sin(a),18*cos(a+.09),cy+19*sin(a+.09),0,1)
+   dot(X(18*cos(a),cy),Y(cy+19*sin(a)),j%6?5:8)
+  }
+  poly(3,-10,cy+6,0,cy+14,10,cy+6,7,cy-7,0,cy-13,-7,cy-7)
+  eye(look,cy+1,6)
+  for(let s of [-1,0,1]){
+   let z=cy+19+(s===0?2:0)
+   poly(7,s*10-3,z-1,s*13,z+6,s*10+3,z-1,s*10,z-5)
+  }
+  for(let s of [-1,1])pin(s*18,cy+breath*s,4)
+ }else{
+  // Split gate folds into a six-legged siege crab.
+  let h=R(36*open)+bob
+  if(open>0)for(let s of [-1,1])for(let j=0;j<3;j++){
+   let a=step*s*(j===1?-1:1)
+   leg(s*(j*5+2),h,s*(8+j*7),R((15+j*3+a*5)*open),s*(6+j*8)+R(a*3),max(0,R(a*6)),2)
+  }
+  if(open<1)for(let j=0;j<4;j++){
+   let y=R((1-open)*j*5)
+   poly(j%2?2:4,-21+j,y,21-j,y,18-j,y+5,-18+j,y+5)
+   line(-17+j,y+3,16-j,y+3,5)
+  }
+  let cy=R(39+open*4)+bob
+  for(let s of [-1,1]){
+   let u=R(16+open*8),v=R(76-open*20)+bob
+   poly(2,s*5,cy+3,s*u,v,s*(u-1),cy-7,s*12,h+9,s*4,h+9)
+   line(s*(u-2),v-6,s*(u-4),cy-3,5)
+   if(open>.3)claw(s,s*R(17+open*7),cy-5+R(s*step*5),14)
+  }
+  poly(1,-15,cy+4,0,cy+17,15,cy+4,11,cy-15,0,h+7,-11,cy-15)
+  for(let s of [-1,1])line(0,cy-12,s*11,cy+2,5)
+  for(let s of [-1,1])for(let j=0;j<4;j++)line(s*9,cy-2-j*3,s*13,cy+2-j*3,4)
+  eye(0,cy+2,8)
+ }
+ if(fight&&reach&&A(reach)>14&&squash>.35){
+  if(t==='p'&&strike>48)bar(look,39,reach,strike/squash,1,5)
+  let s=Math.sign(reach),h=t==='p'?36:40
+  let k=min(65,strike/max(.45,squash)),x=R(reach*.62)
+  bar(s*6,h,x,k-5,2,4);pin(x,k-5,3)
+  bar(x,k-5,reach,k,2,3);pin(reach,k,2)
+ }
+}
+
 function dress(piece,codes,im,pose,detail){
  const {round:R,abs:A,min,max,floor:F}=Math,t=piece.type,p=dyes[piece.color],d=im.data
  d.fill(0)
@@ -2631,13 +2939,14 @@ function actor(piece,detail){let pose=-1
    let code=codes[j],rgb=pal[code],p=j*4
    im.data[p]=rgb>>16;im.data[p+1]=rgb>>8&255;im.data[p+2]=rgb&255;im.data[p+3]=code===3?0:255
   }
-  dress(piece,codes,im,pose,fold?"fold":detail)
+  if(piece.color==='b')beast(piece,codes,im,pose,detail,packet[2],packet[3]||0)
+  else dress(piece,codes,im,pose,fold?"fold":detail)
   if(mono){
    const d=im.data
    for(let i=0;i<d.length;i+=4)if(d[i+3]){
     const light=(d[i]*3+d[i+1]*6+d[i+2])/10
     const x=(i>>2)%320,y=Math.floor(i/1280)
-    const bright=piece.color==='b'&&d[i+3]===254|| (piece.color==='w'?light>80||light>48&&((x+y)&1):light>185||light>107&&!((x+y)&1))
+    const bright=piece.color==='b'&&d[i+3]===254|| (piece.color==='w'?light>80||light>48&&((x+y)&1):light>155||light>64&&!((x+y)&1))
     d[i]=d[i+1]=d[i+2]=bright?255:0
    }
   }
@@ -2705,7 +3014,7 @@ function passing(list,f){
  }
  return changes
 }
-const fightBounds={"0":[-56,41,-72,30],"2":[-71,70,-100,36],"3":[-71,54,-100,33],"4":[-71,70,-100,27],"5":[-64,62,-95,38],"6":[-71,51,-70,30],"8":[-71,58,-100,36],"9":[-70,70,-100,49],"10":[-71,62,-71,27],"11":[-65,42,-81,31],"12":[-51,54,-80,37],"14":[-55,62,-100,40],"15":[-71,49,-95,50],"16":[-66,49,-100,28],"17":[-64,65,-100,38],"18":[-71,57,-96,27],"20":[-70,60,-100,31],"21":[-71,70,-100,49],"22":[-74,54,-96,41],"23":[-63,60,-100,36],"24":[-70,58,-100,26],"26":[-71,58,-100,38],"27":[-71,70,-98,42],"28":[-71,58,-92,42],"29":[-71,55,-105,44],"30":[-64,51,-100,42],"32":[-46,51,-100,27],"33":[-71,51,-100,35],"34":[-66,51,-89,27],"35":[-67,72,-100,42]}
+const fightBounds={"0": [-56, 41, -72, 30], "2": [-71, 70, -100, 36], "3": [-71, 54, -100, 33], "4": [-71, 70, -100, 27], "5": [-64, 62, -95, 38], "6": [-71, 51, -71, 30], "8": [-71, 58, -100, 36], "9": [-70, 70, -100, 49], "10": [-71, 62, -71, 27], "11": [-66, 42, -81, 31], "12": [-51, 54, -80, 37], "14": [-55, 62, -100, 40], "15": [-71, 49, -95, 50], "16": [-66, 49, -100, 28], "17": [-64, 65, -100, 38], "18": [-71, 57, -96, 27], "20": [-70, 60, -100, 31], "21": [-71, 71, -100, 49], "22": [-74, 54, -96, 41], "23": [-63, 60, -100, 36], "24": [-70, 58, -100, 26], "26": [-71, 58, -100, 38], "27": [-71, 71, -98, 42], "28": [-71, 58, -92, 42], "29": [-71, 56, -105, 44], "30": [-64, 51, -100, 42], "32": [-46, 51, -100, 27], "33": [-71, 51, -100, 35], "34": [-66, 51, -89, 27], "35": [-67, 72, -100, 42]}
 function arena(m,p,v){
  const i=types.indexOf(p.type),j=types.indexOf(v.type),[x,y]=pos(m.to)
  const hide=m.flags.includes('e')?m.to[0]+m.from[1]:m.to
@@ -2790,13 +3099,18 @@ async function combat(m,p,victim){
   if(!events.has(frame))events.set(frame,[])
   events.get(frame).push([id,level])
  }
+ let lastImpact=-50
  await runFrames(Math.max(attack.length,defend.length),(k,visible)=>{
   if(attack[k])A.advance(attack[k]);if(defend[k])V.advance(defend[k])
-  for(let e of events.get(k)||[])audioEvent(...e)
+  for(let e of events.get(k)||[]){
+   audioEvent(...e)
+   if(k>8&&k-lastImpact>=6&&e[1]>=70&&[1,2,4,5,7,10,13,14,15].includes(e[0]))lastImpact=k
+  }
   if(visible){
    const actors=[[A,x,y,z,flip]]
    if(k<defend.length)actors.push([V,x,y,z,flip])
-   draw({from:m.from,hide,foreground:true,actors})
+   draw({from:m.from,hide,foreground:true,actors,shock:[x,y,k-lastImpact]})
+   if(k-lastImpact<6)flare12(x,y,k-lastImpact,flip,i===0||i===4)
    if(i===2&&j===5&&k>=65&&k<=91){
     const base=x+(flip?19:-19)
     for(let n=0;n<28;n++){
