@@ -35,14 +35,12 @@ async function run() {
     page.on('response', (res) => { if (res.status() >= 400) startup.push(res.status() + ' ' + res.url()); });
     try {
       await page.goto(origin + '/thaleolithic/?capture&q=4', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => window.__thaleo && window.__papercraft, undefined, { timeout: 90000 });
+      await page.waitForFunction(() => window.__thaleo && window.__papercraft, undefined, { timeout: 90000, polling: 250 });
       const rendered = await page.evaluate(() => {
         const { renderer } = window.__thaleo.world.H;
         const gl = renderer.getContext();
         window.__papercraft.step(0.1, 20);
-        const live = gl instanceof WebGL2RenderingContext && !gl.isContextLost();
-        window.__papercraft.resume();
-        return live && renderer.info.render.frame > 0;
+        return gl instanceof WebGL2RenderingContext && !gl.isContextLost() && renderer.info.render.frame > 0;
       });
       assert(rendered, 'Aucune image WebGL calculée');
     } catch (error) {
@@ -55,17 +53,18 @@ async function run() {
         const { world } = window.__thaleo;
         const { x, z } = world.SITES[id];
         world.H.placeHero(x + 1, z + 1);
+        window.__papercraft.step(0.1, 20);
       }, site);
       await page.locator('#prompt').click();
       await page.getByRole('button', { name: 'Commencer', exact: true }).click();
       await page.locator('#panel.context-board').waitFor();
+      await page.evaluate(() => window.__papercraft.step(1.25, 30));
     }
 
     async function checkFrame(site, offset, anchor) {
-      await page.waitForFunction(({ site: id, offset: shift }) => {
-        const { world } = window.__thaleo;
-        return Math.abs(world.H.target.z - world.SITES[id].z - shift) < 0.1;
-      }, { site, offset });
+      const actual = await page.evaluate(() => window.__thaleo.world.H.target.z);
+      const expected = await page.evaluate(({ site: id, offset: shift }) => window.__thaleo.world.SITES[id].z + shift, { site, offset });
+      assert(Math.abs(actual - expected) < 0.1, site + ' : la caméra doit rejoindre le cadrage d’épreuve');
       const result = await page.evaluate(({ site: id, anchor: [x, y, z] }) => {
         const { world } = window.__thaleo, { H } = world, s = world.SITES[id];
         const point = new H.THREE.Vector3(s.x + x, y, s.z + z).project(H.camera);
@@ -95,10 +94,12 @@ async function run() {
     }
     await page.getByRole('button', { name: 'Vérifier les paniers' }).click();
     await page.getByRole('button', { name: 'Continuer', exact: true }).click();
-    await page.waitForFunction(() => {
+    const returned = await page.evaluate(() => {
+      window.__papercraft.step(1, 30);
       const { world } = window.__thaleo;
       return world.H.view.dist > 50 && !world.people.aurelien.busy;
     });
+    assert(returned, 'Aurélien : caméra et personnage libérés après l’épreuve');
     await approach('lorette');
     await checkFrame('lorette', 11, [0, 1.4, 0]);
     const witnesses = page.locator('.parties-listen');

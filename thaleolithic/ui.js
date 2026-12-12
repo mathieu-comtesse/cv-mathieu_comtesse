@@ -350,14 +350,16 @@ export function createUI(campaign, world) {
       tile.className = 'parties-witness';
       tile.dataset.witness = w.id;
       tile.style.setProperty('--thread', w.color);
-      const listen = btn(`${ico(w.icon)}<span><b>${esc(w.name)}</b><small>${esc(w.role)}</small></span><small>${heard ? 'Réécouter' : 'Écouter'}</small>`, () => {
-        speakingWitness = speakingWitness === w.id ? null : w.id;
+      const openWitness = speakingWitness === w.id, key = 'party:' + w.id + ':' + w.speech;
+      const listen = btn(`${ico(w.icon)}<span><b>${esc(w.name)}</b><small>${esc(w.role)}</small></span><small>${openWitness ? 'Replier' : heard ? 'Réécouter' : 'Écouter'}</small>`, () => {
+        speakingWitness = openWitness ? null : w.id;
+        if (speakingWitness) speeches.delete(key);
         if (!campaign.hearParty(w.id)) render();
         focusBack(`[data-witness="${w.id}"] .parties-listen`);
       }, 'parties-listen');
-      listen.setAttribute('aria-expanded', String(speakingWitness === w.id));
+      listen.setAttribute('aria-expanded', String(openWitness));
       tile.append(listen);
-      if (speakingWitness === w.id) tile.append(speech('party:' + w.id + ':' + w.speech, w.name, w.speech));
+      if (openWitness) tile.append(speech(key, w.name, w.speech));
       if (selectedRequest && heard) {
         const join = btn('Relier à ' + esc(w.name), () => link(selectedRequest, w.id), 'parties-link');
         tile.append(join);
@@ -375,9 +377,15 @@ export function createUI(campaign, world) {
       if (verified) {
         tile.innerHTML = `<div class="parties-verified">${label}<small>${ico('check', 's')}${decision.relevant ? 'Retenue pour la SST' : 'Autre demande'}</small></div>`;
       } else {
-        const pick = btn(label, () => {
+        const pick = btn(label, (event) => {
           selectedRequest = selectedRequest === id ? null : id;
-          render(); focusBack(`[data-request-pick="${id}"]`);
+          render();
+          if (selectedRequest && event.detail === 0) {
+            const mobile = matchMedia('(max-width: 640px)').matches;
+            const target = body.querySelector(mobile ? `[data-request="${id}"] .parties-mobile-links .btn` : '.parties-link');
+            if (target) { target.focus(); return; }
+          }
+          focusBack(`[data-request-pick="${id}"]`);
         }, 'parties-pick');
         pick.dataset.requestPick = id;
         pick.setAttribute('aria-pressed', String(selectedRequest === id));
@@ -427,10 +435,11 @@ export function createUI(campaign, world) {
       const frame = board.getBoundingClientRect();
       threads.setAttribute('viewBox', `0 0 ${frame.width} ${frame.height}`);
       threads.replaceChildren();
+      const anchors = new Map(witnesses.map((w) => [w.id, board.querySelector(`[data-witness="${w.id}"] .parties-listen`).getBoundingClientRect()]));
       for (const request of requests) {
         const w = witnessById.get(round.decisions[request.id]?.witness);
         if (!w) continue;
-        const from = board.querySelector(`[data-witness="${w.id}"] .parties-listen`).getBoundingClientRect();
+        const from = anchors.get(w.id);
         const to = board.querySelector(`[data-request="${request.id}"]`).getBoundingClientRect();
         const x1 = from.right - frame.left, y1 = from.top + from.height / 2 - frame.top;
         const x2 = to.left - frame.left, y2 = to.top + Math.min(to.height / 2, 26) - frame.top, mid = (x1 + x2) / 2;
@@ -441,7 +450,6 @@ export function createUI(campaign, world) {
         threads.append(thread);
       }
     };
-    requestAnimationFrame(() => { if (board.isConnected) redrawThreads?.(); });
   }
   function allocation(a, p, fb) {
     const names = a.cards[0].choices, left = a.budget - p.allocation.reduce((s, x) => s + x, 0);
@@ -750,7 +758,7 @@ export function createUI(campaign, world) {
     else if (mode === 'quest') renderQuests(); else if (mode === 'journal') renderJournal();
     else if (mode === 'people') renderPeople(); else if (mode === 'map') renderMap(); else if (mode === 'inventory') renderInventory(); else if (mode === 'tech') renderTech();
     for (const h of body.querySelectorAll('h2')) cutLetters(h);   // titles cut out letter by letter
-    fit(); if (partiesBoard) body.scrollTop = scroll; markX();
+    fit(); if (partiesBoard) { body.scrollTop = scroll; redrawThreads?.(); } markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits
   function fit() { body.style.zoom = ''; if (root.classList.contains('context-board')) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
