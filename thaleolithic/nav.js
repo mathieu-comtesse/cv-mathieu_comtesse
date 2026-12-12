@@ -4,6 +4,8 @@
 // la scène elle-même), avec Dylan, les habitants, le ruban et les balises ; un clic l'ouvre en grand, zoomable.
 // Quand Dylan parle à quelqu'un, la caméra s'approche doucement du couple, puis recule quand la conversation finit.
 
+import { CONTEXT_SORT } from './context-sort.js';
+
 export function createNav({ world, campaign, ui, cinema }) {
   const { H } = world, THREE = H.THREE;
   const ease = (u) => u * u * (3 - 2 * u);
@@ -46,6 +48,7 @@ export function createNav({ world, campaign, ui, cinema }) {
   const dangers = Array.from({ length: 8 }, () => beacon({ rgb: '232,72,52', inner: 'rgba(255,220,200,1)', outer: 'rgba(226,60,40,.7)', h: 4.2, size: 0.6, light: 0 }));
 
   // ---- the conversation camera ----------------------------------------------------------------------------------------
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cam = { k: 0, d0: null, who: null, held: null };
   const speakerId = (name) => { const n = String(name || '').toLowerCase(); return campaign.data.characters.find((c) => n.includes(String(c.name).toLowerCase()))?.id || null; };
 
@@ -105,19 +108,27 @@ export function createNav({ world, campaign, ui, cinema }) {
     const ex = cine ? [] : campaign.exposures();
     dangers.forEach((b, i) => { const x = ex[i], sp = x && world.SITES[x.site]; b.g.visible = !!sp; if (!sp) return; b.g.position.set(sp.x + 1.6, 0, sp.z - 1.2); b.orb.position.y = b.h * 0.62 + 0.2 * Math.sin(t * 2.3 + i); b.ring.scale.setScalar(1 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4 + i))); });
     // the conversation camera
-    const dl = !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null, who = dl ? speakerId(dl.speaker) : null, p = who && world.people[who];
-    if (dl && cam.k === 0 && !cam.d0) { cam.d0 = H.view.dist; cam.from = [H.target.x, H.target.z]; }
-    cam.k = Math.max(0, Math.min(1, cam.k + (dl ? dt / 1.1 : -dt / 0.9)));
-    if (p && dl) { if (cam.held !== who) { if (cam.held && world.people[cam.held]) world.people[cam.held].busy = false; cam.held = who; p.busy = true; p.target = null; } p.face = Math.sign(hp.x - p.x) || p.face; }
-    if (!dl && cam.held) { if (world.people[cam.held]) world.people[cam.held].busy = false; cam.held = null; }
+    const context = !reduceMotion.matches && !cine && ui.mode === 'activity' && campaign.current?.id === CONTEXT_SORT;
+    const dl = !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
+    const framing = !!dl || context;
+    const who = context ? campaign.current.actor : dl ? speakerId(dl.speaker) : null;
+    const p = who && world.people[who];
+    if (framing && cam.k === 0 && !cam.d0) { cam.d0 = H.view.dist; cam.from = [H.target.x, H.target.z]; }
+    cam.k = Math.max(0, Math.min(1, cam.k + (framing ? dt / 1.1 : -dt / 0.9)));
+    if (p && framing) { if (cam.held !== who) { if (cam.held && world.people[cam.held]) world.people[cam.held].busy = false; cam.held = who; p.busy = true; p.target = null; } p.face = Math.sign(hp.x - p.x) || p.face; }
+    if (!framing && cam.held) { if (world.people[cam.held]) world.people[cam.held].busy = false; cam.held = null; }
     if (cam.d0 && !cine) {
-      const e = ease(cam.k), mx = p ? (hp.x + p.x) / 2 : hp.x, mz = p ? (hp.z + p.z) / 2 : hp.z, d = cam.d0 * (1 - 0.48 * e);
-      const fx = cam.from[0] + (mx - cam.from[0]) * e - d * 0.2 * e, fz = cam.from[1] + (mz - cam.from[1]) * e;   // the pair framed right of the sheet
+      const e = ease(cam.k), site = context ? world.SITES[campaign.current.site] : null;
+      const mx = site ? site.x - 0.6 : p ? (hp.x + p.x) / 2 : hp.x, mz = site ? site.z + 2.1 : p ? (hp.z + p.z) / 2 : hp.z, d = cam.d0 * (1 - 0.48 * e);
+      const fx = cam.from[0] + (mx - cam.from[0]) * e - (context ? 0 : d * 0.2 * e), fz = cam.from[1] + (mz - cam.from[1]) * e;   // the pair framed right of the sheet
       if (cam.k > 0) H.look(fx, fz, d, 1.7); else { H.unlook(); cam.d0 = null; }
     }
     // the minimap: a fresh view of the village now and then (and after a change), the live marks every frame
-    shotIn -= dt; if (shotIn <= 0 && !cine) { shoot(); shotIn = 60; dirty = false; }
-    drawMini();
+    if (!document.body.classList.contains('context-playing')) {
+      shotIn -= dt;
+      if (shotIn <= 0 && !cine) { shoot(); shotIn = 60; dirty = false; }
+      drawMini();
+    }
   }
   return { step, map, get route() { return path; }, shoot };
 }

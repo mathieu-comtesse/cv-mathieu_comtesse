@@ -4,6 +4,7 @@
 // vérification), répartition, assemblage des tablettes, 15 différences, point sécurité sous les projectiles, course au
 // rassemblement, Duel des menhirs, dialogues à choix, Quêtes et Carnet des Crânes.
 import { STAGES, ITEMS, RECIPES, PRODUCTIONS, BEHAVIOUR } from './campaign.js';
+import { BASKETS, BASKET_CLUES, CONTEXT_SORT } from './context-sort.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -20,6 +21,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function createUI(campaign, world) {
   const root = $('panel'), body = $('panel-body');
   const meter = (v, cls = '') => `<span class="meter ${cls}"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span>`;
+  let selectedContextCard = null;
   let mode = null;          // 'activity' | 'duel' | 'dialogue' | 'quest' | 'journal' | null
   // the sheet slides up from below with a small rising flap, and slides away with the closing one; the open screen's
   // button stays marked
@@ -41,7 +43,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedContextCard = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing'); root.classList.remove('context-board'); mark(); flap(false);
     root.classList.remove('in');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -180,6 +182,7 @@ export function createUI(campaign, world) {
       if (a.mode === 'briefing') body.insertAdjacentHTML('beforeend', `<div class="card rules"><p><b>Consigne</b></p><p>Des pierres grises tombent dans trois couloirs. Change de couloir avec <kbd>←</kbd> <kbd>→</kbd> (ou <kbd>Q</kbd> <kbd>D</kbd>) pour les esquiver.</p><p>En même temps, réponds aux ${a.cards.length} cartes du point sécurité, puis tiens jusqu’à la fin du minuteur (${a.duration} s). Une pierre reçue t’étourdit un instant et compte comme une erreur.</p><p class="small">Le minuteur et les pierres ne démarrent qu’au clic sur Commencer.</p></div>`);
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
+    if (a.id === CONTEXT_SORT) return renderContext(a, p.sort);
     const fbCls = campaign.wrongLast ? ' bad' : /^Bonne réponse/.test(campaign.feedback) ? ' good' : '';   // red for a correction, green for a right answer
     const fb = campaign.feedback ? `<p class="fb${fbCls}">${esc(campaign.feedback)}</p>` : '';
     if (a.mode === 'allocation') return allocation(a, p, fb);
@@ -203,6 +206,123 @@ export function createUI(campaign, world) {
     card.choices.forEach((c, i) => row.append(btn((a.mode === 'swipe' ? ico('arrow', 's' + (i === 0 ? ' left' : '')) : '') + esc(c), () => campaign.submit(i))));
     body.append(row); body.insertAdjacentHTML('beforeend', fb);
     if (a.mode === 'briefing') body.append(lanes(a, p));
+  }
+  const contextPlaces = {
+    atelier: ['Atelier', 'tech'], foyer: ['Foyer', 'fire'], stockage: ['Stockage', 'bag'],
+    berge: ['Berge', 'map'], climat: ['Sur plusieurs saisons', 'map'],
+  };
+  function renderContext(a, round) {
+    const cards = round.ids.map((id) => a.cards.find((card) => card.id === id));
+    const remaining = cards.filter((card) => round.placements[card.id] == null);
+    body.insertAdjacentHTML('beforeend', `<div class="context-intent">
+      <p>Saisis une observation et dépose-la dans un panier. Tu peux aussi sélectionner la carte puis le panier.</p>
+      <span>${cards.length - remaining.length} / ${cards.length} rangées</span></div>`);
+    const board = document.createElement('div');
+    board.className = 'context-table';
+    board.innerHTML = '<div class="context-tray" role="group" aria-label="Observations à ranger"></div><div class="context-baskets" role="group" aria-label="Paniers"></div>';
+    body.append(board);
+    const tray = board.querySelector('.context-tray');
+    const baskets = board.querySelector('.context-baskets');
+    const place = (id, basket) => {
+      selectedContextCard = null;
+      if (!campaign.placeContextCard(id, basket)) return;
+      const moved = body.querySelector(`[data-context-card="${id}"]`);
+      moved?.focus({ preventScroll: true });
+    };
+    const select = (id) => {
+      selectedContextCard = selectedContextCard === id ? null : id;
+      for (const card of board.querySelectorAll('[data-context-card]')) {
+        card.setAttribute('aria-pressed', String(card.dataset.contextCard === selectedContextCard));
+      }
+      board.classList.toggle('has-card', !!selectedContextCard);
+      const putBack = body.querySelector('.context-return');
+      putBack.disabled = !selectedContextCard || round.placements[selectedContextCard] == null;
+      selection.textContent = selectedContextCard ? 'Carte en main. Choisis un panier ou replace-la sur la table.' : '';
+    };
+    function paper(card) {
+      const [location, icon] = contextPlaces[card.place];
+      const verified = round.checked[card.id] === 'ready';
+      const correction = Number.isInteger(round.checked[card.id]);
+      const label = `<small>${ico(icon, 's')}${esc(location)}</small><span>${esc(card.question)}</span>`;
+      const node = document.createElement('div');
+      node.className = 'context-paper' + (verified ? ' filed' : '') + (correction ? ' revise' : '');
+      if (verified) {
+        node.innerHTML = `<div>${label}</div><small class="context-note">Vérifiée</small>`;
+        return node;
+      }
+      let dragged = false;
+      const pick = btn(label, (event) => { if (!dragged || event.detail === 0) select(card.id); }, 'context-card');
+      pick.dataset.contextCard = card.id;
+      pick.setAttribute('aria-pressed', String(selectedContextCard === card.id));
+      node.append(pick);
+      if (correction) node.insertAdjacentHTML('beforeend', `<small class="context-note">${esc(card.explanation)}</small>`);
+      let pointer = null, ghost = null;
+      const clearDrag = () => {
+        pointer = null;
+        ghost?.remove(); ghost = null;
+        board.querySelector('.drop-active')?.classList.remove('drop-active');
+      };
+      pick.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        dragged = false;
+        pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        pick.setPointerCapture(event.pointerId);
+      });
+      const dropTarget = (event) => document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-context-drop]');
+      pick.addEventListener('pointermove', (event) => {
+        if (pointer?.id !== event.pointerId) return;
+        if (!ghost && Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) < 9) return;
+        if (!ghost) {
+          ghost = document.createElement('div'); ghost.className = 'context-ghost';
+          ghost.textContent = card.question; ghost.setAttribute('aria-hidden', 'true');
+          document.body.append(ghost);
+        }
+        ghost.style.transform = `translate(${event.clientX + 10}px, ${event.clientY + 10}px)`;
+        board.querySelector('.drop-active')?.classList.remove('drop-active');
+        dropTarget(event)?.classList.add('drop-active');
+      });
+      pick.addEventListener('pointerup', (event) => {
+        if (pointer?.id !== event.pointerId) return;
+        const target = ghost && dropTarget(event);
+        dragged = !!ghost;
+        clearDrag();
+        if (target) place(card.id, target.dataset.contextDrop === 'tray' ? null : Number(target.dataset.contextDrop));
+      });
+      pick.addEventListener('lostpointercapture', clearDrag);
+      return node;
+    }
+    tray.dataset.contextDrop = 'tray';
+    tray.append(...remaining.map(paper));
+    if (!remaining.length) tray.innerHTML = '<p>La table est vide. Vérifie le classement ou déplace une carte.</p>';
+    for (const index of round.baskets) {
+      const basket = document.createElement('section');
+      basket.className = 'context-basket';
+      basket.dataset.contextDrop = index;
+      basket.dataset.category = index;
+      const choice = btn(`<b>${BASKETS[index]}</b><small>${BASKET_CLUES[index]}</small>`, () => {
+        if (selectedContextCard) place(selectedContextCard, index);
+      }, 'context-target');
+      basket.append(choice, ...cards.filter((card) => round.placements[card.id] === index).map(paper));
+      baskets.append(basket);
+    }
+    board.classList.toggle('has-card', !!selectedContextCard);
+    const selection = document.createElement('p');
+    selection.className = 'context-selection';
+    selection.setAttribute('aria-live', 'polite');
+    const foot = document.createElement('div');
+    foot.className = 'context-controls';
+    const putBack = btn('Reposer sur la table', () => place(selectedContextCard, null), 'context-return');
+    putBack.disabled = !selectedContextCard || round.placements[selectedContextCard] == null;
+    const verify = btn(round.attempts ? 'Vérifier à nouveau' : 'Vérifier les paniers', () => {
+      if (campaign.checkContext()) {
+        (body.querySelector('.context-verdict') || body.querySelector('.go'))?.focus({ preventScroll: true });
+      }
+    }, 'go');
+    verify.disabled = !campaign.canCheckContext();
+    foot.append(verify, putBack);
+    body.append(selection, foot);
+    const wrong = cards.filter((card) => Number.isInteger(round.checked[card.id])).length;
+    if (wrong) body.insertAdjacentHTML('beforeend', `<p class="fb bad context-verdict" tabindex="-1">${wrong === 1 ? 'Une carte est à reprendre.' : `${wrong} cartes sont à reprendre.`} Les indices sont inscrits sur les cartes. Celles vérifiées restent en place.</p>`);
   }
   function allocation(a, p, fb) {
     const names = a.cards[0].choices, left = a.budget - p.allocation.reduce((s, x) => s + x, 0);
@@ -248,7 +368,7 @@ export function createUI(campaign, world) {
     falling = falling.filter((f) => f.y < 1.05);
     if (laneEl?.isConnected) { const fresh = lanes(a, p); laneEl.replaceWith(fresh); laneEl = fresh; }
   }
-  function suspend() { campaign.suspend(); close(); }
+  function suspend() { document.querySelector('.context-ghost')?.remove(); campaign.suspend(); close(); }
 
   // ---- the Duel des menhirs --------------------------------------------------------------------------------------------
   // the fight is played in the village under a fighting-game HUD (#fight): the two lives face to face from the
@@ -498,6 +618,9 @@ export function createUI(campaign, world) {
   }
 
   function render() {
+    const contextBoard = mode === 'activity' && campaign.current?.id === CONTEXT_SORT && !campaign.guideOpen();
+    root.classList.toggle('context-board', contextBoard);
+    document.body.classList.toggle('context-playing', contextBoard);
     root.classList.toggle('runner', mode === 'activity' && !modal());
     if (mode !== 'duel') { fightEl.hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); }
     if (mode === 'activity') renderActivity(); else if (mode === 'duel') renderDuel(); else if (mode === 'dialogue') renderDialogue(); else if (mode === 'death') renderDeath(); else if (mode === 'ending') renderEnding();
@@ -507,7 +630,7 @@ export function createUI(campaign, world) {
     fit(); markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits
-  function fit() { body.style.zoom = ''; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
+  function fit() { body.style.zoom = ''; if (root.classList.contains('context-board')) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
   addEventListener('resize', () => { if (mode) fit(); });
 
   // ---- keys: E acts, arrows during the briefing move the lanes, J K L Espace in the duel; WASD blocked behind a modal -
