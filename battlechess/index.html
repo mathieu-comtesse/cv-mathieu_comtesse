@@ -7,9 +7,34 @@ body,button,select,#status,footer span{font-size:16px;text-transform:none}strong
 header,footer{padding-block:6px}#board{width:min(99vw,103svh,1250px)}
 @media(max-width:720px){button,select{padding:7px 4px;font-size:14px}h1{font-size:7vw}#board{width:100%}}
 @media(max-height:540px) and (orientation:landscape){#board{width:92svh}header,footer{padding:0}}
+body.opening{background:black;overflow:hidden}
+body.opening>header,body.opening>main,body.opening>footer,body.opening>#sky{display:none}
+#intro{position:fixed;inset:0;display:grid;place-items:center;background:#000;z-index:10}
+#intro[hidden],#drop[hidden]{display:none}
+.screen{position:relative;width:min(98vw,calc((98dvh - 34px)*1.59879),1586px);border-radius:1.55% / 2.4%;overflow:hidden;background:white;color:#080911}
+#classic{justify-content:flex-start;gap:0;flex-wrap:nowrap;padding:0 2.3%;border-bottom:2px solid #06040b}
+#classic button,#enter,#drop button{border:0;border-radius:0;color:#070512;background:white}
+#classic button{display:grid;place-items:center;font-size:clamp(12px,1.8vw,22px);height:clamp(24px,4.4vh,32px);padding:0 1.65%}
+#classic button:hover,#classic .on,#drop button:hover,#drop button:focus{background:black;color:white}
+#drop{position:absolute;background:white;border:2px solid black;box-shadow:3px 3px black;z-index:2;min-width:145px;max-width:90%}
+#drop button{display:block;width:100%;text-align:left;padding:5px 14px;font-size:16px}
+#enter{display:block;width:100%;padding:0;line-height:0}#enter img{width:100%;height:auto;display:block}
+#enter:focus-visible{outline:3px solid white;outline-offset:-4px}
+#homeBtn{font-size:23px;padding:2px}
+@media(max-width:540px){#classic button{padding:0 1.4%}#classic{padding:0 1%}}
 </style>
+<body class="opening"><div id="intro">
+ <div class="screen">
+ <nav id="classic" aria-label="Menu principal">
+ <button data-menu="About" aria-label="À propos"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 4Q8 1 11 0Q11 3 8 4M8 5Q3 2 2 7Q1 11 5 15Q6 16 8 15Q10 14 11 15Q13 15 15 11Q10 9 14 6Q12 3 8 5"/></svg></button>
+ <button data-menu="File">File</button><button data-menu="Edit">Edit</button><button data-menu="Move">Move</button><button data-menu="Settings">Settings</button><button data-menu="Level">Level</button><button data-menu="Modem">Modem</button>
+ </nav>
+ <div id="drop" hidden></div>
+ <button id="enter" aria-label="Jouer à Battle Chess"><img fetchpriority="high" src="accueil.jpg" width="1586" height="992" alt="Battle Chess — Interplay"></button>
+ </div>
+</div>
 <canvas id="sky"></canvas>
-<header><strong>Battle Chess</strong><nav><button id="restart">Nouvelle partie</button><button id="undo">Annuler</button><button id="redo">Rejouer</button><button id="hint">Conseil</button><button id="log">Coups</button></nav><select id="mode" aria-label="Adversaire"><option value="mac">Contre le Mac</option><option value="two">Deux joueurs</option></select></header>
+<header><button id="homeBtn" title="Écran titre">Battle Chess</button><nav><button id="restart">Nouvelle partie</button><button id="undo">Annuler</button><button id="redo">Rejouer</button><button id="hint">Conseil</button><button id="log">Coups</button></nav><select id="mode" aria-label="Adversaire"><option value="mac">Contre le Mac</option><option value="two">Deux joueurs</option></select></header>
 <main><h1>Les deux soleils</h1>
 <canvas width="1536" height="1020" id="board" aria-label="Échiquier, blancs en bas"></canvas><div id="status" role="status"></div></main>
 <footer><span id="last">Blancs · Noirs</span><nav><button id="flat">Vue 2D</button><button id="tone">Noir et blanc</button><button id="sound">Son activé</button><button id="help">Aide</button></nav></footer>
@@ -2084,18 +2109,28 @@ function update(){
  let white=game.turn()==='w',side=white?'Blancs':'Noirs'
  $('status').textContent=game.in_checkmate()?'Échec et mat · Victoire des '+(white?'Noirs':'Blancs'):game.in_stalemate()?'Pat · Partie nulle':game.in_draw()?'Partie nulle':busy?'Tour des '+side+'…':advice?names[advice.piece]+' · '+advice.from+' → '+advice.to:(game.in_check()?'Échec · ':'')+'Trait aux '+side+(sel?' · '+names[game.get(sel).type]+' '+sel:'')
  $('last').textContent=history.length?'Coup '+Math.ceil(history.length/2)+' · '+history.slice(history.length%2?-1:-2).map(m=>m.san).join('  '):'Blancs · Noirs'
- for(let id of ['mode','restart','hint','undo','redo','flat','tone'])$(id).disabled=busy
+ for(let id of ['homeBtn','mode','restart','hint','undo','redo','flat','tone'])$(id).disabled=busy
  $('undo').disabled=busy||!history.length;$('redo').disabled=busy||!future.length;$('hint').disabled=busy||game.game_over()
  draw()
 }
 function clearSelection(){sel=null;choices=[];advice=null}
+let level=1
 function choose(){
+ if(level===0){const random=game.moves({verbose:true});return random[Math.floor(Math.random()*random.length)]}
  const value={p:100,n:320,b:330,r:510,q:930,k:0},score=m=>(value[m.captured]||0)+(m.promotion?value[m.promotion]-100:0)+(m.san.includes('#')?99999:m.san.includes('+')?20:0)
  let best=-Infinity,move
  for(let m of game.moves({verbose:true})){
   game.move(m);let replies=game.moves({verbose:true}),risk=Math.max(0,...replies.map(score)),[i,j]=xy(m.to)
   let v=score(m)-risk+14-3*(Math.abs(i-3.5)+Math.abs(j-3.5))+(m.san.startsWith('O')?35:0)+Math.random()*5
-  if(game.in_stalemate())v=-5
+  if(level===2&&replies.length){
+ let threat=-Infinity
+ for(let reply of replies){
+  game.move(reply);const gains=game.moves({verbose:true}).map(score);game.undo()
+  threat=Math.max(threat,score(reply)-Math.max(0,...gains)*.85)
+ }
+ v+=risk-threat
+ }
+ if(game.in_stalemate())v=-5
   game.undo();if(v>best){best=v;move=m}
  }return move
 }
@@ -2257,4 +2292,38 @@ function restart(next){
  if(history.length)popup('Nouvelle partie','<p>La partie en cours sera effacée.</p>',[['Annuler'],['Recommencer',reset]]);else reset()
 }
 $('mode').onchange=e=>restart(e.target.value);$('restart').onclick=()=>restart(mode);update()
-</script></html>
+const intro=$('intro'),menu=$('drop')
+function closeMenus(){menu.hidden=true;for(let el of $('classic').children)el.classList.remove('on')}
+function enterGame(){
+ closeMenus();intro.hidden=true;document.body.classList.remove('opening');landscape();update()
+}
+function showTitle(){if(busy)return;intro.hidden=false;document.body.classList.add('opening');closeMenus()}
+$('homeBtn').onclick=showTitle
+$('enter').onclick=enterGame
+document.addEventListener('keydown',e=>{
+ if(intro.hidden||$('modal').open)return
+ if(e.key==='Escape')closeMenus()
+ if(e.key==='Enter'&&e.target===document.body)enterGame()
+})
+function setup(opponent){enterGame();restart(opponent)}
+function control(id){return ()=>{enterGame();$(id).click()}}
+$('classic').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const prev=b.classList.contains('on');closeMenus();if(prev)return
+ const menus={
+ About:[['About Battle Chess…',()=>$('help').click()]],
+ File:[[history.length?'Resume':'Play',enterGame],['New Game',()=>setup(mode)],['Two Players',()=>setup('two')]],
+ Edit:[['Take Back',control('undo'),!history.length],['Replay',control('redo'),!future.length]],
+ Move:[['Suggest Move',control('hint'),game.game_over()],['Moves…',control('log')]],
+ Settings:[[muted?'Turn Sound On':'Turn Sound Off',()=>$('sound').click()],[flat?'3D Board':'2D Board',control('flat')],[mono?'Color':'Black & White',control('tone')],['Human Black',()=>setup('two')],['Mac Black',()=>setup('mac')]],
+ Level:[['Novice',()=>{level=0;setup('mac')}],['Level 1',()=>{level=1;setup('mac')}],['Level 2',()=>{level=2;setup('mac')}]],
+ Modem:[['Dial Number…',null,true],['Two Players · Local',()=>setup('two')]]
+ }
+ menu.replaceChildren()
+ for(let [label,action,off] of menus[b.dataset.menu]){
+  const item=document.createElement('button');item.textContent=label;item.disabled=!!off
+  item.onclick=()=>{closeMenus();action?.()};menu.append(item)
+ }
+ b.classList.add('on');menu.hidden=false;menu.style.left=Math.max(0,Math.min(b.offsetLeft,intro.firstElementChild.clientWidth-menu.offsetWidth-5))+'px'
+}
+</script></body></html>
