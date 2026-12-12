@@ -50,7 +50,7 @@ export function createNav({ world, campaign, ui, cinema }) {
 
   // ---- the conversation camera ----------------------------------------------------------------------------------------
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cam = { k: 0, d0: null, from: null, to: null, held: null };
+  const cam = { k: 0, d0: null, from: null, to: null, applied: null, held: null };
   const speakerId = (name) => { const n = String(name || '').toLowerCase(); return campaign.data.characters.find((c) => n.includes(String(c.name).toLowerCase()))?.id || null; };
 
   // ---- the minimap: the village seen from straight above, rendered from the scene itself -------------------------------
@@ -126,17 +126,21 @@ export function createNav({ world, campaign, ui, cinema }) {
       const site = context ? world.SITES[activity.site] : null;
       const endDistance = cam.d0 * (context ? 0.66 : 0.52);
       if (framing) {
-        const panelOffset = activity?.id === CONTEXT_PARTIES ? (innerWidth > 640 ? 14 : 17) : (innerWidth > 640 ? 7 : 11);
+        const panelOffset = activity?.id === CONTEXT_PARTIES ? (innerWidth > 640 ? 11 : 14) : (innerWidth > 640 ? 7 : 11);
         cam.to = site
           ? [site.x - 0.6, 0.7, site.z + panelOffset, endDistance]
           : [(p ? (hp.x + p.x) / 2 : hp.x) - endDistance * 0.2, 1.7, p ? (hp.z + p.z) / 2 : hp.z, endDistance];
       }
       if (cam.k > 0) {
         const e = ease(cam.k), [x, y, z] = cam.from, [tx, ty, tz, dist] = cam.to;
-        H.look(x + (tx - x) * e, z + (tz - z) * e, cam.d0 + (dist - cam.d0) * e, y + (ty - y) * e);
+        const frame = [x + (tx - x) * e, z + (tz - z) * e, cam.d0 + (dist - cam.d0) * e, y + (ty - y) * e];
+        if (!cam.applied || frame.some((value, i) => Math.abs(value - cam.applied[i]) > 0.0001)) {
+          H.look(...frame);
+          cam.applied = frame;
+        }
       } else {
         H.unlook();
-        cam.d0 = null;
+        cam.d0 = cam.applied = null;
       }
     }
     // the minimap: a fresh view of the village now and then (and after a change), the live marks every frame

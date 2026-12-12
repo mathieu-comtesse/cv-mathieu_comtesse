@@ -4,7 +4,7 @@ export const CONTEXT_PARTIES = 'V17_PARTIES';
 
 // Each witness brings a prevention need and another request that may be useful to the village.
 export const WITNESSES = [
-  { id: 'workshop', name: 'Mathilde', role: 'Atelier', icon: 'tech', color: '#81382d', variants: [
+  { id: 'workshop', name: 'Georges', role: 'Atelier', icon: 'tech', color: '#81382d', variants: [
     { speech: 'Près des meules, on n’entend plus les signaux. Au conseil, on aimerait aussi présenter nos nouvelles pointes en premier.',
       requests: [['signal', 'Un signal perceptible malgré le bruit de l’atelier.', 'Il faut que les travailleurs puissent percevoir une alerte dans leurs conditions réelles.'],
         ['display', 'Présenter les nouvelles pointes en premier au conseil.', 'Cette demande concerne l’ordre des présentations. Elle ne modifie ni une exposition ni une mesure de prévention.']] },
@@ -12,7 +12,7 @@ export const WITNESSES = [
       requests: [['training', 'Une démonstration du geste sûr avant la première utilisation de la meule.', 'Le besoin concerne la compétence des nouveaux travailleurs et leur première exposition.'],
         ['visitors', 'Recevoir les visiteurs avant les autres ateliers.', 'Ici, l’ordre des visites est une préférence de présentation. Aucun enjeu de sécurité associé n’est décrit.']] },
   ] },
-  { id: 'visiting', name: 'Tarek', role: 'Équipe de passage', icon: 'bag', color: '#385a70', variants: [
+  { id: 'visiting', name: 'Sana', role: 'Tribu intervenante', icon: 'bag', color: '#385a70', variants: [
     { speech: 'Notre chariot arrive quand les tailleurs traversent la piste. On voudrait aussi renégocier le prix des peaux qu’on apporte.',
       requests: [['crossing', 'Coordonner les horaires et le trajet du chariot avec les tailleurs.', 'Les équipes doivent convenir ensemble des mesures qui évitent les conflits de circulation.'],
         ['skins', 'Renégocier le prix des peaux livrées.', 'La négociation porte sur le tarif. Elle ne résout pas la coactivité sur la piste.']] },
