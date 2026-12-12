@@ -571,3 +571,30 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
 }
 
 @media (pointer: coarse) { body.survey-roaming #prompt { visibility: hidden; } }
+
+/* The fire drill shares the actual village. The roll call stays readable over the walking view. */
+.evacuation-map { margin: 6px 0 9px; border: 1px solid #89633d; border-radius: 6px 10px 4px 8px; background: #e2bf8e; }
+.evacuation-map svg { display: block; width: 100%; height: auto; max-height: 120px; }
+.evacuation-map path { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.evacuation-map .ground { fill: #b88959; stroke: #8d6241; stroke-width: 2; }
+.evacuation-map .hearth { fill: #8c4d29; }
+.evacuation-map .assembly { fill: #f8efc7; stroke: #325739; stroke-width: 3; }
+.evacuation-map .clear { stroke: #3e6650; }
+.evacuation-map .smoke { stroke: #742d28; stroke-dasharray: 6 8; }
+.evacuation-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.evacuation-options .btn { display: grid; margin: 0; text-align: left; min-height: 48px; }
+.evacuation-options .clear { border-left: 5px solid #3e6650; }
+.evacuation-options .smoke { border-left: 5px solid #742d28; }
+.evacuation-stage, .evacuation-feedback { margin: 4px 0 6px; font-size: .9rem; }
+.evacuation-feedback.bad { color: #752219; }
+.evacuation-count { margin: 5px 0; font-size: .82rem; font-weight: bold; }
+#panel.evacuation-walk { left: max(14px, env(safe-area-inset-left)); top: auto; bottom: 76px; width: min(390px, calc(100vw - 28px)); max-height: 38dvh; --tilt: none; }
+#panel.evacuation-walk #panel-body { padding: 10px 16px 13px; }
+#panel.evacuation-walk h2 { font-size: 19px; margin-bottom: 5px; }
+#panel.evacuation-walk .timer { float: right; margin: 0 1px 5px 6px; }
+#panel.evacuation-walk .sunstone { --sz: 48px !important; }
+@media (max-width: 640px) {
+  #panel.evacuation-walk { bottom: 170px; max-height: 32dvh; }
+  #panel.evacuation-walk .kicker { display: none; }
+}
+@media (pointer: coarse) { body:has(#panel.evacuation-walk) #prompt { visibility: hidden; } }

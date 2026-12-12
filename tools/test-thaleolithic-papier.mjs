@@ -73,6 +73,22 @@ while (c.nextAction() && guard++ < 60) {
     }
     check(c.differencesStatus().found === 15 && c.differencesReady() && !c.state.done.includes(id), 'la tournée doit attendre la présentation du registre');
     check(c.validateDifferences(), 'différences non validées');
+  } else if (a.mode === 'runner') {
+    const run = c.progress(id).evacuation, [safe] = ['west', 'east'].filter((side) => side !== run.blocked);
+    c.tick(a.duration + 1);
+    check(!c.timedOut && c.progress(id).seconds === 0, 'évacuation : la lecture de la consigne consomme le temps de l’exercice');
+    check(!c.chooseEvacuationRoute(safe) && c.soundEvacuationAlarm(), 'évacuation : route autorisée avant l’alerte');
+    check(!c.chooseEvacuationRoute(run.blocked) && !run.route, 'évacuation : passage enfumé accepté');
+    check(c.chooseEvacuationRoute(safe), 'évacuation : passage dégagé refusé');
+    check(!c.recordRollCall(true, ['mathilde', 'tarek'], ['mathilde', 'tarek']), 'évacuation : appel avant le passage balisé');
+    check(c.reachEvacuationCheckpoint(), 'évacuation : balise refusée');
+    check(!c.recordRollCall(false, ['mathilde', 'tarek'], ['mathilde', 'tarek']), 'évacuation : appel hors rassemblement');
+    check(!c.recordRollCall(true, ['mathilde', 'tarek'], ['mathilde']) && run.reported.includes('tarek') && !c.verified(a.evidence), 'évacuation : un absent compte comme présent');
+    c.tick(a.duration);
+    check(c.timedOut && c.nextAction() === id && !c.verified(a.evidence), 'évacuation : délai écoulé validé comme réussite');
+    check(c.restartEvacuation() && !c.timedOut && !c.progress(id).evacuation.checkpoint, 'évacuation : nouvel essai impossible');
+    c.soundEvacuationAlarm(); c.chooseEvacuationRoute(safe); c.reachEvacuationCheckpoint();
+    check(c.recordRollCall(true, ['mathilde', 'tarek'], ['mathilde', 'tarek']), 'évacuation : appel complet refusé');
   } else if (a.mode === 'allocation') {
     c.allocate(0, 3); c.allocate(1, 3); c.allocate(2, 3); check(c.confirmAllocation() && c.progress(id).mistakes === 1 && /Répartition corrigée/.test(c.feedback), 'répartition fausse : elle doit être corrigée, comptée et validée');
   } else if (a.mode === 'assemble') {
@@ -85,7 +101,6 @@ while (c.nextAction() && guard++ < 60) {
     for (const card of a.cards.slice(bad >= 0 && !gated ? 1 : 0)) check(c.submit(right(card)), `carte refusée : ${id}/${card.id} (${card.requiredEvidence || 'sans preuve'})`);
     if (a.mode === 'risk') { check(!c.verifyWork(), 'vérifié avant la mesure'); c.performWork(); c.tick(3.1); check(c.verifyWork(), 'vérification refusée : ' + id); }
     if (a.mode === 'briefing') { for (let t = 0; t < a.duration + 1 && c.current; t++) c.tick(1); }
-    if (a.mode === 'runner') { check(!c.validateAssembly(true, false), 'rassemblement incomplet accepté'); check(c.validateAssembly(true, true, ['tous']), 'rassemblement refusé'); }
   }
   check(c.state.done.includes(id), 'activité non terminée : ' + id + ' : ' + c.feedback.slice(0, 80));
   if (!c.state.done.includes(id)) break;

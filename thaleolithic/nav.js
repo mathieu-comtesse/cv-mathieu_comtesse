@@ -94,7 +94,8 @@ export function createNav({ world, campaign, ui, cinema }) {
   function step(t, dt) {
     const hp = H.hero.group.position, cine = cinema.playing || document.body.classList.contains('cine-on');
     // the goal: the place picked on the map, else the next quest's place
-    const site = world.guide || (!ui.surveyActive && campaign.nextSite()), s = site && world.SITES[site];
+    const site = !ui.evacuationActive && (world.guide || (!ui.surveyActive && campaign.nextSite()));
+    const s = ui.evacuationTarget || (site && world.SITES[site]);
     rebuildIn -= dt;
     if (s && !cine) {
       const goal = [s.x, s.z];

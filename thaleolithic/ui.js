@@ -7,6 +7,7 @@ import { STAGES, ITEMS, RECIPES, PRODUCTIONS, BEHAVIOUR } from './campaign.js';
 import { BASKETS, BASKET_CLUES, CONTEXT_SORT } from './context-sort.js';
 import { CONTEXT_PARTIES, partiesDossier } from './context-parties.js';
 import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-survey.js';
+import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -32,6 +33,7 @@ export function createUI(campaign, world) {
   const mark = () => { for (const [m, id] of Object.entries(TOOL)) $(id).classList.toggle('sel', m === mode); };
   let opened = Math.floor(Math.random() * 997);
   const open = (m) => {
+    if (m !== 'activity' && mode === 'activity' && campaign.current?.id === EVACUATION) campaign.suspend();
     if (campaign.state.accident?.played) m = 'death';   // a death is answered before anything else: only its button lets Dylan go on
     const fresh = root.hidden || root.classList.contains('out');
     mode = m; root.classList.remove('out'); root.hidden = false;
@@ -46,14 +48,19 @@ export function createUI(campaign, world) {
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
     if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board'); mark(); flap(false);
-    root.classList.remove('in', 'survey-walk');
+    root.classList.remove('in', 'survey-walk', 'evacuation-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
   root.addEventListener('animationend', (e) => { if (e.target === root && root.classList.contains('out')) { root.hidden = true; root.classList.remove('out'); } });
   const surveying = () => mode === 'activity' && campaign.current?.id === FIELD_SURVEY && !campaign.guideOpen();
   const surveyWalk = () => surveying() && !campaign.progress(FIELD_SURVEY).observed;
   const surveyResume = () => !mode && campaign.nextAction() === FIELD_SURVEY && campaign.progress(FIELD_SURVEY).guideSeen;
-  const modal = () => mode && !surveyWalk() && !(mode === 'activity' && campaign.current?.mode === 'runner' && campaign.progress(campaign.current.id).card >= campaign.current.cards.length);
+  const evacuationRound = () => mode === 'activity' && campaign.current?.id === EVACUATION && !campaign.guideOpen() && !campaign.timedOut
+    ? campaign.progress(EVACUATION).evacuation : null;
+  const evacuationWalk = () => evacuationRound()?.phase === 'travel';
+  const evacuationResume = () => !mode && campaign.nextAction() === EVACUATION && campaign.progress(EVACUATION).guideSeen;
+  const rollCallAvailable = () => evacuationWalk() && evacuationRound().checkpoint && world.near(GATHERING, 3.6);
+  const modal = () => mode && !surveyWalk() && !evacuationWalk();
   campaign.on(() => { if (mode) render(); hud(); });
 
   // ---- HUD: act, quest, where to go, the prompt when Dylan stands at the place --------------------------------------
@@ -136,6 +143,12 @@ export function createUI(campaign, world) {
   const exposureHere = () => campaign.exposures().find((x) => world.near(x.site, 3.2)) || null;
   function prompt() {
     const el = $('prompt'), id = campaign.nextAction(), site = campaign.nextSite();
+    if (evacuationResume() || evacuationRound()) {
+      const exercise = evacuationRound();
+      el.hidden = !!exercise && exercise.phase !== 'alarm' && !rollCallAvailable();
+      if (!el.hidden) el.querySelector('span').textContent = !exercise ? 'Reprendre l’exercice' : exercise.phase === 'alarm' ? 'Sonner la corne' : 'Faire l’appel';
+      return;
+    }
     if (surveyWalk() || surveyResume()) {
       const nearby = surveyWalk() ? nearbyObservation() : null;
       el.hidden = surveyWalk() && !nearby;
@@ -150,6 +163,16 @@ export function createUI(campaign, world) {
   }
   function act() {
     if (document.body.classList.contains('cine-on') || campaign.state.accident?.played) return;
+    if (evacuationResume()) {
+      if (campaign.current?.id === EVACUATION || campaign.begin(EVACUATION)) open('activity');
+      return;
+    }
+    const exercise = evacuationRound();
+    if (exercise) {
+      if (exercise.phase === 'alarm') soundAlarm();
+      else if (rollCallAvailable()) rollCall();
+      return;
+    }
     if (surveyWalk()) {
       const match = nearbyObservation();
       if (match) inspectObservation(match);
@@ -202,6 +225,7 @@ export function createUI(campaign, world) {
       body.append(speech('in:' + a.id, campaign.character(a.actor)?.name || 'Mathieu', a.intro || 'Observe, décide, puis vérifie sur le terrain. Les acquis restent conservés si tu t’interromps.'));
       if (a.mode === 'briefing') body.insertAdjacentHTML('beforeend', `<div class="card rules"><p><b>Consigne</b></p><p>Des pierres grises tombent dans trois couloirs. Change de couloir avec <kbd>←</kbd> <kbd>→</kbd> (ou <kbd>Q</kbd> <kbd>D</kbd>) pour les esquiver.</p><p>En même temps, réponds aux ${a.cards.length} cartes du point sécurité, puis tiens jusqu’à la fin du minuteur (${a.duration} s). Une pierre reçue t’étourdit un instant et compte comme une erreur.</p><p class="small">Le minuteur et les pierres ne démarrent qu’au clic sur Commencer.</p></div>`);
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
+    if (a.id === EVACUATION) return renderEvacuation(p.evacuation);
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
     if (a.id === CONTEXT_SORT) return renderContext(a, p.sort);
     if (a.id === CONTEXT_PARTIES) return renderParties(p.consultation);
@@ -219,7 +243,6 @@ export function createUI(campaign, world) {
         return;
       }
       if (a.mode === 'briefing') { body.insertAdjacentHTML('beforeend', `<p class="said">Messages transmis. Tiens le point jusqu’à la fin : esquive avec ← →.</p>${fb}`); body.append(lanes(a, p)); return; }
-      if (a.mode === 'runner') { body.insertAdjacentHTML('beforeend', `<p class="said">Rejoins le point de rassemblement et attends tout le monde.</p>${fb}`); return; }
     }
     const card = a.cards[p.card];
     const extra = [card.object && `<b>Objet</b> : ${esc(card.object)}`, card.before && `<b>Avant</b> : ${esc(card.before)}<br><b>Après</b> : ${esc(card.after)}`].filter(Boolean).join('<br>');
@@ -605,6 +628,88 @@ export function createUI(campaign, world) {
     feedback.textContent = campaign.feedback === a.intro ? '' : campaign.feedback;
     body.append(feedback);
   }
+  let evacuationScene = false;
+  function soundAlarm() {
+    if (campaign.soundEvacuationAlarm()) {
+      world.H.sfx?.play('alarm');
+      body.querySelector('.evacuation-options button')?.focus({ preventScroll: true });
+    }
+  }
+  function rollCall() {
+    const { expected, present } = world.assemblyRoster();
+    const validated = campaign.recordRollCall(rollCallAvailable(), expected, present);
+    body.querySelector(validated ? '.go' : '.evacuation-feedback')?.focus({ preventScroll: true });
+  }
+  function renderEvacuation(exercise) {
+    if (campaign.timedOut) {
+      body.insertAdjacentHTML('beforeend', `<p class="fb bad">${esc(campaign.feedback)}</p>`);
+      body.append(btn('Rejouer l’exercice', () => {
+        const { x, z } = world.SITES.foyer;
+        world.H.placeHero(x + 2.8, z + 1.8);
+        campaign.restartEvacuation();
+      }, 'go'));
+      return;
+    }
+    if (exercise.phase === 'alarm') {
+      body.insertAdjacentHTML('beforeend', '<p class="said">Une hutte brûle. Préviens les habitants avec la corne.</p>');
+      body.append(btn('Sonner la corne', soundAlarm, 'go'));
+      return;
+    }
+    if (exercise.phase === 'route') {
+      body.insertAdjacentHTML('beforeend', `<div class="evacuation-map" aria-hidden="true">
+        <svg viewBox="0 0 280 118"><path class="ground" d="M37 68Q22 21 73 15H215Q254 18 246 68L197 102H88Z"/><circle class="hearth" cx="139" cy="27" r="8"/><path class="west ${exercise.blocked === 'west' ? 'smoke' : 'clear'}" d="M139 27L72 55L139 86"/><path class="east ${exercise.blocked === 'east' ? 'smoke' : 'clear'}" d="M139 27L210 55L139 86"/><path class="clear" d="M139 86L191 102"/><circle class="assembly" cx="194" cy="103" r="6"/></svg>
+      </div>`);
+      const routes = document.createElement('div');
+      routes.className = 'evacuation-options';
+      for (const [id, route] of Object.entries(EVACUATION_ROUTES)) {
+        const blocked = exercise.blocked === id;
+        const b = btn(`<b>${esc(route.label)}</b><small>${blocked ? 'Enfumé' : 'Dégagé'}</small>`, () => {
+          if (campaign.chooseEvacuationRoute(id)) { world.guide = null; body.querySelector('.evacuation-stage')?.focus({ preventScroll: true }); }
+          else body.querySelector('.evacuation-feedback')?.focus({ preventScroll: true });
+        }, blocked ? 'smoke' : 'clear');
+        b.dataset.evacuationRoute = id;
+        routes.append(b);
+      }
+      body.append(routes);
+    } else {
+      body.insertAdjacentHTML('beforeend', `<p class="evacuation-stage" tabindex="-1">${exercise.checkpoint ? 'Rejoins le point de rassemblement.' : 'Franchis le passage balisé.'}</p><p class="evacuation-count"></p>`);
+      body.append(btn('Faire l’appel', rollCall, 'go evacuation-call'));
+      updateRollCall();
+    }
+    const feedback = document.createElement('p');
+    feedback.className = 'evacuation-feedback' + (campaign.wrongLast ? ' bad' : '');
+    feedback.setAttribute('role','status');
+    feedback.tabIndex = -1;
+    feedback.textContent = campaign.feedback;
+    body.append(feedback);
+  }
+  function updateRollCall() {
+    const count = body.querySelector('.evacuation-count');
+    if (!count) return;
+    const { expected, present } = world.assemblyRoster();
+    const value = `${present.length} / ${expected.length} habitants au rassemblement`;
+    if (count.textContent !== value) count.textContent = value;
+    body.querySelector('.evacuation-call').disabled = !rollCallAvailable();
+  }
+  function stepEvacuation() {
+    const exercise = evacuationRound();
+    if (!exercise) {
+      if (evacuationScene) {
+        if (world.evacuating) world.sendHome();
+        else world.burn.stop(true);
+        world.evacuating = false;
+        evacuationScene = false;
+      }
+      return;
+    }
+    if (!evacuationScene) { world.burn.start(exercise.blocked); evacuationScene = true; }
+    if (exercise.phase !== 'travel') return;
+    if (!world.evacuating) { world.evacuating = true; world.sendToAssembly(exercise.route); }
+    if (!exercise.checkpoint) {
+      const [x, z] = EVACUATION_ROUTES[exercise.route].point, hero = world.H.hero.group.position;
+      if (Math.hypot(hero.x - x, hero.z - z) <= CHECKPOINT_RADIUS) campaign.reachEvacuationCheckpoint();
+    }
+  }
   // the safety briefing under projectiles: three lanes, stones falling; ← → moves Dylan; a hit stuns him for a moment
   let laneEl = null, falling = [], nextDrop = 1.2;
   function lanes(a, p) {
@@ -882,7 +987,7 @@ export function createUI(campaign, world) {
     document.body.classList.toggle('context-playing', contextBoard);
     root.classList.toggle('survey-walk', surveyWalk());
     document.body.classList.toggle('survey-roaming', surveyWalk());
-    root.classList.toggle('runner', mode === 'activity' && !modal() && !surveyWalk());
+    root.classList.toggle('evacuation-walk', evacuationWalk());
     if (mode !== 'duel') { fightEl.hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling'); }
     if (mode === 'activity') renderActivity(); else if (mode === 'duel') renderDuel(); else if (mode === 'dialogue') renderDialogue(); else if (mode === 'death') renderDeath(); else if (mode === 'ending') renderEnding();
     else if (mode === 'quest') renderQuests(); else if (mode === 'journal') renderJournal();
@@ -891,7 +996,7 @@ export function createUI(campaign, world) {
     fit(); if (partiesBoard) { body.scrollTop = scroll; redrawThreads?.(); } markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits
-  function fit() { body.style.zoom = ''; if (root.classList.contains('context-board') || surveyWalk()) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
+  function fit() { body.style.zoom = ''; if (root.classList.contains('context-board') || surveyWalk() || evacuationWalk()) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }
   addEventListener('resize', () => { if (mode) { fit(); redrawThreads?.(); } });
 
   // ---- keys: E acts, arrows during the briefing move the lanes, J K L Espace in the duel; WASD blocked behind a modal -
@@ -904,7 +1009,7 @@ export function createUI(campaign, world) {
       e.stopImmediatePropagation(); e.preventDefault(); return;
     }
     if (mode === 'activity' && campaign.current?.mode === 'briefing' && (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'KeyA' || k === 'KeyD')) { campaign.moveLane(k === 'ArrowLeft' || k === 'KeyA' ? -1 : 1); e.stopImmediatePropagation(); e.preventDefault(); return; }
-    if ((k === 'KeyE' || k === 'Enter') && (!mode || (surveyWalk() && (k === 'KeyE' || e.target === document.body)))) { act(); e.preventDefault(); return; }
+    if ((k === 'KeyE' || k === 'Enter') && (!mode || ((surveyWalk() || evacuationRound()) && (k === 'KeyE' || e.target === document.body)))) { act(); e.preventDefault(); return; }
     if (!mode && (k === 'KeyI' || k === 'KeyM')) { open(k === 'KeyI' ? 'inventory' : 'map'); return; }
     if (k === 'Escape' && mode && mode !== 'dialogue' && mode !== 'death') { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); return; }
     if ((modal() || (surveyWalk() && e.target instanceof HTMLSelectElement)) && /^(Key[WASD]|Arrow)/.test(k)) e.stopImmediatePropagation();
@@ -924,21 +1029,25 @@ export function createUI(campaign, world) {
       if (campaign.state.dialogue && mode !== 'dialogue') open('dialogue');
       if (campaign.state.ending && !campaign.state.flags['ending:seen'] && !mode && !document.body.classList.contains('cine-on')) open('ending');   // the end, once its cinematic is over
       const w = campaign.state.working; $('work').hidden = !w; if (w) $('work').querySelector('i').style.width = ((1 - w.left / w.total) * 100) + '%';
-      // the evacuation: once the cards are answered, everybody walks to the gathering point and Dylan joins them
       const a = campaign.current;
-      if (a?.mode === 'runner' && campaign.progress(a.id).card >= a.cards.length) {
-        if (!world.evacuating) { world.evacuating = true; world.sendToAssembly(); render(); }
-        campaign.validateAssembly(world.near('rassemblement', 3.6), world.everyoneAtAssembly(), Object.keys(world.people));
-      } else if (world.evacuating && !a) { world.evacuating = false; world.sendHome(); }
+      stepEvacuation();
       // timers and the duel's bars: redrawn ~3 times a second (rebuilding buttons every frame would swallow clicks)
       // the panel is redrawn only when the game's state changes (campaign.on): redrawing it on a clock replaced the buttons
       // under the pointer and clicks were lost; on the clock only the sun-stone timer is updated, in place
-      if ((refresh += dt) > 0.3) { refresh = 0; hud();
+      if ((refresh += dt) > 0.3) { refresh = 0; hud(); updateRollCall();
         if (mode === 'activity' && a?.duration && !campaign.guideOpen()) { const t = body.querySelector('.timer'), pr = campaign.progress(a.id), tl = Math.max(0, a.duration - pr.seconds); if (t) t.innerHTML = fuse(tl / a.duration, tl, `Il reste ${Math.ceil(tl)} secondes`, a.id, 92); } }
       surveyMarkers();
       prompt();
     },
-    open, close, act, get surveyActive() { return surveying(); }, get surveyWalk() { return surveyWalk(); },
+    open, close, act, get evacuationActive() { return !!evacuationRound(); },
+    get evacuationTarget() {
+      const exercise = evacuationRound();
+      if (exercise?.phase !== 'travel') return null;
+      if (exercise.checkpoint) return world.SITES[GATHERING];
+      const route = EVACUATION_ROUTES[exercise.route];
+      return { x: route.point[0], z: route.point[1], label: route.label };
+    },
+    get surveyActive() { return surveying(); }, get surveyWalk() { return surveyWalk(); },
     get surveyFocus() {
       if (!surveying() || surveyWalk()) return null;
       const card = campaign.current.cards[campaign.progress(FIELD_SURVEY).card];

@@ -8,6 +8,7 @@
 import { CONTEXT_SORT, contextCards, contextRound, shuffle } from './context-sort.js';
 import { CONTEXT_PARTIES, partiesDossier, partiesRound } from './context-parties.js';
 import { FIELD_SURVEY } from './field-survey.js';
+import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
 
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
@@ -38,7 +39,7 @@ export const MENHIR_QUEST = 'M_II_ROLES', MENHIR_ACTION = 'MENHIR_DUEL';
 // une des 15 différences. Seul le tutoriel de déplacement (M_I_TUTORIEL) est remplacé par l'accueil de cette version.
 const CHAIN = ['V17_CONTEXT', MENHIR_QUEST, 'V17_RISKS', 'V17_SUPPORT', 'M_V_ABRI', 'V17_OPERATIONS', 'V17_EMERGENCY', 'V17_EVALUATION', 'V17_IMPROVEMENT'];
 // modes qui ne se terminent pas d'eux-mêmes à la dernière carte (Submit)
-const HOLD = new Set(['risk', 'briefing', 'runner', 'allocation', 'assemble']);
+const HOLD = new Set(['risk', 'briefing', 'allocation', 'assemble']);
 // drapeaux posés à la validation de certaines activités (FinishCore)
 const FINISH_FLAGS = { V17_SKILLS: 'competence_verified', V17_OBJECTIVES: 'workers_consulted', V17_AUDIT: 'audit_performed', V17_CORRECTIVE: 'events_analyzed' };
 
@@ -68,7 +69,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
   // Keep the order where choices act as fixed controls (swipe, assembly, allocation).
-  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing', 'differences']);
+  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'vote', 'briefing', 'differences']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
@@ -86,7 +87,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_COMMUNICATION: 'Un bon message, c’est le bon contenu, à la bonne personne, au bon moment. Pas un cri dans la vallée.',
     V17_DOCUMENTS: 'Des tablettes partout. À garder, à mettre à jour, à jeter ? Fais le tri, d’un geste.',
     V17_PREPARE_FIRE: 'Avant l’alerte, on se prépare. Pas pendant. Surtout pas après. Vérifie ce qui doit être prêt.',
-    V17_EVACUATION: 'Au feu ! Réponds vite, puis rejoins le point de rassemblement. Je compte les têtes, toutes les têtes.',
+    V17_EVACUATION: 'Dylan, la fumée gagne un passage. Donne l’alerte, guide la tribu par le passage dégagé et fais l’appel au rassemblement.',
     V17_DEBRIEF_FIRE: 'Tout le monde va bien ? Alors on tire les leçons, tant que ça sent encore la fumée.',
     V17_DASHBOARD: 'Les pierres savent compter, à condition qu’on les aligne. Lis le tableau et dis-moi ce qu’il raconte.',
     V17_AUDIT: 'Les esprits ont convoqué leur conseil. Ils veulent des preuves, pas des promesses. Montre-leur ce qui est vérifié.',
@@ -198,6 +199,10 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.consultation = partiesRound();
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === EVACUATION && !p.evacuation) {
+      p.evacuation = newEvacuation();
+      p.seconds = 0;
+    }
     if (id === FIELD_SURVEY && !p.surveyViews) { p.surveyViews = {}; p.observed = false; }
     if (SHUFFLED.has(a.mode)) {
       p.choiceOrders ??= a.cards.map((card) => shuffle(card.choices.map((_, i) => i)));
@@ -206,8 +211,8 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
         return { ...card, choices: order.map((index) => card.choices[index]), correct: order.indexOf(card.correct) };
       }) };
     } else current = a;
-    timedOut = false;
-    feedback = a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
+    timedOut = p.evacuation?.expired === true;
+    feedback = timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
     setEvidence(a, p.worked ? 2 : p.answers.length ? 1 : 0, p.worked ? a.measure : 'Activité observée, décisions et acquis conservés.');
     save(); emit(); return true;
   }
@@ -215,7 +220,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut || (current.id === CONTEXT_SORT || current.id === CONTEXT_PARTIES)) return false;
+    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, EVACUATION].includes(current.id)) return false;
     const a = current, p = cur();
     if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -425,11 +430,69 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     const s = differencesStatus();
     return s.found >= s.minimum && s.critical && s.concepts;
   }
-  // la course : toutes les cartes répondues, puis Dylan au point de rassemblement avec toutes les personnes attendues
-  function validateAssembly(nearAssembly, everyoneThere, people = []) {
-    if (current?.mode !== 'runner' || cur().card < current.cards.length || !nearAssembly) return false;
-    if (!everyoneThere) { feedback = 'Le rassemblement reste incomplet. Signale les absences et attends les personnes sur l’itinéraire sûr.'; emit(); return false; }
-    cur().people = people; finish(); return true;
+  const evacuation = () => current?.id === EVACUATION && !guideOpen() && !timedOut ? cur().evacuation : null;
+  function soundEvacuationAlarm() {
+    const exercise = evacuation();
+    if (exercise?.phase !== 'alarm') return false;
+    exercise.phase = 'route';
+    feedback = 'L’alerte a été transmise. Oriente les habitants par le passage dégagé.';
+    wrongLast = false;
+    setEvidence(current, 1, 'Alerte donnée.');
+    save(); emit(); return true;
+  }
+  function chooseEvacuationRoute(side) {
+    const exercise = evacuation(), route = EVACUATION_ROUTES[side];
+    if (exercise?.phase !== 'route' || !Object.hasOwn(EVACUATION_ROUTES, side)) return false;
+    if (side === exercise.blocked) {
+      if (!exercise.wrongPassage) { exercise.wrongPassage = true; cur().mistakes++; state.tally.wrong++; }
+      feedback = 'Ce passage est enfumé. Guide les habitants par le passage dégagé.';
+      wrongLast = true;
+      save(); emit(); return false;
+    }
+    exercise.route = side;
+    exercise.phase = 'travel';
+    feedback = 'Suis le ruban, franchis le passage balisé puis rejoins le point de rassemblement.';
+    wrongLast = false;
+    state.tally.right++;
+    setEvidence(current, 2, 'Alerte donnée. Itinéraire retenu : ' + route.label + '.');
+    save(); emit(); return true;
+  }
+  function reachEvacuationCheckpoint() {
+    const exercise = evacuation();
+    if (exercise?.phase !== 'travel' || exercise.checkpoint) return false;
+    exercise.checkpoint = true;
+    feedback = 'Passage balisé franchi. Rejoins le point de rassemblement pour faire l’appel.';
+    wrongLast = false;
+    save(); emit(); return true;
+  }
+  function recordRollCall(nearAssembly, expected, present) {
+    const exercise = evacuation();
+    if (exercise?.phase !== 'travel' || !exercise.checkpoint || !nearAssembly || !expected.length) return false;
+    const arrived = new Set(present), missing = expected.filter((id) => !arrived.has(id));
+    if (missing.length) {
+      exercise.reported = missing;
+      feedback = 'Absences signalées : ' + missing.map(nameOf).join(', ') + '. Reste au point de rassemblement.';
+      wrongLast = false;
+      setEvidence(current, 2, feedback);
+      save(); emit(); return false;
+    }
+    cur().people = [...expected];
+    state.tally.right++;
+    const summary = [
+      'Itinéraire : ' + EVACUATION_ROUTES[exercise.route].label + '.',
+      'Appel complet : ' + expected.map(nameOf).join(', ') + '.',
+      ...(exercise.reported.length ? ['Absences signalées lors d’un premier appel : ' + exercise.reported.map(nameOf).join(', ') + '.'] : []),
+    ].join('\n');
+    finish('Bonne réponse ! Mathilde vérifie la liste de rassemblement.', summary);
+    return true;
+  }
+  function restartEvacuation() {
+    if (current?.id !== EVACUATION || !timedOut) return false;
+    const p = cur();
+    p.evacuation = newEvacuation(p.evacuation.blocked);
+    p.seconds = 0; timedOut = false; wrongLast = false; feedback = '';
+    setEvidence(current, 0, 'Nouvel essai de l’exercice.');
+    save(); emit(); return true;
   }
   function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
   function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
@@ -456,14 +519,27 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     if (!state.ending) state.wallSeconds += dt;
     if (state.working && (state.working.left -= dt) <= 0) { const w = state.working; state.working = null; if (w.recipe) finishRecipe(w.id); else finishAction(w.id); }
     if (!current || guideOpen() || timedOut) return;
-    const p = cur(); p.seconds += dt; if (workReady() && p.worked) { const w0 = Math.ceil(3 - p.workSeconds); p.workSeconds += dt; if (Math.ceil(3 - p.workSeconds) !== w0) emit(); }   // the check's countdown: one update a second
+    const p = cur();
+    if (current.id === EVACUATION) {
+      if (p.evacuation.phase === 'alarm') return;
+      const previous = p.seconds;
+      p.seconds += dt;
+      if (p.seconds >= current.duration) {
+        p.seconds = current.duration;
+        p.evacuation.expired = timedOut = true;
+        p.mistakes++; state.tally.wrong++; wrongLast = true;
+        feedback = 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.';
+        save(); emit();
+      } else if (Math.floor(previous / 5) !== Math.floor(p.seconds / 5)) save();
+      return;
+    }
+    p.seconds += dt; if (workReady() && p.worked) { const w0 = Math.ceil(3 - p.workSeconds); p.workSeconds += dt; if (Math.ceil(3 - p.workSeconds) !== w0) emit(); }   // the check's countdown: one update a second
     if (current.duration > 0 && p.seconds >= current.duration && !(current.mode === 'assemble' && p.card >= current.cards.length)) {
       if (current.mode === 'briefing' && p.card >= current.cards.length) { finish(); return; }
-      // no second try: when the time is up the activity closes on what was done; every decision not taken counts as
-      // missed against the village (the evacuation: an incomplete gathering counts as one)
-      const a = current, missed = Math.max(0, a.cards.length - p.answers.length) + (a.mode === 'runner' && p.card >= a.cards.length ? 1 : 0);
+      // Timed cards count the decisions missed before the deadline.
+      const a = current, missed = Math.max(0, a.cards.length - p.answers.length);
       state.tally.wrong += missed; p.mistakes += missed; wrongLast = missed > 0;
-      finish(missed ? `Temps écoulé : ${a.mode === 'runner' && p.card >= a.cards.length ? 'le rassemblement n’était pas complet à la fin du décompte' : missed + (missed > 1 ? ' décisions non prises, comptées comme manquées' : ' décision non prise, comptée comme manquée')}.` : '');
+      finish(missed ? `Temps écoulé : ${missed + (missed > 1 ? ' décisions non prises, comptées comme manquées' : ' décision non prise, comptée comme manquée')}.` : '');
     }
   }
 
@@ -707,7 +783,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     quantity, craft, craftCheck, useItem, transfer, rest, memberStatus, clauseQuests, clauseVerified, clauseProgress, clauseStatus,
     progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, differencesReady, verified,
     begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
-    observe, showDifferenceVersion, leaveDifference, validateDifferences, validateAssembly, retryTimer, tick, duel, reset, save,
+    observe, showDifferenceVersion, leaveDifference, validateDifferences, soundEvacuationAlarm, chooseEvacuationRoute, reachEvacuationCheckpoint, recordRollCall, restartEvacuation, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),
     character: (id) => characters.find((c) => c.id === id),
