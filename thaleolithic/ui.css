@@ -500,3 +500,43 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
   .context-tray, .context-baskets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .context-intent { align-items: center; }
 }
+
+/* Lorette’s consultation. Dyed threads lead from the witnesses’ slips to the requests they brought. */
+#panel.parties-board { width: min(940px, calc(100vw - 32px)); max-height: min(71dvh, calc(100dvh - 28px)); }
+.parties-table { position: relative; display: grid; grid-template-columns: minmax(185px, .75fr) minmax(0, 1.5fr); gap: 48px; align-items: start; }
+.parties-witnesses, .parties-requests { display: grid; gap: 7px; }
+.parties-witness, .parties-request { color: #362217; background: var(--card-t, none) #f7e7bd; border: 1px solid #795231; border-radius: 4px 7px 5px 8px; }
+.parties-witness { border-left: 5px solid var(--thread); box-shadow: 0 2px 3px #442a2235; }
+.parties-witness .parties-listen, .parties-request .parties-pick { display: flex; width: 100%; gap: 7px; align-items: center; margin: 0; padding: 6px 9px; text-align: left; min-height: 42px; color: inherit; background: transparent; box-shadow: none; }
+.parties-witness .parties-listen > .ico { width: 25px; height: 25px; flex: none; }
+.parties-listen > span { flex: 1; }
+.parties-listen :is(b, small) { display: block; }
+.parties-listen > small { color: #5b3325; font-size: .73rem; }
+.parties-witness .speech { margin: 5px 7px 9px; padding: 8px; font-size: .86rem; }
+.parties-witness .speech p { margin: 5px 0 0; line-height: 1.25; }
+.parties-witness .parties-link { margin: 2px 6px 6px; padding: 5px 8px; min-height: 36px; border-left: 4px solid var(--thread); }
+.parties-request { position: relative; border-left: 4px solid var(--thread, #927651); font-size: .89rem; }
+.parties-request.filed { background-color: #e6e8c1; }
+.parties-request.revise { outline: 1px solid #94452e; }
+.parties-pick span { flex: 1; }
+.parties-stamp { display: inline-flex; gap: 3px; align-items: center; white-space: nowrap; border: 1px solid var(--thread); border-radius: 3px; padding: 2px 4px; font-size: .7rem; }
+.parties-stamp .ico, .parties-verified .ico { width: 15px; height: 15px; }
+.parties-decisions, .parties-mobile-links { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 8px 6px; }
+.parties-decisions .btn, .parties-mobile-links .btn { margin: 0; padding: 4px 7px; min-height: 34px; font-size: .79rem; }
+.parties-decisions .btn[aria-pressed="true"], .parties-pick[aria-pressed="true"] { outline: 2px solid #713d24; outline-offset: -2px; background-color: #efd39f; }
+.parties-verified { display: flex; flex-wrap: wrap; min-height: 38px; gap: 4px 7px; align-items: center; padding: 5px 8px; }
+.parties-verified > small:last-child { color: #304b21; }
+.parties-hint { margin: 0 8px 6px; font-size: .78rem; color: #76231d; }
+.parties-threads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.parties-threads path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 4 3; }
+.parties-threads path.filed { stroke-dasharray: none; }
+.parties-mobile-links { display: none; }
+.parties-selection { margin: 6px 0 0; font-size: .82rem; }
+.parties-table .btn:focus-visible { outline: 3px solid #422749; outline-offset: 1px; }
+@media (max-width: 640px) {
+  #panel.parties-board { max-height: min(74dvh, calc(100dvh - 20px)); width: calc(100vw - 24px); }
+  .parties-table { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .parties-threads, .parties-witness .parties-link { display: none; }
+  .parties-mobile-links { display: flex; }
+  .parties-decisions .btn, .parties-mobile-links .btn { min-height: 42px; }
+}

@@ -6,6 +6,7 @@
 // Données chargées telles quelles : CampaignV17.json, MenhirDuel.json, UngaBungaCampaign.json, UngaBungaQuests.json.
 
 import { CONTEXT_SORT, contextCards, contextRound, shuffle } from './context-sort.js';
+import { CONTEXT_PARTIES, partiesDossier, partiesRound } from './context-parties.js';
 
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
@@ -66,16 +67,11 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
   // Keep the order where choices act as fixed controls (swipe, assembly, allocation, differences).
-  const SHUFFLED = new Set(['pair', 'risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing']);
-  const PARTIES = {
-    workers: ['Conditions de travail sûres au poste', 'Une répartition des primes entre ateliers', 'Le tarif de vente des silex'],
-    contractor: ['Le calendrier et le volume des livraisons', 'Les risques réciproques, les accès et la coordination', 'Les compétences des employés permanents du village'],
-    seasons: ['Anticiper les crues et préserver les accès sûrs', 'Accélérer les livraisons quand le niveau est bas', 'Revoir le prix de l’argile après chaque crue'],
-  };
+  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
-    V17_PARTIES: 'Chacun attend quelque chose de nous : la tribu, les voisins, les esprits. Écoute chaque groupe et repère ce qui compte pour la sécurité.',
+    V17_PARTIES: 'J’ai demandé à trois personnes de venir. Écoute-les, rends à chacun ses demandes et dis-moi lesquelles doivent figurer sur la tablette de prévention.',
     V17_SCOPE: 'Le système couvre… tout ? Rien ? Juste mon transat ? Aide-moi à tracer la limite.',
     V17_RISK_SILEX: 'Viens voir l’atelier. Ça taille, ça vole, ça rebondit. Dis-moi ce que tu vois avant que je perde un œil.',
     V17_RISK_QUARRY: 'La carrière bouge un peu ces temps-ci. Rien de grave, sûrement. Jette un œil quand même.',
@@ -102,8 +98,6 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   for (const a of activities.values()) if (!a.intro && INTROS[a.id]) a.intro = INTROS[a.id];
   const context = activities.get(CONTEXT_SORT);
   if (context) context.cards = contextCards(context.cards);
-  const parties = activities.get('V17_PARTIES');
-  if (parties) parties.cards = parties.cards.map((card) => ({ ...card, choices: PARTIES[card.id] || card.choices }));
   const menhirQuest = legacy.quests.find((q) => q.id === MENHIR_QUEST);
   // actions et dialogues génériques du jeu (l'abri) : leurs effets s'appliquent comme dans CampaignRuntime
   const actions = new Map(base.actions.map((a) => [a.id, a])), dialogues = new Map(base.dialogues.map((d) => [d.id, d]));
@@ -199,16 +193,13 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       // Old in-progress rounds used an ordered quiz. Keep their history but check the new board independently.
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === CONTEXT_PARTIES && !p.consultation) {
+      p.consultation = partiesRound();
+      if (p.card || p.answers.length) p.guideSeen = true;
+    }
     if (SHUFFLED.has(a.mode)) {
-      let cards = a.cards;
-      if (id === 'V17_PARTIES') {
-        // A saved quiz keeps its original order, including attempts started before shuffling.
-        const ids = a.cards.map((card) => card.id);
-        p.questionOrder ??= p.card === 0 ? shuffle(ids) : ids;
-        cards = p.questionOrder.map((cardId) => a.cards.find((card) => card.id === cardId));
-      }
-      p.choiceOrders ??= cards.map((card) => shuffle(card.choices.map((_, i) => i)));
-      current = { ...a, cards: cards.map((card, i) => {
+      p.choiceOrders ??= a.cards.map((card) => shuffle(card.choices.map((_, i) => i)));
+      current = { ...a, cards: a.cards.map((card, i) => {
         const order = p.choiceOrders[i];
         return { ...card, choices: order.map((index) => card.choices[index]), correct: order.indexOf(card.correct) };
       }) };
@@ -222,7 +213,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut || current.id === CONTEXT_SORT) return false;
+    if (!current || timedOut || (current.id === CONTEXT_SORT || current.id === CONTEXT_PARTIES)) return false;
     const a = current, p = cur();
     if (a.mode === 'differences' && !p.observed) return false;
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -288,6 +279,61 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       setEvidence(current, 1, 'Classement à corriger avant validation.');
       save(); emit();
     }
+    return true;
+  }
+  const consultation = () => current?.id === CONTEXT_PARTIES && !guideOpen() ? cur().consultation : null;
+  function hearParty(id) {
+    const round = consultation();
+    if (!round || !round.witnesses.some((w) => w.id === id) || round.heard.includes(id)) return false;
+    round.heard.push(id);
+    save(); emit(); return true;
+  }
+  function recordPartyRequest(id, { witness, relevant }) {
+    const round = consultation();
+    if (!round || !round.requests.includes(id) || round.checked[id] === 'ready') return false;
+    const d = round.decisions[id] || {};
+    if (witness !== undefined && !round.heard.includes(witness)) return false;
+    if (relevant !== undefined && typeof relevant !== 'boolean') return false;
+    round.decisions[id] = { witness: witness ?? d.witness, relevant: relevant ?? d.relevant };
+    save(); emit(); return true;
+  }
+  function canCheckParties() {
+    const round = consultation();
+    if (!round || round.heard.length !== round.witnesses.length) return false;
+    return round.requests.every((id) => round.decisions[id]?.witness && typeof round.decisions[id].relevant === 'boolean')
+      && round.requests.some((id) => {
+        const last = round.checked[id], next = round.decisions[id];
+        return last !== 'ready' && (last?.witness !== next.witness || last?.relevant !== next.relevant);
+      });
+  }
+  function checkParties() {
+    if (!canCheckParties()) return false;
+    const p = cur(), round = p.consultation, { requests, witnesses } = partiesDossier(round);
+    round.attempts++;
+    let wrong = 0, newlyWrong = 0;
+    for (const request of requests) {
+      const { id } = request, previous = round.checked[id], decision = round.decisions[id];
+      if (previous === 'ready') continue;
+      if (previous?.witness === decision.witness && previous?.relevant === decision.relevant) { wrong++; continue; }
+      const witnessRight = request.witness === decision.witness, relevantRight = request.relevant === decision.relevant;
+      const right = witnessRight && relevantRight;
+      round.checked[id] = right ? 'ready' : { ...decision, witnessRight, relevantRight };
+      state.tally[right ? 'right' : 'wrong']++;
+      if (right && !p.answers.includes(id)) p.answers.push(id);
+      if (!right) { wrong++; newlyWrong++; }
+    }
+    p.mistakes += newlyWrong;
+    wrongLast = wrong > 0;
+    if (wrong) {
+      setEvidence(current, 1, 'Consultation à corriger avant validation.');
+      save(); emit(); return true;
+    }
+    const result = witnesses.map((w) => {
+      const needs = requests.filter((request) => request.witness === w.id);
+      return w.role + ' : ' + needs.find((request) => request.relevant).label
+        + ' Autre demande : ' + needs.find((request) => !request.relevant).label;
+    }).join('\n');
+    finish('Bonne réponse ! La tablette distingue les besoins de prévention des autres demandes.', result);
     return true;
   }
   // l'assemblage peut se faire dans n'importe quel ordre : on choisit la tablette, puis sa fonction
@@ -611,7 +657,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     canAssignTask, queueTask, cancelTask, tasksOf, villageStep, survive, warnings, brain: (id) => brain[id],
     quantity, craft, craftCheck, useItem, transfer, rest, memberStatus, clauseQuests, clauseVerified, clauseProgress, clauseStatus,
     progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, verified,
-    begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
+    begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
     observe, validateDifferences, validateAssembly, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),
