@@ -71,8 +71,9 @@ H.onStep((t, dt) => {
   // Dylan's paper footsteps, one per step of his stride (1.15 units), on the beaten earth or the grass
   if (moved && dist < 2) { stride += dist; if (stride > 1.15) { stride -= 1.15; foot ^= 1; H.sound?.step({ surface: world.onPath?.(p.x, p.z) ? 'path' : 'grass', foot }); } }
   if (world.guide && world.near(world.guide)) world.guide = null;   // a place chosen on the map: the marker goes there until Dylan arrives
-  const site = world.guide || (!ui.surveyActive && campaign.nextSite()), s = site && world.SITES[site];
-  if (!s || (ui.mode && !ui.surveyWalk)) { pin.hidden = true; return; }
+  const site = !ui.evacuationActive && (world.guide || (!ui.surveyActive && campaign.nextSite()));
+  const s = ui.evacuationTarget || (site && world.SITES[site]);
+  if (!s || (ui.mode && !ui.surveyWalk && !ui.evacuationTarget)) { pin.hidden = true; return; }
   v.set(s.x, 5.2, s.z).project(H.camera);
   const off = Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.95;
   pin.hidden = false; pin.classList.toggle('edge', off);

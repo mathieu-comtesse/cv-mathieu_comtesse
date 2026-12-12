@@ -196,8 +196,64 @@ async function run() {
     });
     await page.getByRole('button', { name: 'Présenter le registre' }).click();
     assert(await page.evaluate(() => window.__thaleo.campaign.verified('Registre de maîtrise opérationnelle')));
+    await page.evaluate(() => {
+      const { cinema } = window.__thaleo;
+      for (let i = 0; i < 10 && cinema.playing; i++) cinema.stop();
+    });
+    await page.locator('#cine').waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    await page.evaluate(() => {
+      const { campaign, world } = window.__thaleo;
+      const prep = campaign.nextAction();
+      if (prep !== 'V17_PREPARE_FIRE' || !campaign.begin(prep)) throw new Error('Préparation absente');
+      campaign.dismissGuide();
+      const cards = campaign.current.cards;
+      for (const card of cards) campaign.submit(card.correct);
+      const { x, z } = world.SITES.foyer;
+      world.H.placeHero(x + 2.8, z + 1.4);
+      window.__papercraft.step(1, 25);
+    });
+    await page.locator('#prompt').click();
+    await page.getByRole('button', { name: 'Commencer', exact: true }).click();
+    await page.evaluate(() => window.__papercraft.step(1, 25));
+    assert(await page.evaluate(() => window.__thaleo.world.burn.lit.length > 0), 'Le feu doit être visible avant l’alerte');
+    await page.getByRole('button', { name: 'Sonner la corne', exact: true }).click();
+    const blocked = await page.evaluate(() => window.__thaleo.campaign.progress('V17_EVACUATION').evacuation.blocked);
+    const safe = blocked === 'west' ? 'east' : 'west';
+    await page.locator('[data-evacuation-route="' + blocked + '"]').click();
+    assert.equal(await page.evaluate(() => window.__thaleo.campaign.progress('V17_EVACUATION').evacuation.route), null);
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'au-feu-passages.png') });
+    }
+    await page.locator('[data-evacuation-route="' + safe + '"]').click();
+    await page.evaluate(async (side) => {
+      const { EVACUATION_ROUTES } = await import('/thaleolithic/evacuation.js');
+      const { world } = window.__thaleo;
+      world.H.placeHero(...EVACUATION_ROUTES[side].point);
+      window.__papercraft.step(0.35, 20);
+      const { x, z } = world.SITES.rassemblement;
+      world.H.placeHero(x, z);
+      window.__papercraft.step(1, 25);
+    }, safe);
+    assert(await page.evaluate(() => window.__thaleo.world.evacuating), 'Les habitants doivent partir sur le parcours sélectionné');
+    await page.getByRole('button', { name: 'Faire l’appel', exact: true }).first().click();
+    assert(await page.evaluate(() => {
+      const { campaign } = window.__thaleo;
+      return campaign.progress('V17_EVACUATION').evacuation.reported.length > 0 && !campaign.verified('Liste de rassemblement');
+    }), 'Un appel incomplet doit signaler les absences');
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'au-feu-appel.png') });
+    }
+    const roster = await page.evaluate(() => {
+      window.__papercraft.step(48, 20);
+      return window.__thaleo.world.assemblyRoster();
+    });
+    assert.equal(roster.present.length, roster.expected.length,
+      'Habitants encore en route : ' + roster.expected.filter((id) => !roster.present.includes(id)).join(', '));
+    await page.getByRole('button', { name: 'Faire l’appel', exact: true }).first().click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.verified('Liste de rassemblement')), 'L’appel complet doit valider la preuve');
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, preuve et reprise.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, reprise et évacuation complète.');
   } finally {
     await browser?.close();
     server.close();
