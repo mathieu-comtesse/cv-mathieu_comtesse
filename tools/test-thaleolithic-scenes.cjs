@@ -117,11 +117,18 @@ async function run() {
         if (!campaign.state.done.includes(id)) campaign.state.done.push(id);
       }
       campaign.state.flags['verified:M_V_ABRI'] = true;
+      campaign.state.flags['cine:GRAVURE'] = campaign.state.flags['cine:C02'] = true;
       const { x, z } = world.SITES.nork;
       if (!world.H.placeHero(x + 1, z + 1)) throw new Error('Dylan ne peut pas atteindre Ouways');
       window.__papercraft.step(1, 25);
     });
     await page.locator('#prompt').click();
+    await page.evaluate(() => {
+      const { cinema } = window.__thaleo;
+      // The checkpoint may unfold houses for earlier quests that the fixture has marked complete.
+      for (let i = 0; i < 10 && cinema.playing; i++) cinema.stop();
+    });
+    await page.waitForFunction(() => !document.body.classList.contains('cine-on'), undefined, { polling: 100 });
     await page.getByRole('button', { name: 'Commencer', exact: true }).click();
     await page.getByLabel('Itinéraire de la tournée').selectOption('foyer');
     assert.equal(await page.evaluate(() => window.__thaleo.world.guide), 'foyer');
@@ -129,7 +136,7 @@ async function run() {
       const { surveyPoint } = await import('/thaleolithic/field-survey.js');
       const { world } = window.__thaleo;
       const { x, z } = surveyPoint('difference1', world.SITES);
-      if (!world.H.placeHero(x, z)) throw new Error('Dylan ne peut pas atteindre le foyer');
+      if (!world.H.placeHero(x - 0.9, z + 1.1)) throw new Error('Dylan ne peut pas atteindre le foyer');
       window.__papercraft.step(0.35, 20);
     });
     const fieldPin = page.locator('[data-observation="difference1"]');
@@ -137,6 +144,10 @@ async function run() {
     if (process.env.THALEOLITHIC_SCENE_SHOTS) {
       await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'ouways-tournee.png') });
     }
+    await fieldPin.click();
+    assert(await page.getByRole('heading', { name: 'Feu dans la tente', exact: true }).isVisible());
+    await page.getByRole('button', { name: 'Retour sur le terrain' }).click();
+    await page.evaluate(() => window.__papercraft.step(1, 25));
     await page.keyboard.press('e');
     assert(await page.getByRole('heading', { name: 'Feu dans la tente', exact: true }).isVisible());
     assert.equal(await page.getByRole('button', { name: 'Inscrire au registre', exact: true }).count(), 0);
@@ -153,6 +164,25 @@ async function run() {
     await page.evaluate(() => window.__papercraft.step(1, 25));
     await page.locator('#prompt').click();
     assert.equal(await page.evaluate(() => window.__thaleo.campaign.differencesStatus().found), 1);
+    await page.evaluate(() => {
+      const { campaign } = window.__thaleo;
+      for (const [i, card] of campaign.current.cards.entries()) {
+        if (card.decoy || campaign.progress('V17_DIFFERENCES').answers.includes(card.id)) continue;
+        campaign.observe(i);
+        campaign.showDifferenceVersion('after');
+        if (!campaign.submit(card.correct)) throw new Error('Repère non inscrit : ' + card.id);
+      }
+    });
+    await page.getByRole('button', { name: 'Présenter le registre' }).click();
+    assert(await page.evaluate(() => window.__thaleo.world.guide === 'nork' && window.__thaleo.campaign.nextAction() === 'V17_DIFFERENCES'));
+    await page.evaluate(() => {
+      const { world } = window.__thaleo;
+      const { x, z } = world.SITES.nork;
+      world.H.placeHero(x + 1, z + 1);
+      window.__papercraft.step(0.1, 20);
+    });
+    await page.getByRole('button', { name: 'Présenter le registre' }).click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.verified('Registre de maîtrise opérationnelle')));
     assert.deepEqual(errors, []);
     console.log('PASS : WebGL, cadrages, repère terrain, comparaison, preuve et reprise.');
   } finally {
