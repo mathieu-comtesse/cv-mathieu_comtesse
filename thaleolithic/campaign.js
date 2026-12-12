@@ -200,8 +200,15 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       if (p.card || p.answers.length) p.guideSeen = true;
     }
     if (SHUFFLED.has(a.mode)) {
-      p.choiceOrders ??= a.cards.map((card) => shuffle(card.choices.map((_, i) => i)));
-      current = { ...a, cards: a.cards.map((card, i) => {
+      let cards = a.cards;
+      if (id === 'V17_PARTIES') {
+        // A saved quiz keeps its original order, including attempts started before shuffling.
+        const ids = a.cards.map((card) => card.id);
+        p.questionOrder ??= p.card === 0 ? shuffle(ids) : ids;
+        cards = p.questionOrder.map((cardId) => a.cards.find((card) => card.id === cardId));
+      }
+      p.choiceOrders ??= cards.map((card) => shuffle(card.choices.map((_, i) => i)));
+      current = { ...a, cards: cards.map((card, i) => {
         const order = p.choiceOrders[i];
         return { ...card, choices: order.map((index) => card.choices[index]), correct: order.indexOf(card.correct) };
       }) };
