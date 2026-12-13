@@ -633,3 +633,27 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
   .fire-plan-station .ico { width: 15px; height: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .fire-plan-map .transmitting { animation: none; } }
+
+/* The report and the improvement sheet share the paper table. */
+#panel.fire-debrief-board { width: min(940px, calc(100vw - 32px)); max-height: min(76dvh, calc(100dvh - 28px)); }
+.debrief-record { padding: 7px 10px; border: 1px solid #9a7951; border-radius: 5px 8px; background: #e9c796b0; }
+.debrief-record dl { display: flex; flex-wrap: wrap; gap: 5px 16px; margin: 0; }
+.debrief-record p, .debrief-record dd { margin: 0; font-size: .82rem; overflow-wrap: anywhere; }
+.debrief-record dt { font-size: .72rem; color: #64402d; font-weight: bold; }
+.debrief-goal { margin: 9px 0 6px; font-size: 1.05rem; }
+.debrief-sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.debrief-slot { min-width: 0; margin: 0; padding: 5px 7px 7px; border: 1px solid #987650; border-radius: 5px 7px; }
+.debrief-slot legend { color: #4a2d20; font-size: .78rem; font-weight: bold; }
+.debrief-slot .btn { display: block; width: 100%; padding: 5px 7px; margin: 4px 0 1px; min-height: 42px; text-align: left; font-size: .81rem; line-height: 1.24; }
+.debrief-slot .btn[aria-pressed="true"] { outline: 2px solid #8a4926; outline-offset: -2px; background-color: #eed29b; }
+.debrief-ready { display: flex; align-items: flex-start; gap: 5px; margin: 2px 0; font-size: .82rem; color: #36502b; }
+.debrief-ready .ico { width: 17px; height: 17px; flex: none; }
+.debrief-hint, .debrief-feedback { margin: 5px 0 0; font-size: .8rem; }
+.debrief-hint { color: #7a2d22; }
+.debrief-feedback:empty { display: none; }
+@media (max-width: 640px) {
+  #panel.fire-debrief-board { width: calc(100vw - 24px); max-height: min(82dvh, calc(100dvh - 20px)); }
+  #panel.fire-debrief-board #panel-body { padding: 16px 14px; }
+  .debrief-sheet { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .debrief-record dl { gap: 4px 10px; }
+}

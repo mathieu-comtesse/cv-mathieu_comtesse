@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createCampaign, MENHIR_ACTION } from '../thaleolithic/campaign.js';
 import { CONTEXT_PARTIES, partiesDossier } from '../thaleolithic/context-parties.js';
 import { FIRE_PLAN, FIRE_SUPPLIES } from '../thaleolithic/fire-plan.js';
+import { DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from '../thaleolithic/fire-debrief.js';
 const R = (f) => JSON.parse(readFileSync(new URL('../thaleolithic/Source/Resources/' + f, import.meta.url), 'utf8'));
 const c = createCampaign({ v17: R('CampaignV17.json'), menhir: R('MenhirDuel.json'), base: R('UngaBungaCampaign.json'), legacy: R('UngaBungaQuests.json') });
 const fail = [], check = (ok, msg) => { if (!ok) fail.push(msg); };
@@ -103,6 +104,18 @@ while (c.nextAction() && guard++ < 60) {
     check(c.restartEvacuation() && !c.timedOut && !c.progress(id).evacuation.checkpoint, 'évacuation : nouvel essai impossible');
     c.soundEvacuationAlarm(); c.chooseEvacuationRoute(safe); c.reachEvacuationCheckpoint();
     check(c.recordRollCall(true, ['mathilde', 'tarek'], ['mathilde', 'tarek']), 'évacuation : appel complet refusé');
+  } else if (a.id === FIRE_DEBRIEF) {
+    const facts = fireDebriefFacts(c.progress('V17_EVACUATION'));
+    check(facts?.retries === 1 && facts.people === 2, 'débriefing : faits de l’exercice incomplets');
+    check(c.progress(id).fireDebrief.caseId === 'delay', 'débriefing : priorité non adaptée au délai dépassé');
+    check(newFireDebrief({retries: 0, triedBlockedPassage: true, reported: []}).caseId === 'passage'
+      && newFireDebrief({retries: 0, triedBlockedPassage: false, reported: ['mathilde']}).caseId === 'count'
+      && newFireDebrief(null).caseId === 'followup', 'débriefing : variantes de reprise et de bilan incomplètes');
+    check(!c.testFireDebrief() && !c.fileFireDebrief(), 'débriefing : preuve sans fiche');
+    for (const slot of Object.keys(DEBRIEF_SLOTS)) c.chooseDebriefCard(slot, slot === 'check' ? 'revise' : 'ready');
+    check(c.testFireDebrief() && !c.fileFireDebrief() && !c.chooseDebriefCard('action', 'revise'), 'débriefing : une erreur valide la fiche ou déverrouille une ligne');
+    check(c.chooseDebriefCard('check', 'ready') && c.testFireDebrief() && !c.verified(a.evidence), 'débriefing : test incomplet ou preuve anticipée');
+    check(c.fileFireDebrief() && c.verified(a.evidence), 'débriefing : fiche éprouvée non inscrite');
   } else if (a.mode === 'allocation') {
     c.allocate(0, 3); c.allocate(1, 3); c.allocate(2, 3); check(c.confirmAllocation() && c.progress(id).mistakes === 1 && /Répartition corrigée/.test(c.feedback), 'répartition fausse : elle doit être corrigée, comptée et validée');
   } else if (a.mode === 'assemble') {

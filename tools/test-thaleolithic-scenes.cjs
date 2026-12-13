@@ -276,8 +276,34 @@ async function run() {
       'Habitants encore en route : ' + roster.expected.filter((id) => !roster.present.includes(id)).join(', '));
     await page.getByRole('button', { name: 'Faire l’appel', exact: true }).first().click();
     assert(await page.evaluate(() => window.__thaleo.campaign.verified('Liste de rassemblement')), 'L’appel complet doit valider la preuve');
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    await page.evaluate(() => {
+      const { world } = window.__thaleo;
+      const { x, z } = world.SITES.nork;
+      world.H.placeHero(x + 1, z + 1);
+      window.__papercraft.step(1, 25);
+    });
+    await page.locator('#prompt').click();
+    await page.getByRole('button', { name: 'Commencer', exact: true }).click();
+    const record = page.locator('.debrief-record');
+    assert.match(await record.innerText(), /Absences signalées/);
+    assert.match(await record.innerText(), /Passage enfumé proposé/);
+    const cardChoice = (slot, card) => page.locator('[data-debrief-slot="' + slot + '"] [data-debrief-card="' + card + '"]');
+    await cardChoice('action', 'ready').click();
+    await cardChoice('lead', 'ready').click();
+    await cardChoice('check', 'revise').click();
+    await page.getByRole('button', { name: 'Tester la fiche' }).click();
+    assert.equal(await page.locator('.debrief-hint').count(), 1);
+    assert(!await page.evaluate(() => window.__thaleo.campaign.verified('Retour d’expérience de l’urgence')));
+    await cardChoice('check', 'ready').click();
+    await page.getByRole('button', { name: 'Tester la fiche' }).click();
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'au-feu-debriefing.png') });
+    }
+    await page.getByRole('button', { name: 'Inscrire l’amélioration' }).click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.verified('Retour d’expérience de l’urgence')));
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan et évacuation complète.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation et retour d’expérience.');
   } finally {
     await browser?.close();
     server.close();
