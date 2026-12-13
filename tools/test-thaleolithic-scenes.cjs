@@ -43,7 +43,7 @@ async function run() {
       await page.goto(origin + '/thaleolithic/?capture&q=4', { waitUntil: 'domcontentloaded' });
       const deadline = Date.now() + 120000;
       let ready = false;
-      while (!ready && Date.now() < deadline) {
+      while (!ready && !errors.length && Date.now() < deadline) {
         ready = await page.evaluate(() => Boolean(window.__thaleo && window.__papercraft));
         if (!ready) await new Promise((resolve) => setTimeout(resolve, 250));
       }
