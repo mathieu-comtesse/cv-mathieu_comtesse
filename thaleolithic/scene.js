@@ -627,7 +627,7 @@ export function buildVillage(campaign) {
 
   // ---- the villagers -------------------------------------------------------------------------------------------------
   const lips = new THREE.CircleGeometry(1,10);
-  const lipInk = new THREE.MeshBasicMaterial({color:0x49232b,side:THREE.DoubleSide});
+  const lipInk = new THREE.MeshStandardMaterial({color:0x49232b,roughness:1,side:THREE.DoubleSide});   // printed ink: lit and shaded like the card it is on
   const people = {};
   for (const id of Object.keys(LOOK)) {
     const home = HOME[id], [x, z] = typeof home === 'string' ? [SITES[home].x, SITES[home].z] : home;
@@ -709,48 +709,14 @@ export function buildVillage(campaign) {
   // ---- weather and light: gusts in the pines, rain with the métamorphose and in showers after it, the low sun turning
   // slowly, clouds dimming it, the fires and torches flickering; the grade cools and softens under the rain
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
-  const contact = new THREE.Mesh(new THREE.CircleGeometry(1,16), new THREE.MeshBasicMaterial({
-    color:0x412436, transparent:true, opacity:.24, depthWrite:false
-  }));
-  contact.rotation.x = -Math.PI/2; contact.scale.set(.84,.46,1);
-  H.scene.add(contact);
-  // One draw for the eight small paper scraps at Dylan's feet.
-  const scraps = new THREE.InstancedMesh(new THREE.PlaneGeometry(.12,.08),
-    new THREE.MeshBasicMaterial({ color:0xe9b16c, side:THREE.DoubleSide }), 8);
-  scraps.frustumCulled = false; H.scene.add(scraps);
-  const footScrap = new THREE.Object3D(), footprints = Array.from({length:8},()=>({age:1}));
-  let footIndex=0, stepDistance=0, oldX=2, oldZ=3;
-  const pennant = new THREE.Mesh(new THREE.PlaneGeometry(1.1,.72), new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
-  pennant.position.set(SITES.stockage.x,3.8,SITES.stockage.z);
-  H.scene.add(pennant);
-  let record;
-  H.onStep((t,dt)=>{
-    const {x,y,z}=hero.group.position, distance=Math.hypot(x-oldX,z-oldZ);
-    contact.position.set(x,y+.018,z); contact.visible=hero.group.visible && !hero.held;
-    if (record!==H.shiftRecord) {
-      record=H.shiftRecord;
-      pennant.material.color.setHex(record?.log.find(r=>r.id==='control')?.ok ? 0x50886b : 0xb44432);
-    }
-    pennant.visible=!!record; pennant.rotation.y=quiet.matches ? .15 : .15+.15*Math.sin(t*3);
-    if(!quiet.matches && distance<1 && contact.visible && weather.rain<.35 && !H.titleActive?.()) {
-      stepDistance+=distance;
-      if(stepDistance>.56) {
-        stepDistance=0;
-        Object.assign(footprints[footIndex++%8],{age:0,x:oldX,y,z:oldZ});
-      }
-    }
-    oldX=x; oldZ=z;
-    let n=0;
-    for(const f of footprints) {
-      f.age+=dt;
-      if(f.age>=.46 || quiet.matches) continue;
-      const u=f.age/.46;
-      footScrap.position.set(f.x+.18*Math.sin(f.x*6)*u,f.y+.05+.25*Math.sin(u*Math.PI),f.z+.15*u);
-      footScrap.rotation.set(u*5,u*4,u*7); footScrap.scale.setScalar(1-u); footScrap.updateMatrix();
-      scraps.setMatrixAt(n++,footScrap.matrix);
-    }
-    scraps.count=n; scraps.visible=n>0; if(n) scraps.instanceMatrix.needsUpdate=true;
-  });
+  // the last field round's verdict on the passage control, told by the village itself: a printed paper pennant that
+  // pops up at the storage yard on its hinge, sage when the passage held, red when it failed (no flat coloured plate)
+  const pennant = (c) => P2.drawnPiece((g, ink) => { g.fillStyle = ink('#5a3a22'); D.rect(g, -0.07, 0, 0.14, 3.3); g.fillStyle = ink(c); D.poly(g, [[0.05, 3.2], [1.35, 2.85], [0.05, 2.35]]); g.fillStyle = ink('#efe0c2', 'print'); D.ell(g, 0.48, 2.8, 0.13, 0.13); }, { w: 1.6, h: 3.5, name: 'pennant' });
+  const controlOk = () => H.shiftRecord?.log?.find((r) => r.id === 'control')?.ok === true;
+  staged(() => !!H.shiftRecord && controlOk(), () => popup(...pennant('#50886b'), { x: SITES.stockage.x + 1.4, z: SITES.stockage.z + 0.9, scale: 1.1 }));
+  staged(() => !!H.shiftRecord && !controlOk(), () => popup(...pennant('#b44432'), { x: SITES.stockage.x + 1.4, z: SITES.stockage.z + 0.9, scale: 1.1 }));
+  let shownRecord = H.shiftRecord;
+  H.onStep(() => { if (shownRecord !== H.shiftRecord) { shownRecord = H.shiftRecord; sync(); } });
   const weather = { rain: 0, gust: 0.4, forced: null, base: null, gustBoost: 0, sunSpeed: 1, sunPhase: 0 };
   const flick = (t, i) => 0.5 + 0.5 * Math.sin(t * 9.1 + i * 1.7) * Math.sin(t * 13.7 + i * 0.6);
   H.onStep((t, dt) => {
