@@ -35,8 +35,21 @@ export function createNav({ world, campaign, ui, cinema }) {
     const pos = [], uv = [], idx = [], w = 0.28;
     keep.forEach(([[x, z], l], i) => { const a = keep[Math.max(0, i - 1)][0], b = keep[Math.min(keep.length - 1, i + 1)][0], tx = b[0] - a[0], tz = b[1] - a[1], tl = Math.hypot(tx, tz) || 1, nx = -tz / tl, nz = tx / tl;
       pos.push(x + nx * w, 0.07, z + nz * w, x - nx * w, 0.07, z - nz * w); uv.push(l / 1.4, 0, l / 1.4, 1); if (i) { const k = (i - 1) * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } });
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-    ribbon.geometry.dispose(); ribbon.geometry = g;
+    let g = ribbon.geometry;
+    if (!g.index || idx.length > g.index.count || pos.length > g.attributes.position.array.length) {
+      g.dispose(); g = ribbon.geometry = new THREE.BufferGeometry();
+      const n = Math.max(128, keep.length * 2);
+      for (const [key, width] of [['position',3], ['uv',2], ['normal',3]]) {
+        const attr = new THREE.BufferAttribute(new Float32Array(n * 2 * width), width);
+        if (key === 'normal') for (let i=0; i<n*2; i++) attr.setY(i,1);
+        g.setAttribute(key, attr.setUsage(THREE.DynamicDrawUsage));
+      }
+      g.setIndex(new THREE.BufferAttribute(new Uint16Array(n * 6), 1));
+    }
+    for (const [attr, values] of [[g.attributes.position,pos],[g.attributes.uv,uv],[g.index,idx]]) {
+      attr.array.set(values); attr.needsUpdate = true;
+    }
+    g.setDrawRange(0,idx.length);
   }
 
   // ---- the beacons: a column of light, a glowing paper star that bobs, a warm light on the ground ---------------------
@@ -66,17 +79,36 @@ export function createNav({ world, campaign, ui, cinema }) {
   const rt = new THREE.WebGLRenderTarget(PXW, PXH, { colorSpace: THREE.SRGBColorSpace }), pix = new Uint8Array(PXW * PXH * 4);
   const plate = document.createElement('canvas'); plate.width = PXW; plate.height = PXH;
   const map = { image: null, bounds: A, w: PXW, h: PXH, version: 0 };
-  function shoot() {
+  const g = plate.getContext('2d'), im = g.createImageData(PXW, PXH);
+  let reading = false, miniIn = 0;
+  async function shoot() {
+    if (reading) return;
+    reading = true;
+    try {
     const R = H.renderer, prev = R.getRenderTarget(), vis = [ribbon.visible, main.g.visible, ...dangers.map((b) => b.g.visible)];
     ribbon.visible = main.g.visible = false; dangers.forEach((b) => { b.g.visible = false; });
-    R.setRenderTarget(rt); R.clear(); R.render(H.scene, ortho); R.readRenderTargetPixels(rt, 0, 0, PXW, PXH, pix); R.setRenderTarget(prev);
+    let job;
+    try {
+      R.setRenderTarget(rt); R.clear(); R.render(H.scene, ortho);
+      job = R.readRenderTargetPixelsAsync?.(rt, 0, 0, PXW, PXH, pix);
+      if (!job) R.readRenderTargetPixels(rt, 0, 0, PXW, PXH, pix);
+    } finally {
+      R.setRenderTarget(prev);
     [ribbon.visible, main.g.visible] = vis; dangers.forEach((b, i) => { b.g.visible = vis[2 + i]; });
-    const g = plate.getContext('2d'), im = g.createImageData(PXW, PXH);
+    }
+    await job;
     for (let y = 0; y < PXH; y++) im.data.set(pix.subarray((PXH - 1 - y) * PXW * 4, (PXH - y) * PXW * 4), y * PXW * 4);   // GL rows bottom-up
     g.putImageData(im, 0, 0);
     // printed like a paper plate: warmed, a little faded
     g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(244,226,190,.55)'; g.fillRect(0, 0, PXW, PXH); g.globalCompositeOperation = 'source-over';
-    map.image = plate.toDataURL('image/jpeg', 0.86); map.version++;
+    const blob = await new Promise(resolve => plate.toBlob(resolve, 'image/jpeg', .86));
+    if (!blob) throw Error('Carte indisponible');
+    const old = map.image;
+    map.image = URL.createObjectURL(blob); map.version++;
+    if (old) URL.revokeObjectURL(old);
+    } catch (error) {
+      console.warn('Nouvel essai de carte', error); shotIn = 5;
+    } finally { reading = false; }
   }
   const mini = document.getElementById('minimap'), mctx = mini?.getContext('2d');
   const toPx = (x, z, W, Hh, view) => [((x - view.x0) / (view.x1 - view.x0)) * W, ((z - view.z0) / (view.z1 - view.z0)) * Hh];
@@ -117,12 +149,15 @@ export function createNav({ world, campaign, ui, cinema }) {
     dangers.forEach((b, i) => { const x = ex[i], sp = x && world.SITES[x.site]; b.g.visible = !!sp; if (!sp) return; b.g.position.set(sp.x + 1.6, 0, sp.z - 1.2); b.orb.position.y = b.h * 0.62 + 0.2 * Math.sin(t * 2.3 + i); b.ring.scale.setScalar(1 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4 + i))); });
     // the conversation camera
     const activity = !reduceMotion.matches && !cine && ui.mode === 'activity' ? campaign.current : null;
-    const context = activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES || activity?.id === FIRE_PLAN || activity?.id === FIRE_DEBRIEF || activity?.id === PERFORMANCE_BOARD || activity?.id === AUDIT || activity?.id === REVIEW || activity?.id === CORRECTIVE || activity?.id === IMPROVE;
+    const context = !!activity && document.body.classList.contains('context-playing') || activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES || activity?.id === FIRE_PLAN || activity?.id === FIRE_DEBRIEF || activity?.id === PERFORMANCE_BOARD || activity?.id === AUDIT || activity?.id === REVIEW || activity?.id === CORRECTIVE || activity?.id === IMPROVE;
     const dl = !reduceMotion.matches && !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
     const inspection = activity ? ui.surveyFocus : null;
     const framing = !!dl || context || !!inspection;
     const who = context ? activity.actor : dl ? speakerId(dl.speaker) : null;
     const p = who && world.people[who];
+    // Hold a two-shot, then gently favour the current speaker without crossing the axis.
+    const desired = dl && p ? .68 : .5;
+    cam.weight = (cam.weight ?? .5) + (desired - (cam.weight ?? .5)) * (1-Math.exp(-dt*5));
     if (framing && cam.d0 === null) {
       cam.d0 = H.view.dist;
       cam.from = [H.target.x, H.target.y, H.target.z];
@@ -142,7 +177,7 @@ export function createNav({ world, campaign, ui, cinema }) {
         const panelOffset = activity?.id === CONTEXT_PARTIES ? (innerWidth > 640 ? 11 : 14) : (innerWidth > 640 ? 7 : 11);
         cam.to = inspection ? [inspection.x - endDistance * 0.11, 1.25, inspection.z + 1.5, endDistance] : site
           ? [site.x - 0.6, 0.7, site.z + panelOffset, endDistance]
-          : [(p ? (hp.x + p.x) / 2 : hp.x) - endDistance * 0.2, 1.7, p ? (hp.z + p.z) / 2 : hp.z, endDistance];
+          : [hp.x + (p ? (p.x-hp.x)*cam.weight : 0) - endDistance * 0.2, 1.7, hp.z + (p ? (p.z-hp.z)*cam.weight : 0), endDistance];
       }
       if (cam.k > 0) {
         const e = ease(cam.k), [x, y, z] = cam.from, [tx, ty, tz, dist] = cam.to;
@@ -160,7 +195,7 @@ export function createNav({ world, campaign, ui, cinema }) {
     if (!document.body.classList.contains('context-playing')) {
       shotIn -= dt;
       if (shotIn <= 0 && !cine) { shoot(); shotIn = 60; dirty = false; }
-      drawMini();
+      if (!cine && (miniIn -= dt) <= 0) { drawMini(); miniIn = 1 / 15; }
     }
   }
   return { step, map, get route() { return path; }, shoot };
