@@ -11,6 +11,7 @@ import { FIELD_SURVEY } from './field-survey.js';
 import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
 import { FIRE_PLAN, FIRE_STATIONS, FIRE_SUPPLIES, newFirePlan } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from './fire-debrief.js';
+import { REVIEW, newReview, remainingDays, reviewMinutes } from './review.js';
 import { AUDIT, MISSING, auditRecord, auditReport, newAudit } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS, newPerformanceBoard, performanceReadings } from './performance-board.js';
 
@@ -73,7 +74,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
   // Keep the order where choices act as fixed controls (swipe, assembly, allocation).
-  const SHUFFLED = new Set(['risk', 'scope', 'corrective', 'review', 'improvement', 'debrief', 'vote', 'briefing', 'differences']);
+  const SHUFFLED = new Set(['risk', 'scope', 'corrective', 'improvement', 'debrief', 'vote', 'briefing', 'differences']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
@@ -95,7 +96,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_DEBRIEF_FIRE: 'Regarde ce que la tribu a vécu pendant l’exercice. Prépare une amélioration, désigne qui la suivra et décide comment la vérifier.',
     V17_DASHBOARD: 'J’ai gravé les critères sur ces pierres. Retourne-les pour lire les relevés de ton exercice, puis classe-les par résultat.',
     V17_AUDIT: 'Ouvre le Carnet. Associe chaque pièce à son critère, signale les pièces manquantes puis présente les constats au conseil.',
-    V17_REVIEW: 'La revue au Grand Menhir, c’est moi qui préside. Enfin, Mathieu prépare et je préside. Aide-nous à décider.',
+    V17_REVIEW: 'Le conseil se réunit. Examine les trois dossiers, répartis les journées de travail et choisis quelle équipe recevra le renfort.',
     V17_CORRECTIVE: 'Quand quelque chose cloche, on corrige, puis on cherche pourquoi. Et on vérifie que ça ne revient pas.',
     V17_IMPROVE: 'Le cycle suivant ! Encore ? Bon. Qu’est-ce qu’on améliore, cette fois ?',
   };
@@ -203,6 +204,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.consultation = partiesRound();
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === REVIEW && !p.review) p.review = newReview(state.evidence, state.progress, activities.get(AUDIT).cards);
     if (id === AUDIT && !p.audit) p.audit = newAudit(a.cards, state.evidence);
     if (id === PERFORMANCE_BOARD && !p.performanceBoard) p.performanceBoard = newPerformanceBoard(performance());
     if (id === FIRE_DEBRIEF && !p.fireDebrief) p.fireDebrief = newFireDebrief(fireDebriefFacts(state.progress[EVACUATION]));
@@ -221,7 +223,9 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     } else current = a;
     timedOut = p.evacuation?.expired === true;
     feedback = timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
-    if (id === AUDIT && p.audit.reviewed) {
+    if (id === REVIEW && p.review.approved) {
+      setEvidence(a, 2, 'Décisions prises. Restitution aux équipes en attente.');
+    } else if (id === AUDIT && p.audit.reviewed) {
       feedback = 'Les pièces ont été examinées. Présente les constats au conseil.';
       setEvidence(a, 2, auditReport(a.cards, state.evidence, p.audit.order));
     } else if (id === FIRE_PLAN && p.firePlan.phase !== 'place') {
@@ -237,7 +241,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF, PERFORMANCE_BOARD, AUDIT].includes(current.id)) return false;
+    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF, PERFORMANCE_BOARD, AUDIT, REVIEW].includes(current.id)) return false;
     const a = current, p = cur();
     if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -711,6 +715,40 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       auditReport(current.cards, state.evidence, round.order));
     return true;
   }
+  const council = () => current?.id === REVIEW && !guideOpen() ? cur().review : null;
+  function readDossier(id) {
+    const review = council();
+    if (!review || review.approved || !review.order.includes(id) || review.seen.includes(id)) return false;
+    review.seen.push(id);
+    save(); return true;
+  }
+  function allocateDay(id, change) {
+    const review = council();
+    if (!review || review.approved || !review.seen.includes(id) || ![-1, 1].includes(change)) return false;
+    const days = review.days[id] + change;
+    if (days < 0 || days > review.projects[id].minimum + 1 || change > remainingDays(review)) return false;
+    review.days[id] = days;
+    setEvidence(current, 1, 'Répartition des journées en discussion.');
+    save(); emit(); return true;
+  }
+  function canApproveReview() {
+    const review = council();
+    return !!review && !review.approved && remainingDays(review) === 0
+      && review.order.every((id) => review.seen.includes(id) && review.days[id] >= review.projects[id].minimum);
+  }
+  function approveReview() {
+    if (!canApproveReview()) return false;
+    council().approved = true;
+    setEvidence(current, 2, 'Décisions prises. Restitution aux équipes en attente.');
+    save(); emit(); return true;
+  }
+  function communicateReview() {
+    const review = council();
+    if (!review?.approved) return false;
+    state.tally.right++;
+    finish('Aurélien transmet les décisions et inscrit les suites au Carnet.', reviewMinutes(review));
+    return true;
+  }
   function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
   function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
     const a = current, p = cur();
@@ -1002,6 +1040,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
     placeFireSupply, canCheckFirePlan, checkFirePlan, testFireSignal,
     chooseDebriefCard, canTestFireDebrief, testFireDebrief, fileFireDebrief,
+    readDossier, allocateDay, canApproveReview, approveReview, communicateReview,
     selectAuditDocument, linkAuditDocument, canCheckAudit, checkAudit, presentAudit,
     performance, readPerformanceStone, placePerformanceStone, canCheckPerformance, checkPerformance,
     observe, showDifferenceVersion, leaveDifference, validateDifferences, soundEvacuationAlarm, chooseEvacuationRoute, reachEvacuationCheckpoint, recordRollCall, restartEvacuation, retryTimer, tick, duel, reset, save,

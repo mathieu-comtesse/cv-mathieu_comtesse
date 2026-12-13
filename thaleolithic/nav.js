@@ -8,6 +8,7 @@ import { CONTEXT_SORT } from './context-sort.js';
 import { CONTEXT_PARTIES } from './context-parties.js';
 import { FIRE_PLAN } from './fire-plan.js';
 import { FIRE_DEBRIEF } from './fire-debrief.js';
+import { REVIEW } from './review.js';
 import { AUDIT } from './audit.js';
 import { PERFORMANCE_BOARD } from './performance-board.js';
 
@@ -115,7 +116,7 @@ export function createNav({ world, campaign, ui, cinema }) {
     dangers.forEach((b, i) => { const x = ex[i], sp = x && world.SITES[x.site]; b.g.visible = !!sp; if (!sp) return; b.g.position.set(sp.x + 1.6, 0, sp.z - 1.2); b.orb.position.y = b.h * 0.62 + 0.2 * Math.sin(t * 2.3 + i); b.ring.scale.setScalar(1 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4 + i))); });
     // the conversation camera
     const activity = !reduceMotion.matches && !cine && ui.mode === 'activity' ? campaign.current : null;
-    const context = activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES || activity?.id === FIRE_PLAN || activity?.id === FIRE_DEBRIEF || activity?.id === PERFORMANCE_BOARD || activity?.id === AUDIT;
+    const context = activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES || activity?.id === FIRE_PLAN || activity?.id === FIRE_DEBRIEF || activity?.id === PERFORMANCE_BOARD || activity?.id === AUDIT || activity?.id === REVIEW;
     const dl = !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
     const inspection = activity ? ui.surveyFocus : null;
     const framing = !!dl || context || !!inspection;
