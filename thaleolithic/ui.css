@@ -707,3 +707,13 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
   #panel.audit-board { max-height: 83dvh; }
   .audit-desk { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+.audit-report details + details { border-top: 1px solid #99755575; }
+.audit-report summary { cursor: pointer; padding: 8px 0; font-weight: bold; }
+.audit-report small { display: inline-block; color: #355126; margin-left: 5px; font-size: .79rem; }
+.audit-report .missing small { color: #8d321d; }
+.audit-report p { margin: 0 0 8px 15px; font-size: .82rem; }
+#panel.audit-board #panel-body { padding-right: 44px; }
+@media (max-width: 640px) {
+  #panel.audit-board #panel-body { padding-right: 36px; }
+  .audit-report summary { min-height: 44px; }
+}
