@@ -796,8 +796,7 @@ export function createUI(campaign, world) {
         const next = body.querySelector('[data-tile="' + cell + '"]');
         next?.focus({ preventScroll: true });
         if (!still() && !improving) {
-          const arrow = next.querySelector('i');
-          arrow.animate([{ rotate: '-90deg' }, { rotate: '0deg' }], { duration: 160, easing: 'ease-out' });
+          next?.querySelector('.ico')?.animate([{ rotate: '-90deg' }, { rotate: '0deg' }], { duration: 160, easing: 'ease-out' });
         }
       }, 'route-square');
       square.dataset.tile = cell;
