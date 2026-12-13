@@ -718,7 +718,7 @@ export function buildVillage(campaign) {
   const scraps = new THREE.InstancedMesh(new THREE.PlaneGeometry(.12,.08),
     new THREE.MeshBasicMaterial({ color:0xe9b16c, side:THREE.DoubleSide }), 8);
   scraps.frustumCulled = false; H.scene.add(scraps);
-  const piece = new THREE.Object3D(), footprints = Array.from({length:8},()=>({age:1}));
+  const footScrap = new THREE.Object3D(), footprints = Array.from({length:8},()=>({age:1}));
   let footIndex=0, stepDistance=0, oldX=2, oldZ=3;
   const pennant = new THREE.Mesh(new THREE.PlaneGeometry(1.1,.72), new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
   pennant.position.set(SITES.stockage.x,3.8,SITES.stockage.z);
@@ -745,9 +745,9 @@ export function buildVillage(campaign) {
       f.age+=dt;
       if(f.age>=.46 || quiet.matches) continue;
       const u=f.age/.46;
-      piece.position.set(f.x+.18*Math.sin(f.x*6)*u,f.y+.05+.25*Math.sin(u*Math.PI),f.z+.15*u);
-      piece.rotation.set(u*5,u*4,u*7); piece.scale.setScalar(1-u); piece.updateMatrix();
-      scraps.setMatrixAt(n++,piece.matrix);
+      footScrap.position.set(f.x+.18*Math.sin(f.x*6)*u,f.y+.05+.25*Math.sin(u*Math.PI),f.z+.15*u);
+      footScrap.rotation.set(u*5,u*4,u*7); footScrap.scale.setScalar(1-u); footScrap.updateMatrix();
+      scraps.setMatrixAt(n++,footScrap.matrix);
     }
     scraps.count=n; scraps.visible=n>0; if(n) scraps.instanceMatrix.needsUpdate=true;
   });
