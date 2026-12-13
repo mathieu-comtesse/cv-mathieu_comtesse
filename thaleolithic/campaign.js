@@ -10,6 +10,7 @@ import { CONTEXT_PARTIES, partiesDossier, partiesRound } from './context-parties
 import { FIELD_SURVEY } from './field-survey.js';
 import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
 import { FIRE_PLAN, FIRE_STATIONS, FIRE_SUPPLIES, newFirePlan } from './fire-plan.js';
+import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from './fire-debrief.js';
 
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
@@ -89,7 +90,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_DOCUMENTS: 'Des tablettes partout. À garder, à mettre à jour, à jeter ? Fais le tri, d’un geste.',
     V17_PREPARE_FIRE: 'Les moyens d’urgence sont en tas, près du foyer. Répartis-les sur le plan, puis lance un essai d’alerte avec le point de rassemblement.',
     V17_EVACUATION: 'Dylan, la fumée gagne un passage. Donne l’alerte, guide la tribu par le passage dégagé et fais l’appel au rassemblement.',
-    V17_DEBRIEF_FIRE: 'Tout le monde va bien ? Alors on tire les leçons, tant que ça sent encore la fumée.',
+    V17_DEBRIEF_FIRE: 'Regarde ce que la tribu a vécu pendant l’exercice. Prépare une amélioration, désigne qui la suivra et décide comment la vérifier.',
     V17_DASHBOARD: 'Les pierres savent compter, à condition qu’on les aligne. Lis le tableau et dis-moi ce qu’il raconte.',
     V17_AUDIT: 'Les esprits ont convoqué leur conseil. Ils veulent des preuves, pas des promesses. Montre-leur ce qui est vérifié.',
     V17_REVIEW: 'La revue au Grand Menhir, c’est moi qui préside. Enfin, Mathieu prépare et je préside. Aide-nous à décider.',
@@ -200,13 +201,14 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.consultation = partiesRound();
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === FIRE_DEBRIEF && !p.fireDebrief) p.fireDebrief = newFireDebrief(fireDebriefFacts(state.progress[EVACUATION]));
     if (id === FIRE_PLAN && !p.firePlan) p.firePlan = newFirePlan(a.cards);
     if (id === EVACUATION && !p.evacuation) {
       p.evacuation = newEvacuation();
       p.seconds = 0;
     }
     if (id === FIELD_SURVEY && !p.surveyViews) { p.surveyViews = {}; p.observed = false; }
-    if (SHUFFLED.has(a.mode)) {
+    if (id !== FIRE_DEBRIEF && SHUFFLED.has(a.mode)) {
       p.choiceOrders ??= a.cards.map((card) => shuffle(card.choices.map((_, i) => i)));
       current = { ...a, cards: a.cards.map((card, i) => {
         const order = p.choiceOrders[i];
@@ -218,6 +220,9 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     if (id === FIRE_PLAN && p.firePlan.phase !== 'place') {
       feedback = p.firePlan.phase === 'receive' ? 'Signal d’essai envoyé. Confirme sa réception au point de rassemblement.' : 'Dispositif en place. Essai d’alerte à réaliser.';
       setEvidence(a, 2, feedback);
+    } else if (id === FIRE_DEBRIEF && p.fireDebrief.tested) {
+      feedback = 'Contrôle simulé terminé. Inscris la fiche dans le Carnet.';
+      setEvidence(a, 2, feedback);
     } else setEvidence(a, p.worked ? 2 : p.answers.length ? 1 : 0, p.worked ? a.measure : 'Activité observée, décisions et acquis conservés.');
     save(); emit(); return true;
   }
@@ -225,7 +230,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION].includes(current.id)) return false;
+    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF].includes(current.id)) return false;
     const a = current, p = cur();
     if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -550,10 +555,58 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function restartEvacuation() {
     if (current?.id !== EVACUATION || !timedOut) return false;
     const p = cur();
-    p.evacuation = newEvacuation(p.evacuation.blocked);
+    const previous = p.evacuation;
+    p.evacuation = { ...newEvacuation(previous.blocked), retries: (previous.retries || 0) + 1 };
     p.seconds = 0; timedOut = false; wrongLast = false; feedback = '';
     setEvidence(current, 0, 'Nouvel essai de l’exercice.');
     save(); emit(); return true;
+  }
+  const fireDebrief = () => current?.id === FIRE_DEBRIEF && !guideOpen() ? cur().fireDebrief : null;
+  function chooseDebriefCard(slot, card) {
+    const debrief = fireDebrief();
+    if (!debrief || debrief.tested || !Object.hasOwn(DEBRIEF_SLOTS, slot)
+      || !debrief.orders[slot].includes(card) || debrief.checked[slot] === 'ready') return false;
+    debrief.selected[slot] = card;
+    save(); emit(); return true;
+  }
+  function canTestFireDebrief() {
+    const debrief = fireDebrief(), slots = Object.keys(DEBRIEF_SLOTS);
+    return !!debrief && !debrief.tested && slots.every((slot) => debrief.selected[slot])
+      && slots.some((slot) => debrief.selected[slot] !== debrief.checked[slot]);
+  }
+  function testFireDebrief() {
+    if (!canTestFireDebrief()) return false;
+    const debrief = fireDebrief();
+    for (const slot of Object.keys(DEBRIEF_SLOTS)) {
+      const card = debrief.selected[slot];
+      if (debrief.checked[slot] === card) continue;
+      debrief.checked[slot] = card;
+      state.tally[card === 'ready' ? 'right' : 'wrong']++;
+      if (card !== 'ready') cur().mistakes++;
+    }
+    debrief.tested = Object.keys(DEBRIEF_SLOTS).every((slot) => debrief.checked[slot] === 'ready');
+    wrongLast = !debrief.tested;
+    feedback = debrief.tested ? 'Contrôle simulé terminé. Inscris la fiche dans le Carnet.' : 'Reprends les étapes annotées avant de refaire le contrôle.';
+    setEvidence(current, debrief.tested ? 2 : 1, feedback);
+    save(); emit(); return true;
+  }
+  function fileFireDebrief() {
+    const debrief = fireDebrief();
+    if (!debrief?.tested) return false;
+    const sample = DEBRIEF_CASES[debrief.caseId], facts = fireDebriefFacts(state.progress[EVACUATION]);
+    const lines = [
+      sample.title + '.',
+      ...(facts ? ['Dernier exercice : ' + facts.route + ', appel en ' + facts.seconds + ' s.',
+        ...(facts.people ? [facts.people + ' personnes au rassemblement.'] : []),
+        ...(facts.reported.length ? ['Absences signalées : ' + facts.reported.map(nameOf).join(', ') + '.'] : []),
+        ...(facts.retries ? ['Essais relancés après dépassement du délai : ' + facts.retries + '.'] : []),
+        ...(facts.triedBlockedPassage ? ['Le passage enfumé a été proposé au départ.'] : [])
+      ] : []),
+      ...Object.entries(DEBRIEF_SLOTS).map(([key, title]) => title + ' : ' + sample.slots[key][0]),
+      'Contrôle simulé sur la fiche. Action à vérifier au prochain exercice.',
+    ];
+    finish('Bonne réponse ! Ouways inscrit l’amélioration et son contrôle au Carnet.', lines.join('\n'));
+    return true;
   }
   function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
   function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
@@ -845,6 +898,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, differencesReady, verified,
     begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
     placeFireSupply, canCheckFirePlan, checkFirePlan, testFireSignal,
+    chooseDebriefCard, canTestFireDebrief, testFireDebrief, fileFireDebrief,
     observe, showDifferenceVersion, leaveDifference, validateDifferences, soundEvacuationAlarm, chooseEvacuationRoute, reachEvacuationCheckpoint, recordRollCall, restartEvacuation, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),

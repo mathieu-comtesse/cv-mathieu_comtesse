@@ -9,6 +9,7 @@ import { CONTEXT_PARTIES, partiesDossier } from './context-parties.js';
 import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-survey.js';
 import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
 import { FIRE_PLAN, FIRE_PLAN_BOUNDS, FIRE_STATIONS, FIRE_SUPPLIES } from './fire-plan.js';
+import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts } from './fire-debrief.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -49,7 +50,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board'); mark(); flap(false);
     root.classList.remove('in', 'survey-walk', 'evacuation-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -229,6 +230,7 @@ export function createUI(campaign, world) {
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (a.id === EVACUATION) return renderEvacuation(p.evacuation);
     if (a.id === FIRE_PLAN) return renderFirePlan(a, p.firePlan);
+    if (a.id === FIRE_DEBRIEF) return renderFireDebrief(a, p.fireDebrief);
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
     if (a.id === CONTEXT_SORT) return renderContext(a, p.sort);
     if (a.id === CONTEXT_PARTIES) return renderParties(p.consultation);
@@ -741,6 +743,64 @@ export function createUI(campaign, world) {
     feedback.textContent = campaign.feedback === activity.intro ? '' : campaign.feedback;
     body.append(feedback);
   }
+  function renderFireDebrief(activity, debrief) {
+    const facts = fireDebriefFacts(campaign.state.progress[EVACUATION]), sample = DEBRIEF_CASES[debrief.caseId];
+    const record = facts ? [
+      ['Passage', facts.route], ['Alerte → appel', facts.seconds + ' s'],
+      ...(facts.people ? [['Personnes à l’appel', facts.people]] : []),
+      ...(facts.reported.length ? [['Absences signalées', facts.reported.map((id) => campaign.character(id)?.name || id).join(', ')]] : []),
+      ...(facts.retries ? [['Essais relancés', facts.retries]] : []),
+      ...(facts.triedBlockedPassage ? [['Trajet initial', 'Passage enfumé proposé']] : []),
+    ] : [];
+    body.insertAdjacentHTML('beforeend', `<div class="debrief-record">
+      ${record.length ? `<dl>${record.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`
+      : '<p>La liste de rassemblement a été validée. Les détails de cet exercice sont indisponibles.</p>'}
+    </div><h3 class="debrief-goal">${esc(sample.title)}</h3>`);
+    const sheet = document.createElement('div');
+    sheet.className = 'debrief-sheet';
+    for (const [slot, label] of Object.entries(DEBRIEF_SLOTS)) {
+      const row = document.createElement('fieldset');
+      row.className = 'debrief-slot';
+      row.dataset.debriefSlot = slot;
+      const [ready, revise, hint] = sample.slots[slot];
+      row.innerHTML = `<legend>${esc(label)}</legend>`;
+      if (debrief.checked[slot] === 'ready') {
+        row.insertAdjacentHTML('beforeend', `<p class="debrief-ready">${ico('check', 's')}${esc(ready)}</p>`);
+      } else {
+        for (const key of debrief.orders[slot]) {
+          const card = btn(esc(key === 'ready' ? ready : revise), () => {
+            if (campaign.chooseDebriefCard(slot, key)) {
+              body.querySelector(`[data-debrief-slot="${slot}"] [data-debrief-card="${key}"]`)?.focus({ preventScroll: true });
+            }
+          });
+          card.dataset.debriefCard = key;
+          card.setAttribute('aria-pressed', String(debrief.selected[slot] === key));
+          row.append(card);
+        }
+        if (debrief.checked[slot] === 'revise') row.insertAdjacentHTML('beforeend', `<p class="debrief-hint">${esc(hint)}</p>`);
+      }
+      sheet.append(row);
+    }
+    body.append(sheet);
+    const controls = document.createElement('div');
+    controls.className = 'context-controls';
+    if (debrief.tested) {
+      controls.append(btn('Inscrire l’amélioration', () => campaign.fileFireDebrief(), 'go'));
+    } else {
+      const control = btn('Tester la fiche', () => {
+        if (campaign.testFireDebrief()) (body.querySelector('.debrief-feedback') || body.querySelector('.go'))?.focus({ preventScroll: false });
+      }, 'go');
+      control.disabled = !campaign.canTestFireDebrief();
+      controls.append(control);
+    }
+    body.append(controls);
+    const feedback = document.createElement('p');
+    feedback.className = 'debrief-feedback';
+    feedback.tabIndex = -1;
+    feedback.setAttribute('role','status');
+    feedback.textContent = campaign.feedback !== activity.intro ? campaign.feedback : '';
+    body.append(feedback);
+  }
   let evacuationScene = false;
   function soundAlarm() {
     if (campaign.soundEvacuationAlarm()) {
@@ -1093,12 +1153,14 @@ export function createUI(campaign, world) {
   function render() {
     const activityId = mode === 'activity' && !campaign.guideOpen() ? campaign.current?.id : null;
     const partiesBoard = activityId === CONTEXT_PARTIES, firePlanBoard = activityId === FIRE_PLAN;
-    const contextBoard = activityId === CONTEXT_SORT || partiesBoard || firePlanBoard;
-    const scroll = (partiesBoard && root.classList.contains('parties-board')) || (firePlanBoard && root.classList.contains('fire-plan-board')) ? body.scrollTop : 0;
+    const fireDebriefBoard = activityId === FIRE_DEBRIEF;
+    const contextBoard = activityId === CONTEXT_SORT || partiesBoard || firePlanBoard || fireDebriefBoard;
+    const scroll = (partiesBoard && root.classList.contains('parties-board')) || (firePlanBoard && root.classList.contains('fire-plan-board')) || (fireDebriefBoard && root.classList.contains('fire-debrief-board')) ? body.scrollTop : 0;
     redrawThreads = null;
     root.classList.toggle('context-board', contextBoard);
     root.classList.toggle('parties-board', partiesBoard);
     root.classList.toggle('fire-plan-board', firePlanBoard);
+    root.classList.toggle('fire-debrief-board', fireDebriefBoard);
     document.body.classList.toggle('context-playing', contextBoard);
     root.classList.toggle('survey-walk', surveyWalk());
     document.body.classList.toggle('survey-roaming', surveyWalk());
@@ -1109,7 +1171,7 @@ export function createUI(campaign, world) {
     else if (mode === 'people') renderPeople(); else if (mode === 'map') renderMap(); else if (mode === 'inventory') renderInventory(); else if (mode === 'tech') renderTech();
     for (const h of body.querySelectorAll('h2')) cutLetters(h);   // titles cut out letter by letter
     fit();
-    if (partiesBoard || firePlanBoard) body.scrollTop = scroll;
+    if (partiesBoard || firePlanBoard || fireDebriefBoard) body.scrollTop = scroll;
     if (partiesBoard) redrawThreads?.();
     markX();
   }
