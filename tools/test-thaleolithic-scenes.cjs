@@ -302,8 +302,38 @@ async function run() {
     }
     await page.getByRole('button', { name: 'Inscrire l’amélioration' }).click();
     assert(await page.evaluate(() => window.__thaleo.campaign.verified('Retour d’expérience de l’urgence')));
+    await page.evaluate(() => {
+      const { cinema } = window.__thaleo;
+      for (let i = 0; i < 10 && cinema.playing; i++) cinema.stop();
+    });
+    await page.locator('#cine').waitFor({ state: 'hidden' });
+    await approach('grand_menhir');
+    const stone = (id) => page.locator('[data-performance-stone="' + id + '"]');
+    const verdict = (id) => page.locator('[data-performance-verdict="' + id + '"]');
+    const verify = page.getByRole('button', { name: 'Vérifier le classement', exact: true });
+    assert(await verify.isDisabled());
+    await stone('pace').focus();
+    await page.keyboard.press('Enter');
+    assert.match(await page.locator('.performance-reading').innerText(), /Appel complet à \d+ s/);
+    await verdict('met').click();
+    for (const id of ['roster', 'route']) {
+      await stone(id).click();
+      await verdict('gap').click();
+    }
+    await stone('followup').click();
+    await verdict('met').click();
+    await verify.click();
+    assert.equal(await page.locator('.performance-stone.revisit').count(), 1);
+    assert(await verify.isDisabled());
+    assert(!await page.evaluate(() => window.__thaleo.campaign.verified('Tableau des performances SST')));
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'grand-menhir-releves.png') });
+    }
+    await verdict('pending').click();
+    await verify.click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.verified('Tableau des performances SST')));
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation et retour d’expérience.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation, retour d’expérience et classement des relevés.');
   } finally {
     await browser?.close();
     server.close();

@@ -11,6 +11,7 @@ import { FIELD_SURVEY } from './field-survey.js';
 import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
 import { FIRE_PLAN, FIRE_STATIONS, FIRE_SUPPLIES, newFirePlan } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from './fire-debrief.js';
+import { PERFORMANCE_BOARD, VERDICTS, newPerformanceBoard, performanceReadings } from './performance-board.js';
 
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
@@ -71,7 +72,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
   // Keep the order where choices act as fixed controls (swipe, assembly, allocation).
-  const SHUFFLED = new Set(['risk', 'scope', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'vote', 'briefing', 'differences']);
+  const SHUFFLED = new Set(['risk', 'scope', 'audit', 'corrective', 'review', 'improvement', 'debrief', 'vote', 'briefing', 'differences']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
@@ -91,7 +92,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_PREPARE_FIRE: 'Les moyens d’urgence sont en tas, près du foyer. Répartis-les sur le plan, puis lance un essai d’alerte avec le point de rassemblement.',
     V17_EVACUATION: 'Dylan, la fumée gagne un passage. Donne l’alerte, guide la tribu par le passage dégagé et fais l’appel au rassemblement.',
     V17_DEBRIEF_FIRE: 'Regarde ce que la tribu a vécu pendant l’exercice. Prépare une amélioration, désigne qui la suivra et décide comment la vérifier.',
-    V17_DASHBOARD: 'Les pierres savent compter, à condition qu’on les aligne. Lis le tableau et dis-moi ce qu’il raconte.',
+    V17_DASHBOARD: 'J’ai gravé les critères sur ces pierres. Retourne-les pour lire les relevés de ton exercice, puis classe-les par résultat.',
     V17_AUDIT: 'Les esprits ont convoqué leur conseil. Ils veulent des preuves, pas des promesses. Montre-leur ce qui est vérifié.',
     V17_REVIEW: 'La revue au Grand Menhir, c’est moi qui préside. Enfin, Mathieu prépare et je préside. Aide-nous à décider.',
     V17_CORRECTIVE: 'Quand quelque chose cloche, on corrige, puis on cherche pourquoi. Et on vérifie que ça ne revient pas.',
@@ -201,6 +202,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.consultation = partiesRound();
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === PERFORMANCE_BOARD && !p.performanceBoard) p.performanceBoard = newPerformanceBoard(performance());
     if (id === FIRE_DEBRIEF && !p.fireDebrief) p.fireDebrief = newFireDebrief(fireDebriefFacts(state.progress[EVACUATION]));
     if (id === FIRE_PLAN && !p.firePlan) p.firePlan = newFirePlan(a.cards);
     if (id === EVACUATION && !p.evacuation) {
@@ -230,7 +232,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF].includes(current.id)) return false;
+    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF, PERFORMANCE_BOARD].includes(current.id)) return false;
     const a = current, p = cur();
     if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -608,6 +610,50 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     finish('Bonne réponse ! Ouways inscrit l’amélioration et son contrôle au Carnet.', lines.join('\n'));
     return true;
   }
+  const performance = () => performanceReadings(state.progress[EVACUATION], activities.get(EVACUATION).duration);
+  const performanceRound = () => current?.id === PERFORMANCE_BOARD && !guideOpen() ? cur().performanceBoard : null;
+  function readPerformanceStone(id) {
+    const round = performanceRound();
+    if (!round?.order.includes(id) || round.seen.includes(id)) return false;
+    round.seen.push(id);
+    save(); emit(); return true;
+  }
+  function placePerformanceStone(id, verdict) {
+    const round = performanceRound();
+    if (!round?.seen.includes(id) || round.checked[id] === 'ready' || !Object.hasOwn(VERDICTS, verdict)) return false;
+    if (round.placements[id] === verdict) return false;
+    round.placements[id] = verdict;
+    save(); emit(); return true;
+  }
+  function canCheckPerformance() {
+    const round = performanceRound();
+    return !!round && round.order.every((id) => round.placements[id])
+      && round.order.some((id) => round.checked[id] !== 'ready' && round.checked[id] !== round.placements[id]);
+  }
+  function checkPerformance() {
+    if (!canCheckPerformance()) return false;
+    const round = performanceRound(), readings = performance();
+    for (const id of round.order) {
+      const placed = round.placements[id], previous = round.checked[id];
+      if (previous === 'ready' || previous === placed) continue;
+      const right = placed === readings[id].verdict;
+      round.checked[id] = right ? 'ready' : placed;
+      state.tally[right ? 'right' : 'wrong']++;
+      if (!right) cur().mistakes++;
+    }
+    wrongLast = round.order.some((id) => round.checked[id] !== 'ready');
+    if (!wrongLast) {
+      const result = round.order.map((id) => {
+        const { title, rule, reading, verdict } = readings[id];
+        return [title, rule, reading, VERDICTS[verdict]].join(' · ');
+      }).join('\n');
+      finish('Mathieu classe les relevés et leurs écarts dans le Carnet.', result);
+      return true;
+    }
+    feedback = 'Retourne les pierres à reclasser et compare le relevé au critère gravé.';
+    setEvidence(current, 1, feedback);
+    save(); emit(); return true;
+  }
   function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
   function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
     const a = current, p = cur();
@@ -899,6 +945,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
     placeFireSupply, canCheckFirePlan, checkFirePlan, testFireSignal,
     chooseDebriefCard, canTestFireDebrief, testFireDebrief, fileFireDebrief,
+    performance, readPerformanceStone, placePerformanceStone, canCheckPerformance, checkPerformance,
     observe, showDifferenceVersion, leaveDifference, validateDifferences, soundEvacuationAlarm, chooseEvacuationRoute, reachEvacuationCheckpoint, recordRollCall, restartEvacuation, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),

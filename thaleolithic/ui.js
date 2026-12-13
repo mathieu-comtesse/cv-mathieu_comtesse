@@ -10,6 +10,7 @@ import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-
 import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
 import { FIRE_PLAN, FIRE_PLAN_BOUNDS, FIRE_STATIONS, FIRE_SUPPLIES } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts } from './fire-debrief.js';
+import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -26,7 +27,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function createUI(campaign, world) {
   const root = $('panel'), body = $('panel-body');
   const meter = (v, cls = '') => `<span class="meter ${cls}"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span>`;
-  let selectedSupply = null;
+  let selectedSupply = null, selectedStone = null;
   let selectedContextCard = null, selectedRequest = null, speakingWitness = null, redrawThreads = null;
   let mode = null;          // 'activity' | 'duel' | 'dialogue' | 'quest' | 'journal' | null
   // the sheet slides up from below with a small rising flap, and slides away with the closing one; the open screen's
@@ -50,7 +51,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedStone = selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board', 'performance-board'); mark(); flap(false);
     root.classList.remove('in', 'survey-walk', 'evacuation-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -230,6 +231,7 @@ export function createUI(campaign, world) {
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (a.id === EVACUATION) return renderEvacuation(p.evacuation);
     if (a.id === FIRE_PLAN) return renderFirePlan(a, p.firePlan);
+    if (a.id === PERFORMANCE_BOARD) return renderPerformance(p.performanceBoard);
     if (a.id === FIRE_DEBRIEF) return renderFireDebrief(a, p.fireDebrief);
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
     if (a.id === CONTEXT_SORT) return renderContext(a, p.sort);
@@ -743,6 +745,67 @@ export function createUI(campaign, world) {
     feedback.textContent = campaign.feedback === activity.intro ? '' : campaign.feedback;
     body.append(feedback);
   }
+  function renderPerformance(board) {
+    const readings = campaign.performance(), selected = readings[selectedStone];
+    const stones = document.createElement('div'), detail = document.createElement('section');
+    stones.className = 'performance-stones';
+    detail.className = 'performance-reading';
+    detail.tabIndex = -1;
+    detail.setAttribute('aria-label', 'Lecture de la pierre');
+    for (const id of board.order) {
+      const placed = board.placements[id], checked = board.checked[id];
+      const ready = checked === 'ready', revisit = checked && !ready && checked === placed;
+      const status = ready ? 'Classée · ' + VERDICTS[placed] : revisit ? 'À reclasser'
+        : placed ? VERDICTS[placed] : board.seen.includes(id) ? 'Relevé lu' : 'Retourner';
+      const stone = btn(`<b>${esc(readings[id].title)}</b><small>${esc(status)}</small>`, () => {
+        selectedStone = id;
+        if (!campaign.readPerformanceStone(id)) render();
+        const opened = body.querySelector('.performance-reading');
+        opened.focus({ preventScroll: true });
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          opened.animate([{ opacity: .7, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 160, easing: 'ease-out' });
+        }
+      }, 'performance-stone');
+      stone.dataset.performanceStone = id;
+      stone.classList.toggle('ready', ready);
+      stone.classList.toggle('revisit', !!revisit);
+      stone.setAttribute('aria-pressed', String(id === selectedStone));
+      stones.append(stone);
+    }
+    body.append(stones, detail);
+    if (selected) {
+      const id = selectedStone, placed = board.placements[id];
+      detail.innerHTML = `<h3>${esc(selected.title)}</h3><dl><div><dt>Critère gravé</dt><dd>${esc(selected.rule)}</dd></div><div><dt>Relevé</dt><dd>${esc(selected.reading)}</dd></div></dl>`;
+      if (board.checked[id] === 'ready') {
+        detail.insertAdjacentHTML('beforeend', `<p class="performance-stamp">${ico('check', 's')}${esc(VERDICTS[placed])}</p>`);
+      } else {
+        const tray = document.createElement('div');
+        tray.className = 'performance-tray';
+        for (const [verdict, label] of Object.entries(VERDICTS)) {
+          const slot = btn(esc(label), () => {
+            if (campaign.placePerformanceStone(id, verdict)) body.querySelector('[data-performance-verdict="' + verdict + '"]')?.focus({ preventScroll: true });
+          });
+          slot.dataset.performanceVerdict = verdict;
+          slot.setAttribute('aria-pressed', String(placed === verdict));
+          tray.append(slot);
+        }
+        detail.append(tray);
+      }
+    } else detail.innerHTML = '<p>Retourne une pierre pour lire son relevé.</p>';
+    const controls = document.createElement('div');
+    controls.className = 'context-controls performance-controls';
+    const feedback = document.createElement('p');
+    feedback.setAttribute('role', 'status');
+    feedback.tabIndex = -1;
+    feedback.textContent = campaign.feedback === campaign.current.intro ? '' : campaign.feedback;
+    const verify = btn('Vérifier le classement', () => {
+      if (campaign.checkPerformance()) (body.querySelector('.performance-controls p') || body.querySelector('.go'))?.focus({ preventScroll: true });
+    }, 'go');
+    verify.disabled = !campaign.canCheckPerformance();
+    controls.append(verify, feedback);
+    body.append(controls);
+  }
+
   function renderFireDebrief(activity, debrief) {
     const facts = fireDebriefFacts(campaign.state.progress[EVACUATION]), sample = DEBRIEF_CASES[debrief.caseId];
     const record = facts ? [
@@ -1153,14 +1216,15 @@ export function createUI(campaign, world) {
   function render() {
     const activityId = mode === 'activity' && !campaign.guideOpen() ? campaign.current?.id : null;
     const partiesBoard = activityId === CONTEXT_PARTIES, firePlanBoard = activityId === FIRE_PLAN;
-    const fireDebriefBoard = activityId === FIRE_DEBRIEF;
-    const contextBoard = activityId === CONTEXT_SORT || partiesBoard || firePlanBoard || fireDebriefBoard;
-    const scroll = (partiesBoard && root.classList.contains('parties-board')) || (firePlanBoard && root.classList.contains('fire-plan-board')) || (fireDebriefBoard && root.classList.contains('fire-debrief-board')) ? body.scrollTop : 0;
+    const fireDebriefBoard = activityId === FIRE_DEBRIEF, performanceBoard = activityId === PERFORMANCE_BOARD;
+    const contextBoard = activityId === CONTEXT_SORT || partiesBoard || firePlanBoard || fireDebriefBoard || performanceBoard;
+    const scroll = (partiesBoard && root.classList.contains('parties-board')) || (firePlanBoard && root.classList.contains('fire-plan-board')) || (fireDebriefBoard && root.classList.contains('fire-debrief-board')) || (performanceBoard && root.classList.contains('performance-board')) ? body.scrollTop : 0;
     redrawThreads = null;
     root.classList.toggle('context-board', contextBoard);
     root.classList.toggle('parties-board', partiesBoard);
     root.classList.toggle('fire-plan-board', firePlanBoard);
     root.classList.toggle('fire-debrief-board', fireDebriefBoard);
+    root.classList.toggle('performance-board', performanceBoard);
     document.body.classList.toggle('context-playing', contextBoard);
     root.classList.toggle('survey-walk', surveyWalk());
     document.body.classList.toggle('survey-roaming', surveyWalk());
@@ -1171,7 +1235,7 @@ export function createUI(campaign, world) {
     else if (mode === 'people') renderPeople(); else if (mode === 'map') renderMap(); else if (mode === 'inventory') renderInventory(); else if (mode === 'tech') renderTech();
     for (const h of body.querySelectorAll('h2')) cutLetters(h);   // titles cut out letter by letter
     fit();
-    if (partiesBoard || firePlanBoard || fireDebriefBoard) body.scrollTop = scroll;
+    if (partiesBoard || firePlanBoard || fireDebriefBoard || performanceBoard) body.scrollTop = scroll;
     if (partiesBoard) redrawThreads?.();
     markX();
   }
