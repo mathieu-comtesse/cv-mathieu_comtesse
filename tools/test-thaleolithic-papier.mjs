@@ -40,6 +40,15 @@ while (c.nextAction() && guard++ < 60) {
   if (!c.begin(id)) { fail.push('begin refusé : ' + id); break; }
   c.dismissGuide();
   const a = c.current;
+  if (['scope', 'assemble', 'pair', 'vote', 'swipe'].includes(a.mode)) {
+    const cards = JSON.stringify(a.cards);
+    c.suspend();
+    check(c.begin(id) && JSON.stringify(c.current.cards) === cards, 'tirage perdu à la reprise de ' + id);
+    if (a.mode === 'scope') {
+      check(new Set(a.cards.map((card) => card.id)).size === 6, 'périmètre : cartes en double');
+      check(new Set(a.cards.map((card) => card.choices[card.correct])).size === 2, 'périmètre : décision unique');
+    }
+  }
   modes.add(a.mode);
   const right = (card) => card.correct;
   if (a.id === 'V17_SWOT') {

@@ -108,7 +108,7 @@ export function createNav({ world, campaign, ui, cinema }) {
       if (rebuildIn <= 0 && (!lastFrom || Math.hypot(hp.x - lastFrom[0], hp.z - lastFrom[1]) > 0.5 || !lastGoal || lastGoal[0] !== goal[0] || lastGoal[1] !== goal[1])) { rebuildIn = 0.3; lastFrom = [hp.x, hp.z]; lastGoal = goal; path = world.route([hp.x, hp.z], goal); build(path); }
       ribbon.visible = Math.hypot(hp.x - s.x, hp.z - s.z) > 2.6; chevrons.offset.x -= dt * 0.9;
       main.g.visible = true; main.g.position.set(s.x, 0, s.z);
-    } else { ribbon.visible = false; main.g.visible = false; path = []; }
+    } else if (main.g.visible || path.length) { ribbon.visible = false; main.g.visible = false; path = []; lastGoal = null; rebuildIn = 0; }
     world.navRoute = path;
     const pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
     main.orb.position.y = main.h * 0.62 + 0.35 * Math.sin(t * 1.7); main.orb.scale.setScalar(2.4 * (0.9 + 0.15 * pulse)); main.ring.scale.setScalar(1 + 0.25 * pulse); if (main.lamp) main.lamp.intensity = main.light * (0.7 + 0.5 * pulse);
@@ -118,7 +118,7 @@ export function createNav({ world, campaign, ui, cinema }) {
     // the conversation camera
     const activity = !reduceMotion.matches && !cine && ui.mode === 'activity' ? campaign.current : null;
     const context = activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES || activity?.id === FIRE_PLAN || activity?.id === FIRE_DEBRIEF || activity?.id === PERFORMANCE_BOARD || activity?.id === AUDIT || activity?.id === REVIEW || activity?.id === CORRECTIVE || activity?.id === IMPROVE;
-    const dl = !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
+    const dl = !reduceMotion.matches && !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
     const inspection = activity ? ui.surveyFocus : null;
     const framing = !!dl || context || !!inspection;
     const who = context ? activity.actor : dl ? speakerId(dl.speaker) : null;
@@ -130,6 +130,11 @@ export function createNav({ world, campaign, ui, cinema }) {
     cam.k = Math.max(0, Math.min(1, cam.k + (framing ? dt / 1.1 : -dt / 0.9)));
     if (p && framing) { if (cam.held !== who) { if (cam.held && world.people[cam.held]) world.people[cam.held].busy = false; cam.held = who; p.busy = true; p.target = null; } p.face = Math.sign(hp.x - p.x) || p.face; }
     if (!framing && cam.held) { if (world.people[cam.held]) world.people[cam.held].busy = false; cam.held = null; }
+    // A cutscene owns the camera until it calls unlook. Discard the old panel transition.
+    if (cine && cam.d0 !== null) {
+      cam.k = 0;
+      cam.d0 = cam.applied = null;
+    }
     if (cam.d0 !== null && !cine) {
       const site = context ? world.SITES[activity.site] : null;
       const endDistance = cam.d0 * (inspection ? 0.64 : context ? 0.66 : 0.52);
