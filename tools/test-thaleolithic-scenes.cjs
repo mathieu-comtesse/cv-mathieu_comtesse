@@ -384,8 +384,51 @@ async function run() {
     assert.match(await page.locator('.review-decision').allTextContents().then((items) => items.join(' ')), /autre relève/);
     await page.getByRole('button', { name: 'Communiquer les décisions' }).click();
     assert(await page.evaluate(() => window.__thaleo.campaign.verified('Compte rendu de revue de direction')));
+    await page.evaluate(() => {
+      const { cinema } = window.__thaleo;
+      for (let i = 0; i < 10 && cinema.playing; i++) cinema.stop();
+    });
+    await page.locator('#cine').waitFor({ state: 'hidden' });
+    if (await page.evaluate(() => window.__thaleo.ui.mode === 'activity')) {
+      await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    }
+    await approach('mathieu');
+    const activate = (locator) => locator.click();
+    const startCycle = () => approach('grand_menhir');
+    const captureBoard = async (name) => {
+      if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+        await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, name + '.png') });
+      }
+    };
+    const { solveTransport, solveCoverage } = await import('./thaleolithic-cycle-check.mjs');
+    const transport = () => page.evaluate(() => window.__thaleo.campaign.progress('V17_CORRECTIVE').investigation);
+    const tile = (cell) => page.locator('[data-tile="' + cell + '"]');
+    const command = (name) => page.getByRole('button', { name, exact: true });
+    await activate(command('Arrêter le transport et prendre en charge les personnes'));
+    for (const id of ['team', 'risk', 'other']) await activate(page.locator('[data-inspect="' + id + '"]'));
+    await activate(command('Tester les trajets'));
+    assert.equal(await page.locator('.route-square.blocked').count(), 1);
+    const initial = await transport();
+    for (const cell of solveTransport(initial)) await activate(tile(cell));
+    await activate(command('Tester les trajets'));
+    assert((await transport()).tested);
+    await captureBoard('transport');
+    await activate(command('Transmettre les résultats'));
+    await activate(command('Continuer'));
+    await startCycle();
+    const cycle = await page.evaluate(() => window.__thaleo.campaign.progress('V17_IMPROVE').cycle);
+    assert(cycle.linked);
+    const markers = solveCoverage(cycle);
+    await activate(tile(markers[0]));
+    await activate(command('Mesurer avec la relève'));
+    assert.equal(await command('Partager le bilan et lancer le cycle').count(), 0);
+    for (const cell of markers.slice(1)) await activate(tile(cell));
+    await activate(command('Mesurer avec la relève'));
+    await captureBoard('balises');
+    await activate(command('Partager le bilan et lancer le cycle'));
+    assert(await page.evaluate(() => window.__thaleo.campaign.state.ending && window.__thaleo.campaign.verified('Plan du prochain cycle')));
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation, retour d’expérience, classement des relevés, audit documentaire et revue de direction.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation, retour d’expérience, classement des relevés, audit, revue, correction et amélioration continue.');
   } finally {
     await browser?.close();
     server.close();

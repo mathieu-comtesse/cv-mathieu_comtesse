@@ -10,6 +10,7 @@ import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-
 import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
 import { FIRE_PLAN, FIRE_PLAN_BOUNDS, FIRE_STATIONS, FIRE_SUPPLIES } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts } from './fire-debrief.js';
+import { CORRECTIVE, IMPROVE, CELLS, COLUMNS, DIRECTIONS, OBSERVATIONS, coveredCells } from './cycle.js';
 import { REVIEW, REVIEW_SUMMARY, remainingDays } from './review.js';
 import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditFindings } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
@@ -53,7 +54,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedStone = selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board', 'performance-board', 'audit-board', 'review-board'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedStone = selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board', 'performance-board', 'audit-board', 'review-board', 'cycle-board'); mark(); flap(false);
     root.classList.remove('in', 'survey-walk', 'evacuation-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -233,6 +234,8 @@ export function createUI(campaign, world) {
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (a.id === EVACUATION) return renderEvacuation(p.evacuation);
     if (a.id === FIRE_PLAN) return renderFirePlan(a, p.firePlan);
+    if (a.id === CORRECTIVE) return renderInvestigation(p.investigation);
+    if (a.id === IMPROVE) return renderRoute(p.cycle, true);
     if (a.id === REVIEW) return renderReview(p.review);
     if (a.id === AUDIT) return renderAudit(p.audit);
     if (a.id === PERFORMANCE_BOARD) return renderPerformance(p.performanceBoard);
@@ -749,6 +752,110 @@ export function createUI(campaign, world) {
     feedback.textContent = campaign.feedback === activity.intro ? '' : campaign.feedback;
     body.append(feedback);
   }
+  function renderInvestigation(board) {
+    if (!board.secured) {
+      body.insertAdjacentHTML('beforeend', `<p class="review-intro">Simulation · ${esc(board.priority)}</p>
+        <div class="card">Un porteur a failli heurter un piéton. Les flèches ont été déplacées pendant les travaux.</div>`);
+      body.append(btn('Arrêter le transport et prendre en charge les personnes', () => campaign.secureTransport(), 'go'));
+      return;
+    }
+    if (board.inspected.length < Object.keys(OBSERVATIONS).length) {
+      body.insertAdjacentHTML('beforeend', '<p class="review-intro">Transport suspendu et mauvais fléchage neutralisé. Enquête avec les équipes.</p>');
+      for (const [id, [label, finding]] of Object.entries(OBSERVATIONS)) {
+        const inspect = btn(esc(label), () => campaign.inspectTransport(id), 'inspect-stop');
+        inspect.dataset.inspect = id;
+        inspect.disabled = board.inspected.includes(id);
+        body.append(inspect);
+        if (inspect.disabled) body.insertAdjacentHTML('beforeend', `<p class="review-intro">${esc(finding)}</p>`);
+      }
+      return;
+    }
+    renderRoute(board, false);
+  }
+
+  function renderRoute(board, improving) {
+    const table = document.createElement('div'), grid = document.createElement('div'), aside = document.createElement('section');
+    table.className = 'route-table';
+    grid.className = 'route-grid';
+    const result = board.result, paths = result?.paths || [];
+    const lit = improving ? coveredCells(board) : paths.flat();
+    const last = result?.error ? paths.at(-1).at(-1) : null;
+    for (const cell of CELLS) {
+      const row = Math.floor(cell / COLUMNS) + 1, column = cell % COLUMNS + 1;
+      const square = btn('', () => {
+        const changed = improving ? campaign.toggleMarker(cell) : campaign.rotateSign(cell);
+        if (!changed) return;
+        const next = body.querySelector('[data-tile="' + cell + '"]');
+        next?.focus({ preventScroll: true });
+        if (!still() && !improving) {
+          const arrow = next.querySelector('i');
+          arrow.animate([{ rotate: '-90deg' }, { rotate: '0deg' }], { duration: 160, easing: 'ease-out' });
+        }
+      }, 'route-square');
+      square.dataset.tile = cell;
+      let name;
+      if (improving) {
+        const active = board.route.includes(cell), placed = board.markers.includes(cell);
+        square.disabled = !active || board.tested || (!placed && board.markers.length === board.budget);
+        square.classList.toggle('outside', !active);
+        square.classList.toggle('marked', placed);
+        square.setAttribute('aria-pressed', String(placed));
+        name = !active ? 'Hors trajet' : placed ? 'Balise' : lit.includes(cell) ? 'Couvert' : 'À couvrir';
+        square.innerHTML = active ? `<i aria-hidden="true">${placed ? '◆' : lit.includes(cell) ? '●' : '○'}</i>` : '';
+      } else if (cell === board.goal || board.blocked.includes(cell)) {
+        const goal = cell === board.goal;
+        square.disabled = true;
+        square.classList.add(goal ? 'depot' : 'pedestrian');
+        name = goal ? 'Dépôt' : 'Piétons';
+        square.textContent = name;
+      } else {
+        const start = board.starts.indexOf(cell);
+        const label = start < 0 ? '' : 'Atelier ' + (start + 1);
+        square.disabled = board.tested;
+        square.classList.toggle('origin', start >= 0);
+        name = label + ' vers ' + DIRECTIONS[board.arrows[cell]];
+        square.innerHTML = `<i style="transform:rotate(${90 * board.arrows[cell]}deg)">↑</i>${label ? '<small>' + label + '</small>' : ''}`;
+      }
+      square.setAttribute('aria-label', 'Ligne ' + row + ', colonne ' + column + ' · ' + name);
+      square.classList.toggle('lit', lit.includes(cell));
+      square.classList.toggle('blocked', cell === last);
+      grid.append(square);
+    }
+    const note = document.createElement('p');
+    note.setAttribute('role', 'status');
+    note.className = 'route-status';
+    if (improving) {
+      aside.innerHTML = `<h3>${esc(board.lead)} et les porteurs</h3><p>${board.linked ? 'Reprends les trajets corrigés.' : 'Parcours de démonstration.'} Pose ou retire une balise. Dans ce jeu, elle couvre sa case et ses voisines directes, hors diagonales.</p>
+        <b>Balises · ${board.markers.length} / ${board.budget}</b><p>Couverture prévue · ${lit.length} / ${board.route.length}</p>`;
+      note.textContent = board.tested ? 'Toutes les cases sont couvertes. La relève suivra les signalements à chaque tournée.'
+        : board.measured ? 'Des cases restent vides. Déplace une balise pour refaire l’essai.'
+        : board.trials.length ? 'Dernier essai · ' + board.trials.at(-1) + ' cases couvertes.' : 'Départ · aucune case couverte.';
+    } else {
+      aside.innerHTML = '<h3>Deux ateliers, un dépôt</h3><p>Les équipes ont déplacé les flèches sans contrôler le trajet complet. Tourne les flèches pour relier chaque atelier au dépôt en évitant les piétons.</p>';
+      note.textContent = board.tested ? 'Deux trajets sur deux validés sur le plan. Les porteurs les contrôleront après chaque changement.'
+        : result?.error ? 'Atelier ' + paths.length + ' · ' + result.error + ' Revois la flèche rouge.' : 'Chaque pression tourne la flèche d’un quart de tour.';
+    }
+    aside.append(note);
+    if (board.tested) {
+      aside.append(btn(improving ? 'Partager le bilan et lancer le cycle' : 'Transmettre les résultats', () => campaign.shareResults(), 'go'));
+    } else {
+      const test = btn(improving ? 'Mesurer avec la relève' : 'Tester les trajets', () => {
+        if (improving) campaign.measureCoverage();
+        else campaign.testTransport();
+        body.querySelector('.route-table .go:enabled, .route-square.blocked')?.focus({ preventScroll: true });
+      }, 'go');
+      test.disabled = improving ? !board.markers.length || board.measured : !!result;
+      aside.append(test);
+    }
+    table.append(grid, aside);
+    body.append(table);
+    if (!still() && result) {
+      [...new Set(lit)].forEach((cell, index) => {
+        grid.children[cell].animate([{ scale: '0.91' }, { scale: '1' }], { delay: index * 65, duration: 210, easing: 'ease-out' });
+      });
+    }
+  }
+
   function renderReview(review) {
     if (review.approved) {
       body.insertAdjacentHTML('beforeend', `<p class="review-intro">${esc(REVIEW_SUMMARY)}</p>`);
@@ -1391,6 +1498,8 @@ export function createUI(campaign, world) {
       [PERFORMANCE_BOARD]: 'performance-board',
       [AUDIT]: 'audit-board',
       [REVIEW]: 'review-board',
+      [CORRECTIVE]: 'cycle-board',
+      [IMPROVE]: 'cycle-board',
     };
     const board = boardClasses[activityId];
     const contextBoard = activityId === CONTEXT_SORT || !!board;

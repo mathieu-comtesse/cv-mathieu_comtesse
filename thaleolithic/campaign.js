@@ -11,6 +11,7 @@ import { FIELD_SURVEY } from './field-survey.js';
 import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
 import { FIRE_PLAN, FIRE_STATIONS, FIRE_SUPPLIES, newFirePlan } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from './fire-debrief.js';
+import { CORRECTIVE, IMPROVE, OBSERVATIONS, CELLS, newInvestigation, newCycle, tracePaths, coveredCells, correctiveReport, cycleReport } from './cycle.js';
 import { REVIEW, newReview, remainingDays, reviewMinutes } from './review.js';
 import { AUDIT, MISSING, auditRecord, auditReport, newAudit } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS, newPerformanceBoard, performanceReadings } from './performance-board.js';
@@ -74,7 +75,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
   // Keep the order where choices act as fixed controls (swipe, assembly, allocation).
-  const SHUFFLED = new Set(['risk', 'scope', 'corrective', 'improvement', 'debrief', 'vote', 'briefing', 'differences']);
+  const SHUFFLED = new Set(['risk', 'scope', 'debrief', 'vote', 'briefing', 'differences']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
@@ -97,8 +98,8 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_DASHBOARD: 'J’ai gravé les critères sur ces pierres. Retourne-les pour lire les relevés de ton exercice, puis classe-les par résultat.',
     V17_AUDIT: 'Ouvre le Carnet. Associe chaque pièce à son critère, signale les pièces manquantes puis présente les constats au conseil.',
     V17_REVIEW: 'Le conseil se réunit. Examine les trois dossiers, répartis les journées de travail et choisis quelle équipe recevra le renfort.',
-    V17_CORRECTIVE: 'Quand quelque chose cloche, on corrige, puis on cherche pourquoi. Et on vérifie que ça ne revient pas.',
-    V17_IMPROVE: 'Le cycle suivant ! Encore ? Bon. Qu’est-ce qu’on améliore, cette fois ?',
+    V17_CORRECTIVE: 'Après les travaux, un porteur a failli heurter un piéton. Sécurise la zone, enquête avec les équipes puis éprouve les deux trajets sur le plan.',
+    V17_IMPROVE: 'Les porteurs de la relève veulent mieux repérer leur chemin. Place leurs balises sur le plan et mesure la couverture avec eux.',
   };
   const TIMERS = { V17_SCOPE: 180, V17_BRIEFING: 30 };   // the safety briefing under the stones: 30 s, not a minute
   const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === FIELD_SURVEY ? { duration: 0, intro: 'Dylan, j’ai peint les postes tels qu’ils étaient. Va voir ce qui a changé et inscris les transformations qui comptent pour la prévention dans le registre.', cards: withDecoys(a.cards).map((card) => ({ ...card, choices: ['Inscrire au registre', 'Laisser dans le décor'] })) } : {}) }]));
@@ -204,6 +205,8 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.consultation = partiesRound();
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === CORRECTIVE && !p.investigation) p.investigation = newInvestigation(state.progress);
+    if (id === IMPROVE && !p.cycle) p.cycle = newCycle(state.progress);
     if (id === REVIEW && !p.review) p.review = newReview(state.evidence, state.progress, activities.get(AUDIT).cards);
     if (id === AUDIT && !p.audit) p.audit = newAudit(a.cards, state.evidence);
     if (id === PERFORMANCE_BOARD && !p.performanceBoard) p.performanceBoard = newPerformanceBoard(performance());
@@ -223,7 +226,11 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     } else current = a;
     timedOut = p.evacuation?.expired === true;
     feedback = timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
-    if (id === REVIEW && p.review.approved) {
+    if (id === CORRECTIVE || id === IMPROVE) {
+      const board = id === CORRECTIVE ? p.investigation : p.cycle;
+      const started = board.secured || board.markers?.length || board.trials?.length;
+      setEvidence(a, board.tested ? 2 : started ? 1 : 0, board.tested ? 'Essai réussi. Restitution en attente.' : 'Simulation en cours.');
+    } else if (id === REVIEW && p.review.approved) {
       setEvidence(a, 2, 'Décisions prises. Restitution aux équipes en attente.');
     } else if (id === AUDIT && p.audit.reviewed) {
       feedback = 'Les pièces ont été examinées. Présente les constats au conseil.';
@@ -241,7 +248,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF, PERFORMANCE_BOARD, AUDIT, REVIEW].includes(current.id)) return false;
+    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF, PERFORMANCE_BOARD, AUDIT, REVIEW, CORRECTIVE, IMPROVE].includes(current.id)) return false;
     const a = current, p = cur();
     if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -749,6 +756,66 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     finish('Aurélien transmet les décisions et inscrit les suites au Carnet.', reviewMinutes(review));
     return true;
   }
+  const investigation = () => current?.id === CORRECTIVE && !guideOpen() ? cur().investigation : null;
+  const cycle = () => current?.id === IMPROVE && !guideOpen() ? cur().cycle : null;
+  function secureTransport() {
+    const board = investigation();
+    if (!board || board.secured) return false;
+    board.secured = true;
+    setEvidence(current, 1, 'Transport suspendu. Les porteurs participent à l’enquête.');
+    save(); emit(); return true;
+  }
+  function inspectTransport(id) {
+    const board = investigation();
+    if (!board?.secured || !Object.hasOwn(OBSERVATIONS, id) || board.inspected.includes(id)) return false;
+    board.inspected.push(id);
+    save(); emit(); return true;
+  }
+  function rotateSign(cell) {
+    const board = investigation();
+    if (!board || board.tested || board.inspected.length !== Object.keys(OBSERVATIONS).length
+      || !CELLS.includes(cell) || cell === board.goal || board.blocked.includes(cell)) return false;
+    board.arrows[cell] = (board.arrows[cell] + 1) % 4;
+    board.result = null;
+    save(); emit(); return true;
+  }
+  function testTransport() {
+    const board = investigation();
+    if (!board || board.result || board.inspected.length !== Object.keys(OBSERVATIONS).length) return false;
+    board.result = tracePaths(board);
+    board.attempts++;
+    board.tested = !board.result.error;
+    if (board.tested) setEvidence(current, 2, 'Deux trajets vérifiés sur le plan. Restitution en attente.');
+    save(); emit(); return true;
+  }
+  function toggleMarker(cell) {
+    const board = cycle();
+    if (!board || board.tested || !board.route.includes(cell)) return false;
+    if (board.markers.includes(cell)) board.markers = board.markers.filter((id) => id !== cell);
+    else if (board.markers.length < board.budget) board.markers.push(cell);
+    else return false;
+    board.measured = false;
+    setEvidence(current, 1, 'Implantation des balises avec les porteurs.');
+    save(); emit(); return true;
+  }
+  function measureCoverage() {
+    const board = cycle();
+    if (!board || board.measured || !board.markers.length) return false;
+    const count = coveredCells(board).length;
+    board.trials.push(count);
+    board.measured = true;
+    board.tested = count === board.route.length;
+    if (board.tested) setEvidence(current, 2, 'Couverture vérifiée sur le plan. Résultats à partager.');
+    save(); emit(); return true;
+  }
+  function shareResults() {
+    const board = investigation() || cycle();
+    if (!board?.tested) return false;
+    const result = current.id === CORRECTIVE ? correctiveReport(board) : cycleReport(board);
+    state.tally.right++;
+    finish('Les équipes reçoivent les résultats de la simulation.', result);
+    return true;
+  }
   function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
   function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
     const a = current, p = cur();
@@ -1040,6 +1107,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
     placeFireSupply, canCheckFirePlan, checkFirePlan, testFireSignal,
     chooseDebriefCard, canTestFireDebrief, testFireDebrief, fileFireDebrief,
+    secureTransport, inspectTransport, rotateSign, testTransport, toggleMarker, measureCoverage, shareResults,
     readDossier, allocateDay, canApproveReview, approveReview, communicateReview,
     selectAuditDocument, linkAuditDocument, canCheckAudit, checkAudit, presentAudit,
     performance, readPerformanceStone, placePerformanceStone, canCheckPerformance, checkPerformance,

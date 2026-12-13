@@ -6,6 +6,8 @@ import { createCampaign, MENHIR_ACTION } from '../thaleolithic/campaign.js';
 import { CONTEXT_PARTIES, partiesDossier } from '../thaleolithic/context-parties.js';
 import { FIRE_PLAN, FIRE_SUPPLIES } from '../thaleolithic/fire-plan.js';
 import { DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from '../thaleolithic/fire-debrief.js';
+import { solveTransport, solveCoverage } from './thaleolithic-cycle-check.mjs';
+import { OBSERVATIONS, newCycle } from '../thaleolithic/cycle.js';
 import { AUDIT, MISSING } from '../thaleolithic/audit.js';
 import { PERFORMANCE_BOARD, performanceReadings } from '../thaleolithic/performance-board.js';
 const R = (f) => JSON.parse(readFileSync(new URL('../thaleolithic/Source/Resources/' + f, import.meta.url), 'utf8'));
@@ -167,6 +169,28 @@ while (c.nextAction() && guard++ < 60) {
     check(c.begin(id) && c.communicateReview() && c.verified(a.evidence) && !c.communicateReview(), 'revue : reprise et communication');
     const minutes = c.state.evidence.find((e) => e.id === a.evidence).result;
     check(minutes.includes(plan.projects.audit.extra) && !minutes.includes(plan.projects.drill.extra), 'revue : arbitrage perdu');
+  } else if (id === 'V17_CORRECTIVE') {
+    const board = c.progress(id).investigation;
+    check(board.priority.includes('second poste'), 'correction : renfort du conseil perdu');
+    check(!c.submit(0) && !c.rotateSign(0) && !c.testTransport() && !c.shareResults(), 'correction : raccourci');
+    check(c.secureTransport() && !c.secureTransport(), 'correction : sécurisation');
+    for (const key of Object.keys(OBSERVATIONS)) check(c.inspectTransport(key), 'correction : enquête');
+    check(!c.rotateSign(board.goal) && !c.rotateSign(board.blocked[0]), 'correction : zone protégée modifiable');
+    check(c.testTransport() && board.result.error && !c.shareResults() && !c.testTransport(), 'correction : essai invalide accepté');
+    for (const cell of solveTransport(board)) check(c.rotateSign(cell), 'correction : rotation refusée');
+    check(c.testTransport() && board.tested && !c.verified(a.evidence), 'correction : essai ou preuve anticipée');
+    c.suspend();
+    check(c.begin(id) && c.shareResults() && c.state.flags.events_analyzed, 'correction : reprise impossible');
+  } else if (id === 'V17_IMPROVE') {
+    const board = c.progress(id).cycle;
+    check(board.linked && !newCycle({}).linked && !c.submit(0) && !c.shareResults(), 'cycle : lien avec le trajet');
+    check(!c.measureCoverage() && !c.toggleMarker(-1), 'cycle : mesure à vide');
+    const markers = solveCoverage(board);
+    check(c.toggleMarker(markers[0]) && c.measureCoverage() && !c.measureCoverage() && !c.shareResults(), 'cycle : couverture partielle');
+    for (const cell of markers.slice(1)) check(c.toggleMarker(cell), 'cycle : balise refusée');
+    check(!c.toggleMarker(board.route.find((cell) => !markers.includes(cell))), 'cycle : dépassement du budget');
+    check(c.measureCoverage() && board.tested && !c.verified(a.evidence) && !c.toggleMarker(markers[0]), 'cycle : gel après essai');
+    check(c.shareResults() && c.verified(a.evidence) && !c.shareResults(), 'cycle : restitution');
   } else if (a.mode === 'allocation') {
     c.allocate(0, 3); c.allocate(1, 3); c.allocate(2, 3); check(c.confirmAllocation() && c.progress(id).mistakes === 1 && /Répartition corrigée/.test(c.feedback), 'répartition fausse : elle doit être corrigée, comptée et validée');
   } else if (a.mode === 'assemble') {
