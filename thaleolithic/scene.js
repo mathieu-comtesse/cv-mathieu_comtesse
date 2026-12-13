@@ -626,12 +626,18 @@ export function buildVillage(campaign) {
   }
 
   // ---- the villagers -------------------------------------------------------------------------------------------------
+  const lips = new THREE.CircleGeometry(1,10);
+  const lipInk = new THREE.MeshBasicMaterial({color:0x49232b,side:THREE.DoubleSide});
   const people = {};
   for (const id of Object.keys(LOOK)) {
     const home = HOME[id], [x, z] = typeof home === 'string' ? [SITES[home].x, SITES[home].z] : home;
     const h = popup(...villager(id), { x, z, yaw: 0 });
     const pr = { ...DEFAULT, ...(PROFILE[id] || {}) }, tall = id === 'petit_os' ? 0.7 : 1;
     const p = people[id] = { id, h, home: [x, z], x, z, target: null, y0: h.group.position.y, seed: Object.keys(people).length * 1.7, ph: 0, face: 1, pr };
+    p.mouth = new THREE.Mesh(lips,lipInk);
+    p.mouth.position.set(0,2.18*tall,.055);
+    p.mouth.visible = false;
+    h.pivot.add(p.mouth);
     if (pr.prop) {   // the accessory turns about the right hand
       const A = PROPS[pr.prop], [ppts, ppaint] = P2.drawnPiece((g, ink) => A.draw(g, ink, D, P2, C), { w: A.w + 0.4, h: A.h + 1.6, name: 'prop ' + pr.prop }), card = makeCard(ppts, { paint: ppaint, paper: H.paper, thickness: 0.04, edgeWidth: 0.03, pxPerUnit: 56, seed: 800 + p.seed * 10, back: 'mirror', folds: [] });
       const g = new THREE.Group(); g.position.set(0.6, 1.5 * tall, 0.05); g.add(card); h.pivot.add(g); p.propG = g; p.propY = g.position.y;
@@ -674,7 +680,7 @@ export function buildVillage(campaign) {
   const guarded = (x, z) => GROUNDS.some((st) => Math.hypot(x - st.x, z - st.z) < 8) || SAFE_TRAILS.some((t) => t.dist(x, z) < 3);
   const wild = createWild({ H, world: null, campaign, cinema: { get playing() { return document.body.classList.contains('cine-on'); } }, popup, beast, ovalE, guarded, riverDist: (x, z) => RIVER.dist(x, z),
     onAttack: (a) => { if (campaign.state.accident) return; const hp = hero.group.position; campaign.wildDeath(a.kind === 'mammoth' ? 'mammoth' : a.kind, [hp.x, hp.z], wild.agents.indexOf(a)); } });
-  H.onStep((t, dt) => wild.step(t, dt));
+  H.onStep((t, dt) => { if (!H.titleActive?.()) wild.step(t, dt); });
 
   // ---- life: embers over the fire, swallows, butterflies in the grass, smoke, the mammoths grazing -------------------
   const life = createLife({ scene: H.scene, camera: H.camera, heroHeight: H.heroHeight, seed: 41, wind: [0.9, 0.4] });
@@ -702,6 +708,49 @@ export function buildVillage(campaign) {
   H.onStep((t, dt) => life.update(dt, H.target));
   // ---- weather and light: gusts in the pines, rain with the métamorphose and in showers after it, the low sun turning
   // slowly, clouds dimming it, the fires and torches flickering; the grade cools and softens under the rain
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  const contact = new THREE.Mesh(new THREE.CircleGeometry(1,16), new THREE.MeshBasicMaterial({
+    color:0x412436, transparent:true, opacity:.24, depthWrite:false
+  }));
+  contact.rotation.x = -Math.PI/2; contact.scale.set(.84,.46,1);
+  H.scene.add(contact);
+  // One draw for the eight small paper scraps at Dylan's feet.
+  const scraps = new THREE.InstancedMesh(new THREE.PlaneGeometry(.12,.08),
+    new THREE.MeshBasicMaterial({ color:0xe9b16c, side:THREE.DoubleSide }), 8);
+  scraps.frustumCulled = false; H.scene.add(scraps);
+  const footScrap = new THREE.Object3D(), footprints = Array.from({length:8},()=>({age:1}));
+  let footIndex=0, stepDistance=0, oldX=2, oldZ=3;
+  const pennant = new THREE.Mesh(new THREE.PlaneGeometry(1.1,.72), new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+  pennant.position.set(SITES.stockage.x,3.8,SITES.stockage.z);
+  H.scene.add(pennant);
+  let record;
+  H.onStep((t,dt)=>{
+    const {x,y,z}=hero.group.position, distance=Math.hypot(x-oldX,z-oldZ);
+    contact.position.set(x,y+.018,z); contact.visible=hero.group.visible && !hero.held;
+    if (record!==H.shiftRecord) {
+      record=H.shiftRecord;
+      pennant.material.color.setHex(record?.log.find(r=>r.id==='control')?.ok ? 0x50886b : 0xb44432);
+    }
+    pennant.visible=!!record; pennant.rotation.y=quiet.matches ? .15 : .15+.15*Math.sin(t*3);
+    if(!quiet.matches && distance<1 && contact.visible && weather.rain<.35 && !H.titleActive?.()) {
+      stepDistance+=distance;
+      if(stepDistance>.56) {
+        stepDistance=0;
+        Object.assign(footprints[footIndex++%8],{age:0,x:oldX,y,z:oldZ});
+      }
+    }
+    oldX=x; oldZ=z;
+    let n=0;
+    for(const f of footprints) {
+      f.age+=dt;
+      if(f.age>=.46 || quiet.matches) continue;
+      const u=f.age/.46;
+      footScrap.position.set(f.x+.18*Math.sin(f.x*6)*u,f.y+.05+.25*Math.sin(u*Math.PI),f.z+.15*u);
+      footScrap.rotation.set(u*5,u*4,u*7); footScrap.scale.setScalar(1-u); footScrap.updateMatrix();
+      scraps.setMatrixAt(n++,footScrap.matrix);
+    }
+    scraps.count=n; scraps.visible=n>0; if(n) scraps.instanceMatrix.needsUpdate=true;
+  });
   const weather = { rain: 0, gust: 0.4, forced: null, base: null, gustBoost: 0, sunSpeed: 1, sunPhase: 0 };
   const flick = (t, i) => 0.5 + 0.5 * Math.sin(t * 9.1 + i * 1.7) * Math.sin(t * 13.7 + i * 0.6);
   H.onStep((t, dt) => {
@@ -710,7 +759,11 @@ export function buildVillage(campaign) {
     const target = weather.forced ?? (shower ? 1 : 0);
     weather.rain += (target - weather.rain) * (1 - Math.exp(-dt * 0.6)); rain.day = rain.night = weather.rain;
     weather.gust = 0.3 + 0.7 * Math.max(0, Math.sin(t * 0.21) * Math.sin(t * 0.53 + 1.3)) + 0.45 * weather.rain + weather.gustBoost;
-    for (const h of TREES) h.swayAmp = Math.min(1.55, (h.baseSway || 1) * (0.55 + 0.9 * weather.gust));   // each its own stiffness, the gusts on top, never past 2.5 deg
+    for (const h of TREES) {
+      const dx = h.x - hero.group.position.x, dz = h.z - hero.group.position.z;
+      const brush = !quiet.matches && dx*dx + dz*dz < 4 ? .8 : 0;
+      h.swayAmp = Math.min(1.55, (h.baseSway || 1) * (0.55 + 0.9 * weather.gust) + brush);
+    }   // each its own stiffness, the gusts on top, never past 2.5 deg
     const frame = Math.floor(t * 8);
     FIRES.forEach((fl, i) => fl.forEach((f, k) => { f.group.visible = k === (frame + i) % 3 && (!f.held || f.p > 0.02); }));
     if (!H.lights || !H.post) return;
@@ -1005,6 +1058,7 @@ export function buildVillage(campaign) {
       const pr = p.pr, h = p.h;
       // the flip of a cut-out: the card narrows and widens mirrored, cut at the middle so it is never seen edge-on
       const flipTo = (want) => { p.fl ??= want; p.fl += (want - p.fl) * Math.min(1, dt * 11); if (Math.abs(p.fl) < 0.22) p.fl = Math.sign(want) * 0.22; h.pivot.scale.x = p.fl; };
+      p.mouth.visible = false;
       if (!p.target) {
         // coming to rest: the stride fades and the feet come together (the phase eased to the nearest footfall)
         p.gait = (p.gait || 0) * Math.max(0, 1 - dt * 16); const k = Math.round(p.ph / Math.PI) * Math.PI; p.ph += (k - p.ph) * Math.min(1, dt * 14);
@@ -1016,7 +1070,17 @@ export function buildVillage(campaign) {
           if (u >= 1) { p.g = null; p.nextG = t + pr.every * (0.7 + Math.random() * 0.6); }
           else { o = p.g.k.at(u); const kn = o.knock || []; if (p.g.knocked < kn.length && u >= kn[p.g.knocked]) { p.g.knocked++; if (Math.hypot(p.x - H.hero.group.position.x, p.z - H.hero.group.position.z) < 14) H.sfx?.play('bone', { f: 700 + Math.random() * 500, v: 0.14 }); } }
         }
-        if (p.talkT > 0) { p.talkT -= dt; o = { ...o, y: (o.y || 0) + 0.07 * Math.abs(Math.sin(t * 19 + p.seed)), rz: (o.rz || 0) + 0.025 * Math.sin(t * 11) }; }   // speaking: the puppet bobs with its syllables
+        if (p.talkT>0 && !quiet.matches) {
+          const beat = Math.abs(Math.sin(t*(16+3*Math.cos(p.seed))+p.seed));
+          const strength = Math.min(1,p.talkT*14);
+          const accent = beat*strength;
+          p.mouth.visible=true;
+          p.mouth.scale.set(.075+.012*accent,.015+.057*accent,1);
+          o={...o,y:(o.y||0)+pr.hop*.45*accent,
+            rz:(o.rz||0)+.032*strength*Math.sin(t*9+p.seed),
+            prop:(o.prop||0)+.13*accent,lift:(o.lift||0)+.09*accent};
+        }
+        p.talkT=Math.max(0,(p.talkT||0)-dt);
         h.group.position.y = p.y0 + (o.y || 0) + (p.perch || 0) + pr.hop * p.gait * Math.abs(Math.sin(p.ph));
         if (p.carving) continue;
         h.group.rotation.z = p.beat ? 0.38 * Math.sin(t * 8 + p.seed) : 0.016 * Math.sin(t * 2.0 + p.seed) + 0.008 * Math.sin(t * 1.27 + p.seed * 2) - (o.rz || 0) * p.face;

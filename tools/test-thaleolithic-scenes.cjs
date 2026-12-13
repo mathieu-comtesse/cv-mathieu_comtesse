@@ -43,7 +43,7 @@ async function run() {
       await page.goto(origin + '/thaleolithic/?capture&q=4', { waitUntil: 'domcontentloaded' });
       const deadline = Date.now() + 120000;
       let ready = false;
-      while (!ready && Date.now() < deadline) {
+      while (!ready && !errors.length && Date.now() < deadline) {
         ready = await page.evaluate(() => Boolean(window.__thaleo && window.__papercraft));
         if (!ready) await new Promise((resolve) => setTimeout(resolve, 250));
       }
@@ -61,6 +61,25 @@ async function run() {
       throw new Error('Démarrage WebGL impossible : ' + JSON.stringify({ status, errors, startup }), { cause: error });
     }
 
+    await page.evaluate(async () => {
+      const {world,campaign,nav}=window.__thaleo;
+      const title=document.getElementById('intro');
+      title.hidden=false;
+      const before=campaign.state.wallSeconds;
+      window.__papercraft.step(.3,20);
+      if (campaign.state.wallSeconds!==before) throw Error('Temps consommé sur le titre');
+      title.hidden=true;
+      await nav.shoot();
+      if (!nav.map.image) throw Error('Le fond du village est vide');
+      world.openRelief();
+      window.__papercraft.step(.1,20);
+      if (campaign.state.wallSeconds!==before) throw Error('Exercice imputé au temps de campagne');
+    });
+    await page.locator('[data-do="exam"]').click();
+    assert.equal(await page.locator('#relief details').count(),0);
+    assert.equal(await page.locator('#relief .rel-map button').count(),6);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(()=>window.__thaleo.world.H.training),false);
     async function approach(site) {
       await page.evaluate((id) => {
         const { world } = window.__thaleo;

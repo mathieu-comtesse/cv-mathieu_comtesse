@@ -59,6 +59,7 @@ let stride = 0, foot = 0;
 const pin = document.getElementById('pin'), v = new H.THREE.Vector3();
 let last = H.hero.group.position.clone();
 H.onStep((t, dt) => {
+  if (!intro.hidden || document.hidden || H.training) return;
   cinema.step(dt);
   ui.step(dt);
   talk.step(dt);
@@ -143,7 +144,7 @@ actBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); actBtn.class
 for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) actBtn.addEventListener(ev, () => { actBtn.classList.remove('on'); dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyE', bubbles: true })); });
 H.onStep(() => { actBtn.classList.toggle('off', document.getElementById('prompt').hidden); });
 // finding the way: the GPS ribbon, the beacons, the minimap, the conversation camera (nav.js)
-const nav = createNav({ world, campaign, ui, cinema }); world.navMap = nav.map; H.onStep((t, dt) => nav.step(t, dt));
+const nav = createNav({ world, campaign, ui, cinema }); world.navMap = nav.map; H.onStep((t, dt) => intro.hidden && !H.training && nav.step(t, dt));
 const mini = document.getElementById('mini'), tools = document.getElementById('tools');
 paperize(mini, { seed: 31, style: 'slip' });
 // the minimap hangs under the screen buttons, however many rows they wrap to (on a phone it sits at the bottom)
@@ -153,5 +154,7 @@ addEventListener('resize', placeMini); document.fonts.ready.then(placeMini); pla
 const stats = createStats(campaign, { touch: matchMedia('(pointer: coarse)').matches, off: Q.has('capture') });
 window.__thaleo = { campaign, world, ui, cinema, sfx, talk, stats, nav };
 // a death waits for its answer: its screen stays (or comes back, after a reload) until Dylan respawns from it
-H.onStep(() => { if (campaign.state.accident?.played && ui.mode !== 'death' && !cinema.playing) ui.open('death'); });
+H.onStep(() => { if (intro.hidden && !H.training && campaign.state.accident?.played && ui.mode !== 'death' && !cinema.playing) ui.open('death'); });
+H.titleActive = () => !intro.hidden;
+document.addEventListener('visibilitychange', () => { ui.resetClock(); if (document.hidden && intro.hidden) campaign.save(); });
 H.start();
