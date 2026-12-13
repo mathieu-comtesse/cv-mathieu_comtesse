@@ -11,6 +11,7 @@ import { FIELD_SURVEY } from './field-survey.js';
 import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
 import { FIRE_PLAN, FIRE_STATIONS, FIRE_SUPPLIES, newFirePlan } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from './fire-debrief.js';
+import { orderQuestions } from './question-order.js';
 import { CORRECTIVE, IMPROVE, OBSERVATIONS, CELLS, newInvestigation, newCycle, tracePaths, coveredCells, correctiveReport, cycleReport } from './cycle.js';
 import { REVIEW, newReview, remainingDays, reviewMinutes } from './review.js';
 import { AUDIT, MISSING, auditRecord, auditReport, newAudit } from './audit.js';
@@ -74,8 +75,6 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     DECOR('decoy_name', 'Nom du mammouth apprivoisé', 'Sans nom', 'Il s’appelle Gérard', 17),
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
-  // Keep the order where choices act as fixed controls (swipe, assembly, allocation).
-  const SHUFFLED = new Set(['risk', 'scope', 'debrief', 'vote', 'briefing', 'differences']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
@@ -217,13 +216,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.seconds = 0;
     }
     if (id === FIELD_SURVEY && !p.surveyViews) { p.surveyViews = {}; p.observed = false; }
-    if (id !== FIRE_DEBRIEF && SHUFFLED.has(a.mode)) {
-      p.choiceOrders ??= a.cards.map((card) => shuffle(card.choices.map((_, i) => i)));
-      current = { ...a, cards: a.cards.map((card, i) => {
-        const order = p.choiceOrders[i];
-        return { ...card, choices: order.map((index) => card.choices[index]), correct: order.indexOf(card.correct) };
-      }) };
-    } else current = a;
+    current = id === CONTEXT_PARTIES ? a : orderQuestions(a, p);
     timedOut = p.evacuation?.expired === true;
     feedback = timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
     if (id === CORRECTIVE || id === IMPROVE) {
@@ -265,7 +258,8 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     feedback = a.mode === 'assemble' ? (right ? 'Tablette reliée. ' : '') + why : why;
     setEvidence(a, 1, p.answers.join(', '));
     if (p.card >= a.cards.length && !HOLD.has(a.mode)) {
-      const result = a.id === 'V17_SKILLS' ? a.cards.map((item) => 'Repère pédagogique · ' + item.question + ' ' + item.choices[item.correct]).join('\n') : '';
+      const result = a.id === 'V17_SKILLS' || a.mode === 'scope'
+        ? a.cards.map((item) => 'Repère pédagogique · ' + item.question + ' ' + item.choices[item.correct]).join('\n') : '';
       finish(right ? '' : why, result);
     } else { save(); emit(); }
     return true;
@@ -1036,7 +1030,12 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
 
   // ---- Duel des menhirs (MenhirDuel.cs) -----------------------------------------------------------------------------
   const Q = menhir.questions;
-  const duelFresh = () => ({ phase: 'choose', mode: 0, question: 0, cleared: Q.map(() => false), mistakes: Q.map(() => 0), dylan: 100, chief: 100, energy: 100, combat: 0, cooldown: 0, bossAt: 5, guardUntil: 0, jumpUntil: 0, t: 0, keys: '', banner: '', caption: '', feedback: '' });
+  const duelQuestion = () => {
+    const index = state.menhir?.question ?? 0;
+    const question = Q[index], order = state.menhir?.answerOrders?.[index];
+    return order ? { ...question, answers: order.map((i) => question.answers[i]) } : question;
+  };
+  const duelFresh = () => ({ answerOrders: Q.map((q) => shuffle(q.answers.map((_, i) => i))), phase: 'choose', mode: 0, question: 0, cleared: Q.map(() => false), mistakes: Q.map(() => 0), dylan: 100, chief: 100, energy: 100, combat: 0, cooldown: 0, bossAt: 5, guardUntil: 0, jumpUntil: 0, t: 0, keys: '', banner: '', caption: '', feedback: '' });
   const DUEL_FIGHT = 7;   // seconds of fight before each trial's question
   const duel = {
     get s() { return state.menhir; },
@@ -1060,7 +1059,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     // shown (phase 'verdict') and the duel moves to the next trial
     answer(i) {
       const s = state.menhir; if (s?.phase !== 'question') return;
-      const q = Q[s.question], a = q.answers[i], best = q.answers.find((x) => x.quality === 2); s.caption = a.reply;
+      const q = duelQuestion(), a = q.answers[i], best = q.answers.find((x) => x.quality === 2); s.caption = a.reply;
       s.picked = i; s.points = (s.points || 0) + a.quality; s.cleared[s.question] = true;
       state.tally[a.quality === 2 ? 'right' : 'wrong']++;
       if (a.quality < 2) s.mistakes[s.question]++;
@@ -1092,7 +1091,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
         if (s.dylan <= 0) this.defeat(); emit();
       }
     },
-    question: () => Q[state.menhir?.question ?? 0],
+    question: duelQuestion,
     questions: Q,
   };
 
