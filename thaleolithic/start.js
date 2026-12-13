@@ -1,0 +1,47 @@
+const status = document.getElementById('start-status');
+const play = document.getElementById('play');
+const training = document.getElementById('relief-start');
+const retry = document.getElementById('start-retry');
+let ready = false;
+let queued = false;
+let failed = false;
+
+function indicate(message) {
+  status.textContent = message;
+  status.hidden = !message;
+}
+retry.onclick = () => location.reload();
+play.addEventListener('click', (event) => {
+  if (ready) return;
+  event.stopImmediatePropagation();
+  queued = !failed;
+  indicate(failed ? 'Le village 3D est indisponible. Recharge la page ou utilise les exercices.' : 'Préparation du village… La partie démarrera automatiquement.');
+}, true);
+
+const exercises = import('./relief-ui.js?v=accueil-1');
+exercises.catch(() => {});
+training.addEventListener('click', async () => {
+  // A click on the other mode replaces any pending campaign launch.
+  queued = false;
+  if (!failed) indicate('Chargement des exercices…');
+  try {
+    const { openReliefFromTitle } = await exercises;
+    openReliefFromTitle();
+    if (!failed) indicate('');
+  } catch (error) {
+    console.error('Chargement des exercices', error);
+    indicate('Impossible de charger les exercices. Recharge la page pour réessayer.');
+    retry.hidden = false;
+  }
+});
+
+import('./main.js?v=accueil-1').then(() => {
+  ready = true;
+  indicate('');
+  if (queued) play.click();
+}).catch((error) => {
+  failed = true;
+  console.error('Démarrage du village', error);
+  indicate('Le village 3D est indisponible. Recharge la page ou utilise les exercices.');
+  retry.hidden = false;
+});

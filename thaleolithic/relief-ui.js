@@ -7,7 +7,20 @@ const escape = s => String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>'
 const button = (cmd,label,cls='',attrs='') => '<button type="button" class="'+cls+'" data-do="'+cmd+'" '+attrs+'>'+escape(label)+'</button>';
 const titles = ['Contexte','Leadership','Planification','Support','Opérations','Évaluation','Amélioration'];
 
+let attach;
+const offlineCampaign = { state: { evidence: [], done: [], progress: {} }, data: { activities: new Map() } };
+
+export function openReliefFromTitle() {
+  const offlineWorld = { H: {} };
+  if (!attach) installRelief(offlineCampaign, offlineWorld, { resetClock() {} });
+  attach.open();
+}
+
 export function installRelief(campaign,world,ui) {
+  if (attach) {
+    attach.connect(campaign, world, ui);
+    return;
+  }
   const box = document.createElement('dialog');
   box.id = 'relief'; box.setAttribute('aria-labelledby','relief-heading');
   document.body.append(box);
@@ -21,15 +34,34 @@ export function installRelief(campaign,world,ui) {
   world.H.shiftRecord = db.field;
   const list = () => casesFor(chosen?.seed || {},chosen?.log);
   function open(id) {
+    if (box.open) return;
     previous = document.activeElement;
     world.H.training = true;
     world.H.clearInput?.();
-    box.showModal();
+    if (typeof box.showModal === 'function') box.showModal();
+    else {
+      box.setAttribute('open', '');
+      for (const element of document.body.children) {
+        if (element === box || element.inert) continue;
+        element.inert = true;
+        element.dataset.reliefInert = '';
+      }
+    }
     page='home'; chosen=null; detail=''; note='';
     if (id && !db.run) start('practice', [id]); else draw();
   }
   function exit() {
-    box.close(); world.H.training = false; ui.resetClock(); previous?.focus();
+    if (typeof box.close === 'function') box.close();
+    else {
+      box.removeAttribute('open');
+      for (const element of document.querySelectorAll('[data-relief-inert]')) {
+        element.inert = false;
+        delete element.dataset.reliefInert;
+      }
+    }
+    world.H.training = false;
+    ui.resetClock();
+    previous?.focus();
   }
   // The dialog owns its keyboard. Keep native controls and scrolling, suppress village shortcuts.
   window.addEventListener('keydown',e=>{
@@ -38,8 +70,19 @@ export function installRelief(campaign,world,ui) {
     e.stopImmediatePropagation();
   },true);
   box.addEventListener('cancel',e=>{ e.preventDefault(); exit(); });
-  document.getElementById('relief-start')?.addEventListener('click',()=>open());
   world.openRelief = open;
+  attach = {
+    open,
+    connect(nextCampaign, nextWorld, nextUI) {
+      campaign = nextCampaign;
+      world = nextWorld;
+      ui = nextUI;
+      world.H.training = box.open;
+      world.H.shiftRecord = db.field;
+      world.openRelief = open;
+      if (box.open && page === 'home') draw();
+    }
+  };
   function start(mode, ids) {
     const seed=shift(), pool=casesFor(seed);
     chosen=db.run={mode,seed,ids:ids || pool.map(c=>c.id),log:[]};
