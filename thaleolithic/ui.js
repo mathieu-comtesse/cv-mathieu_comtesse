@@ -796,8 +796,7 @@ export function createUI(campaign, world) {
         const next = body.querySelector('[data-tile="' + cell + '"]');
         next?.focus({ preventScroll: true });
         if (!still() && !improving) {
-          const arrow = next.querySelector('i');
-          arrow.animate([{ rotate: '-90deg' }, { rotate: '0deg' }], { duration: 160, easing: 'ease-out' });
+          next?.querySelector('.ico')?.animate([{ rotate: '-90deg' }, { rotate: '0deg' }], { duration: 160, easing: 'ease-out' });
         }
       }, 'route-square');
       square.dataset.tile = cell;
@@ -809,7 +808,7 @@ export function createUI(campaign, world) {
         square.classList.toggle('marked', placed);
         square.setAttribute('aria-pressed', String(placed));
         name = !active ? 'Hors trajet' : placed ? 'Balise' : lit.includes(cell) ? 'Couvert' : 'À couvrir';
-        square.innerHTML = active ? `<i aria-hidden="true">${placed ? '◆' : lit.includes(cell) ? '●' : '○'}</i>` : '';
+        square.innerHTML = active ? `<svg class="ico" aria-hidden="true"><use href="#i-${placed ? 'beacon' : lit.includes(cell) ? 'lit' : 'unlit'}"/></svg>` : '';   // cut-paper pieces, never text glyphs
       } else if (cell === board.goal || board.blocked.includes(cell)) {
         const goal = cell === board.goal;
         square.disabled = true;
@@ -822,7 +821,7 @@ export function createUI(campaign, world) {
         square.disabled = board.tested;
         square.classList.toggle('origin', start >= 0);
         name = label + ' vers ' + DIRECTIONS[board.arrows[cell]];
-        square.innerHTML = `<i style="transform:rotate(${90 * board.arrows[cell]}deg)">↑</i>${label ? '<small>' + label + '</small>' : ''}`;
+        square.innerHTML = `<svg class="ico" aria-hidden="true" style="transform:rotate(${90 * board.arrows[cell]}deg)"><use href="#i-arrow"/></svg>${label ? '<small>' + label + '</small>' : ''}`;
       }
       square.setAttribute('aria-label', 'Ligne ' + row + ', colonne ' + column + ' · ' + name);
       square.classList.toggle('lit', lit.includes(cell));
