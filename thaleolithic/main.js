@@ -1,10 +1,10 @@
 // THALEOLITHIC papier : charge les données du jeu Unity telles quelles, puis relie la campagne, le village et l'interface.
 import { createCampaign } from './campaign.js';
 import { buildVillage } from './scene.js';
-import { createUI } from './ui.js';
+import { createUI } from './ui.js?v=accueil-1';
 import { installTiles, paperize, cutLetters } from './paper-ui.js';
 import { createSound } from './sound.js';
-import { createCinema } from './cine.js';
+import { createCinema } from './cine.js?v=accueil-1';
 import { createTalk } from './talk.js';
 import { createStats } from './stats.js';
 import { createNav } from './nav.js';
@@ -114,9 +114,16 @@ document.getElementById('continue').hidden = !started;
 const struck = (b, go) => {
   b.innerHTML = [...b.textContent].map((c, i) => `<span class="pl" style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
   b.onclick = () => {
-    if (b.classList.contains('hit')) return; full(true); sfx.unlock(); sfx.play('hit'); b.classList.add('hit');
+    if (b.classList.contains('hit')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { go(); return; }
+    b.classList.add('hit');
+    setTimeout(() => {
+      b.classList.remove('hit');
+      b.querySelectorAll('.chip').forEach((chip) => chip.remove());
+      go();
+    }, 420);
+    try { sfx.unlock(); sfx.play('hit'); } catch { /* Audio availability does not affect the launch. */ }
     for (let k = 0; k < 14; k++) { const c = document.createElement('i'), a = Math.random() * 6.283, d = 40 + Math.random() * 70; c.className = 'chip'; c.style.cssText = `--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d * 0.7 - 20}px;--r:${(Math.random() - 0.5) * 540}deg;--c:${['#e0a24a', '#fbf1de', '#9a3328', '#a9a2bc'][k % 4]}`; b.append(c); }
-    setTimeout(() => { b.classList.remove('hit'); b.querySelectorAll('.chip').forEach((c) => c.remove()); go(); }, 520);
   };
 };
 struck(document.getElementById('continue'), () => { intro.hidden = true; });
@@ -152,9 +159,9 @@ const placeMini = () => { mini.style.top = matchMedia('(max-width: 640px)').matc
 addEventListener('resize', placeMini); document.fonts.ready.then(placeMini); placeMini();
 // the game's statistics, sent to Supabase like the Village Talas (stats.js; read back on stats.html)
 const stats = createStats(campaign, { touch: matchMedia('(pointer: coarse)').matches, off: Q.has('capture') });
-window.__thaleo = { campaign, world, ui, cinema, sfx, talk, stats, nav };
 // a death waits for its answer: its screen stays (or comes back, after a reload) until Dylan respawns from it
 H.onStep(() => { if (intro.hidden && !H.training && campaign.state.accident?.played && ui.mode !== 'death' && !cinema.playing) ui.open('death'); });
 H.titleActive = () => !intro.hidden;
 document.addEventListener('visibilitychange', () => { ui.resetClock(); if (document.hidden && intro.hidden) campaign.save(); });
 H.start();
+window.__thaleo = { campaign, world, ui, cinema, sfx, talk, stats, nav };

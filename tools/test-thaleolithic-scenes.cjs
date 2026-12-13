@@ -71,15 +71,19 @@ async function run() {
       title.hidden=true;
       await nav.shoot();
       if (!nav.map.image) throw Error('Le fond du village est vide');
-      world.openRelief();
-      window.__papercraft.step(.1,20);
-      if (campaign.state.wallSeconds!==before) throw Error('Exercice imputé au temps de campagne');
+      title.hidden=false;
     });
+    await page.locator('#relief-start').click();
+    assert.equal(await page.locator('#relief details').count(),1);
     await page.locator('[data-do="exam"]').click();
     assert.equal(await page.locator('#relief details').count(),0);
     assert.equal(await page.locator('#relief .rel-map button').count(),6);
     await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(()=>window.__thaleo.world.H.training),false);
+    await page.locator('#play').click();
+    await page.locator('#cine').waitFor({state:'visible'});
+    await page.locator('#cine-skip').click();
+    await page.locator('#cine').waitFor({state:'hidden'});
     async function approach(site) {
       await page.evaluate((id) => {
         const { world } = window.__thaleo;

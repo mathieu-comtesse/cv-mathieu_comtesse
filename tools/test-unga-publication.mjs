@@ -29,8 +29,8 @@ assert.ok(html.includes('viewport-fit=cover'));
 assert.ok(fs.readFileSync(path.join(game,'ui.css'),'utf8').includes('safe-area-inset'));
 const imports=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 for(const target of Object.values(imports))assert.ok(fs.existsSync(path.join(game,target.replace(/\/$/,''))),'importmap: '+target);
-assert.match(html,/<script type="module" src="\.\/main\.js"><\/script>/);
-for(const file of ['main.js','campaign.js','scene.js','ui.js','ui.css','harness.js','paper-ui.js','sound.js','talk.js','nav.js','wild.js','fauna.js','cine.js','stats.js'])assert.ok(fs.statSync(path.join(game,file)).size>0,file);
+assert.match(html,/<script type="module" src="\.\/start\.js\?v=[^"]+"><\/script>/);
+for(const file of ['start.js','main.js','campaign.js','scene.js','ui.js','ui.css','harness.js','paper-ui.js','sound.js','talk.js','nav.js','wild.js','fauna.js','cine.js','stats.js'])assert.ok(fs.statSync(path.join(game,file)).size>0,file);
 for(const name of ['UngaBungaCampaign.json','UngaBungaQuests.json','MenhirDuel.json'])JSON.parse(fs.readFileSync(path.join(game,'Source','Resources',name),'utf8'));
 const bytes=fs.readdirSync(path.join(game,'fonts')).filter((f)=>f.endsWith('.woff2')).reduce((n,f)=>n+fs.statSync(path.join(game,'fonts',f)).size,0);
 // the old site's folders were removed from main (404.html now sends their addresses home): check the ones left

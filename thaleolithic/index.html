@@ -72,6 +72,8 @@
     <p>Dylan, apprenti préventeur, découvre le village des Crânes Fendus avec Mathieu, son mentor. La campagne ISO 45001 est celle du jeu : neuf quêtes, vingt-quatre activités, le Duel des menhirs et l’abri à vérifier, de la clause 4 à la clause 10.</p>
     <p class="small">Le repère <b>!</b> indique où aller. <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> ou les flèches pour marcher, <kbd>E</kbd> pour agir, <kbd>I</kbd> inventaire, <kbd>M</kbd> carte, glisser pour regarder autour. Les acquis sont gardés dans ce navigateur.</p>
     <p class="small" id="ios-full" hidden>Plein écran sur iPhone : touche Partager puis « Sur l’écran d’accueil », et lance le jeu depuis l’icône.</p>
+    <p id="start-status" class="small" role="status" hidden></p>
+    <button class="btn" id="start-retry" type="button" hidden>Recharger le jeu</button>
     <button class="btn go" id="continue" type="button" hidden>Continuer</button>
     <button class="btn" id="play" type="button">Nouvelle partie</button>
     <button class="btn" id="relief-start" type="button">Entraînement et examen</button>
@@ -83,6 +85,6 @@
 <div class="stick" id="stick" aria-hidden="true"><i class="nick n"></i><i class="nick e"></i><i class="nick s"></i><i class="nick w"></i><div class="knob"><svg class="ico"><use href="#i-arrow"/></svg></div></div>
 <button class="act-btn off" id="act-btn" type="button" aria-label="Agir"><span>Agir</span></button>
 <script src="../jeux/talas-config.js?v=2"></script>
-<script type="module" src="./main.js"></script>
+<script type="module" src="./start.js?v=accueil-1"></script>
 </body>
 </html>
