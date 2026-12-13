@@ -17,6 +17,7 @@ import { makeCard, clusterLayout, boxFold } from 'papercraft/lib/paperkit-3d.js'
 import { createLife } from 'papercraft/lib/paper-life.js';
 import { createHarness } from './harness.js';
 import { MENHIR_QUEST } from './campaign.js';
+import { EVACUATION_ROUTES } from './evacuation.js';
 import { PROFILE, DEFAULT, GESTURE, PROPS, dress, dressTop } from './characters.js';
 import { BEASTS, HERDS, PIECES, PLANTS } from './fauna.js';
 import { createWild, WILD } from './wild.js';
@@ -475,11 +476,12 @@ export function buildVillage(campaign) {
   staged(quest('V17_OPERATIONS'), () => popup(...hideHeap(), { x: -3.6, z: -1.8 }), { undo: true });
   staged(quest('V17_OPERATIONS'), () => { for (const [x, z] of [[-28, -17], [-25.5, -21]]) popup(...hidesRack(), { x, z }); });
   // VII : fire!: the alarm horn on the square and water jars by the huts
-  staged(quest('V17_EMERGENCY'), () => popup(...hornPost(), { x: 2.4, z: -10.9, scale: 1.4 }));
+  const emergencySetup = () => campaign.state.flags['fire:plan-installed'] || campaign.state.done.includes('V17_PREPARE_FIRE');
+  staged(emergencySetup, () => popup(...hornPost(), { x: 2.4, z: -10.9, scale: 1.4 }));
   // the fire's preparation (its game) leaves water jars by the huts and a water point of jars and a hide trough west of
   // the square: the bucket chain draws from it when the fire takes
   const WATER = [-6.2, -2.6];
-  staged(flag('done:V17_PREPARE_FIRE'), () => { for (const [x, z] of [[-5, 1.5], [12.6, 1.6], [-8.6, -6], [10, -11.5]]) popup(...pots(), { x, z, scale: 0.6 }); popup(...pots(), { x: WATER[0] - 0.6, z: WATER[1] - 0.5, scale: 0.9 }); popup(...trough(), { x: WATER[0] + 0.9, z: WATER[1] + 0.2, scale: 0.9 }); });
+  staged(emergencySetup, () => { for (const [x, z] of [[-5, 1.5], [12.6, 1.6], [-8.6, -6], [10, -11.5]]) popup(...pots(), { x, z, scale: 0.6 }); popup(...pots(), { x: WATER[0] - 0.6, z: WATER[1] - 0.5, scale: 0.9 }); popup(...trough(), { x: WATER[0] + 0.9, z: WATER[1] + 0.2, scale: 0.9 }); });
   // VIII : the elders' audit: a ring of seats by the sanctuary
   staged(quest('V17_EVALUATION'), () => popup(...seats(), { x: -4.2, z: -18.4, yaw: 0.2, scale: 0.8 }));
   // the métamorphose (C03): Aurélien's own statue, under the awning he "had always planned"
@@ -771,7 +773,17 @@ export function buildVillage(campaign) {
   // the evacuation: everybody goes to the gathering point BY THE PATHS (round the fire, out through the gate), and the
   // daily life leaves them there until the all-clear (p.evac); the all-clear sends them home the same way
   const walkTo = (p, g) => { p.goalPt = g; p.path = route([p.x, p.z], g).slice(1); p.target = p.routeTarget = p.path.shift(); };
-  function sendToAssembly() { let k = 0; for (const p of Object.values(people)) { if (p.h.held) continue; const a = (k++ / 19) * 6.283; p.hurry = true; p.evac = true; walkTo(p, [assembly.x + Math.cos(a) * 1.8, assembly.z + Math.sin(a) * 1.4]); } burn.start(); }
+  function sendToAssembly(side) {
+    const waypoint = EVACUATION_ROUTES[side].point;
+    const living = Object.values(people).filter((p) => !p.h.held && !p.dying && !campaign.state.dead.includes(p.id));
+    living.forEach((p, index) => {
+      const a = index * Math.PI * 2 / living.length;
+      const goal = [assembly.x + Math.cos(a) * 1.8, assembly.z + Math.sin(a) * 1.4];
+      p.hurry = true; p.evac = true; p.goalPt = goal;
+      p.path = [...route([p.x, p.z], waypoint).slice(1), ...route(waypoint, goal).slice(1)];
+      p.target = p.routeTarget = p.path.shift();
+    });
+  }
   function sendHome() { burn.stop(true); for (const p of Object.values(people)) { p.evac = false; if (p.crew || (burn.douse && burn.douse.crew.includes(p.id))) continue; p.hurry = false; walkTo(p, p.home.slice()); } }
   // the tribe's daily life (campaign.villageStep decides, the cards walk): each villager to their goal, a slot round a site
   const ids = Object.keys(people), slotOf = (id, site) => { const s = SITES[site], a = ids.indexOf(id) * 2.4, r = site === 'foyer' ? 3.4 : 1.5; return [s.x + Math.cos(a) * r, s.z + Math.sin(a) * r * 0.8]; };   // round the great hearth, not in its flames
@@ -790,7 +802,13 @@ export function buildVillage(campaign) {
   // the feast at the end of the campaign: the tribe gathers round the great hearth and dances (the puppets' beat)
   function fete(on) { let k = 0; const all = Object.values(people).filter((p) => !p.h.held && !p.dying);
     for (const p of all) { if (on) { const a = (k++ / all.length) * 6.283; p.busy = true; p.beat = true; p.evac = false; walkTo(p, [SITES.foyer.x + Math.cos(a) * 4.4, SITES.foyer.z + Math.sin(a) * 3.4]); } else { p.busy = false; p.beat = false; walkTo(p, p.home.slice()); } } }
-  const everyoneAtAssembly = () => Object.values(people).every((p) => p.h.held || Math.hypot(p.x - assembly.x, p.z - assembly.z) < 3);
+  function assemblyRoster() {
+    const living = Object.values(people).filter((p) => !p.h.held && !p.dying && !campaign.state.dead.includes(p.id));
+    return {
+      expected: living.map((p) => p.id),
+      present: living.filter((p) => Math.hypot(p.x - assembly.x, p.z - assembly.z) < 3).map((p) => p.id),
+    };
+  }
   // the stages unfold (or fold away) as their condition starts (or stops) to hold; a new game folds everything back
   // the dwellings change one after the other, west to east: the old one folds down flat like a sheet laid back on the
   // page, then the new one is lifted in its place; the tour cinematic follows the same order and times
@@ -1040,11 +1058,11 @@ export function buildVillage(campaign) {
     }
   });
 
-  // ---- Au feu !: during the evacuation the fire takes in the house that once had its hearth inside, then jumps from
-  // dwelling to dwelling (the nearest next, every few seconds): towering paper flames (three prints in turn), embers
-  // rising, black smoke, a loud crackle; when the chapter is closed the flames fold down
+  // ---- Au feu ! The exercise lights the dwellings adjacent to the blocked passage. The props are reused across retries.
   const BIG = [0, 1, 2].map((k) => { const [pts, paint] = tongues(131 + k * 9, 0, 1.7); return [pts, H.printed(pts, (P) => { paint(P); P.glow((g) => { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(0, 1.4, 0.55, 1.5, 0, 0, 7); g.fill(); }); }, { cross: true })]; });   // only the heart glows: the tongues keep their reds
-  const origin = HUTS[3], burnSlots = HUTS.map(([x, z], i) => ({ i, x, z, d: Math.hypot(x - origin[0], z - origin[1]) })).sort((a, b) => a.d - b.d).slice(0, 6);
+  const fireHuts = [...new Set(Object.values(EVACUATION_ROUTES).flatMap((side) => side.fire))];
+  const burnSlots = fireHuts.map((i) => { const [x, z] = HUTS[i]; return { i, x, z }; });
+  const burnByHut = new Map(burnSlots.map((b) => [b.i, b]));
   for (const b of burnSlots) {
     b.flames = []; b.smoke = new THREE.Object3D(); b.smoke.position.set(b.x, 4.2, b.z - 0.5); b.smoke.rotation.x = Math.PI / 2; H.scene.add(b.smoke);
     for (const [dx, dz, sc] of [[-1.4, 1.1, 1.0], [0.3, 1.5, 1.25], [1.6, 0.9, 0.95], [-0.3, -0.4, 1.35]]) { const set = BIG.map(([pts, mat]) => { const f = popup(pts, null, { materials: mat, x: b.x + dx, z: b.z + dz, cross: true, sway: 0.7, scale: sc }); f.held = true; H.glowing(f.group); return f; }); FIRES.push(set); b.flames.push(...set); }
@@ -1079,10 +1097,13 @@ export function buildVillage(campaign) {
     }
   });
   const setLevel = (b, L) => { b.level = L; const k = Math.max(0.001, L); b.flames.forEach((f) => f.group.scale.setScalar(k)); b.smoke.rotation.x = L > 0.25 ? 0 : Math.PI / 2; };
-  burn.start = () => {
-    if (burn.on) return; burn.on = true; burn.lit = []; burn.douse = null;
+  let fireRun = 0;
+  burn.start = (side) => {
+    if (burn.on) return;
+    const run = ++fireRun;
+    burn.on = true; burn.lit = []; burn.douse = null;
     for (const b of burnSlots) { b.soot.held = true; b.soot.set(0, 0); }
-    burnSlots.forEach((b, k) => later(0.6 + k * 3.2, () => { if (!burn.on || burn.douse) return; burn.lit.push(b); setLevel(b, 1); b.flames.forEach((f, i) => { f.held = false; f.set(1, i * 0.05); }); H.sfx?.play('whoosh', { v: 0.4, from: 200, to: 900, dur: 0.6 }); H.sfx?.play('crumple', { v: 0.3 }); }));
+    EVACUATION_ROUTES[side].fire.map((i) => burnByHut.get(i)).forEach((b, k) => later(0.3 + k * 6, () => { if (run !== fireRun || !burn.on || burn.douse) return; burn.lit.push(b); setLevel(b, 1); b.flames.forEach((f, i) => { f.held = false; f.set(1, i * 0.05); }); H.sfx?.play('whoosh', { v: 0.4, from: 200, to: 900, dur: 0.6 }); H.sfx?.play('crumple', { v: 0.3 }); }));
   };
   // the fire is put out as it would be: the strongest villagers run a bucket chain from the water point to the burning
   // dwelling, the last ones throw the water and beat the flames with wet hides; each throw knocks the fire down a notch
@@ -1092,7 +1113,7 @@ export function buildVillage(campaign) {
   const quench = (b) => { b.flames.forEach((f) => { f.held = true; f.set(0, 0); }); setLevel(b, 0); b.steam.rotation.x = 0; later(3.5, () => { b.steam.rotation.x = Math.PI / 2; }); b.soot.held = false; b.soot.set(1, 0.3); H.sfx?.play('hiss', { v: 0.4, dur: 2.2 }); };
   burn.stop = (now = false) => {
     if (!burn.on) return;
-    if (now || !burn.lit.length) { burn.on = false; for (const b of burnSlots) { b.flames.forEach((f) => { f.held = true; f.set(0, 0); }); setLevel(b, 0); if (burn.lit.includes(b)) { b.soot.held = false; b.soot.set(1, 0); } } burn.lit = []; burn.douse = null; endCrew(); return; }
+    if (now || !burn.lit.length) { fireRun++; burn.on = false; for (const b of burnSlots) { b.flames.forEach((f) => { f.held = true; f.set(0, 0); }); setLevel(b, 0); if (burn.lit.includes(b)) { b.soot.held = false; b.soot.set(1, 0); } } burn.lit = []; burn.douse = null; endCrew(); return; }
     if (burn.douse) return;
     const crew = CREW.filter((id) => people[id] && !people[id].h.held && !people[id].dying).slice(0, 7);
     burn.douse = { crew, queue: [...burn.lit].reverse(), cur: null, t: 0, throwAt: 0, beat: 0 };
@@ -1320,5 +1341,5 @@ export function buildVillage(campaign) {
   const fireNear = (x, z) => [...firePlaces, ...burn.lit.map((b) => [b.x, b.z, 1.6 * b.level])].reduce((m, [fx, fz, k]) => Math.max(m, Math.min(1.6, k * Math.max(0, 1 - Math.hypot(x - fx, z - fz) / 16))), 0);
   const onPath = (x, z) => Math.hypot((x - SITES.foyer.x) / 8.5, (z - SITES.foyer.z) / 5.8) < 1 || PATHS.some((pl) => P2.pathLine(pl, { step: 1 }).dist(x, z) < 1.2);
   const talkPulse = (id, d) => { const p = people[id]; if (p && !p.dying) p.talkT = Math.max(p.talkT || 0, d + 0.05); };
-  return { H, SITES, RIVER, people, hero, herds: HERD, talkPulse, accident, route, wild, burn, duelStep, weather, fireNear, riverNear, quest, deaths, bits, engraving, takeSwaps: () => swaps.splice(0), onPath, sendToAssembly, sendHome, everyoneAtAssembly, fete, lead, arrivedAt, moving: (id) => !!people[id]?.target, sync, near: (site, r = 3.4) => { const s = SITES[site], p = H.hero.group.position; return !!s && Math.hypot(p.x - s.x, p.z - s.z) < r; }, hearth };
+  return { H, SITES, RIVER, people, hero, herds: HERD, talkPulse, accident, route, wild, burn, duelStep, weather, fireNear, riverNear, quest, deaths, bits, engraving, takeSwaps: () => swaps.splice(0), onPath, sendToAssembly, sendHome, assemblyRoster, fete, lead, arrivedAt, moving: (id) => !!people[id]?.target, sync, near: (site, r = 3.4) => { const s = SITES[site], p = H.hero.group.position; return !!s && Math.hypot(p.x - s.x, p.z - s.z) < r; }, hearth };
 }
