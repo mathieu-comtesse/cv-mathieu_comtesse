@@ -626,12 +626,18 @@ export function buildVillage(campaign) {
   }
 
   // ---- the villagers -------------------------------------------------------------------------------------------------
+  const lips = new THREE.CircleGeometry(1,10);
+  const lipInk = new THREE.MeshBasicMaterial({color:0x49232b,side:THREE.DoubleSide});
   const people = {};
   for (const id of Object.keys(LOOK)) {
     const home = HOME[id], [x, z] = typeof home === 'string' ? [SITES[home].x, SITES[home].z] : home;
     const h = popup(...villager(id), { x, z, yaw: 0 });
     const pr = { ...DEFAULT, ...(PROFILE[id] || {}) }, tall = id === 'petit_os' ? 0.7 : 1;
     const p = people[id] = { id, h, home: [x, z], x, z, target: null, y0: h.group.position.y, seed: Object.keys(people).length * 1.7, ph: 0, face: 1, pr };
+    p.mouth = new THREE.Mesh(lips,lipInk);
+    p.mouth.position.set(0,2.18*tall,.055);
+    p.mouth.visible = false;
+    h.pivot.add(p.mouth);
     if (pr.prop) {   // the accessory turns about the right hand
       const A = PROPS[pr.prop], [ppts, ppaint] = P2.drawnPiece((g, ink) => A.draw(g, ink, D, P2, C), { w: A.w + 0.4, h: A.h + 1.6, name: 'prop ' + pr.prop }), card = makeCard(ppts, { paint: ppaint, paper: H.paper, thickness: 0.04, edgeWidth: 0.03, pxPerUnit: 56, seed: 800 + p.seed * 10, back: 'mirror', folds: [] });
       const g = new THREE.Group(); g.position.set(0.6, 1.5 * tall, 0.05); g.add(card); h.pivot.add(g); p.propG = g; p.propY = g.position.y;
@@ -1052,6 +1058,7 @@ export function buildVillage(campaign) {
       const pr = p.pr, h = p.h;
       // the flip of a cut-out: the card narrows and widens mirrored, cut at the middle so it is never seen edge-on
       const flipTo = (want) => { p.fl ??= want; p.fl += (want - p.fl) * Math.min(1, dt * 11); if (Math.abs(p.fl) < 0.22) p.fl = Math.sign(want) * 0.22; h.pivot.scale.x = p.fl; };
+      p.mouth.visible = false;
       if (!p.target) {
         // coming to rest: the stride fades and the feet come together (the phase eased to the nearest footfall)
         p.gait = (p.gait || 0) * Math.max(0, 1 - dt * 16); const k = Math.round(p.ph / Math.PI) * Math.PI; p.ph += (k - p.ph) * Math.min(1, dt * 14);
@@ -1063,7 +1070,17 @@ export function buildVillage(campaign) {
           if (u >= 1) { p.g = null; p.nextG = t + pr.every * (0.7 + Math.random() * 0.6); }
           else { o = p.g.k.at(u); const kn = o.knock || []; if (p.g.knocked < kn.length && u >= kn[p.g.knocked]) { p.g.knocked++; if (Math.hypot(p.x - H.hero.group.position.x, p.z - H.hero.group.position.z) < 14) H.sfx?.play('bone', { f: 700 + Math.random() * 500, v: 0.14 }); } }
         }
-        if (p.talkT > 0) { p.talkT -= dt; o = { ...o, y: (o.y || 0) + 0.07 * Math.abs(Math.sin(t * 19 + p.seed)), rz: (o.rz || 0) + 0.025 * Math.sin(t * 11) }; }   // speaking: the puppet bobs with its syllables
+        if (p.talkT>0 && !quiet.matches) {
+          const beat = Math.abs(Math.sin(t*(16+3*Math.cos(p.seed))+p.seed));
+          const strength = Math.min(1,p.talkT*14);
+          const accent = beat*strength;
+          p.mouth.visible=true;
+          p.mouth.scale.set(.075+.012*accent,.015+.057*accent,1);
+          o={...o,y:(o.y||0)+pr.hop*.45*accent,
+            rz:(o.rz||0)+.032*strength*Math.sin(t*9+p.seed),
+            prop:(o.prop||0)+.13*accent,lift:(o.lift||0)+.09*accent};
+        }
+        p.talkT=Math.max(0,(p.talkT||0)-dt);
         h.group.position.y = p.y0 + (o.y || 0) + (p.perch || 0) + pr.hop * p.gait * Math.abs(Math.sin(p.ph));
         if (p.carving) continue;
         h.group.rotation.z = p.beat ? 0.38 * Math.sin(t * 8 + p.seed) : 0.016 * Math.sin(t * 2.0 + p.seed) + 0.008 * Math.sin(t * 1.27 + p.seed * 2) - (o.rz || 0) * p.face;

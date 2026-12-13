@@ -604,6 +604,12 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       view.yaw += (view.tyaw - view.yaw) * (1 - Math.exp(-dt * 6));
       view.pitch += (view.tpitch - view.pitch) * (1 - Math.exp(-dt * 6));
       placeCamera(view.yaw + aYaw + (motion.matches ? 0 : Math.sin(time * 0.21) * 0.5), view.pitch + aPitch + (motion.matches ? 0 : Math.sin(time * 0.17) * 0.3));
+      if (handoff) {
+        const u=Math.min(1,(time-handoff.start)/.6), k=u*u*(3-2*u);
+        camera.position.lerp(handoff.pos,1-k);
+        camera.lookAt(blendPoint.lerpVectors(handoff.aim,target,k));
+        if (u===1 || motion.matches) handoff=null;
+      }
     }
     let instReady = false, TIERS_EXT = null;
     let focusAt = null;            // look() focuses the lens on a point; otherwise it follows the hero
@@ -771,7 +777,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
      *  there: the page or a deck), the lens focused there. */
     function look(x, z, dist = 30, y = null) {
       const s = walk.surface(x, z); y ??= (s && s.y < 10 ? s.y : 0) + 1.5;   // a wall's placeholder height is not a floor
-      view.dist = dist; target.set(x, y, z); focusAt = new THREE.Vector3(x, y, z); looking = true; assistOff();
+      view.dist = dist; target.set(x, y, z); focusAt = (focusAt || new THREE.Vector3()).set(x, y, z); looking = true; assistOff();
       placeCamera(view.yaw, view.pitch); camera.updateMatrixWorld(); shadowAt.copy(target); fitShadow(lights, shadowAt);
     }
     /** The walk field as text, far rows (z0) first: '#' blocked (water, a solid), '.' the page, 1-9 the height of a
@@ -796,9 +802,16 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     // capture hook: restart() folds everything flat and replays from t = 0, so step(0.8) is a true mid-rise frame;
     // step(sec) advances a fixed clock (stops the real-time loop) and renders
     // papercraft: the game frames a scene (the duel) with look(), then hands the camera back to the walk
-    let lookDist = null;
-    H.look = (x, z, dist, y) => { if (!looking) lookDist = view.dist; moved = true; look(x, z, dist, y); };
-    H.unlook = () => { if (!looking) return; looking = false; focusAt = null; if (lookDist) view.dist = lookDist; follow(true); };
+    let lookDist = null, handoff = null;
+    const blendPoint = new THREE.Vector3();
+    H.look = (x, z, dist, y) => { handoff = null; if (!looking) lookDist = view.dist; moved = true; look(x, z, dist, y); };
+    H.unlook = (smooth = false) => {
+      if (!looking) return;
+      if (smooth && auto && !motion.matches && !Q.has('capture')) {
+        handoff = { start:time, pos:camera.position.clone(), aim:target.clone() };
+        focusFrom.copy(post.focus); focusBlend = 0;
+      }
+      looking = false; focusAt = null; if (lookDist) view.dist = lookDist; follow(true); };
     H.placeHero = (x, z) => { const sf = walk.surface(x, z); if (!sf) return false; heroPos.set(x, sf.y, z); sync(); moved = true; return true; };
     H.heroAt = () => [heroPos.x, heroPos.z];
     window.__papercraft = { step(sec, fps = 60) { auto = false; for (let i = 0; i < Math.round(sec * fps); i++) step(1 / fps); render(); return time; }, restart,

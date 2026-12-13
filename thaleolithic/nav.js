@@ -149,12 +149,15 @@ export function createNav({ world, campaign, ui, cinema }) {
     dangers.forEach((b, i) => { const x = ex[i], sp = x && world.SITES[x.site]; b.g.visible = !!sp; if (!sp) return; b.g.position.set(sp.x + 1.6, 0, sp.z - 1.2); b.orb.position.y = b.h * 0.62 + 0.2 * Math.sin(t * 2.3 + i); b.ring.scale.setScalar(1 + 0.3 * (0.5 + 0.5 * Math.sin(t * 4 + i))); });
     // the conversation camera
     const activity = !reduceMotion.matches && !cine && ui.mode === 'activity' ? campaign.current : null;
-    const context = activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES || activity?.id === FIRE_PLAN || activity?.id === FIRE_DEBRIEF || activity?.id === PERFORMANCE_BOARD || activity?.id === AUDIT || activity?.id === REVIEW || activity?.id === CORRECTIVE || activity?.id === IMPROVE;
+    const context = !!activity && document.body.classList.contains('context-playing') || activity?.id === CONTEXT_SORT || activity?.id === CONTEXT_PARTIES || activity?.id === FIRE_PLAN || activity?.id === FIRE_DEBRIEF || activity?.id === PERFORMANCE_BOARD || activity?.id === AUDIT || activity?.id === REVIEW || activity?.id === CORRECTIVE || activity?.id === IMPROVE;
     const dl = !reduceMotion.matches && !cine && ui.mode === 'dialogue' ? campaign.dialogue() : null;
     const inspection = activity ? ui.surveyFocus : null;
     const framing = !!dl || context || !!inspection;
     const who = context ? activity.actor : dl ? speakerId(dl.speaker) : null;
     const p = who && world.people[who];
+    // Hold a two-shot, then gently favour the current speaker without crossing the axis.
+    const desired = dl && p ? .68 : .5;
+    cam.weight = (cam.weight ?? .5) + (desired - (cam.weight ?? .5)) * (1-Math.exp(-dt*5));
     if (framing && cam.d0 === null) {
       cam.d0 = H.view.dist;
       cam.from = [H.target.x, H.target.y, H.target.z];
@@ -174,7 +177,7 @@ export function createNav({ world, campaign, ui, cinema }) {
         const panelOffset = activity?.id === CONTEXT_PARTIES ? (innerWidth > 640 ? 11 : 14) : (innerWidth > 640 ? 7 : 11);
         cam.to = inspection ? [inspection.x - endDistance * 0.11, 1.25, inspection.z + 1.5, endDistance] : site
           ? [site.x - 0.6, 0.7, site.z + panelOffset, endDistance]
-          : [(p ? (hp.x + p.x) / 2 : hp.x) - endDistance * 0.2, 1.7, p ? (hp.z + p.z) / 2 : hp.z, endDistance];
+          : [hp.x + (p ? (p.x-hp.x)*cam.weight : 0) - endDistance * 0.2, 1.7, hp.z + (p ? (p.z-hp.z)*cam.weight : 0), endDistance];
       }
       if (cam.k > 0) {
         const e = ease(cam.k), [x, y, z] = cam.from, [tx, ty, tz, dist] = cam.to;
