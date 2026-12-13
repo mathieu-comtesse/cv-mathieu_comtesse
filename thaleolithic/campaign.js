@@ -217,8 +217,8 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     }
     if (id === FIELD_SURVEY && !p.surveyViews) { p.surveyViews = {}; p.observed = false; }
     current = id === CONTEXT_PARTIES ? a : orderQuestions(a, p);
-    timedOut = p.evacuation?.expired === true;
-    feedback = timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
+    timedOut = p.evacuation?.expired === true || !!p.expired;
+    feedback = p.expired ? 'Délai écoulé. Termine le plateau avant de faire vérifier la preuve.' : timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
     if (id === CORRECTIVE || id === IMPROVE) {
       const board = id === CORRECTIVE ? p.investigation : p.cycle;
       const started = board.secured || board.markers?.length || board.trials?.length;
@@ -240,6 +240,29 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   const guideOpen = () => !!current && current.mode !== 'assemble' && !cur().guideSeen && cur().answers.length === 0 && cur().card === 0;
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
+  // Check a complete table in one transaction so a reload cannot duplicate awards.
+  function presentTable() {
+    if (!current || guideOpen() || timedOut || !['V17_SCOPE','V17_DOCUMENTS','V17_OBJECTIVES','V17_SKILLS','V17_COMMUNICATION'].includes(current.id)) return false;
+    const p=cur(), table=p.table, cards=current.cards.slice(p.card);
+    if (!table || !cards.length || cards.some(c=>!table.placed[c.id] || (c.requiredEvidence && !verified(c.requiredEvidence)))) return false;
+    const missed=cards.filter(c=>c.choices[c.correct]!==table.placed[c.id]);
+    if (missed.length) {
+      table.errors ??= [];
+      table.feedback=missed.map(c=>c.question+' — '+c.explanation);
+      for (const c of missed) {
+        if (!table.errors.includes(c.id)) { table.errors.push(c.id); p.mistakes++; state.tally.wrong++; }
+        delete table.placed[c.id];
+      }
+      table.focus=missed[0].id;
+      save(); emit(); return false;
+    }
+    state.tally.right+=cards.filter(c=>!table.errors?.includes(c.id)).length;
+    p.answers.push(...cards.map(c=>c.id)); p.card=current.cards.length;
+    p.firstErrors=table.errors || [];
+    const result=current.cards.map(c=>c.question+' → '+c.choices[c.correct]).join('\n');
+    delete p.table; wrongLast=false;
+    finish('',result); return true;
+  }
   function submit(answer) {
     if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF, PERFORMANCE_BOARD, AUDIT, REVIEW, CORRECTIVE, IMPROVE].includes(current.id)) return false;
     const a = current, p = cur();
@@ -810,7 +833,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     finish('Les équipes reçoivent les résultats de la simulation.', result);
     return true;
   }
-  function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
+  function retryTimer() { if (!timedOut || current?.id === EVACUATION) return; cur().expired=false; cur().seconds = 0; save(); timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
   function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
     const a = current, p = cur();
     p.completed = p.verified = true;
@@ -852,6 +875,11 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     p.seconds += dt; if (workReady() && p.worked) { const w0 = Math.ceil(3 - p.workSeconds); p.workSeconds += dt; if (Math.ceil(3 - p.workSeconds) !== w0) emit(); }   // the check's countdown: one update a second
     if (current.duration > 0 && p.seconds >= current.duration && !(current.mode === 'assemble' && p.card >= current.cards.length)) {
       if (current.mode === 'briefing' && p.card >= current.cards.length) { finish(); return; }
+      if (p.table) {
+        p.expired = timedOut = true;
+        feedback = 'Délai écoulé. Tes placements sont conservés. Termine le plateau avant de faire vérifier la preuve.';
+        save(); emit(); return;
+      }
       // Timed cards count the decisions missed before the deadline.
       const a = current, missed = Math.max(0, a.cards.length - p.answers.length);
       state.tally.wrong += missed; p.mistakes += missed; wrongLast = missed > 0;
@@ -1103,7 +1131,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     canAssignTask, queueTask, cancelTask, tasksOf, villageStep, survive, warnings, brain: (id) => brain[id],
     quantity, craft, craftCheck, useItem, transfer, rest, memberStatus, clauseQuests, clauseVerified, clauseProgress, clauseStatus,
     progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, differencesReady, verified,
-    begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
+    begin, dismissGuide, suspend, submit, presentTable, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
     placeFireSupply, canCheckFirePlan, checkFirePlan, testFireSignal,
     chooseDebriefCard, canTestFireDebrief, testFireDebrief, fileFireDebrief,
     secureTransport, inspectTransport, rotateSign, testTransport, toggleMarker, measureCoverage, shareResults,

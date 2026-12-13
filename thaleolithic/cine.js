@@ -110,6 +110,7 @@ export function createCinema({ campaign, world, ui, sfx, data, menhir = { questi
   }
   // a line stays on screen until the player asks for the next one: Suivant (or Entrée, Espace) first finishes the
   // line being typed, then moves on; Passer (or Échap) skips the whole cinematic. The films (?capture) run on alone.
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const AUTO = new URLSearchParams(location.search).has('capture');
   const go = () => { if (run && !world.talk?.skip()) next(); };
   addEventListener('keydown', (e) => { if (!run) return; if (e.code === 'Escape') stop(); else if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat) go(); e.stopImmediatePropagation(); e.preventDefault(); }, true);
@@ -119,7 +120,7 @@ export function createCinema({ campaign, world, ui, sfx, data, menhir = { questi
     step(dt) {
       if (waitDuel && ui.mode !== 'duel') { waitDuel = false; start('GRAVURE'); }
       if (!run) return; const sh = run.spec[run.k]; run.t += dt;
-      const u = ease(Math.min(1, run.t / sh.dur)), at = sh.from.map((v, i) => v + (sh.to[i] - v) * u);
+      const u = reduced.matches && !AUTO ? 1 : ease(Math.min(1, run.t / sh.dur)), at = sh.from.map((v, i) => v + (sh.to[i] - v) * u);
       if (sh.pin != null) { const c = world.engraving.cards[sh.pin], w = c.getWorldPosition(c.userData.wp ??= c.position.clone()); world.H.look(w.x + at[0], w.z + at[1], at[2], w.y); }
       else world.H.look(at[0], at[1], at[2], at[3]);
       if (run.t >= sh.dur) { if (sh.line != null && !AUTO) { run.t = sh.dur; $('cine-next').classList.add('ready'); } else next(); }   // a line waits for Suivant
