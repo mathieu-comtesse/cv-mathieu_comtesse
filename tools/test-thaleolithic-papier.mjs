@@ -151,6 +151,22 @@ while (c.nextAction() && guard++ < 60) {
     check(c.linkAuditDocument(first.id, first.requiredEvidence) && c.checkAudit() && !c.verified(a.evidence), 'audit : restitution anticipée');
     c.suspend();
     check(c.begin(id) && c.presentAudit() && c.verified(a.evidence) && c.state.flags.audit_performed, 'audit : restitution impossible');
+  } else if (id === 'V17_REVIEW') {
+    const plan = c.progress(id).review;
+    check(plan.projects.audit.minimum === 1 && plan.projects.drill.minimum === 2, 'revue : données de la partie ignorées');
+    check(!c.submit(0) && !c.approveReview() && !c.communicateReview() && !c.allocateDay('audit', 1), 'revue : décision sans examen');
+    for (const project of plan.order) {
+      check(c.readDossier(project) && !c.allocateDay(project, -1), 'revue : journée négative');
+      for (let n = 0; n < plan.projects[project].minimum; n++) check(c.allocateDay(project, 1), 'revue : allocation refusée');
+    }
+    check(!c.approveReview() && c.allocateDay('consultation', 1) && !c.allocateDay('audit', 1), 'revue : dépassement du budget');
+    check(c.allocateDay('drill', -1) && c.allocateDay('audit', 1) && !c.approveReview(), 'revue : équipe sans moyens');
+    check(c.allocateDay('consultation', -1) && c.allocateDay('drill', 1) && c.approveReview(), 'revue : arbitrage refusé');
+    check(!c.allocateDay('audit', -1) && !c.verified(a.evidence), 'revue : décision modifiable ou preuve anticipée');
+    c.suspend();
+    check(c.begin(id) && c.communicateReview() && c.verified(a.evidence) && !c.communicateReview(), 'revue : reprise et communication');
+    const minutes = c.state.evidence.find((e) => e.id === a.evidence).result;
+    check(minutes.includes(plan.projects.audit.extra) && !minutes.includes(plan.projects.drill.extra), 'revue : arbitrage perdu');
   } else if (a.mode === 'allocation') {
     c.allocate(0, 3); c.allocate(1, 3); c.allocate(2, 3); check(c.confirmAllocation() && c.progress(id).mistakes === 1 && /Répartition corrigée/.test(c.feedback), 'répartition fausse : elle doit être corrigée, comptée et validée');
   } else if (a.mode === 'assemble') {

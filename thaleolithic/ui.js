@@ -10,6 +10,7 @@ import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-
 import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
 import { FIRE_PLAN, FIRE_PLAN_BOUNDS, FIRE_STATIONS, FIRE_SUPPLIES } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts } from './fire-debrief.js';
+import { REVIEW, REVIEW_SUMMARY, remainingDays } from './review.js';
 import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditFindings } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
 import { CLAUSES } from './knowledge.js';
@@ -52,7 +53,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedStone = selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board', 'performance-board', 'audit-board'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedStone = selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board', 'performance-board', 'audit-board', 'review-board'); mark(); flap(false);
     root.classList.remove('in', 'survey-walk', 'evacuation-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -232,6 +233,7 @@ export function createUI(campaign, world) {
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (a.id === EVACUATION) return renderEvacuation(p.evacuation);
     if (a.id === FIRE_PLAN) return renderFirePlan(a, p.firePlan);
+    if (a.id === REVIEW) return renderReview(p.review);
     if (a.id === AUDIT) return renderAudit(p.audit);
     if (a.id === PERFORMANCE_BOARD) return renderPerformance(p.performanceBoard);
     if (a.id === FIRE_DEBRIEF) return renderFireDebrief(a, p.fireDebrief);
@@ -747,6 +749,81 @@ export function createUI(campaign, world) {
     feedback.textContent = campaign.feedback === activity.intro ? '' : campaign.feedback;
     body.append(feedback);
   }
+  function renderReview(review) {
+    if (review.approved) {
+      body.insertAdjacentHTML('beforeend', `<p class="review-intro">${esc(REVIEW_SUMMARY)}</p>`);
+      for (const id of review.order) {
+        const project = review.projects[id], days = review.days[id];
+        const bonus = days > project.minimum ? ' ' + project.extra : '';
+        body.insertAdjacentHTML('beforeend', `<div class="review-decision"><b>${esc(project.lead)} · ${days} j</b><span>${esc(project.action + bonus)}</span></div>`);
+      }
+      body.insertAdjacentHTML('beforeend', '<p class="review-intro">Mathieu préparera les éléments manquants pour le prochain conseil. Les équipes et leurs représentants éventuels recevront les décisions qui les concernent.</p>');
+      body.append(btn('Communiquer les décisions', () => campaign.communicateReview(), 'go'));
+      return;
+    }
+    const balance = remainingDays(review);
+    const reserve = document.createElement('div');
+    reserve.className = 'review-budget';
+    reserve.setAttribute('role', 'status');
+    const guidance = review.seen.length < review.order.length ? 'Ouvre chaque dossier pour répartir les journées.'
+      : campaign.canApproveReview() ? 'Répartition prête pour le conseil.'
+      : balance ? 'Couvre les besoins puis accorde une journée de renfort.' : 'Rééquilibre les moyens entre équipes.';
+    reserve.innerHTML = `<b>${balance} / ${review.budget} j disponibles</b><span>${guidance}</span>`;
+    body.append(reserve);
+    const table = document.createElement('div');
+    table.className = 'review-table';
+    for (const id of review.order) {
+      const project = review.projects[id], days = review.days[id];
+      const card = document.createElement('section');
+      card.className = 'review-project';
+      card.dataset.reviewProject = id;
+      const dossier = document.createElement('details');
+      dossier.innerHTML = `<summary>${esc(project.title)}</summary><div tabindex="0">${esc(project.input)}</div>`;
+      card.append(dossier);
+      card.insertAdjacentHTML('beforeend', `<p>${esc(project.finding)}</p><p><b>${esc(project.lead)} · ${project.minimum} j minimum</b><br>${esc(project.action)}</p>`);
+      const counter = document.createElement('div');
+      counter.className = 'review-counter';
+      const shift = (change) => {
+        if (!campaign.allocateDay(id, change)) return;
+        const updated = body.querySelector('[data-review-project="' + id + '"]');
+        const control = updated.querySelector('[data-change="' + change + '"]:enabled') || updated.querySelector('button:enabled');
+        control?.focus({ preventScroll: true });
+        if (!still()) updated.querySelector('output').animate([{transform:'scale(1.16)'},{transform:'scale(1)'}], {duration:170});
+      };
+      const minus = btn('−', () => shift(-1)), plus = btn('+', () => shift(1));
+      minus.dataset.change = '-1';
+      plus.dataset.change = '1';
+      minus.setAttribute('aria-label', 'Retirer une journée à ' + project.lead);
+      plus.setAttribute('aria-label', 'Attribuer une journée à ' + project.lead);
+      minus.disabled = !days;
+      plus.disabled = !review.seen.includes(id) || !balance || days > project.minimum;
+      dossier.addEventListener('toggle', () => {
+        if (!dossier.open || !dossier.isConnected) return;
+        if (campaign.readDossier(id)) plus.disabled = !balance;
+      });
+      const value = document.createElement('output');
+      value.textContent = days + ' j';
+      counter.append(minus, value, plus);
+      card.append(counter);
+      const bonus = days > project.minimum;
+      card.classList.toggle('reinforced', bonus);
+      card.insertAdjacentHTML('beforeend', `<small>${bonus ? 'Renfort retenu' : 'Renfort possible'} · ${esc(project.extra)}</small>`);
+      table.append(card);
+    }
+    body.append(table);
+    const controls = document.createElement('div');
+    controls.className = 'context-controls';
+    const approve = btn('Soumettre à Aurélien', () => {
+      if (campaign.approveReview()) body.querySelector('.go')?.focus();
+    }, 'go');
+    approve.disabled = !campaign.canApproveReview();
+    controls.append(approve);
+    if (!balance && approve.disabled) {
+      controls.insertAdjacentHTML('beforeend', '<p class="review-intro">Retire une journée de renfort pour couvrir les besoins de chaque équipe.</p>');
+    }
+    body.append(controls);
+  }
+
   function renderAudit(round) {
     const evidence = campaign.state.evidence;
     const label = (id) => id === MISSING ? 'Pièce à demander' : auditRecord(evidence, id)?.name;
@@ -1313,6 +1390,7 @@ export function createUI(campaign, world) {
       [FIRE_DEBRIEF]: 'fire-debrief-board',
       [PERFORMANCE_BOARD]: 'performance-board',
       [AUDIT]: 'audit-board',
+      [REVIEW]: 'review-board',
     };
     const board = boardClasses[activityId];
     const contextBoard = activityId === CONTEXT_SORT || !!board;

@@ -362,8 +362,30 @@ async function run() {
     }
     await page.getByRole('button', { name: 'Présenter les constats au conseil' }).click();
     assert(await page.evaluate(() => window.__thaleo.campaign.verified('Rapport d’audit des anciens')));
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    await approach('grand_menhir');
+    const project = (id) => page.locator('[data-review-project="' + id + '"]');
+    const approve = page.getByRole('button', { name: 'Soumettre à Aurélien' });
+    assert(await approve.isDisabled());
+    const plan = await page.evaluate(() => window.__thaleo.campaign.progress('V17_REVIEW').review);
+    assert.equal(plan.projects.audit.minimum, 2);
+    assert.equal(plan.projects.drill.minimum, 2);
+    for (const id of plan.order) {
+      await project(id).locator('summary').click();
+      const plus = project(id).locator('[data-change="1"]');
+      for (let day = 0; day < plan.projects[id].minimum; day++) await plus.click();
+    }
+    await project('drill').locator('[data-change="1"]').click();
+    assert.equal(await page.locator('.review-project.reinforced').count(), 1);
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'revue-direction.png') });
+    }
+    await approve.click();
+    assert.match(await page.locator('.review-decision').allTextContents().then((items) => items.join(' ')), /autre relève/);
+    await page.getByRole('button', { name: 'Communiquer les décisions' }).click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.verified('Compte rendu de revue de direction')));
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation, retour d’expérience classement des relevés et audit documentaire.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation, retour d’expérience, classement des relevés, audit documentaire et revue de direction.');
   } finally {
     await browser?.close();
     server.close();
