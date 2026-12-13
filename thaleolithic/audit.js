@@ -26,7 +26,7 @@ export function newAudit(cards, evidence) {
   };
 }
 
-export function auditReport(cards, evidence, order) {
+export function auditFindings(cards, evidence, order) {
   const followup = {
     spirit1: 'Recouper l’évaluation avec les conditions de travail à l’atelier.',
     spirit2: 'L’attribution d’un rôle ne démontre pas à elle seule la compétence. Examiner les évaluations en situation.',
@@ -34,13 +34,25 @@ export function auditReport(cards, evidence, order) {
     spirit4: 'La fiche consigne une décision. Contrôler son effet au prochain exercice.',
     spirit5: 'Examiner les écarts aux objectifs internes avec les équipes. Évaluer séparément les obligations applicables.',
   };
-  const lines = order.map((id) => {
+  return order.map((id) => {
     const source = cards.find((card) => card.id === id).requiredEvidence;
     const record = auditRecord(evidence, source);
-    return AUDIT_CRITERIA[id] + ' ' + (record
-      ? 'Pièce examinée · ' + record.name + '. ' + followup[id]
-      : 'Pièce indisponible · ' + source + '. Demander un complément à l’équipe concernée.');
+    return {
+      criterion: AUDIT_CRITERIA[id],
+      document: source,
+      available: !!record,
+      next: record ? followup[id] : 'Demander un complément à l’équipe concernée.',
+    };
   });
+}
+
+export function auditReport(cards, evidence, order) {
+  const lines = auditFindings(cards, evidence, order).map((finding) => [
+    finding.criterion,
+    finding.available ? 'Pièce examinée' : 'Pièce indisponible',
+    finding.document,
+    finding.next,
+  ].join(' · '));
   return [
     AUDIT_SCOPE, ...lines,
     'Ces constats portent sur les pièces consultées. Vérifier la mise en pratique avec les équipes et suivre les suites en revue de direction.',

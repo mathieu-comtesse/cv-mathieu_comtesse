@@ -10,7 +10,7 @@ import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-
 import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
 import { FIRE_PLAN, FIRE_PLAN_BOUNDS, FIRE_STATIONS, FIRE_SUPPLIES } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts } from './fire-debrief.js';
-import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditReport } from './audit.js';
+import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditFindings } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
@@ -750,9 +750,22 @@ export function createUI(campaign, world) {
   function renderAudit(round) {
     const evidence = campaign.state.evidence;
     const label = (id) => id === MISSING ? 'Pièce à demander' : auditRecord(evidence, id)?.name;
-    body.insertAdjacentHTML('beforeend', `<p class="audit-scope">${esc(AUDIT_SCOPE)}</p>`);
+    if (!round.reviewed) body.insertAdjacentHTML('beforeend', `<p class="audit-scope">${esc(AUDIT_SCOPE)}</p>`);
     if (round.reviewed) {
-      body.insertAdjacentHTML('beforeend', `<div class="audit-report" tabindex="-1">${esc(auditReport(campaign.current.cards, evidence, round.order).split('\n').slice(1).join('\n'))}</div>`);
+      const findings = auditFindings(campaign.current.cards, evidence, round.order);
+      const report = document.createElement('section');
+      report.className = 'audit-report';
+      report.tabIndex = -1;
+      for (const finding of findings) {
+        const row = document.createElement('details');
+        row.open = !finding.available;
+        row.classList.toggle('missing', !finding.available);
+        row.innerHTML = `<summary>${esc(finding.document)} <small>${finding.available ? 'Examinée' : 'À demander'}</small></summary>
+          <p>${esc(finding.criterion)} ${esc(finding.next)}</p>`;
+        report.append(row);
+      }
+      body.append(report);
+      body.insertAdjacentHTML('beforeend', '<p class="audit-scope">Présente les résultats pertinents à la direction, aux travailleurs concernés, à leurs représentants éventuels et aux autres parties concernées. Les vérifications sur le terrain restent à suivre.</p>');
       body.append(btn('Présenter les constats au conseil', () => campaign.presentAudit(), 'go'));
       return;
     }
