@@ -178,7 +178,7 @@ export function installRelief(campaign,world,ui) {
       const r=chosen.log.at(-1), c=list().find(x=>x.id===r.id);
       html='<h2 id="relief-heading">'+(r.ok?'Accord du conseil':'Décision à revoir')+'</h2><p>'+c.why+'</p><p>'+escape(expected(c).map((v,i)=>['pair','budget'].includes(c.kind)?c.items[i]+' → '+v:v).join(' · '))+'</p>'+button('next','Poursuivre','primary');
     }
-    box.innerHTML='<header><b>THALEOLITHIC</b><div>'+(page==='home'?'':button('home','Carnet'))+button('exit','Fermer')+'</div></header>'+html+
+    box.innerHTML='<header><b>THALEOLITHIC</b><div>'+(page==='home'?'':button('home','Carnet'))+'</div><button type="button" class="rel-x" data-do="exit" aria-label="Fermer"><svg class="ico"><use href="#i-cross"/></svg></button></header>'+html+
       '<p role="status">'+escape(note)+'</p>'+(volatile?'<p>Stockage indisponible. Le suivi reste en mémoire pour cet onglet.</p>':'');
     const map=box.querySelector('.rel-map');
     if(map) map.querySelectorAll('button').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',landmark(chosen.round.order[i])));
