@@ -741,3 +741,32 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
   .review-project summary { min-height: 42px; }
   .review-budget { position: sticky; top: 0; background: #ecd3a9; z-index: 1; padding: 6px 30px 6px 8px; }
 }
+
+#panel.cycle-board { width: min(810px, calc(100vw - 28px)); max-height: 78dvh; }
+.route-table { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-top: 12px; align-items: center; }
+.route-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #88643f; border: 5px solid #88643f; border-radius: 9px; }
+.route-grid .route-square {
+  margin: 0; padding: 2px; min-height: 62px; display: grid; align-content: center; justify-items: center;
+  font-size: .79rem; line-height: 1; background: #f0dbab; color: #482c20; border-radius: 4px 6px; box-shadow: inset 0 -3px #714c3025;
+}
+.route-grid .route-square:disabled { opacity: 1; }
+.route-square i { font: bold 26px/1 system-ui, sans-serif; }
+.route-square small { margin-top: 4px; font-size: .71rem; }
+.route-grid .origin { background: #f1b85e; outline: 2px solid #8e471a; outline-offset: -3px; }
+.route-grid .lit { background: #d3e2aa; color: #324829; }
+.route-grid .marked, .route-grid .depot { background: #375639; color: #fff6cf; }
+.route-grid .pedestrian { background: repeating-linear-gradient(45deg,#793423 0 6px,#8d4636 6px 12px); color: white; }
+.route-grid .blocked { background: #a33120; color: white; }
+.route-grid .outside { background: #a3845d; box-shadow: none; }
+.route-grid .route-square:focus-visible { outline: 3px solid #36225a; outline-offset: -3px; }
+.route-table section { font-size: .88rem; line-height: 1.3; }
+.route-table h3, .route-table p { margin: 4px 0 8px; }
+.route-table .route-status { font-weight: bold; color: #6b331b; }
+.route-table .btn.go { margin: 0; min-height: 44px; }
+#panel .inspect-stop { min-height: 44px; }
+@media (max-width: 640px) {
+  #panel.cycle-board { max-height: 84dvh; }
+  .route-table { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .route-grid .route-square { min-height: 53px; }
+  .route-table section { font-size: .82rem; }
+}
