@@ -657,3 +657,33 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
   .debrief-sheet { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .debrief-record dl { gap: 4px 10px; }
 }
+
+/* The Grand Menhir readings stay visible next to their verdict slots. */
+#panel.performance-board { width: min(810px, calc(100vw - 32px)); max-height: min(72dvh, calc(100dvh - 28px)); }
+.performance-stones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 8px 0; }
+.performance-stones .performance-stone {
+  display: grid; gap: 3px; align-content: center; margin: 0; min-height: 65px; padding: 7px 8px;
+  color: #38291e; text-align: left; font-size: .82rem; border: 1px solid #6f604d;
+  border-radius: 9px 5px 10px 5px; background: var(--card-t, none) #c8bca9; box-shadow: 0 2px #796956;
+}
+.performance-stone small { font-size: .72rem; }
+.performance-stones .performance-stone[aria-pressed="true"], .performance-tray .btn[aria-pressed="true"] { outline: 2px solid #704820; outline-offset: -2px; background-color: #efcf83; }
+.performance-stones .performance-stone.ready { background-color: #d7ddba; }
+.performance-stones .performance-stone.revisit { color: #71281d; border-color: #9c4a31; background-color: #ecc3ab; }
+.performance-reading { padding: 8px 11px; border: 1px solid #997555; border-radius: 5px 8px; background: #f0dfb8; }
+.performance-reading h3 { margin: 0 0 6px; font-size: .95rem; }
+.performance-reading dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0; }
+.performance-reading dt { font-weight: bold; color: #64402d; }
+.performance-reading dt, .performance-reading dd { margin: 0; font-size: .82rem; }
+.performance-reading p { margin: 0; font-size: .85rem; }
+.performance-reading .performance-stamp { display: flex; align-items: center; gap: 5px; margin-top: 6px; color: #3c573b; }
+.performance-tray { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.performance-tray .btn { margin: 0; min-height: 42px; padding: 5px 8px; font-size: .81rem; }
+.performance-controls p { font-size: .8rem; color: #78251d; }
+.performance-controls p:empty { display: none; }
+@media (max-width: 640px) {
+  #panel.performance-board { width: calc(100vw - 24px); max-height: min(77dvh, calc(100dvh - 20px)); }
+  .performance-stones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .performance-stones .performance-stone { min-height: 50px; }
+  .performance-reading dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

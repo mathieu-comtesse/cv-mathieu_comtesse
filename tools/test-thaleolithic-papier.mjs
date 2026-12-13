@@ -6,6 +6,7 @@ import { createCampaign, MENHIR_ACTION } from '../thaleolithic/campaign.js';
 import { CONTEXT_PARTIES, partiesDossier } from '../thaleolithic/context-parties.js';
 import { FIRE_PLAN, FIRE_SUPPLIES } from '../thaleolithic/fire-plan.js';
 import { DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from '../thaleolithic/fire-debrief.js';
+import { PERFORMANCE_BOARD, performanceReadings } from '../thaleolithic/performance-board.js';
 const R = (f) => JSON.parse(readFileSync(new URL('../thaleolithic/Source/Resources/' + f, import.meta.url), 'utf8'));
 const c = createCampaign({ v17: R('CampaignV17.json'), menhir: R('MenhirDuel.json'), base: R('UngaBungaCampaign.json'), legacy: R('UngaBungaQuests.json') });
 const fail = [], check = (ok, msg) => { if (!ok) fail.push(msg); };
@@ -116,6 +117,23 @@ while (c.nextAction() && guard++ < 60) {
     check(c.testFireDebrief() && !c.fileFireDebrief() && !c.chooseDebriefCard('action', 'revise'), 'débriefing : une erreur valide la fiche ou déverrouille une ligne');
     check(c.chooseDebriefCard('check', 'ready') && c.testFireDebrief() && !c.verified(a.evidence), 'débriefing : test incomplet ou preuve anticipée');
     check(c.fileFireDebrief() && c.verified(a.evidence), 'débriefing : fiche éprouvée non inscrite');
+  } else if (id === PERFORMANCE_BOARD) {
+    const readings = c.performance(), round = c.progress(id).performanceBoard;
+    check(readings.pace.verdict === 'met' && readings.roster.verdict === 'met' && readings.route.verdict === 'met'
+      && readings.followup.verdict === 'pending', 'indicateurs : faits du dernier essai mal interprétés');
+    const unknown = performanceReadings({ completed: true }, 85);
+    check(Object.values(unknown).every((reading) => reading.verdict === 'pending'), 'indicateurs : résultat fabriqué sur une ancienne sauvegarde');
+    const incident = performanceReadings({ completed: true, seconds: 85.1, people: ['mathilde'], evacuation: { route: 'east', reported: ['mathilde'], wrongPassage: true } }, 85);
+    check(incident.pace.verdict === 'gap' && incident.roster.verdict === 'gap' && incident.route.verdict === 'gap', 'indicateurs : écarts masqués');
+    check(!c.placePerformanceStone('pace', 'met') && !c.checkPerformance() && !c.submit(0), 'indicateurs : accès sans lecture');
+    for (const key of round.order) {
+      check(c.readPerformanceStone(key) && c.placePerformanceStone(key, key === 'followup' ? 'met' : readings[key].verdict), 'indicateurs : pierre impossible à déplacer');
+    }
+    check(c.checkPerformance() && c.wrongLast && !c.verified(a.evidence) && !c.checkPerformance(), 'indicateurs : contrôle erroné ou répétable');
+    c.suspend();
+    check(c.begin(id) && c.progress(id).performanceBoard.order.join() === round.order.join()
+      && !c.placePerformanceStone('pace', 'gap') && c.placePerformanceStone('followup', 'pending'), 'indicateurs : reprise ou classement conservé incorrect');
+    check(c.checkPerformance() && c.verified(a.evidence), 'indicateurs : tableau final non validé');
   } else if (a.mode === 'allocation') {
     c.allocate(0, 3); c.allocate(1, 3); c.allocate(2, 3); check(c.confirmAllocation() && c.progress(id).mistakes === 1 && /Répartition corrigée/.test(c.feedback), 'répartition fausse : elle doit être corrigée, comptée et validée');
   } else if (a.mode === 'assemble') {
