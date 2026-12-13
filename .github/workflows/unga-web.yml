@@ -15,3 +15,16 @@ jobs:
           node-version: 24
       - run: node tools/test-unga-publication.mjs
       - run: node tools/test-thaleolithic-papier.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Vérifier les scènes et les mini-jeux jusqu’au prochain cycle
+        run: node tools/test-thaleolithic-scenes.cjs
+        env:
+          THALEOLITHIC_SCENE_SHOTS: ${{ runner.temp }}/thaleolithic-scenes
+        timeout-minutes: 9
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thaleolithic-scenes
+          path: ${{ runner.temp }}/thaleolithic-scenes
+          if-no-files-found: ignore

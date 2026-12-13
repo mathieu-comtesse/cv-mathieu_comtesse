@@ -5,6 +5,18 @@
 // et MenhirDuel.cs (Duel des menhirs : modes, vies, énergie, qualité des réponses, défaite et reprise).
 // Données chargées telles quelles : CampaignV17.json, MenhirDuel.json, UngaBungaCampaign.json, UngaBungaQuests.json.
 
+import { CONTEXT_SORT, contextCards, contextRound, shuffle } from './context-sort.js';
+import { CONTEXT_PARTIES, partiesDossier, partiesRound } from './context-parties.js';
+import { FIELD_SURVEY } from './field-survey.js';
+import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
+import { FIRE_PLAN, FIRE_STATIONS, FIRE_SUPPLIES, newFirePlan } from './fire-plan.js';
+import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from './fire-debrief.js';
+import { orderQuestions } from './question-order.js';
+import { CORRECTIVE, IMPROVE, OBSERVATIONS, CELLS, newInvestigation, newCycle, tracePaths, coveredCells, correctiveReport, cycleReport } from './cycle.js';
+import { REVIEW, newReview, remainingDays, reviewMinutes } from './review.js';
+import { AUDIT, MISSING, auditRecord, auditReport, newAudit } from './audit.js';
+import { PERFORMANCE_BOARD, VERDICTS, newPerformanceBoard, performanceReadings } from './performance-board.js';
+
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
 export const ITEMS = [
@@ -34,7 +46,7 @@ export const MENHIR_QUEST = 'M_II_ROLES', MENHIR_ACTION = 'MENHIR_DUEL';
 // une des 15 différences. Seul le tutoriel de déplacement (M_I_TUTORIEL) est remplacé par l'accueil de cette version.
 const CHAIN = ['V17_CONTEXT', MENHIR_QUEST, 'V17_RISKS', 'V17_SUPPORT', 'M_V_ABRI', 'V17_OPERATIONS', 'V17_EMERGENCY', 'V17_EVALUATION', 'V17_IMPROVEMENT'];
 // modes qui ne se terminent pas d'eux-mêmes à la dernière carte (Submit)
-const HOLD = new Set(['risk', 'briefing', 'runner', 'allocation', 'assemble']);
+const HOLD = new Set(['risk', 'briefing', 'allocation', 'assemble']);
 // drapeaux posés à la validation de certaines activités (FinishCore)
 const FINISH_FLAGS = { V17_SKILLS: 'competence_verified', V17_OBJECTIVES: 'workers_consulted', V17_AUDIT: 'audit_performed', V17_CORRECTIVE: 'events_analyzed' };
 
@@ -63,18 +75,10 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     DECOR('decoy_name', 'Nom du mammouth apprivoisé', 'Sans nom', 'Il s’appelle Gérard', 17),
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
-  // the right answer was nearly always the first: in the modes where the order of the choices means nothing, they are
-  // shuffled once per card (seeded by its id, so a card keeps the same order from one game to the next)
-  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'runner', 'vote', 'briefing']);
-  const shuffleCard = (c, k) => { if (!Array.isArray(c.choices) || c.choices.length < 2 || c.correct == null) return c;
-    let h = 2166136261; for (const ch of (c.id || '') + '|' + (c.question || '') + '|' + k) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
-    h = (h ^ (h >>> 16)) >>> 0; h = Math.imul(h, 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; h = Math.imul(h, 3266489909) >>> 0; h = (h ^ (h >>> 16)) >>> 0;
-    const n = c.choices.length, at = h % n, rest = c.choices.filter((_, i) => i !== c.correct), choices = [...rest.slice(0, at), c.choices[c.correct], ...rest.slice(at)];
-    return { ...c, choices, correct: at }; };
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
-    V17_SWOT: 'Forces, faiblesses, menaces, opportunités… Range-moi ça dans quatre paniers. Moi, je garde le transat.',
-    V17_PARTIES: 'Chacun attend quelque chose de nous : la tribu, les voisins, les esprits. Relie chaque besoin à qui le porte.',
+    V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
+    V17_PARTIES: 'J’ai demandé à trois personnes de venir. Écoute-les, rends à chacun ses demandes et dis-moi lesquelles doivent figurer sur la tablette de prévention.',
     V17_SCOPE: 'Le système couvre… tout ? Rien ? Juste mon transat ? Aide-moi à tracer la limite.',
     V17_RISK_SILEX: 'Viens voir l’atelier. Ça taille, ça vole, ça rebondit. Dis-moi ce que tu vois avant que je perde un œil.',
     V17_RISK_QUARRY: 'La carrière bouge un peu ces temps-ci. Rien de grave, sûrement. Jette un œil quand même.',
@@ -87,19 +91,20 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_BRIEFING: 'Point sécurité sous les projectiles. Transmets les messages et esquive les pierres. Oui, en même temps.',
     V17_COMMUNICATION: 'Un bon message, c’est le bon contenu, à la bonne personne, au bon moment. Pas un cri dans la vallée.',
     V17_DOCUMENTS: 'Des tablettes partout. À garder, à mettre à jour, à jeter ? Fais le tri, d’un geste.',
-    V17_PREPARE_FIRE: 'Avant l’alerte, on se prépare. Pas pendant. Surtout pas après. Vérifie ce qui doit être prêt.',
-    V17_EVACUATION: 'Au feu ! Réponds vite, puis rejoins le point de rassemblement. Je compte les têtes, toutes les têtes.',
-    V17_DEBRIEF_FIRE: 'Tout le monde va bien ? Alors on tire les leçons, tant que ça sent encore la fumée.',
-    V17_DASHBOARD: 'Les pierres savent compter, à condition qu’on les aligne. Lis le tableau et dis-moi ce qu’il raconte.',
-    V17_AUDIT: 'Les esprits ont convoqué leur conseil. Ils veulent des preuves, pas des promesses. Montre-leur ce qui est vérifié.',
-    V17_REVIEW: 'La revue au Grand Menhir, c’est moi qui préside. Enfin, Mathieu prépare et je préside. Aide-nous à décider.',
-    V17_CORRECTIVE: 'Quand quelque chose cloche, on corrige, puis on cherche pourquoi. Et on vérifie que ça ne revient pas.',
-    V17_IMPROVE: 'Le cycle suivant ! Encore ? Bon. Qu’est-ce qu’on améliore, cette fois ?',
+    V17_PREPARE_FIRE: 'Les moyens d’urgence sont en tas, près du foyer. Répartis-les sur le plan, puis lance un essai d’alerte avec le point de rassemblement.',
+    V17_EVACUATION: 'Dylan, la fumée gagne un passage. Donne l’alerte, guide la tribu par le passage dégagé et fais l’appel au rassemblement.',
+    V17_DEBRIEF_FIRE: 'Regarde ce que la tribu a vécu pendant l’exercice. Prépare une amélioration, désigne qui la suivra et décide comment la vérifier.',
+    V17_DASHBOARD: 'J’ai gravé les critères sur ces pierres. Retourne-les pour lire les relevés de ton exercice, puis classe-les par résultat.',
+    V17_AUDIT: 'Ouvre le Carnet. Associe chaque pièce à son critère, signale les pièces manquantes puis présente les constats au conseil.',
+    V17_REVIEW: 'Le conseil se réunit. Examine les trois dossiers, répartis les journées de travail et choisis quelle équipe recevra le renfort.',
+    V17_CORRECTIVE: 'Après les travaux, un porteur a failli heurter un piéton. Sécurise la zone, enquête avec les équipes puis éprouve les deux trajets sur le plan.',
+    V17_IMPROVE: 'Les porteurs de la relève veulent mieux repérer leur chemin. Place leurs balises sur le plan et mesure la couverture avec eux.',
   };
   const TIMERS = { V17_SCOPE: 180, V17_BRIEFING: 30 };   // the safety briefing under the stones: 30 s, not a minute
-  const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === 'V17_DIFFERENCES' ? { cards: withDecoys(a.cards) } : {}) }]));
+  const activities = new Map(v17.activities.map((a) => [a.id, { ...a, actor: a.actor === 'ouways' ? 'nork' : a.actor, site: a.site === 'ouways' ? 'nork' : a.site, ...(TIMERS[a.id] ? { duration: TIMERS[a.id] } : {}), ...(SCENE_Q[a.id] ? { cards: a.cards.map((c, i) => (i === 0 ? { ...c, question: SCENE_Q[a.id] } : c)) } : {}), ...(a.id === FIELD_SURVEY ? { duration: 0, intro: 'Dylan, j’ai peint les postes tels qu’ils étaient. Va voir ce qui a changé et inscris les transformations qui comptent pour la prévention dans le registre.', cards: withDecoys(a.cards).map((card) => ({ ...card, choices: ['Inscrire au registre', 'Laisser dans le décor'] })) } : {}) }]));
   for (const a of activities.values()) if (!a.intro && INTROS[a.id]) a.intro = INTROS[a.id];
-  for (const a of activities.values()) if (SHUFFLED.has(a.mode)) a.cards = a.cards.map((c, k) => shuffleCard(c, k));
+  const context = activities.get(CONTEXT_SORT);
+  if (context) context.cards = contextCards(context.cards);
   const menhirQuest = legacy.quests.find((q) => q.id === MENHIR_QUEST);
   // actions et dialogues génériques du jeu (l'abri) : leurs effets s'appliquent comme dans CampaignRuntime
   const actions = new Map(base.actions.map((a) => [a.id, a])), dialogues = new Map(base.dialogues.map((d) => [d.id, d]));
@@ -190,18 +195,55 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     const a = activities.get(id); if (!a) return false;
     const p = progress(id); if (p.completed) return false;
     if (a.mode === 'assemble') { p.answers = a.cards.filter((c) => p.answers.includes(c.id)).map((c) => c.id); p.card = a.cards.findIndex((c) => !p.answers.includes(c.id)); if (p.card < 0) p.card = a.cards.length; }
-    current = a; timedOut = false;
-    feedback = a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
-    setEvidence(a, p.worked ? 2 : p.answers.length ? 1 : 0, p.worked ? a.measure : 'Activité observée, décisions et acquis conservés.');
+    if (id === CONTEXT_SORT && !p.sort) {
+      p.sort = contextRound(a.cards);
+      // Old in-progress rounds used an ordered quiz. Keep their history but check the new board independently.
+      if (p.card || p.answers.length) p.guideSeen = true;
+    }
+    if (id === CONTEXT_PARTIES && !p.consultation) {
+      p.consultation = partiesRound();
+      if (p.card || p.answers.length) p.guideSeen = true;
+    }
+    if (id === CORRECTIVE && !p.investigation) p.investigation = newInvestigation(state.progress);
+    if (id === IMPROVE && !p.cycle) p.cycle = newCycle(state.progress);
+    if (id === REVIEW && !p.review) p.review = newReview(state.evidence, state.progress, activities.get(AUDIT).cards);
+    if (id === AUDIT && !p.audit) p.audit = newAudit(a.cards, state.evidence);
+    if (id === PERFORMANCE_BOARD && !p.performanceBoard) p.performanceBoard = newPerformanceBoard(performance());
+    if (id === FIRE_DEBRIEF && !p.fireDebrief) p.fireDebrief = newFireDebrief(fireDebriefFacts(state.progress[EVACUATION]));
+    if (id === FIRE_PLAN && !p.firePlan) p.firePlan = newFirePlan(a.cards);
+    if (id === EVACUATION && !p.evacuation) {
+      p.evacuation = newEvacuation();
+      p.seconds = 0;
+    }
+    if (id === FIELD_SURVEY && !p.surveyViews) { p.surveyViews = {}; p.observed = false; }
+    current = id === CONTEXT_PARTIES ? a : orderQuestions(a, p);
+    timedOut = p.evacuation?.expired === true;
+    feedback = timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
+    if (id === CORRECTIVE || id === IMPROVE) {
+      const board = id === CORRECTIVE ? p.investigation : p.cycle;
+      const started = board.secured || board.markers?.length || board.trials?.length;
+      setEvidence(a, board.tested ? 2 : started ? 1 : 0, board.tested ? 'Essai réussi. Restitution en attente.' : 'Simulation en cours.');
+    } else if (id === REVIEW && p.review.approved) {
+      setEvidence(a, 2, 'Décisions prises. Restitution aux équipes en attente.');
+    } else if (id === AUDIT && p.audit.reviewed) {
+      feedback = 'Les pièces ont été examinées. Présente les constats au conseil.';
+      setEvidence(a, 2, auditReport(a.cards, state.evidence, p.audit.order));
+    } else if (id === FIRE_PLAN && p.firePlan.phase !== 'place') {
+      feedback = p.firePlan.phase === 'receive' ? 'Signal d’essai envoyé. Confirme sa réception au point de rassemblement.' : 'Dispositif en place. Essai d’alerte à réaliser.';
+      setEvidence(a, 2, feedback);
+    } else if (id === FIRE_DEBRIEF && p.fireDebrief.tested) {
+      feedback = 'Contrôle simulé terminé. Inscris la fiche dans le Carnet.';
+      setEvidence(a, 2, feedback);
+    } else setEvidence(a, p.worked ? 2 : p.answers.length ? 1 : 0, p.worked ? a.measure : 'Activité observée, décisions et acquis conservés.');
     save(); emit(); return true;
   }
   const guideOpen = () => !!current && current.mode !== 'assemble' && !cur().guideSeen && cur().answers.length === 0 && cur().card === 0;
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut) return false;
+    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION, FIRE_DEBRIEF, PERFORMANCE_BOARD, AUDIT, REVIEW, CORRECTIVE, IMPROVE].includes(current.id)) return false;
     const a = current, p = cur();
-    if (a.mode === 'differences' && !p.observed) return false;
+    if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
     const card = a.cards[p.card]; if (answer < 0 || answer >= card.choices.length) return false;
     const proof = !card.requiredEvidence || verified(card.requiredEvidence);
@@ -215,13 +257,109 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     const why = right ? `Bonne réponse ! ${card.explanation}` : `Mauvaise réponse. La bonne réponse : « ${String(card.choices[card.correct]).replace(/\.$/, '')} ». ${card.explanation}`;
     feedback = a.mode === 'assemble' ? (right ? 'Tablette reliée. ' : '') + why : why;
     setEvidence(a, 1, p.answers.join(', '));
-    if (a.mode === 'differences') {
-      p.observed = false; const k = 'difference:' + card.id;
-      if (!card.decoy && !state.evidence.some((e) => e.id === k)) state.evidence.push({ id: k, name: card.question, clause: card.clause, source: card.source, activity: a.id, stage: 3, result: `${card.before}\n→ ${card.after}\n\n${card.dialogue || ''}\n\n${card.explanation}`, verification: 'Localisation et explication contrôlées' });
+    if (p.card >= a.cards.length && !HOLD.has(a.mode)) {
+      const result = a.id === 'V17_SKILLS' || a.mode === 'scope'
+        ? a.cards.map((item) => 'Repère pédagogique · ' + item.question + ' ' + item.choices[item.correct]).join('\n') : '';
+      finish(right ? '' : why, result);
+    } else { save(); emit(); }
+    return true;
+  }
+  function placeContextCard(id, basket) {
+    if (current?.id !== CONTEXT_SORT || guideOpen()) return false;
+    const round = cur().sort;
+    if (!round.ids.includes(id) || round.checked[id] === 'ready' || (basket !== null && !round.baskets.includes(basket))) return false;
+    if (basket === null) delete round.placements[id];
+    else round.placements[id] = basket;
+    save(); emit(); return true;
+  }
+  function canCheckContext() {
+    if (current?.id !== CONTEXT_SORT || guideOpen()) return false;
+    const round = cur().sort;
+    return round.ids.every((id) => round.placements[id] != null)
+      && round.ids.some((id) => round.checked[id] !== 'ready' && round.checked[id] !== round.placements[id]);
+  }
+  function checkContext() {
+    if (!canCheckContext()) return false;
+    const p = cur(), round = p.sort;
+    round.attempts++;
+    let wrong = 0, newlyWrong = 0;
+    for (const id of round.ids) {
+      if (round.checked[id] === 'ready') continue;
+      if (round.checked[id] === round.placements[id]) { wrong++; continue; }
+      const card = current.cards.find((item) => item.id === id);
+      const right = round.placements[id] === card.correct;
+      round.checked[id] = right ? 'ready' : round.placements[id];
+      state.tally[right ? 'right' : 'wrong']++;
+      if (right && !p.answers.includes(id)) p.answers.push(id);
+      if (!right) { wrong++; newlyWrong++; }
     }
-    // Finish → ValidateDifferencesInternal : les différences ne se valident que si le minimum, les critiques et les notions y sont
-    const ready = a.mode !== 'differences' || (() => { const st = differencesStatus(); return st.found >= st.minimum && st.critical && st.concepts; })();
-    if (p.card >= a.cards.length && !HOLD.has(a.mode) && ready) finish(right ? '' : why); else { save(); emit(); }
+    p.mistakes += newlyWrong;
+    wrongLast = wrong > 0;
+    if (!wrong) {
+      const result = round.ids.map((id) => {
+        const card = current.cards.find((item) => item.id === id);
+        return card.choices[card.correct] + ' : ' + card.question;
+      }).join('\n');
+      finish('Bonne réponse ! Les quatre observations ont été classées et contrôlées.', result);
+    } else {
+      setEvidence(current, 1, 'Classement à corriger avant validation.');
+      save(); emit();
+    }
+    return true;
+  }
+  const consultation = () => current?.id === CONTEXT_PARTIES && !guideOpen() ? cur().consultation : null;
+  function hearParty(id) {
+    const round = consultation();
+    if (!round || !round.witnesses.some((w) => w.id === id) || round.heard.includes(id)) return false;
+    round.heard.push(id);
+    save(); emit(); return true;
+  }
+  function recordPartyRequest(id, { witness, relevant }) {
+    const round = consultation();
+    if (!round || !round.requests.includes(id) || round.checked[id] === 'ready') return false;
+    const d = round.decisions[id] || {};
+    if (witness !== undefined && !round.heard.includes(witness)) return false;
+    if (relevant !== undefined && typeof relevant !== 'boolean') return false;
+    round.decisions[id] = { witness: witness ?? d.witness, relevant: relevant ?? d.relevant };
+    save(); emit(); return true;
+  }
+  function canCheckParties() {
+    const round = consultation();
+    if (!round || round.heard.length !== round.witnesses.length) return false;
+    return round.requests.every((id) => round.decisions[id]?.witness && typeof round.decisions[id].relevant === 'boolean')
+      && round.requests.some((id) => {
+        const last = round.checked[id], next = round.decisions[id];
+        return last !== 'ready' && (last?.witness !== next.witness || last?.relevant !== next.relevant);
+      });
+  }
+  function checkParties() {
+    if (!canCheckParties()) return false;
+    const p = cur(), round = p.consultation, { requests, witnesses } = partiesDossier(round);
+    round.attempts++;
+    let wrong = 0, newlyWrong = 0;
+    for (const request of requests) {
+      const { id } = request, previous = round.checked[id], decision = round.decisions[id];
+      if (previous === 'ready') continue;
+      if (previous?.witness === decision.witness && previous?.relevant === decision.relevant) { wrong++; continue; }
+      const witnessRight = request.witness === decision.witness, relevantRight = request.relevant === decision.relevant;
+      const right = witnessRight && relevantRight;
+      round.checked[id] = right ? 'ready' : { ...decision, witnessRight, relevantRight };
+      state.tally[right ? 'right' : 'wrong']++;
+      if (right && !p.answers.includes(id)) p.answers.push(id);
+      if (!right) { wrong++; newlyWrong++; }
+    }
+    p.mistakes += newlyWrong;
+    wrongLast = wrong > 0;
+    if (wrong) {
+      setEvidence(current, 1, 'Consultation à corriger avant validation.');
+      save(); emit(); return true;
+    }
+    const result = witnesses.map((w) => {
+      const needs = requests.filter((request) => request.witness === w.id);
+      return w.role + ' : ' + needs.find((request) => request.relevant).label
+        + ' Autre demande : ' + needs.find((request) => !request.relevant).label;
+    }).join('\n');
+    finish('Bonne réponse ! La tablette distingue les besoins de prévention des autres demandes.', result);
     return true;
   }
   // l'assemblage peut se faire dans n'importe quel ordre : on choisit la tablette, puis sa fonction
@@ -245,14 +383,58 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   }
   function verifyWork() {
     if (!workReady() || !cur().worked || cur().workSeconds < 3) return false;
-    cur().verified = true; setFlag('risk:' + current.risk, false); finish(); return true;
+    cur().verified = true; setFlag('risk:' + current.risk, false);
+    finish('', [current.title, current.measure, 'Contrôle simulé de la mesure dans le village.'].join('\n'));
+    return true;
   }
   function moveLane(d) { if (current) { cur().lane = Math.max(0, Math.min(2, cur().lane + d)); emit(); } }
   function projectileHit() { if (current?.mode !== 'briefing') return; cur().mistakes++; feedback = 'Dylan est brièvement étourdi. Les messages déjà transmis restent acquis.'; emit(); }
   function observe(index) {
-    if (current?.mode !== 'differences' || index < 0 || index >= current.cards.length) return false;
-    const p = cur(), card = current.cards[index]; if (p.answers.includes(card.id)) return false;
-    p.card = index; p.observed = true; feedback = card.before + '\n→ ' + card.after; emit(); return true;
+    if (current?.id !== FIELD_SURVEY || guideOpen()) return false;
+    const p = cur(), card = current.cards[index];
+    if (!card || p.answers.includes(card.id)) return false;
+    p.card = index; p.observed = true; p.surveyViews ??= {};
+    feedback = p.surveyHints?.[card.id] || '';
+    wrongLast = !!feedback;
+    showDifferenceVersion('before');
+    return true;
+  }
+  function showDifferenceVersion(version) {
+    if (current?.id !== FIELD_SURVEY || !cur().observed || !['before', 'after'].includes(version)) return false;
+    const p = cur(), card = current.cards[p.card];
+    p.surveyViews[card.id] = (p.surveyViews[card.id] || 0) | (version === 'before' ? 1 : 2);
+    p.surveyVersion = version;
+    save(); emit(); return true;
+  }
+  function leaveDifference() {
+    if (current?.id !== FIELD_SURVEY || !cur().observed) return false;
+    cur().observed = false; feedback = ''; wrongLast = false;
+    save(); emit(); return true;
+  }
+  function classifyDifference(answer) {
+    const a = current, p = cur(), card = a.cards[p.card];
+    if (!p.observed || !card || p.answers.includes(card.id) || p.surveyViews?.[card.id] !== 3 || !Number.isInteger(answer) || card.choices[answer] == null) return false;
+    if (card.requiredEvidence && !verified(card.requiredEvidence)) {
+      feedback = 'Vérifie d’abord l’abri sur le terrain avant d’inscrire sa reconstruction au registre.';
+      wrongLast = true; emit(); return false;
+    }
+    const right = answer === card.correct;
+    wrongLast = !right;
+    state.tally[right ? 'right' : 'wrong']++;
+    if (!right) {
+      p.mistakes++;
+      p.surveyHints ??= {};
+      feedback = p.surveyHints[card.id] = card.explanation;
+    } else {
+      p.answers.push(card.id);
+      if (p.surveyHints) delete p.surveyHints[card.id];
+      setEvidence(a, 1, differencesStatus().found + ' changements inscrits.');
+      if (!card.decoy) state.evidence.push({ id: 'difference:' + card.id, name: card.question, clause: card.clause, source: card.source, activity: a.id, stage: 3,
+        result: card.before + '\n→ ' + card.after + '\n\n' + card.explanation, verification: 'Observations avant/après comparées et inscription vérifiée' });
+      feedback = card.decoy ? 'La retouche reste dans le décor.' : 'Changement inscrit au registre : ' + card.question + '.';
+      p.observed = false;
+    }
+    save(); emit(); return true;
   }
   function differencesStatus() {
     const a = current, p = cur();
@@ -260,21 +442,379 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       concepts: (a.requiredConcepts || []).every((c) => a.cards.some((card) => card.concept === c && p.answers.includes(card.id))) };
   }
   function validateDifferences() {
-    if (current?.mode !== 'differences') return false; const s = differencesStatus();
-    if (s.found < s.minimum || !s.critical || !s.concepts) { feedback = 'Complète les observations critiques et les notions : élimination, changements, interventions, achats et externalisation.'; emit(); return false; }
-    finish(); return true;
+    if (current?.id !== FIELD_SURVEY || guideOpen() || !differencesReady()) {
+      if (current?.id === FIELD_SURVEY) {
+        feedback = 'Le registre doit couvrir au moins douze changements, tous les points critiques et les cinq notions.';
+        wrongLast = true; emit();
+      }
+      return false;
+    }
+    const cards = current.cards.filter((c) => !c.decoy && cur().answers.includes(c.id));
+    finish('Bonne réponse ! Ouways valide le registre.', cards.map((c) => c.question + ' : ' + c.after).join('\n'));
+    return true;
   }
-  // la course : toutes les cartes répondues, puis Dylan au point de rassemblement avec toutes les personnes attendues
-  function validateAssembly(nearAssembly, everyoneThere, people = []) {
-    if (current?.mode !== 'runner' || cur().card < current.cards.length || !nearAssembly) return false;
-    if (!everyoneThere) { feedback = 'Le rassemblement reste incomplet. Signale les absences et attends les personnes sur l’itinéraire sûr.'; emit(); return false; }
-    cur().people = people; finish(); return true;
+  function differencesReady() {
+    const s = differencesStatus();
+    return s.found >= s.minimum && s.critical && s.concepts;
+  }
+  const preparedPlan = () => current?.id === FIRE_PLAN && !guideOpen() ? cur().firePlan : null;
+  function placeFireSupply(id, station) {
+    const plan = preparedPlan();
+    if (plan?.phase !== 'place' || !plan.ids.includes(id) || plan.checked[id] === 'ready'
+      || (station !== null && !Object.hasOwn(FIRE_STATIONS, station))) return false;
+    if (station === null) delete plan.positions[id];
+    else plan.positions[id] = station;
+    save(); emit(); return true;
+  }
+  function canCheckFirePlan() {
+    const plan = preparedPlan();
+    return plan?.phase === 'place' && plan.ids.every((id) => plan.positions[id])
+      && plan.ids.some((id) => plan.checked[id] !== 'ready' && plan.checked[id] !== plan.positions[id]);
+  }
+  function checkFirePlan() {
+    if (!canCheckFirePlan()) return false;
+    const plan = preparedPlan(), progress = cur();
+    for (const id of plan.ids) {
+      const station = plan.positions[id];
+      if (plan.checked[id] === 'ready' || plan.checked[id] === station) continue;
+      const right = FIRE_SUPPLIES[id].station === station;
+      plan.checked[id] = right ? 'ready' : station;
+      state.tally[right ? 'right' : 'wrong']++;
+      if (right) { if (!progress.answers.includes(id)) progress.answers.push(id); }
+      else progress.mistakes++;
+    }
+    const ready = plan.ids.every((id) => plan.checked[id] === 'ready');
+    wrongLast = !ready;
+    if (ready) {
+      plan.phase = 'test';
+      setFlag('fire:plan-installed');
+      feedback = 'Les postes sont équipés. Depuis la vigie, déclenche le signal d’essai.';
+      setEvidence(current, 2, 'Dispositif en place. Essai d’alerte à réaliser.');
+    } else {
+      feedback = 'Vérifie les cartes annotées pour terminer la préparation.';
+      setEvidence(current, 1, 'Répartition à corriger.');
+    }
+    save(); emit(); return true;
+  }
+  function testFireSignal(station) {
+    const plan = preparedPlan();
+    if (!plan) return false;
+    if (plan.phase === 'test' && station === 'alarm') {
+      plan.phase = 'receive';
+      feedback = 'Signal d’essai envoyé. Confirme sa réception au point de rassemblement.';
+      setEvidence(current, 2, 'Signal d’essai envoyé depuis la vigie.');
+      save(); emit(); return true;
+    }
+    if (plan.phase !== 'receive' || station !== 'assembly') return false;
+    plan.phase = 'complete';
+    const result = Object.entries(FIRE_STATIONS).map(([id, spot]) =>
+      spot.label + ' : ' + current.cards.filter((card) => plan.positions[card.id] === id).map((card) => card.question).join(', ')
+    ).join('\n') + '\nSignal essayé à la vigie et confirmé au point de rassemblement.';
+    finish('Bonne réponse ! Ouways valide le dispositif après l’essai du signal.', result);
+    return true;
+  }
+  const evacuation = () => current?.id === EVACUATION && !guideOpen() && !timedOut ? cur().evacuation : null;
+  function soundEvacuationAlarm() {
+    const exercise = evacuation();
+    if (exercise?.phase !== 'alarm') return false;
+    exercise.phase = 'route';
+    feedback = 'L’alerte a été transmise. Oriente les habitants par le passage dégagé.';
+    wrongLast = false;
+    setEvidence(current, 1, 'Alerte donnée.');
+    save(); emit(); return true;
+  }
+  function chooseEvacuationRoute(side) {
+    const exercise = evacuation(), route = EVACUATION_ROUTES[side];
+    if (exercise?.phase !== 'route' || !Object.hasOwn(EVACUATION_ROUTES, side)) return false;
+    if (side === exercise.blocked) {
+      if (!exercise.wrongPassage) { exercise.wrongPassage = true; cur().mistakes++; state.tally.wrong++; }
+      feedback = 'Ce passage est enfumé. Guide les habitants par le passage dégagé.';
+      wrongLast = true;
+      save(); emit(); return false;
+    }
+    exercise.route = side;
+    exercise.phase = 'travel';
+    feedback = 'Suis le ruban, franchis le passage balisé puis rejoins le point de rassemblement.';
+    wrongLast = false;
+    state.tally.right++;
+    setEvidence(current, 2, 'Alerte donnée. Itinéraire retenu : ' + route.label + '.');
+    save(); emit(); return true;
+  }
+  function reachEvacuationCheckpoint() {
+    const exercise = evacuation();
+    if (exercise?.phase !== 'travel' || exercise.checkpoint) return false;
+    exercise.checkpoint = true;
+    feedback = 'Passage balisé franchi. Rejoins le point de rassemblement pour faire l’appel.';
+    wrongLast = false;
+    save(); emit(); return true;
+  }
+  function recordRollCall(nearAssembly, expected, present) {
+    const exercise = evacuation();
+    if (exercise?.phase !== 'travel' || !exercise.checkpoint || !nearAssembly || !expected.length) return false;
+    const arrived = new Set(present), missing = expected.filter((id) => !arrived.has(id));
+    if (missing.length) {
+      if (!exercise.reported?.length) exercise.reported = missing;
+      feedback = 'Absences signalées : ' + missing.map(nameOf).join(', ') + '. Reste au point de rassemblement.';
+      wrongLast = false;
+      setEvidence(current, 2, feedback);
+      save(); emit(); return false;
+    }
+    cur().people = [...expected];
+    state.tally.right++;
+    const summary = [
+      'Itinéraire : ' + EVACUATION_ROUTES[exercise.route].label + '.',
+      'Appel complet : ' + expected.map(nameOf).join(', ') + '.',
+      ...(exercise.reported.length ? ['Absences signalées lors d’un premier appel : ' + exercise.reported.map(nameOf).join(', ') + '.'] : []),
+    ].join('\n');
+    finish('Bonne réponse ! Mathilde vérifie la liste de rassemblement.', summary);
+    return true;
+  }
+  function restartEvacuation() {
+    if (current?.id !== EVACUATION || !timedOut) return false;
+    const p = cur();
+    const previous = p.evacuation;
+    p.evacuation = { ...newEvacuation(previous.blocked), retries: (previous.retries || 0) + 1 };
+    p.seconds = 0; timedOut = false; wrongLast = false; feedback = '';
+    setEvidence(current, 0, 'Nouvel essai de l’exercice.');
+    save(); emit(); return true;
+  }
+  const fireDebrief = () => current?.id === FIRE_DEBRIEF && !guideOpen() ? cur().fireDebrief : null;
+  function chooseDebriefCard(slot, card) {
+    const debrief = fireDebrief();
+    if (!debrief || debrief.tested || !Object.hasOwn(DEBRIEF_SLOTS, slot)
+      || !debrief.orders[slot].includes(card) || debrief.checked[slot] === 'ready') return false;
+    debrief.selected[slot] = card;
+    save(); emit(); return true;
+  }
+  function canTestFireDebrief() {
+    const debrief = fireDebrief(), slots = Object.keys(DEBRIEF_SLOTS);
+    return !!debrief && !debrief.tested && slots.every((slot) => debrief.selected[slot])
+      && slots.some((slot) => debrief.selected[slot] !== debrief.checked[slot]);
+  }
+  function testFireDebrief() {
+    if (!canTestFireDebrief()) return false;
+    const debrief = fireDebrief();
+    for (const slot of Object.keys(DEBRIEF_SLOTS)) {
+      const card = debrief.selected[slot];
+      if (debrief.checked[slot] === card) continue;
+      debrief.checked[slot] = card;
+      state.tally[card === 'ready' ? 'right' : 'wrong']++;
+      if (card !== 'ready') cur().mistakes++;
+    }
+    debrief.tested = Object.keys(DEBRIEF_SLOTS).every((slot) => debrief.checked[slot] === 'ready');
+    wrongLast = !debrief.tested;
+    feedback = debrief.tested ? 'Contrôle simulé terminé. Inscris la fiche dans le Carnet.' : 'Reprends les étapes annotées avant de refaire le contrôle.';
+    setEvidence(current, debrief.tested ? 2 : 1, feedback);
+    save(); emit(); return true;
+  }
+  function fileFireDebrief() {
+    const debrief = fireDebrief();
+    if (!debrief?.tested) return false;
+    const sample = DEBRIEF_CASES[debrief.caseId], facts = fireDebriefFacts(state.progress[EVACUATION]);
+    const lines = [
+      sample.title + '.',
+      ...(facts ? ['Dernier exercice : ' + facts.route + (facts.seconds == null ? '.' : ', appel en ' + facts.seconds + ' s.'),
+        ...(facts.people ? [facts.people + ' personnes au rassemblement.'] : []),
+        ...(facts.reported.length ? ['Absences signalées : ' + facts.reported.map(nameOf).join(', ') + '.'] : []),
+        ...(facts.retries ? ['Essais relancés après dépassement du délai : ' + facts.retries + '.'] : []),
+        ...(facts.triedBlockedPassage ? ['Le passage enfumé a été proposé au départ.'] : [])
+      ] : []),
+      ...Object.entries(DEBRIEF_SLOTS).map(([key, title]) => title + ' : ' + sample.slots[key][0]),
+      'Contrôle simulé sur la fiche. Action à vérifier au prochain exercice.',
+    ];
+    finish('Bonne réponse ! Ouways inscrit l’amélioration et son contrôle au Carnet.', lines.join('\n'));
+    return true;
+  }
+  const performance = () => performanceReadings(state.progress[EVACUATION], activities.get(EVACUATION).duration);
+  const performanceRound = () => current?.id === PERFORMANCE_BOARD && !guideOpen() ? cur().performanceBoard : null;
+  function readPerformanceStone(id) {
+    const round = performanceRound();
+    if (!round?.order.includes(id) || round.seen.includes(id)) return false;
+    round.seen.push(id);
+    save(); emit(); return true;
+  }
+  function placePerformanceStone(id, verdict) {
+    const round = performanceRound();
+    if (!round?.seen.includes(id) || round.checked[id] === 'ready' || !Object.hasOwn(VERDICTS, verdict)) return false;
+    if (round.placements[id] === verdict) return false;
+    round.placements[id] = verdict;
+    save(); emit(); return true;
+  }
+  function canCheckPerformance() {
+    const round = performanceRound();
+    return !!round && round.order.every((id) => round.placements[id])
+      && round.order.some((id) => round.checked[id] !== 'ready' && round.checked[id] !== round.placements[id]);
+  }
+  function checkPerformance() {
+    if (!canCheckPerformance()) return false;
+    const round = performanceRound(), readings = performance();
+    for (const id of round.order) {
+      const placed = round.placements[id], previous = round.checked[id];
+      if (previous === 'ready' || previous === placed) continue;
+      const right = placed === readings[id].verdict;
+      round.checked[id] = right ? 'ready' : placed;
+      state.tally[right ? 'right' : 'wrong']++;
+      if (!right) cur().mistakes++;
+    }
+    wrongLast = round.order.some((id) => round.checked[id] !== 'ready');
+    if (!wrongLast) {
+      const result = round.order.map((id) => {
+        const { title, rule, reading, verdict } = readings[id];
+        return [title, rule, reading, VERDICTS[verdict]].join(' · ');
+      }).join('\n');
+      finish('Mathieu classe les relevés et leurs écarts dans le Carnet.', result);
+      return true;
+    }
+    feedback = 'Retourne les pierres à reclasser et compare le relevé au critère gravé.';
+    setEvidence(current, 1, feedback);
+    save(); emit(); return true;
+  }
+  const auditRound = () => current?.id === AUDIT && !guideOpen() ? cur().audit : null;
+  function selectAuditDocument(source) {
+    const round = auditRound();
+    if (!round || round.reviewed) return false;
+    if (source !== MISSING && (!round.documents.includes(source) || !auditRecord(state.evidence, source))) return false;
+    round.selected = round.selected === source ? null : source;
+    save(); emit(); return true;
+  }
+  function linkAuditDocument(id, source = auditRound()?.selected) {
+    const round = auditRound();
+    if (!round || round.reviewed || !round.order.includes(id) || round.checked[id] === 'ready') return false;
+    if (source !== MISSING && (!round.documents.includes(source) || !auditRecord(state.evidence, source))) return false;
+    round.links[id] = source;
+    round.selected = null;
+    save(); emit(); return true;
+  }
+  function canCheckAudit() {
+    const round = auditRound();
+    return !!round && !round.reviewed && round.order.every((id) => round.links[id])
+      && round.order.some((id) => round.checked[id] !== 'ready' && round.checked[id] !== round.links[id]);
+  }
+  function checkAudit() {
+    if (!canCheckAudit()) return false;
+    const round = auditRound();
+    for (const { id, requiredEvidence } of current.cards) {
+      const source = round.links[id];
+      if (round.checked[id] === 'ready' || round.checked[id] === source) continue;
+      const expected = auditRecord(state.evidence, requiredEvidence) ? requiredEvidence : MISSING;
+      const right = source === expected;
+      round.checked[id] = right ? 'ready' : source;
+      state.tally[right ? 'right' : 'wrong']++;
+      if (!right) cur().mistakes++;
+    }
+    round.selected = null;
+    round.reviewed = round.order.every((id) => round.checked[id] === 'ready');
+    wrongLast = !round.reviewed;
+    feedback = round.reviewed ? 'Présente les constats au conseil.' : 'Reprends les liens annotés en comparant chaque pièce au critère.';
+    setEvidence(current, round.reviewed ? 2 : 1, round.reviewed ? auditReport(current.cards, state.evidence, round.order) : feedback);
+    save(); emit(); return true;
+  }
+  function presentAudit() {
+    const round = auditRound();
+    if (!round?.reviewed) return false;
+    finish('Alban transmet les résultats pertinents aux équipes et à la direction.',
+      auditReport(current.cards, state.evidence, round.order));
+    return true;
+  }
+  const council = () => current?.id === REVIEW && !guideOpen() ? cur().review : null;
+  function readDossier(id) {
+    const review = council();
+    if (!review || review.approved || !review.order.includes(id) || review.seen.includes(id)) return false;
+    review.seen.push(id);
+    save(); return true;
+  }
+  function allocateDay(id, change) {
+    const review = council();
+    if (!review || review.approved || !review.seen.includes(id) || ![-1, 1].includes(change)) return false;
+    const days = review.days[id] + change;
+    if (days < 0 || days > review.projects[id].minimum + 1 || change > remainingDays(review)) return false;
+    review.days[id] = days;
+    setEvidence(current, 1, 'Répartition des journées en discussion.');
+    save(); emit(); return true;
+  }
+  function canApproveReview() {
+    const review = council();
+    return !!review && !review.approved && remainingDays(review) === 0
+      && review.order.every((id) => review.seen.includes(id) && review.days[id] >= review.projects[id].minimum);
+  }
+  function approveReview() {
+    if (!canApproveReview()) return false;
+    council().approved = true;
+    setEvidence(current, 2, 'Décisions prises. Restitution aux équipes en attente.');
+    save(); emit(); return true;
+  }
+  function communicateReview() {
+    const review = council();
+    if (!review?.approved) return false;
+    state.tally.right++;
+    finish('Aurélien transmet les décisions et inscrit les suites au Carnet.', reviewMinutes(review));
+    return true;
+  }
+  const investigation = () => current?.id === CORRECTIVE && !guideOpen() ? cur().investigation : null;
+  const cycle = () => current?.id === IMPROVE && !guideOpen() ? cur().cycle : null;
+  function secureTransport() {
+    const board = investigation();
+    if (!board || board.secured) return false;
+    board.secured = true;
+    setEvidence(current, 1, 'Transport suspendu. Les porteurs participent à l’enquête.');
+    save(); emit(); return true;
+  }
+  function inspectTransport(id) {
+    const board = investigation();
+    if (!board?.secured || !Object.hasOwn(OBSERVATIONS, id) || board.inspected.includes(id)) return false;
+    board.inspected.push(id);
+    save(); emit(); return true;
+  }
+  function rotateSign(cell) {
+    const board = investigation();
+    if (!board || board.tested || board.inspected.length !== Object.keys(OBSERVATIONS).length
+      || !CELLS.includes(cell) || cell === board.goal || board.blocked.includes(cell)) return false;
+    board.arrows[cell] = (board.arrows[cell] + 1) % 4;
+    board.result = null;
+    save(); emit(); return true;
+  }
+  function testTransport() {
+    const board = investigation();
+    if (!board || board.result || board.inspected.length !== Object.keys(OBSERVATIONS).length) return false;
+    board.result = tracePaths(board);
+    board.attempts++;
+    board.tested = !board.result.error;
+    if (board.tested) setEvidence(current, 2, 'Deux trajets vérifiés sur le plan. Restitution en attente.');
+    save(); emit(); return true;
+  }
+  function toggleMarker(cell) {
+    const board = cycle();
+    if (!board || board.tested || !board.route.includes(cell)) return false;
+    if (board.markers.includes(cell)) board.markers = board.markers.filter((id) => id !== cell);
+    else if (board.markers.length < board.budget) board.markers.push(cell);
+    else return false;
+    board.measured = false;
+    setEvidence(current, 1, 'Implantation des balises avec les porteurs.');
+    save(); emit(); return true;
+  }
+  function measureCoverage() {
+    const board = cycle();
+    if (!board || board.measured || !board.markers.length) return false;
+    const count = coveredCells(board).length;
+    board.trials.push(count);
+    board.measured = true;
+    board.tested = count === board.route.length;
+    if (board.tested) setEvidence(current, 2, 'Couverture vérifiée sur le plan. Résultats à partager.');
+    save(); emit(); return true;
+  }
+  function shareResults() {
+    const board = investigation() || cycle();
+    if (!board?.tested) return false;
+    const result = current.id === CORRECTIVE ? correctiveReport(board) : cycleReport(board);
+    state.tally.right++;
+    finish('Les équipes reçoivent les résultats de la simulation.', result);
+    return true;
   }
   function retryTimer() { if (!timedOut) return; cur().seconds = 0; timedOut = false; feedback = 'Les observations et preuves acquises sont conservées.'; emit(); }
-  function finish(note = '') {   // note: the correction of the last decision, kept above the outro
+  function finish(note = '', result = '') {   // note: the correction of the last decision, kept above the outro
     const a = current, p = cur();
     p.completed = p.verified = true;
-    setEvidence(a, 3, a.outro || 'Résultat conservé.', 'Choix et preuves contrôlés à l’étape de jeu ' + Math.round(state.wallSeconds));
+    setEvidence(a, 3, result || a.outro || 'Résultat conservé.', 'Choix et preuves contrôlés à l’étape de jeu ' + Math.round(state.wallSeconds));
     if (a.id === 'V17_DEBRIEF_FIRE') setFlag('v17:alarm', false);
     if (FINISH_FLAGS[a.id]) setFlag(FINISH_FLAGS[a.id]);
     current = null; completeAction(a.id);
@@ -295,14 +835,27 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     if (!state.ending) state.wallSeconds += dt;
     if (state.working && (state.working.left -= dt) <= 0) { const w = state.working; state.working = null; if (w.recipe) finishRecipe(w.id); else finishAction(w.id); }
     if (!current || guideOpen() || timedOut) return;
-    const p = cur(); p.seconds += dt; if (workReady() && p.worked) { const w0 = Math.ceil(3 - p.workSeconds); p.workSeconds += dt; if (Math.ceil(3 - p.workSeconds) !== w0) emit(); }   // the check's countdown: one update a second
+    const p = cur();
+    if (current.id === EVACUATION) {
+      if (p.evacuation.phase === 'alarm') return;
+      const previous = p.seconds;
+      p.seconds += dt;
+      if (p.seconds >= current.duration) {
+        p.seconds = current.duration;
+        p.evacuation.expired = timedOut = true;
+        p.mistakes++; state.tally.wrong++; wrongLast = true;
+        feedback = 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.';
+        save(); emit();
+      } else if (Math.floor(previous / 5) !== Math.floor(p.seconds / 5)) save();
+      return;
+    }
+    p.seconds += dt; if (workReady() && p.worked) { const w0 = Math.ceil(3 - p.workSeconds); p.workSeconds += dt; if (Math.ceil(3 - p.workSeconds) !== w0) emit(); }   // the check's countdown: one update a second
     if (current.duration > 0 && p.seconds >= current.duration && !(current.mode === 'assemble' && p.card >= current.cards.length)) {
       if (current.mode === 'briefing' && p.card >= current.cards.length) { finish(); return; }
-      // no second try: when the time is up the activity closes on what was done; every decision not taken counts as
-      // missed against the village (the evacuation: an incomplete gathering counts as one)
-      const a = current, need = a.mode === 'differences' ? (a.minimum || a.cards.length) : a.cards.length, missed = Math.max(0, need - (a.mode === 'differences' ? differencesStatus().found : p.answers.length)) + (a.mode === 'runner' && p.card >= a.cards.length ? 1 : 0);
+      // Timed cards count the decisions missed before the deadline.
+      const a = current, missed = Math.max(0, a.cards.length - p.answers.length);
       state.tally.wrong += missed; p.mistakes += missed; wrongLast = missed > 0;
-      finish(missed ? `Temps écoulé : ${a.mode === 'runner' && p.card >= a.cards.length ? 'le rassemblement n’était pas complet à la fin du décompte' : missed + (missed > 1 ? ' décisions non prises, comptées comme manquées' : ' décision non prise, comptée comme manquée')}.` : '');
+      finish(missed ? `Temps écoulé : ${missed + (missed > 1 ? ' décisions non prises, comptées comme manquées' : ' décision non prise, comptée comme manquée')}.` : '');
     }
   }
 
@@ -477,7 +1030,12 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
 
   // ---- Duel des menhirs (MenhirDuel.cs) -----------------------------------------------------------------------------
   const Q = menhir.questions;
-  const duelFresh = () => ({ phase: 'choose', mode: 0, question: 0, cleared: Q.map(() => false), mistakes: Q.map(() => 0), dylan: 100, chief: 100, energy: 100, combat: 0, cooldown: 0, bossAt: 5, guardUntil: 0, jumpUntil: 0, t: 0, keys: '', banner: '', caption: '', feedback: '' });
+  const duelQuestion = () => {
+    const index = state.menhir?.question ?? 0;
+    const question = Q[index], order = state.menhir?.answerOrders?.[index];
+    return order ? { ...question, answers: order.map((i) => question.answers[i]) } : question;
+  };
+  const duelFresh = () => ({ answerOrders: Q.map((q) => shuffle(q.answers.map((_, i) => i))), phase: 'choose', mode: 0, question: 0, cleared: Q.map(() => false), mistakes: Q.map(() => 0), dylan: 100, chief: 100, energy: 100, combat: 0, cooldown: 0, bossAt: 5, guardUntil: 0, jumpUntil: 0, t: 0, keys: '', banner: '', caption: '', feedback: '' });
   const DUEL_FIGHT = 7;   // seconds of fight before each trial's question
   const duel = {
     get s() { return state.menhir; },
@@ -501,7 +1059,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     // shown (phase 'verdict') and the duel moves to the next trial
     answer(i) {
       const s = state.menhir; if (s?.phase !== 'question') return;
-      const q = Q[s.question], a = q.answers[i], best = q.answers.find((x) => x.quality === 2); s.caption = a.reply;
+      const q = duelQuestion(), a = q.answers[i], best = q.answers.find((x) => x.quality === 2); s.caption = a.reply;
       s.picked = i; s.points = (s.points || 0) + a.quality; s.cleared[s.question] = true;
       state.tally[a.quality === 2 ? 'right' : 'wrong']++;
       if (a.quality < 2) s.mistakes[s.question]++;
@@ -533,7 +1091,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
         if (s.dylan <= 0) this.defeat(); emit();
       }
     },
-    question: () => Q[state.menhir?.question ?? 0],
+    question: duelQuestion,
     questions: Q,
   };
 
@@ -544,9 +1102,15 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     get state() { return state; }, get current() { return current; }, get feedback() { return feedback; }, get timedOut() { return timedOut; },
     canAssignTask, queueTask, cancelTask, tasksOf, villageStep, survive, warnings, brain: (id) => brain[id],
     quantity, craft, craftCheck, useItem, transfer, rest, memberStatus, clauseQuests, clauseVerified, clauseProgress, clauseStatus,
-    progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, verified,
-    begin, dismissGuide, suspend, submit, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
-    observe, validateDifferences, validateAssembly, retryTimer, tick, duel, reset, save,
+    progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, differencesReady, verified,
+    begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
+    placeFireSupply, canCheckFirePlan, checkFirePlan, testFireSignal,
+    chooseDebriefCard, canTestFireDebrief, testFireDebrief, fileFireDebrief,
+    secureTransport, inspectTransport, rotateSign, testTransport, toggleMarker, measureCoverage, shareResults,
+    readDossier, allocateDay, canApproveReview, approveReview, communicateReview,
+    selectAuditDocument, linkAuditDocument, canCheckAudit, checkAudit, presentAudit,
+    performance, readPerformanceStone, placePerformanceStone, canCheckPerformance, checkPerformance,
+    observe, showDifferenceVersion, leaveDifference, validateDifferences, soundEvacuationAlarm, chooseEvacuationRoute, reachEvacuationCheckpoint, recordRollCall, restartEvacuation, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),
     character: (id) => characters.find((c) => c.id === id),

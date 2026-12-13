@@ -71,8 +71,9 @@ H.onStep((t, dt) => {
   // Dylan's paper footsteps, one per step of his stride (1.15 units), on the beaten earth or the grass
   if (moved && dist < 2) { stride += dist; if (stride > 1.15) { stride -= 1.15; foot ^= 1; H.sound?.step({ surface: world.onPath?.(p.x, p.z) ? 'path' : 'grass', foot }); } }
   if (world.guide && world.near(world.guide)) world.guide = null;   // a place chosen on the map: the marker goes there until Dylan arrives
-  const site = world.guide || campaign.nextSite(), s = site && world.SITES[site];
-  if (!s || ui.mode) { pin.hidden = true; return; }
+  const site = !ui.evacuationActive && (world.guide || (!ui.surveyActive && campaign.nextSite()));
+  const s = ui.evacuationTarget || (site && world.SITES[site]);
+  if (!s || (ui.mode && !ui.surveyWalk && !ui.evacuationTarget)) { pin.hidden = true; return; }
   v.set(s.x, 5.2, s.z).project(H.camera);
   const off = Math.abs(v.x) > 0.95 || Math.abs(v.y) > 0.95;
   pin.hidden = false; pin.classList.toggle('edge', off);
@@ -105,7 +106,7 @@ for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEven
 (screen.orientation || window).addEventListener?.(screen.orientation ? 'change' : 'orientationchange', refit);
 document.getElementById('ios-full').hidden = canFull || !!standalone || !/iPhone|iPod/.test(navigator.userAgent);
 const intro = document.getElementById('intro');
-const started = campaign.state.done.length > 0;
+const started = campaign.state.done.length > 0 || Object.values(campaign.state.progress).some((p) => p.sort || p.guideSeen || p.card > 0);
 document.getElementById('continue').hidden = !started;
 // the title buttons are cut stone: hovered, the letters hop one after the other and an ember glows; clicked, the
 // slab is struck, paper chips fly, then the game goes on
