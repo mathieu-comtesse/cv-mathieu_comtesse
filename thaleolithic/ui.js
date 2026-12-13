@@ -14,6 +14,8 @@ import { CORRECTIVE, IMPROVE, CELLS, COLUMNS, DIRECTIONS, OBSERVATIONS, coveredC
 import { REVIEW, REVIEW_SUMMARY, remainingDays } from './review.js';
 import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditFindings } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
+import { benches, workbench } from './workbench.js';
+import { installRelief } from './relief-ui.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -38,6 +40,7 @@ export function createUI(campaign, world) {
   const TOOL = { people: 'btn-people', map: 'btn-map', inventory: 'btn-inventory', tech: 'btn-tech', quest: 'btn-quests', journal: 'btn-journal' };
   const flap = (up) => world.H.sound?.flap({ size: 0.3, up, key: 'sheet' });
   const mark = () => { for (const [m, id] of Object.entries(TOOL)) $(id).classList.toggle('sel', m === mode); };
+  let markerUpdate = 0;
   let opened = Math.floor(Math.random() * 997);
   const open = (m) => {
     if (m !== 'activity' && mode === 'activity' && campaign.current?.id === EVACUATION) campaign.suspend();
@@ -224,7 +227,11 @@ export function createUI(campaign, world) {
     if (!a) {   // finished: the outro and what the Carnet now holds
       const [note, ...outro] = campaign.feedback.split('\n\n'), judged = /^(Bonne réponse|Mauvaise réponse|Répartition corrigée|Temps écoulé)/.test(note);   // the last decision's verdict, coloured, above the outro
       body.innerHTML = `<p class="kicker">Preuve vérifiée</p><h2>Carnet des Crânes</h2>${judged ? `<p class="fb ${/^Bonne/.test(note) ? 'good' : 'bad'}">${esc(note)}</p>` : ''}<p class="said">${esc(judged ? outro.join('\n\n') : campaign.feedback).replace(/\n/g, '<br>')}</p>`;
-      body.append(btn('Continuer', close, 'go')); return;
+      body.append(btn('Continuer', close, 'go'));
+      const id = campaign.state.done.at(-1);
+      const lesson = { SWOT:'context', PARTIES:'voices', SCOPE:'scope', SYSTEM:'lead', OBJECTIVES:'goals', RESOURCES:'participation', SKILLS:'skills', COMMUNICATION:'message', DIFFERENCES:'change', PREPARE_FIRE:'emergency', AUDIT:'audit', REVIEW:'review', CORRECTIVE:'incident', IMPROVE:'improve' }[id?.slice(4)] || (id?.startsWith('V17_RISK_') ? 'control' : null);
+      if (lesson) body.append(btn('Prolonger sur le terrain', () => world.openRelief(lesson)));
+      return;
     }
     const p = campaign.progress(a.id), tl = a.duration ? Math.max(0, a.duration - p.seconds) : 0, timer = a.duration ? `<p class="timer">${fuse(tl / a.duration, tl, `Il reste ${Math.ceil(tl)} secondes`, a.id, 92)}</p>` : '';
     body.innerHTML = header(a) + timer;
@@ -241,6 +248,7 @@ export function createUI(campaign, world) {
     if (a.id === PERFORMANCE_BOARD) return renderPerformance(p.performanceBoard);
     if (a.id === FIRE_DEBRIEF) return renderFireDebrief(a, p.fireDebrief);
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
+    if (benches[a.id] && p.card<a.cards.length) return workbench(body,campaign);
     if (a.id === CONTEXT_SORT) return renderContext(a, p.sort);
     if (a.id === CONTEXT_PARTIES) return renderParties(p.consultation);
     const fbCls = campaign.wrongLast ? ' bad' : /^Bonne réponse/.test(campaign.feedback) ? ' good' : '';   // red for a correction, green for a right answer
@@ -1313,6 +1321,7 @@ export function createUI(campaign, world) {
     body.innerHTML = `${party ? '<p class="kicker">Fête au village des Crânes Fendus</p><h2>L’ISO 45001 est en place !</h2><p class="said fete-msg">Bravo Dylan : la politique est gravée, les risques sont maîtrisés, la tribu sait réagir et s’améliorer. Le système de management de la santé et de la sécurité des Crânes Fendus tourne tout seul. Ou presque.</p>' : '<p class="kicker">Fin de la campagne</p>'}<h3>${esc(title)}</h3>
       <p class="ending-gauge"><span>Prospérité du village</span>${meter(campaign.prosperity(), tr)}<b class="${tr}">${campaign.prosperity()} / 100</b></p>
       <p class="small">Décisions justes : ${t.right} · décisions corrigées : ${t.wrong} · villageois perdus : ${lost} · morts de Dylan : ${campaign.state.dylanDeaths}</p>`;
+    body.append(btn('Mon bilan et mes exercices', () => world.openRelief()));
     body.append(speech('end:' + tr, 'Mathieu', text));
     const seen = () => { campaign.state.flags['ending:seen'] = true; campaign.save(); };
     body.append(btn('Continuer à explorer', () => { seen(); feast(false); close(); }, 'go'), btn('Nouvelle partie', () => { seen(); campaign.reset(); location.reload(); }, 'quiet'));
@@ -1360,6 +1369,7 @@ export function createUI(campaign, world) {
   function renderJournal() {
     const ev = campaign.state.evidence;
     body.innerHTML = `<p class="kicker">Écran Codex</p><h2>Le Carnet des Crânes</h2><p class="count">${ev.length} preuves, ${ev.filter((e) => e.stage === 3).length} vérifiées</p>`;
+    body.append(btn('Relèves · Entraînement, examen et bilan', () => world.openRelief(), 'go'));
     if (!ev.length) body.insertAdjacentHTML('beforeend', '<p class="said">Les preuves apparaîtront ici au fil des activités : découvertes, décidées, réalisées puis vérifiées.</p>');
     for (const e of ev.slice().reverse()) body.insertAdjacentHTML('beforeend', `<details class="ev"><summary><b>${esc(e.name)}</b> <span>${esc(e.clause || '')}, ${STAGES[e.stage] || ''}</span></summary><p class="small">${esc(e.result)}</p></details>`);
   }
@@ -1502,7 +1512,7 @@ export function createUI(campaign, world) {
       [IMPROVE]: 'cycle-board',
     };
     const board = boardClasses[activityId];
-    const contextBoard = activityId === CONTEXT_SORT || !!board;
+    const contextBoard = activityId === CONTEXT_SORT || !!benches[activityId] || !!board;
     const scroll = board && root.classList.contains(board) ? body.scrollTop : 0;
     redrawThreads = null;
     root.classList.toggle('context-board', contextBoard);
@@ -1544,9 +1554,12 @@ export function createUI(campaign, world) {
   for (const [id, m] of [['btn-people', 'people'], ['btn-map', 'map'], ['btn-inventory', 'inventory'], ['btn-tech', 'tech'], ['btn-quests', 'quest'], ['btn-journal', 'journal']]) $(id).onclick = () => open(m);
 
   let refresh = 0, lastNow = 0;
+  installRelief(campaign, world, { resetClock() { lastNow = 0; } });
   hud();
   return {
+    resetClock() { lastNow = 0; },
     step(dt) {
+      if (world.H.training) return;
       // the game's clocks follow real time: when the frame rate drops, the render step is clamped and a timed
       // mini-game would run in slow motion; a fixed-step capture (no real time passing) keeps its own steps
       const now = performance.now(); dt = Math.max(dt, lastNow ? Math.min(0.25, (now - lastNow) / 1000) : dt); lastNow = now;
@@ -1562,8 +1575,8 @@ export function createUI(campaign, world) {
       // under the pointer and clicks were lost; on the clock only the sun-stone timer is updated, in place
       if ((refresh += dt) > 0.3) { refresh = 0; hud(); updateRollCall();
         if (mode === 'activity' && a?.duration && !campaign.guideOpen()) { const t = body.querySelector('.timer'), pr = campaign.progress(a.id), tl = Math.max(0, a.duration - pr.seconds); if (t) t.innerHTML = fuse(tl / a.duration, tl, `Il reste ${Math.ceil(tl)} secondes`, a.id, 92); } }
-      surveyMarkers();
-      prompt();
+      if (surveyWalk() || !surveyLayer.hidden) surveyMarkers();
+      if ((markerUpdate -= dt) <= 0) { prompt(); markerUpdate = 0.06; }
     },
     open, close, act, get evacuationActive() { return !!evacuationRound(); },
     get evacuationTarget() {

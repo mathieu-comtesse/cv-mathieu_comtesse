@@ -251,3 +251,43 @@ const e = c.state.player.energy; c.state.player.fatigue = 50; c.survive(1, true,
 c.survive(1, false, true); check(c.state.player.fatigue === 50.07 - 1 && c.warnings().length >= 0, 'l’infirmerie ne repose pas');
 if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
 console.log(`PASS : ${c.data.quests.length} quêtes, ${c.state.done.length} actions, ${modes.size} mécaniques (${[...modes].join(', ')}), ${c.state.evidence.length} preuves au Carnet.`);
+
+// Additional shifts are independent from the evidence and rewards of a campaign.
+import { casesFor, correct, expected, shift } from '../thaleolithic/relief.js';
+import { strict as assert } from 'node:assert';
+for(let n=0;n<500;n++){
+  const seed=shift(), log=[];
+  for(let i=0;i<16;i++){
+    const round=casesFor(seed,log)[i];
+    const goal=expected(round);
+    assert.ok(correct(round,goal) && !correct(round,[]));
+    if(round.kind==='budget') assert.equal(goal.reduce((a,b)=>a+b),seed.stock);
+    if(round.kind==='map') assert.ok(goal.every(x=>round.items.includes(x) && round.facts[x]));
+    log.push({id:round.id,ok:n%2===0});
+  }
+  assert.equal(new Set(log.map(r=>r.id)).size,16);
+  assert.equal(casesFor(seed,log).at(-1).target.length,n%2===0?2:3);
+}
+for(const id of ['V17_SCOPE','V17_SKILLS','V17_COMMUNICATION','V17_OBJECTIVES','V17_DOCUMENTS']){
+  c.reset();
+  const chain=c.data.quests.flatMap(q=>q.actionIds);
+  c.state.done=chain.slice(0,chain.indexOf(id));
+  assert.ok(c.begin(id)); c.dismissGuide();
+  const a=c.current, p=c.progress(id);
+  p.table={placed:{}};
+  assert.ok(!c.presentTable());
+  if(a.duration>0){
+    c.tick(a.duration+1);
+    assert.ok(c.timedOut && !c.verified(a.evidence));
+    c.suspend();assert.ok(c.begin(id) && c.timedOut);
+    c.retryTimer();
+  }
+  const solve=()=>{ for(const q of a.cards) p.table.placed[q.id]=q.choices[q.correct]; };
+  solve();
+  const first=a.cards[0];
+  p.table.placed[first.id]=first.choices[(first.correct+1)%first.choices.length];
+  assert.ok(!c.presentTable() && !c.verified(a.evidence));
+  assert.equal(p.mistakes,1);
+  solve();assert.ok(c.presentTable() && c.verified(a.evidence) && !c.presentTable());
+}
+console.log('PASS · 500 tournées, effets différés et cinq plateaux avec erreurs et reprise.');

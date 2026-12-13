@@ -416,6 +416,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     let walked = 0, gait = 0;        // the distance walked and how much he is walking (0 standing .. 1 striding)
     let heading = 0, heading0 = 0, yawRate = 0, lean = 0, leanV = 0; const vel = new THREE.Vector3();
     let looking = false;             // a look() review frame holds the camera until restart()
+    H.clearInput = () => { keys.clear(); vel.set(0,0,0); };
     const DIST0 = view.dist;
     if (flags.WALK) {
       // physical keys (e.code: any layout, caps lock or shift), no modifier chords, all released when the page loses
@@ -597,12 +598,12 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       // until he first moves the hero rides whatever is under him (a quay, a terrace) as the world rises: a hero who
       // starts on a deck stands on it when it has risen, and his first step is from there
       if (!moved) { const s = walk.surface(heroPos.x, heroPos.z); if (s) heroPos.y = s.y; sync(); }
-      if (flags.WALK) walkStep(dt);
+      if (flags.WALK && !H.titleActive?.()) walkStep(dt);
       if (focusBlend < 1) focusBlend = Math.min(1, focusBlend + dt / 0.6);
       for (const fn of H.stepHooks) fn(time, dt);
       view.yaw += (view.tyaw - view.yaw) * (1 - Math.exp(-dt * 6));
       view.pitch += (view.tpitch - view.pitch) * (1 - Math.exp(-dt * 6));
-      placeCamera(view.yaw + aYaw + Math.sin(time * 0.21) * 0.5, view.pitch + aPitch + Math.sin(time * 0.17) * 0.3);
+      placeCamera(view.yaw + aYaw + (motion.matches ? 0 : Math.sin(time * 0.21) * 0.5), view.pitch + aPitch + (motion.matches ? 0 : Math.sin(time * 0.17) * 0.3));
     }
     let instReady = false, TIERS_EXT = null;
     let focusAt = null;            // look() focuses the lens on a point; otherwise it follows the hero
@@ -632,7 +633,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     const TIERS = [
       { pr: 2, msaa: 4, dof: 1, map: 4096, dyn: 2048, ext: 50, every: 1, lamps: true, cull: 0 },
       { pr: 1.5, msaa: 4, dof: 0.6, map: 2048, dyn: 1024, ext: 40, every: 1, lamps: true, cull: 0 },
-      { pr: 1.15, msaa: 0, dof: 0.5, map: 2048, dyn: 1024, ext: 34, every: 1, lamps: true, cull: 0 },
+      { pr: 1.15, msaa: 0, dof: 0.5, map: 2048, dyn: 1024, ext: 34, every: 1, lamps: true, cull: 58 },
       { pr: 0.9, msaa: 0, dof: 0.45, map: 1024, dyn: 1024, ext: 30, every: 2, lamps: false, cull: 44 },
       { pr: 0.7, msaa: 0, dof: 0.35, map: 1024, dyn: 512, ext: 28, every: 2, lamps: false, cull: 38 },
     ];
@@ -663,14 +664,20 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       scene.add(d, d.target); H.dynLight = d;
       k.shadow.camera.layers.disable(2); k.shadow.autoUpdate = false;
     }
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const samples = [];
     const perf = { frames: 0, time: 0, good: 0, calm: 0 };
     function adapt(dt) {
       if (forced != null || dt > 0.25 || document.hidden) return;   // a tab coming back, a hitch: not a measure
+      samples.push(dt * 1000);
       perf.frames++; perf.time += dt; perf.calm = Math.max(0, perf.calm - dt);
       if (perf.time < 2) return;
       const fps = perf.frames / perf.time; perf.frames = 0; perf.time = 0;
-      if (fps < 32 && tier < TIERS.length - 1) { setTier(tier + 1); perf.good = 0; perf.calm = 12; }
-      else if (fps > 55 && tier > 0 && perf.calm <= 0) { if (++perf.good >= 4) { setTier(tier - 1); perf.good = 0; perf.calm = 6; } }
+      const p95 = samples.sort((a,b) => a-b)[Math.ceil(samples.length * .95)-1];
+      samples.length = 0;
+      H.performance = { fps, p95, tier };
+      if ((fps < 32 || p95 > 42) && tier < TIERS.length - 1) { setTier(tier + 1); perf.good = 0; perf.calm = 12; }
+      else if (fps > 55 && p95 < 21 && tier > 0 && perf.calm <= 0) { if (++perf.good >= 4) { setTier(tier - 1); perf.good = 0; perf.calm = 6; } }
       else perf.good = 0;
     }
     // shadow proxies: a card is three draws (front, back, cut edge); its shadow needs one. Each shadow caster with
@@ -726,11 +733,20 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     setTier(tier);
     H.quality = { get tier() { return tier; }, setTier };
     let last = performance.now(), auto = true;
-    renderer.setAnimationLoop((now) => { if (!auto) return; const real = Math.max(0, (now - last) / 1000); step(Math.min(0.05, real)); last = now;
+    let deadline = 0;
+    document.addEventListener('visibilitychange', () => {
+      last = performance.now(); deadline = 0; samples.length = perf.frames = perf.time = 0;
+    });
+    renderer.setAnimationLoop((now) => {
+      if (!auto || document.hidden || H.training) { last = now; return; }
+      const title = H.titleActive?.();
+      if (title && now < deadline) return;
+      deadline = title ? (now - deadline > 50 ? now : deadline) + 1000 / 24 : 0;
+      const real = Math.max(0, (now - last) / 1000); step(Math.min(0.05, real)); last = now;
       if ((proxyAt += real) > 3) { proxyAt = 0; proxify(); } if (frameN % 30 === 0) cullFar();   // cards built later (a staged house, a beast) get theirs too
-      frameN++; if (frameN % TIERS[tier].every === 0) H.dynLight.shadow.needsUpdate = true;
+      frameN++; if (frameN % (title ? 3 : TIERS[tier].every) === 0) H.dynLight.shadow.needsUpdate = true;
       if (stillDirty || (stillAt += real) > 0.35) { lights.key.shadow.needsUpdate = true; stillDirty = false; stillAt = 0; }
-      render(); adapt(real); }); // dt clamped to [0, 50 ms]
+      render(); if (!title) adapt(real); }); // dt clamped to [0, 50 ms]
     function restart() { // a full reset: hinges flat, the hero back at his start, the camera on its first view
       time = 0; for (const h of hinges) h.reset(0);
       heroPos.copy(HERO0); sync(); facing = 1; hero.pivot.scale.x = 1; moved = false; looking = false; view.dist = DIST0;
