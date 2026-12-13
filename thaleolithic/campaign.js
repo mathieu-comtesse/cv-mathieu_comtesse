@@ -9,6 +9,7 @@ import { CONTEXT_SORT, contextCards, contextRound, shuffle } from './context-sor
 import { CONTEXT_PARTIES, partiesDossier, partiesRound } from './context-parties.js';
 import { FIELD_SURVEY } from './field-survey.js';
 import { EVACUATION, EVACUATION_ROUTES, newEvacuation } from './evacuation.js';
+import { FIRE_PLAN, FIRE_STATIONS, FIRE_SUPPLIES, newFirePlan } from './fire-plan.js';
 
 export const STAGES = ['Découverte', 'Décidée', 'Réalisée', 'Vérifiée'];
 // les objets du sac (InventoryController.items) et les recettes de l'atelier de silex (craft:flint, craft:tool)
@@ -69,7 +70,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   ];
   const withDecoys = (cards) => { const out = cards.slice(); for (const d of DECOYS) out.splice(d.at, 0, d); return out; };
   // Keep the order where choices act as fixed controls (swipe, assembly, allocation).
-  const SHUFFLED = new Set(['risk', 'scope', 'prepare', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'vote', 'briefing', 'differences']);
+  const SHUFFLED = new Set(['risk', 'scope', 'audit', 'corrective', 'review', 'improvement', 'dashboard', 'debrief', 'vote', 'briefing', 'differences']);
   // each activity's own opening line (most had none and all said the same generic sentence)
   const INTROS = {
     V17_SWOT: 'Dylan, j’ai quatre paniers et une pile d’observations. Regarde d’où vient chaque situation avant de la ranger. Moi, je garde le transat.',
@@ -86,7 +87,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     V17_BRIEFING: 'Point sécurité sous les projectiles. Transmets les messages et esquive les pierres. Oui, en même temps.',
     V17_COMMUNICATION: 'Un bon message, c’est le bon contenu, à la bonne personne, au bon moment. Pas un cri dans la vallée.',
     V17_DOCUMENTS: 'Des tablettes partout. À garder, à mettre à jour, à jeter ? Fais le tri, d’un geste.',
-    V17_PREPARE_FIRE: 'Avant l’alerte, on se prépare. Pas pendant. Surtout pas après. Vérifie ce qui doit être prêt.',
+    V17_PREPARE_FIRE: 'Les moyens d’urgence sont en tas, près du foyer. Répartis-les sur le plan, puis lance un essai d’alerte avec le point de rassemblement.',
     V17_EVACUATION: 'Dylan, la fumée gagne un passage. Donne l’alerte, guide la tribu par le passage dégagé et fais l’appel au rassemblement.',
     V17_DEBRIEF_FIRE: 'Tout le monde va bien ? Alors on tire les leçons, tant que ça sent encore la fumée.',
     V17_DASHBOARD: 'Les pierres savent compter, à condition qu’on les aligne. Lis le tableau et dis-moi ce qu’il raconte.',
@@ -199,6 +200,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
       p.consultation = partiesRound();
       if (p.card || p.answers.length) p.guideSeen = true;
     }
+    if (id === FIRE_PLAN && !p.firePlan) p.firePlan = newFirePlan(a.cards);
     if (id === EVACUATION && !p.evacuation) {
       p.evacuation = newEvacuation();
       p.seconds = 0;
@@ -213,14 +215,17 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     } else current = a;
     timedOut = p.evacuation?.expired === true;
     feedback = timedOut ? 'L’appel n’a pas été validé dans le temps imparti. Rejoue l’exercice.' : a.mode === 'assemble' && p.answers.length ? `Assemblage repris : ${p.answers.length} tablettes sur ${a.cards.length} déjà reliées.` : a.intro || '';
-    setEvidence(a, p.worked ? 2 : p.answers.length ? 1 : 0, p.worked ? a.measure : 'Activité observée, décisions et acquis conservés.');
+    if (id === FIRE_PLAN && p.firePlan.phase !== 'place') {
+      feedback = p.firePlan.phase === 'receive' ? 'Signal d’essai envoyé. Confirme sa réception au point de rassemblement.' : 'Dispositif en place. Essai d’alerte à réaliser.';
+      setEvidence(a, 2, feedback);
+    } else setEvidence(a, p.worked ? 2 : p.answers.length ? 1 : 0, p.worked ? a.measure : 'Activité observée, décisions et acquis conservés.');
     save(); emit(); return true;
   }
   const guideOpen = () => !!current && current.mode !== 'assemble' && !cur().guideSeen && cur().answers.length === 0 && cur().card === 0;
   function dismissGuide() { if (!guideOpen()) return; cur().guideSeen = true; save(); emit(); }
   function suspend() { if (!current) return; current = null; feedback = ''; save(); emit(); }
   function submit(answer) {
-    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, EVACUATION].includes(current.id)) return false;
+    if (!current || timedOut || [CONTEXT_SORT, CONTEXT_PARTIES, FIRE_PLAN, EVACUATION].includes(current.id)) return false;
     const a = current, p = cur();
     if (a.mode === 'differences') return classifyDifference(answer);
     if (p.card < 0 || p.card >= a.cards.length) return false;
@@ -429,6 +434,62 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
   function differencesReady() {
     const s = differencesStatus();
     return s.found >= s.minimum && s.critical && s.concepts;
+  }
+  const preparedPlan = () => current?.id === FIRE_PLAN && !guideOpen() ? cur().firePlan : null;
+  function placeFireSupply(id, station) {
+    const plan = preparedPlan();
+    if (plan?.phase !== 'place' || !plan.ids.includes(id) || plan.checked[id] === 'ready'
+      || (station !== null && !Object.hasOwn(FIRE_STATIONS, station))) return false;
+    if (station === null) delete plan.positions[id];
+    else plan.positions[id] = station;
+    save(); emit(); return true;
+  }
+  function canCheckFirePlan() {
+    const plan = preparedPlan();
+    return plan?.phase === 'place' && plan.ids.every((id) => plan.positions[id])
+      && plan.ids.some((id) => plan.checked[id] !== 'ready' && plan.checked[id] !== plan.positions[id]);
+  }
+  function checkFirePlan() {
+    if (!canCheckFirePlan()) return false;
+    const plan = preparedPlan(), progress = cur();
+    for (const id of plan.ids) {
+      const station = plan.positions[id];
+      if (plan.checked[id] === 'ready' || plan.checked[id] === station) continue;
+      const right = FIRE_SUPPLIES[id].station === station;
+      plan.checked[id] = right ? 'ready' : station;
+      state.tally[right ? 'right' : 'wrong']++;
+      if (right) { if (!progress.answers.includes(id)) progress.answers.push(id); }
+      else progress.mistakes++;
+    }
+    const ready = plan.ids.every((id) => plan.checked[id] === 'ready');
+    wrongLast = !ready;
+    if (ready) {
+      plan.phase = 'test';
+      setFlag('fire:plan-installed');
+      feedback = 'Les postes sont équipés. Depuis la vigie, déclenche le signal d’essai.';
+      setEvidence(current, 2, 'Dispositif en place. Essai d’alerte à réaliser.');
+    } else {
+      feedback = 'Vérifie les cartes annotées pour terminer la préparation.';
+      setEvidence(current, 1, 'Répartition à corriger.');
+    }
+    save(); emit(); return true;
+  }
+  function testFireSignal(station) {
+    const plan = preparedPlan();
+    if (!plan) return false;
+    if (plan.phase === 'test' && station === 'alarm') {
+      plan.phase = 'receive';
+      feedback = 'Signal d’essai envoyé. Confirme sa réception au point de rassemblement.';
+      setEvidence(current, 2, 'Signal d’essai envoyé depuis la vigie.');
+      save(); emit(); return true;
+    }
+    if (plan.phase !== 'receive' || station !== 'assembly') return false;
+    plan.phase = 'complete';
+    const result = Object.entries(FIRE_STATIONS).map(([id, spot]) =>
+      spot.label + ' : ' + current.cards.filter((card) => plan.positions[card.id] === id).map((card) => card.question).join(', ')
+    ).join('\n') + '\nSignal essayé à la vigie et confirmé au point de rassemblement.';
+    finish('Bonne réponse ! Ouways valide le dispositif après l’essai du signal.', result);
+    return true;
   }
   const evacuation = () => current?.id === EVACUATION && !guideOpen() && !timedOut ? cur().evacuation : null;
   function soundEvacuationAlarm() {
@@ -783,6 +844,7 @@ export function createCampaign({ v17, menhir, base, legacy, storage = null, key 
     quantity, craft, craftCheck, useItem, transfer, rest, memberStatus, clauseQuests, clauseVerified, clauseProgress, clauseStatus,
     progress, frontier, nextAction, nextSite, kindOf, canExecute, startAction, choose, dialogue: () => { const d = dialogues.get(state.dialogue); return d ? { ...d, choices: d.choices.filter((c) => !c.victim || !state.dead.includes(c.victim)) } : null; }, action: (id) => actions.get(id), questDone, guideOpen, workReady, differencesStatus, differencesReady, verified,
     begin, dismissGuide, suspend, submit, placeContextCard, canCheckContext, checkContext, hearParty, recordPartyRequest, canCheckParties, checkParties, selectTablet, confirmAssembly, allocate, confirmAllocation, performWork, verifyWork, moveLane, projectileHit,
+    placeFireSupply, canCheckFirePlan, checkFirePlan, testFireSignal,
     observe, showDifferenceVersion, leaveDifference, validateDifferences, soundEvacuationAlarm, chooseEvacuationRoute, reachEvacuationCheckpoint, recordRollCall, restartEvacuation, retryTimer, tick, duel, reset, save,
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     act: (q) => acts.find((a) => a.id === q?.actId),

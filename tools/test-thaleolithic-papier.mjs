@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { createCampaign, MENHIR_ACTION } from '../thaleolithic/campaign.js';
 import { CONTEXT_PARTIES, partiesDossier } from '../thaleolithic/context-parties.js';
+import { FIRE_PLAN, FIRE_SUPPLIES } from '../thaleolithic/fire-plan.js';
 const R = (f) => JSON.parse(readFileSync(new URL('../thaleolithic/Source/Resources/' + f, import.meta.url), 'utf8'));
 const c = createCampaign({ v17: R('CampaignV17.json'), menhir: R('MenhirDuel.json'), base: R('UngaBungaCampaign.json'), legacy: R('UngaBungaQuests.json') });
 const fail = [], check = (ok, msg) => { if (!ok) fail.push(msg); };
@@ -73,6 +74,19 @@ while (c.nextAction() && guard++ < 60) {
     }
     check(c.differencesStatus().found === 15 && c.differencesReady() && !c.state.done.includes(id), 'la tournée doit attendre la présentation du registre');
     check(c.validateDifferences(), 'différences non validées');
+  } else if (a.id === FIRE_PLAN) {
+    const plan = c.progress(id).firePlan, [first] = plan.ids;
+    check(plan.ids.length === 8 && !c.checkFirePlan() && !c.testFireSignal('alarm'), 'préparation : validation du plan vide');
+    for (const cardId of plan.ids) {
+      const expected = FIRE_SUPPLIES[cardId].station;
+      c.placeFireSupply(cardId, cardId === first ? (expected === 'alarm' ? 'aid' : 'alarm') : expected);
+    }
+    check(c.checkFirePlan() && !c.verified(a.evidence), 'préparation : une erreur valide le plan');
+    check(!c.checkFirePlan() && !c.testFireSignal('alarm'), 'préparation : essai avant correction');
+    c.placeFireSupply(first, FIRE_SUPPLIES[first].station);
+    check(c.checkFirePlan() && !c.verified(a.evidence), 'préparation : dispositif validé sans essai');
+    check(!c.testFireSignal('assembly') && c.testFireSignal('alarm') && !c.verified(a.evidence), 'préparation : réception ou preuve sans confirmation');
+    check(c.testFireSignal('assembly') && c.verified(a.evidence), 'préparation : signal essayé et confirmé, preuve manquante');
   } else if (a.mode === 'runner') {
     const run = c.progress(id).evacuation, [safe] = ['west', 'east'].filter((side) => side !== run.blocked);
     c.tick(a.duration + 1);

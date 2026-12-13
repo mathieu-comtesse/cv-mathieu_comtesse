@@ -8,6 +8,7 @@ import { BASKETS, BASKET_CLUES, CONTEXT_SORT } from './context-sort.js';
 import { CONTEXT_PARTIES, partiesDossier } from './context-parties.js';
 import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-survey.js';
 import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
+import { FIRE_PLAN, FIRE_PLAN_BOUNDS, FIRE_STATIONS, FIRE_SUPPLIES } from './fire-plan.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -24,6 +25,7 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function createUI(campaign, world) {
   const root = $('panel'), body = $('panel-body');
   const meter = (v, cls = '') => `<span class="meter ${cls}"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span>`;
+  let selectedSupply = null;
   let selectedContextCard = null, selectedRequest = null, speakingWitness = null, redrawThreads = null;
   let mode = null;          // 'activity' | 'duel' | 'dialogue' | 'quest' | 'journal' | null
   // the sheet slides up from below with a small rising flap, and slides away with the closing one; the open screen's
@@ -47,7 +49,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board'); mark(); flap(false);
     root.classList.remove('in', 'survey-walk', 'evacuation-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -226,6 +228,7 @@ export function createUI(campaign, world) {
       if (a.mode === 'briefing') body.insertAdjacentHTML('beforeend', `<div class="card rules"><p><b>Consigne</b></p><p>Des pierres grises tombent dans trois couloirs. Change de couloir avec <kbd>←</kbd> <kbd>→</kbd> (ou <kbd>Q</kbd> <kbd>D</kbd>) pour les esquiver.</p><p>En même temps, réponds aux ${a.cards.length} cartes du point sécurité, puis tiens jusqu’à la fin du minuteur (${a.duration} s). Une pierre reçue t’étourdit un instant et compte comme une erreur.</p><p class="small">Le minuteur et les pierres ne démarrent qu’au clic sur Commencer.</p></div>`);
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (a.id === EVACUATION) return renderEvacuation(p.evacuation);
+    if (a.id === FIRE_PLAN) return renderFirePlan(a, p.firePlan);
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
     if (a.id === CONTEXT_SORT) return renderContext(a, p.sort);
     if (a.id === CONTEXT_PARTIES) return renderParties(p.consultation);
@@ -628,6 +631,116 @@ export function createUI(campaign, world) {
     feedback.textContent = campaign.feedback === a.intro ? '' : campaign.feedback;
     body.append(feedback);
   }
+  function renderFirePlan(activity, plan) {
+    const cards = new Map(activity.cards.map((card) => [card.id, card]));
+    const count = Object.keys(plan.positions).length;
+    const placing = plan.phase === 'place';
+    const instruction = placing
+      ? selectedSupply ? 'En main : ' + cards.get(selectedSupply).question : 'Prends une carte, puis dépose-la sur un poste du plan.'
+      : plan.phase === 'test' ? 'Déclenche l’essai depuis la vigie.' : 'Confirme la réception au point de rassemblement.';
+    body.insertAdjacentHTML('beforeend', `<div class="context-intent"><p>${esc(instruction)}</p><span>${count} / ${plan.ids.length} placés</span></div>`);
+    const board = document.createElement('div');
+    board.className = 'fire-plan-table';
+    board.innerHTML = '<div class="fire-plan-map" role="group" aria-label="Plan du village"></div><div class="fire-plan-cards" role="group" aria-label="Matériel et consignes"></div>';
+    body.append(board);
+    const map = board.querySelector('.fire-plan-map'), tray = board.querySelector('.fire-plan-cards');
+    const { x0, x1, z0, z1 } = FIRE_PLAN_BOUNDS, width = x1 - x0, height = z1 - z0;
+    const village = world.navMap;
+    const print = village?.image ? `<image href="${village.image}" x="${village.bounds.x0}" y="${village.bounds.z0}" width="${village.bounds.x1 - village.bounds.x0}" height="${village.bounds.z1 - village.bounds.z0}"/>` : '';
+    const from = FIRE_STATIONS.alarm, to = FIRE_STATIONS.assembly;
+    map.innerHTML = `<svg viewBox="${x0} ${z0} ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">
+      <path class="plan-path" d="M-14 -3Q0 -7 0 7.5L12 10M-8 4L0 7.5"/>
+      ${print}
+      ${!placing ? `<path class="plan-relay ${plan.phase === 'receive' ? 'transmitting' : ''}" d="M${from.x} ${from.z}Q0 3 ${to.x} ${to.z}"/>` : ''}
+    </svg>`;
+    map.style.aspectRatio = width + ' / ' + height;
+    const focusCard = (id) => body.querySelector(`[data-fire-supply="${id}"]`)?.focus({ preventScroll: true });
+    const setPosition = (id, station) => {
+      if (!id) return;
+      selectedSupply = null;
+      if (campaign.placeFireSupply(id, station)) focusCard(id);
+    };
+    for (const [id, station] of Object.entries(FIRE_STATIONS)) {
+      const expected = plan.phase === 'test' ? 'alarm' : plan.phase === 'receive' ? 'assembly' : null;
+      const amount = plan.ids.filter((key) => plan.positions[key] === id).length;
+      const label = `${ico(station.icon, 's')}<b>${esc(station.short)}</b>${amount ? `<small>${amount}</small>` : ''}`;
+      const target = btn(label, () => {
+        if (placing) { setPosition(selectedSupply, id); return; }
+        if (expected !== id) return;
+        if (campaign.testFireSignal(id) && id === 'alarm') {
+          world.H.sfx?.play('horn', { f: 92, dur: 0.8 });
+          body.querySelector('[data-fire-station="assembly"]')?.focus({ preventScroll: true });
+        }
+      }, 'fire-plan-station' + (id === expected ? ' relay-target' : ''));
+      const action = id === expected ? (id === 'alarm' ? 'Lancer le signal d’essai. ' : 'Confirmer la réception. ') : '';
+      target.setAttribute('aria-label', action + station.label + (amount ? ' · ' + amount + ' éléments' : ''));
+      target.dataset.fireStation = id;
+      target.style.left = 100 * (station.x - x0) / width + '%';
+      target.style.top = 100 * (station.z - z0) / height + '%';
+      target.disabled = !placing && id !== expected;
+      if (placing) {
+        target.addEventListener('dragover', (event) => {
+          if (!event.dataTransfer.types.includes('text/fire-supply')) return;
+          event.preventDefault();
+          event.dataTransfer.dropEffect = 'move';
+        });
+        target.addEventListener('drop', (event) => {
+          event.preventDefault();
+          setPosition(event.dataTransfer.getData('text/fire-supply'), id);
+        });
+      }
+      map.append(target);
+    }
+    for (const id of plan.ids) {
+      const card = cards.get(id), supply = FIRE_SUPPLIES[id], spot = FIRE_STATIONS[plan.positions[id]], checked = plan.checked[id];
+      const label = esc(card.question), verified = checked === 'ready';
+      const node = document.createElement('div');
+      node.className = 'fire-plan-card' + (verified ? ' filed' : checked ? ' revise' : '');
+      const contents = `${ico(supply.icon, 's')}<span>${label}${spot ? `<small>${esc(spot.label)}</small>` : ''}</span>${verified ? ico('check', 's') : ''}`;
+      if (verified) node.innerHTML = `<div class="filed-supply">${contents}</div>`;
+      else {
+        const cardButton = btn(contents, (event) => {
+          selectedSupply = selectedSupply === id ? null : id;
+          render();
+          if (selectedSupply && (event.detail === 0 || matchMedia('(max-width: 640px)').matches)) {
+            const target = body.querySelector('.fire-plan-station');
+            if (event.detail === 0) target?.focus({ preventScroll: false });
+            else target?.closest('.fire-plan-map').scrollIntoView({ block: 'nearest' });
+          } else focusCard(id);
+        }, 'fire-plan-pick');
+        cardButton.dataset.fireSupply = id;
+        cardButton.draggable = true;
+        cardButton.setAttribute('aria-pressed', String(selectedSupply === id));
+        cardButton.addEventListener('dragstart', (event) => {
+          event.dataTransfer.setData('text/fire-supply', id);
+          event.dataTransfer.effectAllowed = 'move';
+        });
+        node.append(cardButton);
+        if (checked) node.insertAdjacentHTML('beforeend', `<p class="fire-plan-hint">${esc(supply.hint)}</p>`);
+      }
+      tray.append(node);
+    }
+    if (placing) {
+      const controls = document.createElement('div');
+      controls.className = 'context-controls';
+      const verify = btn('Vérifier le plan', () => {
+        selectedSupply = null;
+        if (!campaign.checkFirePlan()) return;
+        (body.querySelector('.relay-target') || body.querySelector('.fire-plan-feedback'))?.focus({ preventScroll: false });
+      }, 'go');
+      verify.disabled = !campaign.canCheckFirePlan();
+      const undo = btn('Remettre sur la table', () => setPosition(selectedSupply, null), 'quiet');
+      undo.disabled = !selectedSupply || !plan.positions[selectedSupply];
+      controls.append(verify, undo);
+      body.append(controls);
+    }
+    const feedback = document.createElement('p');
+    feedback.className = 'fire-plan-feedback' + (campaign.wrongLast && placing ? ' bad' : '');
+    feedback.tabIndex = -1;
+    feedback.setAttribute('role','status');
+    feedback.textContent = campaign.feedback === activity.intro ? '' : campaign.feedback;
+    body.append(feedback);
+  }
   let evacuationScene = false;
   function soundAlarm() {
     if (campaign.soundEvacuationAlarm()) {
@@ -979,11 +1092,13 @@ export function createUI(campaign, world) {
 
   function render() {
     const activityId = mode === 'activity' && !campaign.guideOpen() ? campaign.current?.id : null;
-    const partiesBoard = activityId === CONTEXT_PARTIES, contextBoard = activityId === CONTEXT_SORT || partiesBoard;
-    const scroll = partiesBoard && root.classList.contains('parties-board') ? body.scrollTop : 0;
+    const partiesBoard = activityId === CONTEXT_PARTIES, firePlanBoard = activityId === FIRE_PLAN;
+    const contextBoard = activityId === CONTEXT_SORT || partiesBoard || firePlanBoard;
+    const scroll = (partiesBoard && root.classList.contains('parties-board')) || (firePlanBoard && root.classList.contains('fire-plan-board')) ? body.scrollTop : 0;
     redrawThreads = null;
     root.classList.toggle('context-board', contextBoard);
     root.classList.toggle('parties-board', partiesBoard);
+    root.classList.toggle('fire-plan-board', firePlanBoard);
     document.body.classList.toggle('context-playing', contextBoard);
     root.classList.toggle('survey-walk', surveyWalk());
     document.body.classList.toggle('survey-roaming', surveyWalk());
@@ -993,7 +1108,10 @@ export function createUI(campaign, world) {
     else if (mode === 'quest') renderQuests(); else if (mode === 'journal') renderJournal();
     else if (mode === 'people') renderPeople(); else if (mode === 'map') renderMap(); else if (mode === 'inventory') renderInventory(); else if (mode === 'tech') renderTech();
     for (const h of body.querySelectorAll('h2')) cutLetters(h);   // titles cut out letter by letter
-    fit(); if (partiesBoard) { body.scrollTop = scroll; redrawThreads?.(); } markX();
+    fit();
+    if (partiesBoard || firePlanBoard) body.scrollTop = scroll;
+    if (partiesBoard) redrawThreads?.();
+    markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits
   function fit() { body.style.zoom = ''; if (root.classList.contains('context-board') || surveyWalk() || evacuationWalk()) return; let k = 1; while (k > 0.62 && body.scrollHeight > body.clientHeight + 2) { k -= 0.05; body.style.zoom = k; } }

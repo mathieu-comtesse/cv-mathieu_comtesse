@@ -476,11 +476,12 @@ export function buildVillage(campaign) {
   staged(quest('V17_OPERATIONS'), () => popup(...hideHeap(), { x: -3.6, z: -1.8 }), { undo: true });
   staged(quest('V17_OPERATIONS'), () => { for (const [x, z] of [[-28, -17], [-25.5, -21]]) popup(...hidesRack(), { x, z }); });
   // VII : fire!: the alarm horn on the square and water jars by the huts
-  staged(quest('V17_EMERGENCY'), () => popup(...hornPost(), { x: 2.4, z: -10.9, scale: 1.4 }));
+  const emergencySetup = () => campaign.state.flags['fire:plan-installed'] || campaign.state.done.includes('V17_PREPARE_FIRE');
+  staged(emergencySetup, () => popup(...hornPost(), { x: 2.4, z: -10.9, scale: 1.4 }));
   // the fire's preparation (its game) leaves water jars by the huts and a water point of jars and a hide trough west of
   // the square: the bucket chain draws from it when the fire takes
   const WATER = [-6.2, -2.6];
-  staged(flag('done:V17_PREPARE_FIRE'), () => { for (const [x, z] of [[-5, 1.5], [12.6, 1.6], [-8.6, -6], [10, -11.5]]) popup(...pots(), { x, z, scale: 0.6 }); popup(...pots(), { x: WATER[0] - 0.6, z: WATER[1] - 0.5, scale: 0.9 }); popup(...trough(), { x: WATER[0] + 0.9, z: WATER[1] + 0.2, scale: 0.9 }); });
+  staged(emergencySetup, () => { for (const [x, z] of [[-5, 1.5], [12.6, 1.6], [-8.6, -6], [10, -11.5]]) popup(...pots(), { x, z, scale: 0.6 }); popup(...pots(), { x: WATER[0] - 0.6, z: WATER[1] - 0.5, scale: 0.9 }); popup(...trough(), { x: WATER[0] + 0.9, z: WATER[1] + 0.2, scale: 0.9 }); });
   // VIII : the elders' audit: a ring of seats by the sanctuary
   staged(quest('V17_EVALUATION'), () => popup(...seats(), { x: -4.2, z: -18.4, yaw: 0.2, scale: 0.8 }));
   // the métamorphose (C03): Aurélien's own statue, under the awning he "had always planned"

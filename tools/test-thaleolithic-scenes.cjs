@@ -202,16 +202,41 @@ async function run() {
     });
     await page.locator('#cine').waitFor({ state: 'hidden' });
     await page.evaluate(() => {
-      const { campaign, world } = window.__thaleo;
-      const prep = campaign.nextAction();
-      if (prep !== 'V17_PREPARE_FIRE' || !campaign.begin(prep)) throw new Error('Préparation absente');
-      campaign.dismissGuide();
-      const cards = campaign.current.cards;
-      for (const card of cards) campaign.submit(card.correct);
+      const { world } = window.__thaleo;
       const { x, z } = world.SITES.foyer;
       world.H.placeHero(x + 2.8, z + 1.4);
       window.__papercraft.step(1, 25);
     });
+    await page.locator('#prompt').click();
+    await page.getByRole('button', { name: 'Commencer', exact: true }).click();
+    const supplies = await page.evaluate(async () => {
+      const { FIRE_SUPPLIES } = await import('/thaleolithic/fire-plan.js');
+      return window.__thaleo.campaign.progress('V17_PREPARE_FIRE').firePlan.ids.map((id) => [id, FIRE_SUPPLIES[id].station]);
+    });
+    const [first, correct] = supplies[0], wrong = correct === 'alarm' ? 'aid' : 'alarm';
+    const station = (id) => page.locator('[data-fire-station="' + id + '"]');
+    const card = (id) => page.locator('[data-fire-supply="' + id + '"]');
+    await card(first).dragTo(station(wrong));
+    assert.equal(await page.evaluate((id) => window.__thaleo.campaign.progress('V17_PREPARE_FIRE').firePlan.positions[id], first), wrong);
+    for (const [id, spot] of supplies.slice(1)) {
+      await card(id).click();
+      await station(spot).click();
+    }
+    await page.getByRole('button', { name: 'Vérifier le plan', exact: true }).click();
+    assert.equal(await page.locator('.fire-plan-card.revise').count(), 1);
+    await card(first).click();
+    await station(correct).click();
+    await page.getByRole('button', { name: 'Vérifier le plan', exact: true }).click();
+    assert(await station('assembly').isDisabled());
+    await station('alarm').click();
+    assert(!await page.evaluate(() => window.__thaleo.campaign.verified('Plan d’urgence')));
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'au-feu-preparation.png') });
+    }
+    await station('assembly').click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.verified('Plan d’urgence')));
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    await page.evaluate(() => window.__papercraft.step(1, 25));
     await page.locator('#prompt').click();
     await page.getByRole('button', { name: 'Commencer', exact: true }).click();
     await page.evaluate(() => window.__papercraft.step(1, 25));
@@ -252,7 +277,7 @@ async function run() {
     await page.getByRole('button', { name: 'Faire l’appel', exact: true }).first().click();
     assert(await page.evaluate(() => window.__thaleo.campaign.verified('Liste de rassemblement')), 'L’appel complet doit valider la preuve');
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, reprise et évacuation complète.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan et évacuation complète.');
   } finally {
     await browser?.close();
     server.close();
