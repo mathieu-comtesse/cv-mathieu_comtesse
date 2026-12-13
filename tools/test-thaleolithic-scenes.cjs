@@ -334,8 +334,36 @@ async function run() {
     await verdict('pending').click();
     await verify.click();
     assert(await page.evaluate(() => window.__thaleo.campaign.verified('Tableau des performances SST')));
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    await approach('alban');
+    // Earlier chapters were skipped at the checkpoint. Record any missing evidence explicitly.
+    const samples = await page.evaluate(() => {
+      const { campaign } = window.__thaleo;
+      return campaign.current.cards.map(({ id, requiredEvidence }) => [
+        id, campaign.state.evidence.some((item) => item.id === requiredEvidence && item.stage === 3) ? requiredEvidence : 'missing',
+      ]);
+    });
+    const source = (key) => page.locator('[data-audit-source="' + key + '"]');
+    const criterion = (key) => page.locator('[data-audit-criterion="' + key + '"]');
+    const auditCheck = page.getByRole('button', { name: 'Contrôler le dossier' });
+    assert(await auditCheck.isDisabled());
+    for (const [id, key] of samples) {
+      await source(id === 'spirit5' ? 'missing' : key).click();
+      await criterion(id).click();
+    }
+    await auditCheck.click();
+    assert.equal(await page.locator('.audit-target.revisit').count(), 1);
+    await source('Tableau des performances SST').dragTo(criterion('spirit5'));
+    await auditCheck.click();
+    assert.match(await page.locator('.audit-report').innerText(), /Demander un complément/);
+    assert(!await page.evaluate(() => window.__thaleo.campaign.verified('Rapport d’audit des anciens')));
+    if (process.env.THALEOLITHIC_SCENE_SHOTS) {
+      await page.screenshot({ path: path.join(process.env.THALEOLITHIC_SCENE_SHOTS, 'alban-rapport.png') });
+    }
+    await page.getByRole('button', { name: 'Présenter les constats au conseil' }).click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.verified('Rapport d’audit des anciens')));
     assert.deepEqual(errors, []);
-    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation, retour d’expérience et classement des relevés.');
+    console.log('PASS : WebGL, cadrages, repère terrain, comparaison, préparation sur plan, évacuation, retour d’expérience classement des relevés et audit documentaire.');
   } finally {
     await browser?.close();
     server.close();

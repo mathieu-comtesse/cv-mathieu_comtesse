@@ -10,6 +10,7 @@ import { FIELD_SURVEY, INSPECT_RANGE, REVEAL_RANGE, surveyPoint } from './field-
 import { CHECKPOINT_RADIUS, EVACUATION, EVACUATION_ROUTES, GATHERING } from './evacuation.js';
 import { FIRE_PLAN, FIRE_PLAN_BOUNDS, FIRE_STATIONS, FIRE_SUPPLIES } from './fire-plan.js';
 import { DEBRIEF_CASES, DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts } from './fire-debrief.js';
+import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditReport } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
@@ -51,7 +52,7 @@ export function createUI(campaign, world) {
   xBtn.onclick = () => { if (mode === 'activity') suspend(); else if (mode === 'duel') { campaign.duel.close(); close(); } else close(); };
   const markX = () => { xBtn.hidden = !mode || mode === 'death' || mode === 'dialogue' || (mode === 'duel' && root.classList.contains('away')); };
   const close = () => {
-    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedStone = selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board', 'performance-board'); mark(); flap(false);
+    if (!mode || (mode === 'death' && campaign.state.accident)) return; if (mode === 'ending') { campaign.state.flags['ending:seen'] = true; feast(false); } mode = null; selectedStone = selectedSupply = selectedContextCard = selectedRequest = speakingWitness = redrawThreads = null; markX(); $('fight').hidden = true; root.classList.remove('away', 'full'); document.body.classList.remove('dueling', 'context-playing', 'survey-roaming'); root.classList.remove('context-board', 'parties-board', 'fire-plan-board', 'fire-debrief-board', 'performance-board', 'audit-board'); mark(); flap(false);
     root.classList.remove('in', 'survey-walk', 'evacuation-walk');
     if (still()) root.hidden = true; else root.classList.add('out');
   };
@@ -231,6 +232,7 @@ export function createUI(campaign, world) {
       body.append(btn('Commencer', () => campaign.dismissGuide(), 'go'), btn('Plus tard', suspend)); return; }
     if (a.id === EVACUATION) return renderEvacuation(p.evacuation);
     if (a.id === FIRE_PLAN) return renderFirePlan(a, p.firePlan);
+    if (a.id === AUDIT) return renderAudit(p.audit);
     if (a.id === PERFORMANCE_BOARD) return renderPerformance(p.performanceBoard);
     if (a.id === FIRE_DEBRIEF) return renderFireDebrief(a, p.fireDebrief);
     if (campaign.timedOut) { body.insertAdjacentHTML('beforeend', `<p class="fb bad">${ico('cross', 's')}${esc(campaign.feedback)}</p>`); body.append(btn('Reprendre l’essai', () => campaign.retryTimer(), 'go')); return; }
@@ -745,7 +747,84 @@ export function createUI(campaign, world) {
     feedback.textContent = campaign.feedback === activity.intro ? '' : campaign.feedback;
     body.append(feedback);
   }
+  function renderAudit(round) {
+    const evidence = campaign.state.evidence;
+    const label = (id) => id === MISSING ? 'Pièce à demander' : auditRecord(evidence, id)?.name;
+    body.insertAdjacentHTML('beforeend', `<p class="audit-scope">${esc(AUDIT_SCOPE)}</p>`);
+    if (round.reviewed) {
+      body.insertAdjacentHTML('beforeend', `<div class="audit-report" tabindex="-1">${esc(auditReport(campaign.current.cards, evidence, round.order).split('\n').slice(1).join('\n'))}</div>`);
+      body.append(btn('Présenter les constats au conseil', () => campaign.presentAudit(), 'go'));
+      return;
+    }
+    const desk = document.createElement('div'), folder = document.createElement('section'), rows = document.createElement('section');
+    desk.className = 'audit-desk';
+    folder.innerHTML = '<h3>Pièces du Carnet</h3>';
+    rows.innerHTML = '<h3>Critères à documenter</h3>';
+    const pieces = document.createElement('div');
+    pieces.className = 'audit-pieces';
+    for (const id of [...round.documents, MISSING]) {
+      if (!label(id)) continue;
+      const piece = btn(esc(label(id)), () => {
+        if (campaign.selectAuditDocument(id)) {
+          const preview = body.querySelector('.audit-preview');
+          if (preview) preview.focus();
+          else body.querySelector('.audit-pieces .btn')?.focus({ preventScroll: true });
+        }
+      }, 'audit-piece');
+      piece.dataset.auditSource = id;
+      piece.setAttribute('aria-pressed', String(round.selected === id));
+      piece.draggable = true;
+      piece.addEventListener('dragstart', (event) => {
+        event.dataTransfer.setData('application/x-thaleo-audit', id);
+        event.dataTransfer.effectAllowed = 'copy';
+      });
+      pieces.append(piece);
+    }
+    folder.append(pieces);
+    if (round.selected) {
+      const entry = auditRecord(evidence, round.selected);
+      const note = entry ? entry.result : 'À utiliser uniquement si le Carnet ne contient aucune pièce vérifiée pour ce critère.';
+      folder.insertAdjacentHTML('beforeend', `<div class="audit-preview" tabindex="-1"><b>${esc(label(round.selected))}</b><p>${esc(note)}</p></div>`);
+    }
+    for (const id of round.order) {
+      const source = round.links[id], checked = round.checked[id];
+      const ready = checked === 'ready', revisit = checked && !ready && checked === source;
+      const destination = btn(`<b>${esc(AUDIT_CRITERIA[id])}</b><small>${esc(label(source) || 'Déposer ici')}${revisit ? ' · À reprendre' : ''}</small>`, () => {
+        if (campaign.linkAuditDocument(id)) body.querySelector('.audit-pieces .btn')?.focus({ preventScroll: true });
+      }, 'audit-target');
+      destination.dataset.auditCriterion = id;
+      destination.disabled = ready;
+      destination.classList.toggle('revisit', !!revisit);
+      destination.addEventListener('dragover', (event) => {
+        if (!ready && event.dataTransfer.types.includes('application/x-thaleo-audit')) event.preventDefault();
+      });
+      destination.addEventListener('drop', (event) => {
+        event.preventDefault();
+        campaign.linkAuditDocument(id, event.dataTransfer.getData('application/x-thaleo-audit'));
+      });
+      rows.append(destination);
+    }
+    desk.append(folder, rows);
+    body.append(desk);
+    const controls = document.createElement('div');
+    controls.className = 'context-controls';
+    const verify = btn('Contrôler le dossier', () => {
+      if (campaign.checkAudit()) body.querySelector('.audit-report, .audit-status')?.focus();
+    }, 'go');
+    verify.disabled = !campaign.canCheckAudit();
+    controls.append(verify);
+    const status = document.createElement('p');
+    status.className = 'audit-status';
+    status.tabIndex = -1;
+    status.setAttribute('role', 'status');
+    status.textContent = round.selected ? 'Choisis le critère à documenter.' : Object.keys(round.checked).length
+      ? 'Les liens annotés restent à contrôler.' : 'Glisse une pièce sur son critère ou sélectionne les deux à la suite.';
+    controls.append(status);
+    body.append(controls);
+  }
+
   function renderPerformance(board) {
+    body.insertAdjacentHTML('beforeend', '<p class="audit-scope">Objectifs internes du village (§ 9.1.1). Le délai est propre à cet exercice. La conformité aux obligations applicables s’évalue séparément (§ 9.1.2).</p>');
     const readings = campaign.performance(), selected = readings[selectedStone];
     const stones = document.createElement('div'), detail = document.createElement('section');
     stones.className = 'performance-stones';
@@ -809,7 +888,7 @@ export function createUI(campaign, world) {
   function renderFireDebrief(activity, debrief) {
     const facts = fireDebriefFacts(campaign.state.progress[EVACUATION]), sample = DEBRIEF_CASES[debrief.caseId];
     const record = facts ? [
-      ['Passage', facts.route], ['Alerte → appel', facts.seconds + ' s'],
+      ['Passage', facts.route], ...(facts.seconds == null ? [] : [['Alerte → appel', facts.seconds + ' s']]),
       ...(facts.people ? [['Personnes à l’appel', facts.people]] : []),
       ...(facts.reported.length ? [['Absences signalées', facts.reported.map((id) => campaign.character(id)?.name || id).join(', ')]] : []),
       ...(facts.retries ? [['Essais relancés', facts.retries]] : []),
@@ -1215,16 +1294,19 @@ export function createUI(campaign, world) {
 
   function render() {
     const activityId = mode === 'activity' && !campaign.guideOpen() ? campaign.current?.id : null;
-    const partiesBoard = activityId === CONTEXT_PARTIES, firePlanBoard = activityId === FIRE_PLAN;
-    const fireDebriefBoard = activityId === FIRE_DEBRIEF, performanceBoard = activityId === PERFORMANCE_BOARD;
-    const contextBoard = activityId === CONTEXT_SORT || partiesBoard || firePlanBoard || fireDebriefBoard || performanceBoard;
-    const scroll = (partiesBoard && root.classList.contains('parties-board')) || (firePlanBoard && root.classList.contains('fire-plan-board')) || (fireDebriefBoard && root.classList.contains('fire-debrief-board')) || (performanceBoard && root.classList.contains('performance-board')) ? body.scrollTop : 0;
+    const boardClasses = {
+      [CONTEXT_PARTIES]: 'parties-board',
+      [FIRE_PLAN]: 'fire-plan-board',
+      [FIRE_DEBRIEF]: 'fire-debrief-board',
+      [PERFORMANCE_BOARD]: 'performance-board',
+      [AUDIT]: 'audit-board',
+    };
+    const board = boardClasses[activityId];
+    const contextBoard = activityId === CONTEXT_SORT || !!board;
+    const scroll = board && root.classList.contains(board) ? body.scrollTop : 0;
     redrawThreads = null;
     root.classList.toggle('context-board', contextBoard);
-    root.classList.toggle('parties-board', partiesBoard);
-    root.classList.toggle('fire-plan-board', firePlanBoard);
-    root.classList.toggle('fire-debrief-board', fireDebriefBoard);
-    root.classList.toggle('performance-board', performanceBoard);
+    for (const name of Object.values(boardClasses)) root.classList.toggle(name, board === name);
     document.body.classList.toggle('context-playing', contextBoard);
     root.classList.toggle('survey-walk', surveyWalk());
     document.body.classList.toggle('survey-roaming', surveyWalk());
@@ -1235,8 +1317,8 @@ export function createUI(campaign, world) {
     else if (mode === 'people') renderPeople(); else if (mode === 'map') renderMap(); else if (mode === 'inventory') renderInventory(); else if (mode === 'tech') renderTech();
     for (const h of body.querySelectorAll('h2')) cutLetters(h);   // titles cut out letter by letter
     fit();
-    if (partiesBoard || firePlanBoard || fireDebriefBoard || performanceBoard) body.scrollTop = scroll;
-    if (partiesBoard) redrawThreads?.();
+    if (board) body.scrollTop = scroll;
+    if (activityId === CONTEXT_PARTIES) redrawThreads?.();
     markX();
   }
   // never a scroll bar: a sheet whose content would overflow is set a little smaller until it fits

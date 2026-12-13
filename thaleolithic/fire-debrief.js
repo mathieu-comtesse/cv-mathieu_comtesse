@@ -50,7 +50,7 @@ export function fireDebriefFacts(progress) {
   if (!progress?.completed || !route) return null;
   return {
     route,
-    seconds: Math.round(progress.seconds),
+    seconds: Number.isFinite(progress.seconds) ? Math.ceil(progress.seconds) : null,
     people: progress.people?.length || 0,
     reported: [...(exercise.reported || [])],
     triedBlockedPassage: !!exercise.wrongPassage,

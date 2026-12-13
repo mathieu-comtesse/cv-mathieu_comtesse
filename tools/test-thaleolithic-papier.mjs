@@ -6,6 +6,7 @@ import { createCampaign, MENHIR_ACTION } from '../thaleolithic/campaign.js';
 import { CONTEXT_PARTIES, partiesDossier } from '../thaleolithic/context-parties.js';
 import { FIRE_PLAN, FIRE_SUPPLIES } from '../thaleolithic/fire-plan.js';
 import { DEBRIEF_SLOTS, FIRE_DEBRIEF, fireDebriefFacts, newFireDebrief } from '../thaleolithic/fire-debrief.js';
+import { AUDIT, MISSING } from '../thaleolithic/audit.js';
 import { PERFORMANCE_BOARD, performanceReadings } from '../thaleolithic/performance-board.js';
 const R = (f) => JSON.parse(readFileSync(new URL('../thaleolithic/Source/Resources/' + f, import.meta.url), 'utf8'));
 const c = createCampaign({ v17: R('CampaignV17.json'), menhir: R('MenhirDuel.json'), base: R('UngaBungaCampaign.json'), legacy: R('UngaBungaQuests.json') });
@@ -134,6 +135,22 @@ while (c.nextAction() && guard++ < 60) {
     check(c.begin(id) && c.progress(id).performanceBoard.order.join() === round.order.join()
       && !c.placePerformanceStone('pace', 'gap') && c.placePerformanceStone('followup', 'pending'), 'indicateurs : reprise ou classement conservé incorrect');
     check(c.checkPerformance() && c.verified(a.evidence), 'indicateurs : tableau final non validé');
+  } else if (id === AUDIT) {
+    const round = c.progress(id).audit, [first, second] = a.cards;
+    check(!c.submit(0) && !c.presentAudit() && !c.checkAudit(), 'audit : validation anticipée');
+    check(!c.linkAuditDocument(first.id, 'hors dossier'), 'audit : pièce inventée');
+    for (const card of a.cards) {
+      const source = card === first ? second.requiredEvidence : card.requiredEvidence;
+      check(c.selectAuditDocument(source) && c.linkAuditDocument(card.id), 'audit : lien refusé ' + source);
+    }
+    check(c.checkAudit() && !c.checkAudit() && !c.presentAudit() && !c.verified(a.evidence), 'audit : erreur ignorée');
+    check(!c.linkAuditDocument(second.id, MISSING), 'audit : lien contrôlé modifiable');
+    c.suspend();
+    check(c.begin(id) && c.progress(id).audit.order.join() === round.order.join(), 'audit : ordre perdu');
+    check(c.linkAuditDocument(first.id, MISSING) && c.checkAudit() && !c.presentAudit(), 'audit : pièce présente signalée manquante');
+    check(c.linkAuditDocument(first.id, first.requiredEvidence) && c.checkAudit() && !c.verified(a.evidence), 'audit : restitution anticipée');
+    c.suspend();
+    check(c.begin(id) && c.presentAudit() && c.verified(a.evidence) && c.state.flags.audit_performed, 'audit : restitution impossible');
   } else if (a.mode === 'allocation') {
     c.allocate(0, 3); c.allocate(1, 3); c.allocate(2, 3); check(c.confirmAllocation() && c.progress(id).mistakes === 1 && /Répartition corrigée/.test(c.feedback), 'répartition fausse : elle doit être corrigée, comptée et validée');
   } else if (a.mode === 'assemble') {
