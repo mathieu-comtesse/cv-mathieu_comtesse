@@ -307,6 +307,8 @@ async function run() {
       for (let i = 0; i < 10 && cinema.playing; i++) cinema.stop();
     });
     await page.locator('#cine').waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: 'Continuer', exact: true }).click();
+    assert(await page.evaluate(() => window.__thaleo.campaign.nextSite() === 'grand_menhir'));
     await approach('grand_menhir');
     const stone = (id) => page.locator('[data-performance-stone="' + id + '"]');
     const verdict = (id) => page.locator('[data-performance-verdict="' + id + '"]');
