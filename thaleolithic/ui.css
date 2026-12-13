@@ -687,3 +687,23 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
   .performance-stones .performance-stone { min-height: 50px; }
   .performance-reading dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+
+#panel.audit-board { width: min(940px, calc(100vw - 28px)); max-height: 78dvh; }
+.audit-scope, .audit-status { margin: 4px 0; font-size: .82rem; }
+.audit-desk { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; }
+.audit-desk h3 { margin: 7px 0; font-size: 1rem; }
+.audit-pieces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.audit-desk .btn { display: block; width: 100%; margin: 0; padding: 6px 9px; font-size: .8rem; min-height: 44px; text-align: left; line-height: 1.22; }
+.audit-desk .audit-piece { cursor: grab; background: var(--card-t, none) #f7e7bd; color: #382719; border: 1px solid #97714c; border-radius: 4px 9px 5px 6px; }
+.audit-piece[aria-pressed="true"] { outline: 2px solid #773c1a; outline-offset: -2px; background-color: #efca7b; }
+.audit-desk .audit-target { margin-bottom: 5px; border-left: 4px solid #876342; }
+.audit-target small { display: block; margin-top: 3px; font-size: .75rem; }
+.audit-target.revisit { color: #752219; border-color: #8d3926; background-color: #f2cdb1; }
+.audit-target:disabled { opacity: 1; background-color: #d7ddba; border-color: #486343; color: #2e422e; }
+.audit-preview, .audit-report { margin: 8px 0; padding: 9px 11px; background: #f7ebce; border: 1px solid #987049; border-radius: 4px 8px; line-height: 1.35; font-size: .85rem; overflow-wrap: anywhere; }
+.audit-preview { max-height: 106px; overflow: auto; }
+.audit-preview p { margin: 3px 0; }
+@media (max-width: 640px) {
+  #panel.audit-board { max-height: 83dvh; }
+  .audit-desk { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
