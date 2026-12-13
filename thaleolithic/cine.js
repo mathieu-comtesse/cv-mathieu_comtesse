@@ -105,7 +105,7 @@ export function createCinema({ campaign, world, ui, sfx, data, menhir = { questi
     if (run.id === 'GRAVURE') { world.engraving.cine = false; world.engraving.release(); world.engraving.showAll(false); } sharpen(false); run = null; root.classList.remove('in'); root.classList.add('out');
     setTimeout(() => { if (run) return; root.hidden = true; root.classList.remove('out'); document.body.classList.remove('cine-on'); }, 450);   // unless another began
     for (const p of Object.values(world.people)) if (p.busy && !p.dying) { p.busy = false; p.target = p.home.slice(); }
-    world.H.unlook();
+    world.H.unlook(!queue.length);
     if (queue.length) start(queue.shift());
   }
   // a line stays on screen until the player asks for the next one: Suivant (or Entrée, Espace) first finishes the
