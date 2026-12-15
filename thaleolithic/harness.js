@@ -342,6 +342,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
   /** A group whose printed panes glow (P.glow): dim by day, lit at dusk and night. */
   const glowing = (group) => { glowers.push(group); group.traverse((o) => o.userData.setGlow?.(0.35)); };
 
+  const LAMP_SLOTS = 3;
   const H = { THREE, P2, flags, renderer, scene, camera, paper, view, target, walk, hinges, spots, bounds, heroHeight, groundAt, stack, dome, lampLights: [],
     printGround, popup, printed, cardOpts, inFrame, inReach, walkArea, sharpAt, lamp, glowing, hero: null, heroStride: null, stepHooks: [], onStep: (fn) => H.stepHooks.push(fn), restartHooks: [], onRestart: (fn) => H.restartHooks.push(fn), heroTurn: 'yaw', setHero: (h, { stride = null, turn = 'yaw' } = {}) => { H.hero = h; H.heroStride = stride; H.heroTurn = turn; }, start };
 
@@ -372,7 +373,9 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       lights.sky.color.set(M.sky); lights.sky.groundColor.set(M.skyG); lights.sky.intensity = M.si;
       PAPER_LIGHT.leak.value.set(M.leak); if (M.wrap) PAPER_LIGHT.wrap.value = M.wrap;
       if (M.glow && flags.DIAG !== 'key') for (const gr of glowers) gr.traverse((o) => o.userData.setGlow?.(M.glow));
-      if (M.lamp && flags.DIAG !== 'key') for (const [x, y, z, k, d] of lamps) { const P = new THREE.PointLight('#ffb070', M.lamp * k, d, 1.0); P.position.set(x, y, z); P.userData.base = M.lamp * k; scene.add(P); H.lampLights.push(P); } // before the first render: the light count is fixed
+      // every pixel pays for each point light: only the LAMP_SLOTS torches nearest the lens get one (reassigned each
+      // frame by placeLamps); the light count stays fixed, so no shader recompiles
+      if (M.lamp && flags.DIAG !== 'key') { H.lampSpots = lamps.map(([x, y, z, k, d]) => ({ x, y, z, base: M.lamp * k, d })); for (let i = 0; i < Math.min(LAMP_SLOTS, lamps.length); i++) { const P = new THREE.PointLight('#ffb070', 0, 1, 1.0); P.userData.base = 0; scene.add(P); H.lampLights.push(P); } placeLamps(); }
       Object.assign(post.o, M.post); post.apply();
     }
     // ?diag=key: the key light alone (look.md 8b), applied AFTER the mood so it holds in every mood
@@ -612,6 +615,11 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       }
     }
     let instReady = false, TIERS_EXT = null;
+    function placeLamps() {
+      if (!H.lampSpots) return;
+      const near = H.lampSpots.map((L) => [Math.hypot(L.x - target.x, L.z - target.z), L]).sort((a, b) => a[0] - b[0]);
+      H.lampLights.forEach((P, i) => { const L = near[i][1]; P.position.set(L.x, L.y, L.z); P.distance = L.d; P.userData.base = L.base; });
+    }
     let focusAt = null;            // look() focuses the lens on a point; otherwise it follows the hero
     let focusBlend = 1; const focusFrom = new THREE.Vector3(), _fg = new THREE.Vector3();
     function render() {
@@ -624,6 +632,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
         _fg.set(hero.group.position.x - 3 * kd, 1.8 + hero.group.position.y, hero.group.position.z - 4 * kd);
         if (focusBlend < 1) { const e = focusBlend * focusBlend * (3 - 2 * focusBlend); post.focus.lerpVectors(focusFrom, _fg, e); } else post.focus.copy(_fg);
       }
+      placeLamps();
       if (instReady) { if (!auto) scene.updateMatrixWorld(); syncInstances(); }   // the copies' matrices (live: as of the last frame; a scripted capture: exact)
       post.render(time);
     }

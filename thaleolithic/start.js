@@ -5,6 +5,15 @@ const retry = document.getElementById('start-retry');
 let ready = false;
 let queued = false;
 let failed = false;
+let reason = 'Le village 3D est indisponible. Recharge la page ou utilise les exercices.';
+
+// The village needs WebGL: say so plainly when the browser refuses it.
+function webgl() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch { return false; }
+}
 
 function indicate(message) {
   status.textContent = message;
@@ -15,7 +24,7 @@ play.addEventListener('click', (event) => {
   if (ready) return;
   event.stopImmediatePropagation();
   queued = !failed;
-  indicate(failed ? 'Le village 3D est indisponible. Recharge la page ou utilise les exercices.' : 'Préparation du village… La partie démarrera automatiquement.');
+  indicate(failed ? reason : 'Préparation du village… La partie démarrera automatiquement.');
 }, true);
 
 const exercises = import('./relief-ui.js?v=accueil-1');
@@ -42,6 +51,8 @@ import('./main.js?v=accueil-1').then(() => {
 }).catch((error) => {
   failed = true;
   console.error('Démarrage du village', error);
-  indicate('Le village 3D est indisponible. Recharge la page ou utilise les exercices.');
+  if (!webgl()) reason = 'Ton navigateur bloque la 3D (WebGL). Active l’accélération matérielle dans ses paramètres, relance-le, ou utilise les exercices.';
+  else reason += ' Détail : ' + (error?.message || error);
+  indicate(reason);
   retry.hidden = false;
 });
