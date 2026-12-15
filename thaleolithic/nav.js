@@ -18,13 +18,33 @@ export function createNav({ world, campaign, ui, cinema }) {
   const ease = (u) => u * u * (3 - 2 * u);
 
   // ---- the GPS ribbon ------------------------------------------------------------------------------------------------
-  const chevrons = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 64; const g = c.getContext('2d');
-    g.fillStyle = '#e0a24a'; g.fillRect(0, 6, 128, 52); g.fillStyle = '#c27a2c'; g.fillRect(0, 6, 128, 6); g.fillRect(0, 52, 128, 6);
-    g.fillStyle = '#7a2e18'; for (const x0 of [10, 74]) { g.beginPath(); g.moveTo(x0, 16); g.lineTo(x0 + 22, 32); g.lineTo(x0, 48); g.lineTo(x0 + 12, 48); g.lineTo(x0 + 34, 32); g.lineTo(x0 + 12, 16); g.closePath(); g.fill(); }
-    g.fillStyle = 'rgba(255,244,220,.35)'; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * 128, 8 + Math.random() * 48, 2, 1);
+  // a strip of thin ochre paper cut with scissors: deckled edges, a thin dark cut line, a pale lip on the lit side, fibre,
+  // printed chevrons with their own lip; it glows from within like the beacons (light through thin paper, never a lamp)
+  const chevrons = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const edge = (y0, k) => { const pts = []; for (let x = 0; x <= 256; x += 8) pts.push([x, y0 + k * (rnd() * 2.6)]); pts[pts.length - 1][1] = pts[0][1]; return pts; };   // the tile repeats: both ends meet
+    const top = edge(9, 1), bot = edge(55, -1);
+    const strip = new Path2D(); strip.moveTo(...top[0]); for (const q of top) strip.lineTo(...q); for (const q of [...bot].reverse()) strip.lineTo(...q); strip.closePath();
+    g.fillStyle = '#eeaa4e'; g.fill(strip);
+    g.save(); g.clip(strip);
+    for (let i = 0; i < 260; i++) { g.strokeStyle = rnd() < 0.55 ? 'rgba(255,246,222,.35)' : 'rgba(176,120,52,.22)'; g.lineWidth = 0.6 + rnd(); const x = rnd() * 256, y = 8 + rnd() * 48, l = 2 + rnd() * 6, a = (rnd() - 0.5) * 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (const x0 of [24, 152]) {   // two printed chevrons: a terracotta layer, its pale lip on the upper edge, a short warm shadow
+      const chev = new Path2D(); chev.moveTo(x0, 17); chev.lineTo(x0 + 26, 32); chev.lineTo(x0, 47); chev.lineTo(x0 + 14, 47); chev.lineTo(x0 + 40, 32); chev.lineTo(x0 + 14, 17); chev.closePath();
+      g.save(); g.translate(1.5, 2); g.fillStyle = 'rgba(122,60,24,.35)'; g.fill(chev); g.restore();
+      g.fillStyle = '#b4482c'; g.fill(chev); g.strokeStyle = 'rgba(255,236,200,.8)'; g.lineWidth = 1.4; g.save(); g.clip(chev); g.translate(1, 1); g.stroke(chev); g.restore();
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(255,248,226,.9)'; g.lineWidth = 1.6; g.beginPath(); top.forEach((q, i) => (i ? g.lineTo(q[0], q[1] + 1.4) : g.moveTo(q[0], q[1] + 1.4))); g.stroke();   // lit lip on the far edge
+    g.strokeStyle = 'rgba(90,46,24,.85)'; g.lineWidth = 1.5; g.stroke(strip);   // the cut edge
     const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
-  const ribbonMat = new THREE.MeshStandardMaterial({ map: chevrons, transparent: true, alphaTest: 0.2, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -3, side: THREE.DoubleSide });
-  const ribbon = new THREE.Mesh(new THREE.BufferGeometry(), ribbonMat); ribbon.receiveShadow = true; ribbon.frustumCulled = false; H.scene.add(ribbon);
+  const ribbonMat = new THREE.MeshStandardMaterial({ map: chevrons, emissiveMap: chevrons, emissive: 0xffb45a, emissiveIntensity: 0.5, transparent: true, alphaTest: 0.2, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -3, side: THREE.DoubleSide });
+  const ribbon = new THREE.Mesh(new THREE.BufferGeometry(), ribbonMat); ribbon.frustumCulled = false; H.scene.add(ribbon);
+  // the warm light the paper spills on the ground around it, like the beacons' pool (soft across the width, additive)
+  const haloTex = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 64; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 64);
+    gr.addColorStop(0, 'rgba(255,196,90,0)'); gr.addColorStop(0.5, 'rgba(255,196,90,.55)'); gr.addColorStop(1, 'rgba(255,196,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, 4, 64);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const haloMat = new THREE.MeshBasicMaterial({ map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, side: THREE.DoubleSide });
+  const halo = new THREE.Mesh(new THREE.BufferGeometry(), haloMat); halo.frustumCulled = false; ribbon.add(halo);   // shown and hidden with the ribbon
   let path = [], lastFrom = null, lastGoal = null, rebuildIn = 0;
   function build(pts) {
     // resample every 0.25, skip the first stretch under Dylan's feet and the last one under the beacon
@@ -32,12 +52,15 @@ export function createNav({ world, campaign, ui, cinema }) {
     R.push(pts[pts.length - 1]);
     let s = 0; const L = [0]; for (let i = 1; i < R.length; i++) L.push(s += Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]));
     const keep = R.map((p, i) => [p, L[i]]).filter(([, l]) => l > 1.1 && l < s - 1.4);
-    const pos = [], uv = [], idx = [], w = 0.28;
+    write(ribbon, keep, 0.3, 0.07); write(halo, keep, 0.75, 0.06);
+  }
+  function write(mesh, keep, w, y) {
+    const pos = [], uv = [], idx = [];
     keep.forEach(([[x, z], l], i) => { const a = keep[Math.max(0, i - 1)][0], b = keep[Math.min(keep.length - 1, i + 1)][0], tx = b[0] - a[0], tz = b[1] - a[1], tl = Math.hypot(tx, tz) || 1, nx = -tz / tl, nz = tx / tl;
-      pos.push(x + nx * w, 0.07, z + nz * w, x - nx * w, 0.07, z - nz * w); uv.push(l / 1.4, 0, l / 1.4, 1); if (i) { const k = (i - 1) * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } });
-    let g = ribbon.geometry;
+      pos.push(x + nx * w, y, z + nz * w, x - nx * w, y, z - nz * w); uv.push(l / 2.4, 0, l / 2.4, 1); if (i) { const k = (i - 1) * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } });
+    let g = mesh.geometry;
     if (!g.index || idx.length > g.index.count || pos.length > g.attributes.position.array.length) {
-      g.dispose(); g = ribbon.geometry = new THREE.BufferGeometry();
+      g.dispose(); g = mesh.geometry = new THREE.BufferGeometry();
       const n = Math.max(128, keep.length * 2);
       for (const [key, width] of [['position',3], ['uv',2], ['normal',3]]) {
         const attr = new THREE.BufferAttribute(new Float32Array(n * 2 * width), width);
@@ -138,7 +161,7 @@ export function createNav({ world, campaign, ui, cinema }) {
     if (s && !cine) {
       const goal = [s.x, s.z];
       if (rebuildIn <= 0 && (!lastFrom || Math.hypot(hp.x - lastFrom[0], hp.z - lastFrom[1]) > 0.5 || !lastGoal || lastGoal[0] !== goal[0] || lastGoal[1] !== goal[1])) { rebuildIn = 0.3; lastFrom = [hp.x, hp.z]; lastGoal = goal; path = world.route([hp.x, hp.z], goal); build(path); }
-      ribbon.visible = Math.hypot(hp.x - s.x, hp.z - s.z) > 2.6; chevrons.offset.x -= dt * 0.9;
+      ribbon.visible = Math.hypot(hp.x - s.x, hp.z - s.z) > 2.6; chevrons.offset.x -= dt * 0.55; haloMat.opacity = 0.8 + 0.2 * Math.sin(t * 3.2);
       main.g.visible = true; main.g.position.set(s.x, 0, s.z);
     } else if (main.g.visible || path.length) { ribbon.visible = false; main.g.visible = false; path = []; lastGoal = null; rebuildIn = 0; }
     world.navRoute = path;
