@@ -7,7 +7,7 @@
 // Pairs with paperkit-2d.js for every texture. Tested with three r187 (import map or bundler providing 'three').
 // Units are yours; the defaults assume 1 unit = 1 cm (a 3.6 cm hero, 0.08 cm card).
 import * as THREE from 'three';
-import { paperSheet, normalMap as sheetNormal, printCard, rng, mix, shade, toRGB, toHex, shape as P2shape } from './paperkit-2d.js';
+import { paperSheet, normalMap as sheetNormal, printCard, simplify, rng, mix, shade, toRGB, toHex, shape as P2shape } from './paperkit-2d.js';
 import { Spring, FlapSpring, windSway, WalkField } from './paper-motion.js';
 export { Spring, FlapSpring, windSway, WalkField };
 
@@ -166,8 +166,9 @@ export function makeCard(pts, { paint = null, paper, thickness = 0.08, edgeWidth
   const gKey = materials ? `${thickness}|${(geomPts || pts).map(([x, y]) => x.toFixed(3) + ',' + y.toFixed(3)).join(';')}|${holes ? JSON.stringify(holes) : ''}|${materials.length}` : null;
   const cached = gKey && GEO_CACHE.get(gKey);
   if (cached) { const m = new THREE.Mesh(cached, materials); m.castShadow = m.receiveShadow = true; return m; }
-  const shapeTHREE = new THREE.Shape((geomPts || pts).map(([x, y]) => new THREE.Vector2(x, y)));
-  if (holes && holes.length) shapeTHREE.holes = holes.map((h) => new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
+  const tol = 0.5 / pxPerUnit;
+  const shapeTHREE = new THREE.Shape(simplify(geomPts || pts, tol).map(([x, y]) => new THREE.Vector2(x, y)));
+  if (holes && holes.length) shapeTHREE.holes = holes.map((h) => new THREE.Path(simplify(h, tol).map(([x, y]) => new THREE.Vector2(x, y))));
   const geo = new THREE.ExtrudeGeometry(shapeTHREE, { depth: thickness, bevelEnabled: false, curveSegments: 1 });
   geo.translate(0, 0, -thickness / 2);
   const splitLids = () => { // ExtrudeGeometry: back lid first, then front lid; sides last
