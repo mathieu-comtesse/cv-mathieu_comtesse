@@ -343,6 +343,25 @@ function feltPattern() {
   }
   return (_felt = c);
 }
+// the cut outline only needs the detail the print can show: points closer than tol to the simplified line go
+// (Ramer-Douglas-Peucker on the closed loop). The print keeps its deckle; the 3D card loses ~2/3 of its triangles.
+export function simplify(pts, tol) {
+  if (pts.length < 8) return pts;
+  const keep = new Uint8Array(pts.length); keep[0] = 1;
+  let far = 0, best = -1;
+  for (let i = 1; i < pts.length; i++) { const d = (pts[i][0] - pts[0][0]) ** 2 + (pts[i][1] - pts[0][1]) ** 2; if (d > best) { best = d; far = i; } }
+  keep[far] = 1;
+  const t2 = tol * tol, stack = [[0, far], [far, pts.length]];
+  while (stack.length) {
+    const [a, b] = stack.pop(); const A = pts[a], B = pts[b % pts.length];
+    const dx = B[0] - A[0], dy = B[1] - A[1], L = dx * dx + dy * dy || 1e-12;
+    let m = -1, md = t2;
+    for (let i = a + 1; i < b; i++) { const P = pts[i]; const c = dx * (P[1] - A[1]) - dy * (P[0] - A[0]); const d = c * c / L; if (d > md) { md = d; m = i; } }
+    if (m > 0) { keep[m] = 1; stack.push([a, m], [m, b]); }
+  }
+  const out = pts.filter((_, i) => keep[i]);
+  return out.length >= 3 ? out : pts;
+}
 /** Composite part image M (device pixels, print-sized) onto g as one cut-paper layer. Sizes in print pixels. */
 function appliquePart(g, M, W, H, o, r) {
   // effects are washes over the part's own pixels (cream for the lip and the cut edge, warm dark for the shade), so a
