@@ -438,7 +438,8 @@ export function createUI(campaign, world) {
       tile.className = 'parties-request' + (verified ? ' filed' : verdict ? ' revise' : '');
       tile.dataset.request = id;
       if (linked) tile.style.setProperty('--thread', linked.color);
-      const label = `<span>${esc(request.label)}</span>${linked ? `<small class="parties-stamp">${ico(linked.icon, 's')}${esc(linked.name)}</small>` : ''}`;
+      const wrongWitness = verdict && verdict !== 'ready' && !verdict.witnessRight, wrongSort = verdict && verdict !== 'ready' && !verdict.relevantRight;
+      const label = `<span>${esc(request.label)}</span>${linked ? `<small class="parties-stamp${wrongWitness ? ' wrong' : ''}">${ico(linked.icon, 's')}${esc(linked.name)}</small>` : ''}`;
       if (verified) {
         tile.innerHTML = `<div class="parties-verified">${label}<small>${ico('check', 's')}${decision.relevant ? 'Retenue pour la SST' : 'Autre demande'}</small></div>`;
       } else {
@@ -463,21 +464,28 @@ export function createUI(campaign, world) {
           mobile.append(...heard.map((w) => btn('Relier à ' + esc(w.name), () => link(id, w.id))));
           tile.append(mobile);
         }
+        // one question, two answers: the chosen one is stamped (check) and tinted, the other stays plain paper
         const choices = document.createElement('div');
-        choices.className = 'parties-decisions';
+        choices.className = 'parties-decisions' + (wrongSort ? ' wrong' : '');
+        choices.setAttribute('role', 'group');
+        choices.setAttribute('aria-label', 'Sur la tablette de prévention ?');
+        choices.insertAdjacentHTML('beforeend', '<small class="parties-ask">Sur la tablette ?</small>');
         for (const relevant of [true, false]) {
-          const pickDecision = btn(relevant ? 'Retenir pour la SST' : 'Autre demande', () => {
+          const chosen = decision?.relevant === relevant;
+          const pickDecision = btn(`${chosen ? ico('check', 's') : ''}${relevant ? 'Oui, besoin SST' : 'Non, autre demande'}`, () => {
             if (campaign.recordPartyRequest(id, { relevant })) focusBack(`[data-request="${id}"] [data-relevant="${relevant}"]`);
-          });
+          }, relevant ? 'yes' : 'no');
           pickDecision.dataset.relevant = relevant;
-          pickDecision.setAttribute('aria-pressed', String(decision?.relevant === relevant));
+          pickDecision.setAttribute('aria-pressed', String(chosen));
           choices.append(pickDecision);
         }
         tile.append(choices);
-        if (verdict) {
-          const hint = document.createElement('p');
+        if (wrongWitness || wrongSort) {
+          const hint = document.createElement('div');
           hint.className = 'parties-hint';
-          hint.textContent = [!verdict.witnessRight && 'Vérifie qui a décrit cette situation.', !verdict.relevantRight && request.explanation].filter(Boolean).join(' ');
+          hint.innerHTML = `<b>${ico('cross', 's')}À reprendre</b>`
+            + (wrongWitness ? `<p><b>Témoin :</b> ce n’est pas ${esc(linked?.name || 'ce témoin')} qui a décrit cette situation. Réécoute les témoins.</p>` : '')
+            + (wrongSort ? `<p><b>Tablette :</b> ${esc(request.explanation)}</p>` : '');
           tile.append(hint);
         }
       }

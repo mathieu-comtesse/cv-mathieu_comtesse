@@ -44,7 +44,7 @@ training.addEventListener('click', async () => {
   }
 });
 
-import('./main.js?v=accueil-1').then(() => {
+import('./main.js?v=accueil-2').then(() => {
   ready = true;
   indicate('');
   if (queued) play.click();
