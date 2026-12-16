@@ -1,36 +1,29 @@
+/* the training sheet is the game's panel: printed cut-paper frame (paperize), .btn buttons, the same slide in and out */
 #relief {
-  width:min(680px,95vw); max-width:95vw; max-height:91dvh; margin:auto; padding:clamp(14px,3vw,30px);
-  color:var(--ink-t); background:var(--page-t, none) var(--page); border:0;
-  box-shadow:var(--frame), var(--cut), 1px 2px 0 var(--edge), var(--contact), var(--cast);
-  border-radius:3px 5px 4px 6px; transform:var(--tilt); font:400 clamp(15px,1.7vw,17px)/1.45 var(--serif);
-  text-align:left; overflow:auto; overscroll-behavior:contain; touch-action:pan-y;
+  width:min(680px,95vw); max-width:95vw; max-height:91dvh; margin:auto; padding:0; overflow:visible;
+  color:var(--ink-t); border:0; transform:var(--tilt); font:400 clamp(15px,1.7vw,17px)/1.45 var(--serif); text-align:left;
 }
-#relief::backdrop {background:rgb(var(--sh) / .55)}
+#relief[open] {display:flex;flex-direction:column}
+#relief .rel-body {min-height:0;max-height:91dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:clamp(18px,3vw,30px) clamp(16px,3vw,30px);scrollbar-width:none}
+#relief::backdrop {background:rgb(var(--sh) / .45)}
 #relief header,.rel-row,.rel-stat {display:flex;align-items:center;justify-content:space-between;gap:6px}
-#relief header {margin-bottom:12px;padding:0 48px 8px 0;flex-wrap:wrap;border-bottom:1px solid var(--ink-55);box-shadow:0 3px 0 -2px var(--ink-30)}
+#relief header {margin-bottom:10px;padding:0 48px 6px 0;flex-wrap:wrap}
 #relief header b,.rel-top {font:400 14px/1 var(--caps);letter-spacing:.08em;color:var(--accent)}
 #relief h2,#relief h3 {font:400 clamp(24px,4vw,34px)/1.1 var(--title);color:var(--accent);margin:10px 0}
 #relief h3 {font-size:21px;margin-top:20px}
 #relief p {margin:10px 0}
-#relief button {cursor:pointer;background:var(--card-t, none) var(--page-2);color:var(--ink-t);min-height:44px;min-width:44px;padding:9px 14px;
-  font:400 15px/1.3 var(--serif);box-shadow:var(--cut),1px 2px 0 var(--edge),var(--contact);border:0;border-radius:3px 4px 3px 5px;margin:4px;overflow-wrap:anywhere;touch-action:manipulation;transition:transform .08s, box-shadow .08s}
-#relief button:hover {transform:translateY(-1px)}
-#relief button:disabled {opacity:.45;box-shadow:none;transform:none;cursor:default}
-#relief button.primary,#relief button[aria-pressed=true] {background:var(--blood-t, none) #9a3328;color:#fbf1de;font-family:var(--caps);letter-spacing:.04em}
-#relief :focus-visible {outline:2px dashed var(--ink-80);outline-offset:3px}
-#relief button:active {transform:translate(1px,2px);box-shadow:var(--cut),1px 1px 1px rgb(var(--sh) / .45)}
-/* the close button is the game's: a cut-paper cross pinned top right of the sheet */
-#relief .rel-x {position:absolute;top:12px;right:14px;width:42px;height:42px;min-width:0;min-height:0;margin:0;padding:0;display:grid;place-items:center;background:none;box-shadow:none}
-#relief .rel-x .ico {width:22px;height:22px} #relief .rel-x:hover {transform:rotate(8deg) scale(1.1)}
+#relief .btn {min-height:44px;min-width:44px;margin:4px;overflow-wrap:anywhere;touch-action:manipulation}
+#relief .btn[aria-pressed=true] {background:var(--slip-t, none) var(--slip);font-weight:700;box-shadow:var(--cut),1px 1px 1px rgb(var(--sh) / .45);transform:translate(1px,2px)}
+#relief :focus-visible {outline:2px dashed var(--ink);outline-offset:3px}
 #relief summary {padding:12px 0;cursor:pointer;font-weight:700}
-#relief details {border-bottom:1px solid var(--ink-30)}
+#relief details + details {margin-top:4px}
 .rel-grid,.rel-map,.rel-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0}
 .rel-options button:first-child {grid-column:1/-1}
 .rel-map {padding:14px;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--kraft-t, none) var(--kraft);
- background-image:var(--village,none);background-size:cover;background-position:center;border:0;border-radius:3px 6px 4px 5px;box-shadow:inset 1px 1px 3px rgb(var(--sh) / .35)}
-#relief .rel-map button {min-height:64px;transform:rotate(-2deg)}
-#relief .rel-map button:nth-child(even){transform:rotate(2deg)}
-#relief .rel-map button[aria-pressed=true] {background:var(--blood-t, none) #9a3328}
+ background-image:var(--village,none);background-size:cover;background-position:center;border-radius:3px 6px 4px 5px;box-shadow:inset 1px 1px 3px rgb(var(--sh) / .35)}
+#relief .rel-map .btn {min-height:64px;transform:rotate(-2deg)}
+#relief .rel-map .btn:nth-child(even){transform:rotate(2deg)}
+#relief .rel-map .btn[aria-pressed=true] {background:var(--blood-t, none) #9a3328;color:#fbf1de}
 #relief .rel-voice {background:var(--slip-t, none) var(--slip);padding:10px 14px;border-radius:3px 6px 4px 5px;box-shadow:var(--cut),var(--contact)}
 .rel-note {font-size:.92em;color:var(--ink-80)}
 .rel-stat meter {flex:1;min-width:50px}
@@ -38,8 +31,8 @@
 .rel-row b {flex:1}
 .rel-actions {margin-top:13px}
 #relief [role=status] {color:var(--accent);font-weight:700}
-@media(max-width:540px){.rel-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}#relief .rel-map button{min-height:48px}#relief button{font-size:14px;padding:6px}#relief header b{font-size:11px}}
-@media(prefers-reduced-motion:no-preference){#relief[open]{animation:rel-enter .22s ease-out}@keyframes rel-enter{from{transform:translateY(12px) rotate(-1deg);opacity:0}}}
+@media(max-width:540px){.rel-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}#relief .rel-map .btn{min-height:48px}#relief .btn{font-size:14px;padding:6px}#relief header b{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){#relief[open]{animation:sheet-in .7s cubic-bezier(.65,0,.35,1) both}#relief.out{animation:sheet-out .45s cubic-bezier(.65,0,.35,1) both}}
 #intro {overflow:auto;align-items:safe center}
 #intro .paper {box-sizing:border-box;max-width:min(520px,calc(100vw - 32px))}
 .bench h3 {font:400 22px/1.1 var(--title);color:var(--accent);margin:4px 0}

@@ -27,7 +27,7 @@ play.addEventListener('click', (event) => {
   indicate(failed ? reason : 'Préparation du village… La partie démarrera automatiquement.');
 }, true);
 
-const exercises = import('./relief-ui.js?v=accueil-1');
+const exercises = import('./relief-ui.js?v=accueil-2');
 exercises.catch(() => {});
 training.addEventListener('click', async () => {
   // A click on the other mode replaces any pending campaign launch.
@@ -44,7 +44,7 @@ training.addEventListener('click', async () => {
   }
 });
 
-import('./main.js?v=accueil-2').then(() => {
+import('./main.js?v=accueil-3').then(() => {
   ready = true;
   indicate('');
   if (queued) play.click();

@@ -15,7 +15,7 @@ import { REVIEW, REVIEW_SUMMARY, remainingDays } from './review.js';
 import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditFindings } from './audit.js';
 import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
 import { benches, workbench } from './workbench.js';
-import { installRelief } from './relief-ui.js?v=accueil-1';
+import { installRelief } from './relief-ui.js?v=accueil-2';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
