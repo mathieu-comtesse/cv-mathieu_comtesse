@@ -13,7 +13,7 @@
 #relief h3 {font-size:21px;margin-top:20px}
 #relief p {margin:10px 0}
 #relief .btn {min-height:44px;min-width:44px;margin:4px;overflow-wrap:anywhere;touch-action:manipulation}
-#relief .btn[aria-pressed=true] {background:var(--slip-t, none) var(--slip);font-weight:700;box-shadow:var(--cut),1px 1px 1px rgb(var(--sh) / .45);transform:translate(1px,2px)}
+#relief .btn[aria-pressed=true] {background:var(--ochre-t, none) #e0a24a;font-weight:700;box-shadow:var(--cut),1px 1px 1px rgb(var(--sh) / .45);transform:translate(1px,2px)}
 #relief :focus-visible {outline:2px dashed var(--ink);outline-offset:3px}
 #relief summary {padding:12px 0;cursor:pointer;font-weight:700}
 #relief details + details {margin-top:4px}
@@ -37,19 +37,17 @@
 #intro .paper {box-sizing:border-box;max-width:min(520px,calc(100vw - 32px))}
 .bench h3 {font:400 22px/1.1 var(--title);color:var(--accent);margin:4px 0}
 .bench-grid {display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
-.bench-grid>div:last-child {position:sticky;top:3px;background:var(--kraft-t, none) var(--kraft);border-radius:3px 6px 4px 5px;box-shadow:inset 1px 1px 3px rgb(var(--sh) / .35);padding:8px}
-.bench button {font:400 15px/1.3 var(--serif);color:var(--ink-t);background:var(--card-t, none) var(--page-2);cursor:pointer;min-height:44px;width:100%;margin:5px 0;padding:9px;border-radius:3px 4px 3px 5px;border:0;box-shadow:var(--cut),1px 2px 0 var(--edge),var(--contact);touch-action:manipulation;transition:transform .08s, box-shadow .08s}
-.bench button:active {transform:translate(1px,2px);box-shadow:var(--cut),1px 1px 1px rgb(var(--sh) / .45)}
-.bench button[aria-pressed=true],.bench>button {background:var(--blood-t, none) #9a3328;color:var(--core)}
-.bench button:disabled {opacity:.45;box-shadow:none;cursor:default}
-.bench button:focus-visible {outline:2px dashed var(--ink-80);outline-offset:2px}
+.bench-grid>div:last-child {position:sticky;top:3px;padding:8px;border-radius:7px;background:#48281d22;box-shadow:inset 0 2px 6px #37241738}
+/* the game's buttons (.btn); the tablet in hand is pressed flat on a slip, like a card picked on the SWOT board */
+.bench .btn {display:block;width:100%;min-height:44px;margin:5px 0;text-align:left;touch-action:manipulation}
+.bench .btn[aria-pressed=true] {background:var(--ochre-t, none) #e0a24a;font-weight:700;box-shadow:var(--cut),1px 1px 1px rgb(var(--sh) / .45);transform:translate(1px,2px)}
+.bench>.btn.go {width:auto;margin-top:12px}
 .bench small {display:block}
-.bench [role=status] {color:var(--accent);font-weight:700}
 @media (max-width:640px) {
   #intro .paper {padding:20px}
   #intro h1 {font-size:clamp(21px,6.7vw,32px)}
   .bench-grid {gap:6px}
-  .bench button {font-size:13px;padding:6px;overflow-wrap:anywhere}
+  .bench .btn {font-size:13px;padding:6px;overflow-wrap:anywhere}
   .bench-grid>div:last-child {padding:4px}
 }
 #relief, #relief * {box-sizing:border-box}
