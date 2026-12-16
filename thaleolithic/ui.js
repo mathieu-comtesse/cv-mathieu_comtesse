@@ -1248,23 +1248,68 @@ export function createUI(campaign, world) {
       if (Math.hypot(hero.x - x, hero.z - z) <= CHECKPOINT_RADIUS) campaign.reachEvacuationCheckpoint();
     }
   }
-  // the safety briefing under projectiles: three lanes, stones falling; ← → moves Dylan; a hit stuns him for a moment
-  let laneEl = null, falling = [], nextDrop = 1.2;
+  // the safety briefing under projectiles: three lanes under a cliff, paper stones tumbling down; ← → moves Dylan; a hit
+  // stuns him. The stage is built once and kept across panel re-renders; everything moves on transforms from the frame
+  // loop (glide, lean, spin, warning shadows, shards), so a re-render never restarts or freezes the motion.
+  const STONE_CUTS = ['polygon(18% 8%, 64% 0, 96% 30%, 88% 78%, 46% 100%, 6% 74%, 0 34%)', 'polygon(30% 0, 82% 10%, 100% 56%, 70% 96%, 20% 90%, 0 48%)', 'polygon(10% 20%, 50% 0, 92% 16%, 100% 66%, 60% 100%, 14% 86%)'];
+  const laneX = (l) => l * 33.333 + 16.667, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let laneEl = null, laneId = '', falling = [], bits = [], nextDrop = 1.2, dylanX = laneX(1), stun = 0, shake = 0;
   function lanes(a, p) {
-    laneEl = document.createElement('div'); laneEl.className = 'lanes';
-    laneEl.innerHTML = '<i></i><i></i><i></i><b class="dylan"></b>';
-    laneEl.querySelector('.dylan').style.left = (p.lane * 33.3 + 16.6) + '%';
-    for (const f of falling) { const s = document.createElement('em'); s.style.left = (f.lane * 33.3 + 16.6) + '%'; s.style.top = (f.y * 100) + '%'; laneEl.append(s); }
+    if (!laneEl || laneId !== a.id) {
+      laneId = a.id; falling = []; bits = []; nextDrop = 1.2; dylanX = laneX(p.lane); stun = 0; shake = 0;
+      laneEl = document.createElement('div'); laneEl.className = 'lanes';
+      laneEl.innerHTML = '<span class="cliff"></span><span class="ground"></span><i></i><i></i><i></i>'
+        + '<div class="dylan"><u></u><span class="body"><s class="arm l"></s><s class="arm r"></s><s class="head"></s><s class="hair"></s></span><span class="stars"><s></s><s></s><s></s></span></div>';
+    }
+    drawLanes(p);
     return laneEl;
+  }
+  function addBit(cls, x, y, vx, vy, life, size) {
+    const el = document.createElement('em'); el.className = cls; el.style.setProperty('--w', size + 'px');
+    if (cls === 'shard') el.style.clipPath = STONE_CUTS[Math.floor(Math.random() * 3)];
+    laneEl.append(el); bits.push({ el, x, y, vx, vy, life, max: life, r: Math.random() * 360, vr: (Math.random() - 0.5) * 900 });
+  }
+  function burst(f, onDylan) {
+    const h = laneEl.clientHeight || 170, y = f.y * h;
+    for (let k = 0; k < 7; k++) addBit('shard', laneX(f.lane), y, (Math.random() - 0.5) * 34, -90 - Math.random() * 110, 0.55 + Math.random() * 0.25, 7 + Math.random() * 7);
+    for (let k = 0; k < 3; k++) addBit('dust', laneX(f.lane) + (k - 1) * 3, y + 6, (k - 1) * 10, -18, 0.7, 14 + k * 4);
+    if (onDylan) { stun = 0.9; shake = 0.35; }
+  }
+  function drawLanes(p) {
+    if (!laneEl) return;
+    const h = laneEl.clientHeight || 170, dy = laneEl.querySelector('.dylan'), still = calm.matches;
+    const lean = still ? 0 : Math.max(-16, Math.min(16, (laneX(p.lane) - dylanX) * -1.2));
+    const wob = stun > 0 && !still ? Math.sin(stun * 40) * 6 : 0;
+    dy.style.left = dylanX + '%'; dy.style.transform = `rotate(${lean + wob}deg)`;
+    dy.classList.toggle('stunned', stun > 0);
+    laneEl.style.transform = shake > 0 && !still ? `translate(${(Math.random() - 0.5) * 6 * shake / 0.35}px, ${(Math.random() - 0.5) * 4 * shake / 0.35}px)` : '';
+    for (const f of falling) {
+      if (!f.el) {
+        f.el = document.createElement('em'); f.el.className = 'stone'; f.el.style.clipPath = STONE_CUTS[f.cut];
+        f.sh = document.createElement('em'); f.sh.className = 'warn'; laneEl.append(f.sh, f.el);
+      }
+      const near = Math.max(0, Math.min(1, (f.y + 0.15) / 1.0));
+      f.el.style.left = f.sh.style.left = laneX(f.lane) + '%';
+      f.el.style.transform = `translateY(${f.y * h}px) rotate(${f.r}deg)`;
+      f.sh.style.transform = `scale(${0.25 + near * 0.85})`; f.sh.style.opacity = (0.15 + near * 0.6).toFixed(2);
+      f.sh.classList.toggle('mine', f.lane === p.lane && f.y > 0.35);
+    }
+    for (const b of bits) { b.el.style.left = b.x + '%'; b.el.style.transform = `translateY(${b.y}px) rotate(${b.r}deg) scale(${b.el.className === 'dust' ? 1 + (1 - b.life / b.max) * 1.4 : 1})`; b.el.style.opacity = Math.min(1, b.life / b.max * 1.6).toFixed(2); }
   }
   function stepLanes(dt) {
     const a = campaign.current; if (mode !== 'activity' || a?.mode !== 'briefing' || campaign.guideOpen() || campaign.timedOut) { falling = []; return; }
     const p = campaign.progress(a.id);
-    if ((nextDrop -= dt) <= 0) { nextDrop = 1.1 + Math.random() * 0.8; falling.push({ lane: Math.floor(Math.random() * 3), y: 0 }); }
-    for (const f of falling) f.y += dt * 0.7;
-    for (const f of falling.filter((f) => f.y >= 0.86 && !f.hit)) { f.hit = true; if (f.lane === p.lane) campaign.projectileHit(); }
-    falling = falling.filter((f) => f.y < 1.05);
-    if (laneEl?.isConnected) { const fresh = lanes(a, p); laneEl.replaceWith(fresh); laneEl = fresh; }
+    if ((nextDrop -= dt) <= 0) { nextDrop = 1.1 + Math.random() * 0.8; falling.push({ lane: Math.floor(Math.random() * 3), y: -0.12, r: Math.random() * 360, vr: (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 220), cut: Math.floor(Math.random() * 3) }); }
+    for (const f of falling) { f.y += dt * 0.7; f.r += f.vr * dt; }
+    for (const f of falling.filter((f) => f.y >= 0.86 && !f.hit)) { f.hit = true; const on = f.lane === p.lane; if (laneEl) burst(f, on); if (on) campaign.projectileHit(); }
+    for (const f of falling.filter((f) => f.hit)) { f.el?.remove(); f.sh?.remove(); }
+    falling = falling.filter((f) => !f.hit);
+    for (const b of bits) { b.life -= dt; b.vy += 420 * dt; if (b.el.className === 'dust') b.vy = -14; b.x += b.vx * dt * 0.3; b.y += b.vy * dt; b.r += b.vr * dt; }
+    for (const b of bits.filter((b) => b.life <= 0)) b.el.remove();
+    bits = bits.filter((b) => b.life > 0);
+    dylanX += (laneX(p.lane) - dylanX) * Math.min(1, dt * (stun > 0 ? 6 : 16));
+    stun = Math.max(0, stun - dt); shake = Math.max(0, shake - dt);
+    if (laneEl?.isConnected) drawLanes(p);
   }
   function suspend() { document.querySelector('.context-ghost')?.remove(); campaign.suspend(); close(); }
 
