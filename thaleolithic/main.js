@@ -1,10 +1,10 @@
 // THALEOLITHIC papier : charge les données du jeu Unity telles quelles, puis relie la campagne, le village et l'interface.
 import { createCampaign } from './campaign.js';
 import { buildVillage } from './scene.js';
-import { createUI } from './ui.js?v=accueil-3';
+import { createUI } from './ui.js?v=accueil-4';
 import { installTiles, paperize, cutLetters } from './paper-ui.js';
 import { createSound } from './sound.js';
-import { createCinema } from './cine.js?v=accueil-2';
+import { createCinema } from './cine.js?v=accueil-3';
 import { createTalk } from './talk.js';
 import { createStats } from './stats.js';
 import { createNav } from './nav.js';

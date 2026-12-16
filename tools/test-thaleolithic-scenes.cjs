@@ -166,7 +166,8 @@ async function run() {
     });
     await page.locator('#cine').waitFor({ state: 'hidden' });
     await page.getByRole('button', { name: 'Commencer', exact: true }).click();
-    await page.getByLabel('Itinéraire de la tournée').selectOption('foyer');
+    await page.locator('.survey-sectors [data-site="foyer"]').click();
+    assert.equal(await page.locator('.survey-sectors [data-site="foyer"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.evaluate(() => window.__thaleo.world.guide), 'foyer');
     await page.evaluate(async () => {
       const { surveyPoint } = await import('/thaleolithic/field-survey.js');
