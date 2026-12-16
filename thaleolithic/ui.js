@@ -634,12 +634,23 @@ export function createUI(campaign, world) {
       const route = document.createElement('div');
       route.className = 'survey-route';
       const destinations = [...new Set(surveyObservations().map((point) => point.site))];
-      const select = document.createElement('select');
-      select.setAttribute('aria-label', 'Itinéraire de la tournée');
-      select.append(new Option('Choisir un secteur', ''), ...destinations.map((site) => new Option(world.SITES[site].label, site)));
-      select.value = destinations.includes(world.guide) ? world.guide : '';
-      select.onchange = () => { world.guide = select.value || null; };
-      route.append(select);
+      // the sectors as the game's buttons (a native menu cannot be printed on paper): the one the ribbon leads to is
+      // pressed in ochre; pressing it again lets the ribbon go
+      const sectors = document.createElement('div');
+      sectors.className = 'survey-sectors';
+      sectors.setAttribute('role', 'group');
+      sectors.setAttribute('aria-label', 'Itinéraire de la tournée');
+      sectors.insertAdjacentHTML('beforeend', '<small>Guider vers :</small>');
+      for (const site of destinations) {
+        const sector = btn(esc(world.SITES[site].label), () => {
+          world.guide = world.guide === site ? null : site;
+          for (const el of sectors.querySelectorAll('[data-site]')) el.setAttribute('aria-pressed', String(el.dataset.site === world.guide));
+        });
+        sector.dataset.site = site;
+        sector.setAttribute('aria-pressed', String(world.guide === site));
+        sectors.append(sector);
+      }
+      route.append(sectors);
       const ready = campaign.differencesReady();
       const deliver = btn('Présenter le registre', () => {
         if (world.near(a.site, INSPECT_RANGE)) { world.guide = null; campaign.validateDifferences(); return; }

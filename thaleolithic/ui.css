@@ -560,7 +560,10 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
 .survey-progress { margin: 3px 0 8px; font-size: .83rem; font-weight: bold; }
 .survey-route, .survey-compare, .survey-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .survey-route .btn, .survey-compare .btn, .survey-choices .btn { margin: 0; }
-.survey-route select { max-width: 100%; padding: 6px 9px; min-height: 38px; border-radius: 4px; background: #faedce; color: #382419; font: inherit; box-shadow: var(--cut), 1px 2px 0 var(--edge), var(--contact); }
+.survey-sectors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+.survey-sectors small { font-size: .8rem; opacity: .8; }
+.survey-sectors .btn { margin: 0; padding: 6px 10px; min-height: 38px; font-size: .84rem; }
+.survey-sectors .btn[aria-pressed="true"] { background: var(--ochre-t, none) #e0a24a; font-weight: 700; box-shadow: var(--cut), 1px 1px 1px rgb(var(--sh) / .45); transform: translate(1px, 2px); }
 .survey-feedback { margin: 7px 0 0; font-size: .85rem; }
 .survey-feedback:empty { display: none; }
 .survey-feedback.bad { color: #78251d; }
@@ -572,7 +575,7 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
 .survey-picture p { margin: 0; }
 @media (max-width: 640px) {
   #panel.survey-walk { bottom: 165px; max-height: 33dvh; }
-  .survey-route select { min-height: 42px; }
+  .survey-sectors .btn { min-height: 42px; }
   #panel.survey-walk .kicker { display: none; }
 }
 
