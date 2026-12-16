@@ -23,7 +23,7 @@ export function workbench(body,campaign) {
     const el=document.createElement(tag); el.textContent=label; parent.append(el); return el;
   };
   const button=(parent,label,click)=>{
-    const el=make('button',label,parent); el.type='button'; el.onclick=click; return el;
+    const el=make('button',label,parent); el.type='button'; el.className='btn'; el.onclick=click; return el;
   };
   const active=()=>cards.find(c=>c.id===table.focus);
   const name=c=>labels[c.id]||c.question;
@@ -67,9 +67,9 @@ export function workbench(body,campaign) {
     const check=button(box,'Présenter le plateau',()=>{
       if(!campaign.presentTable()) body.querySelector('.bench [role=status]')?.scrollIntoView({block:'nearest'});
     });
-    check.disabled=count!==cards.length; check.dataset.piece='check';
+    check.classList.add('go'); check.disabled=count!==cards.length; check.dataset.piece='check';
     if(table.feedback) {
-      const message=make('div',''); message.setAttribute('role','status');
+      const message=make('div',''); message.className='fb bad'; message.setAttribute('role','status');
       make('strong','Retour du conseil',message);
       for(const reason of table.feedback) make('p',reason,message);
     }

@@ -112,6 +112,7 @@
   .choices .ico { margin-right: 6px; color: var(--accent); } .btn .ico.s { margin-right: 5px; }
   .chests { display: flex; gap: 10px; margin: 6px 0; } .chest { flex: 1; padding: 10px 8px; text-align: center; } .chest b { display: block; font-size: 13px; }
   .chest span { display: block; font: italic 400 28px/1.2 var(--serif); } .chest .btn { margin: 4px 3px 0; padding: 3px 14px; font-size: 16px; text-align: center; }
+  .tablets .btn.sel { font-weight: 700; box-shadow: var(--cut), 1px 1px 1px rgb(var(--sh) / .45); transform: translate(1px, 2px); }
   .tablets, .diffs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7px; } .diffs .btn { font-size: 12px; padding: 6px 8px; }
 
   /* the briefing under falling stones and the duel's stage: kraft paper, cut-paper figures */
@@ -441,9 +442,9 @@
   .fb.bad { background: linear-gradient(rgb(225 95 70 / .5), rgb(225 95 70 / .5)), var(--slip-t, none) #f19a82; color: #3a120c; } .fb.bad::before { background: radial-gradient(circle at 35% 35%, #e86a48, #8e2f2a 70%); }
 
   /* the sheet's close button, top right: a cut-out paper cross on a stone tab */
-  #panel .panel-x { position: absolute; top: 12px; right: 14px; z-index: 5; width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
+  #panel .panel-x, #relief .rel-x { position: absolute; top: 12px; right: 14px; z-index: 5; width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
     background: var(--stone-t, none) #a9a2bc; border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; box-shadow: var(--cut), 2px 3px 0 rgb(var(--sh) / .35); transform: rotate(-4deg); transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
-  #panel .panel-x .ico { width: 22px; height: 22px; } #panel .panel-x:hover { transform: rotate(8deg) scale(1.1); } #panel .panel-x:active { transform: translate(1px, 2px); }
+  #panel .panel-x .ico, #relief .rel-x .ico { width: 22px; height: 22px; } #panel .panel-x:hover, #relief .rel-x:hover { transform: rotate(8deg) scale(1.1); } #panel .panel-x:active, #relief .rel-x:active { transform: translate(1px, 2px); }
   #panel .panel-x[hidden] { display: none; }
   #panel-body .kicker, #panel h2 { max-width: calc(100% - 52px) !important; }   /* clear of the close button */
 
@@ -559,7 +560,10 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
 .survey-progress { margin: 3px 0 8px; font-size: .83rem; font-weight: bold; }
 .survey-route, .survey-compare, .survey-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .survey-route .btn, .survey-compare .btn, .survey-choices .btn { margin: 0; }
-.survey-route select { max-width: 100%; padding: 6px 9px; min-height: 38px; border-radius: 4px; background: #faedce; color: #382419; font: inherit; box-shadow: var(--cut), 1px 2px 0 var(--edge), var(--contact); }
+.survey-sectors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+.survey-sectors small { font-size: .8rem; opacity: .8; }
+.survey-sectors .btn { margin: 0; padding: 6px 10px; min-height: 38px; font-size: .84rem; }
+.survey-sectors .btn[aria-pressed="true"] { background: var(--ochre-t, none) #e0a24a; font-weight: 700; box-shadow: var(--cut), 1px 1px 1px rgb(var(--sh) / .45); transform: translate(1px, 2px); }
 .survey-feedback { margin: 7px 0 0; font-size: .85rem; }
 .survey-feedback:empty { display: none; }
 .survey-feedback.bad { color: #78251d; }
@@ -571,7 +575,7 @@ body.context-playing :is(#hud, #tools, #mini, #stick, #act-btn, #prompt) { visib
 .survey-picture p { margin: 0; }
 @media (max-width: 640px) {
   #panel.survey-walk { bottom: 165px; max-height: 33dvh; }
-  .survey-route select { min-height: 42px; }
+  .survey-sectors .btn { min-height: 42px; }
   #panel.survey-walk .kicker { display: none; }
 }
 

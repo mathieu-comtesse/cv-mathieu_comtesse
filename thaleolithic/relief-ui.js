@@ -1,10 +1,11 @@
 import { shift, casesFor, expected, correct } from './relief.js';
 import { shuffle } from './context-sort.js';
+import { paperize } from './paper-ui.js';
 
 const key = 'thaleo.releves.v2';
 const modes = {exam:'Examen', practice:'Entraînement', field:'Tournée'};
 const escape = s => String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const button = (cmd,label,cls='',attrs='') => '<button type="button" class="'+cls+'" data-do="'+cmd+'" '+attrs+'>'+escape(label)+'</button>';
+const button = (cmd,label,cls='',attrs='') => '<button type="button" class="btn'+(cls==='primary'?' go':cls?' '+cls:'')+'" data-do="'+cmd+'" '+attrs+'>'+escape(label)+'</button>';
 const titles = ['Contexte','Leadership','Planification','Support','Opérations','Évaluation','Amélioration'];
 
 let attach;
@@ -23,7 +24,11 @@ export function installRelief(campaign,world,ui) {
   }
   const box = document.createElement('dialog');
   box.id = 'relief'; box.setAttribute('aria-labelledby','relief-heading');
+  // the same printed sheet as the game's panel: a scrolling page inside a cut-paper frame
+  const page_ = document.createElement('div'); page_.className = 'rel-body';
+  box.append(page_);
   document.body.append(box);
+  paperize(box, { seed: 11, style: 'sheet', quantize: 36, watch: page_ });
   const capture = new URLSearchParams(location.search).has('capture');
   let db = {}, volatile = false, previous, page, chosen, detail, note, focus;
   try { if (!capture) db = JSON.parse(localStorage.getItem(key)) || {}; } catch { volatile = true; }
@@ -50,18 +55,26 @@ export function installRelief(campaign,world,ui) {
     page='home'; chosen=null; detail=''; note='';
     if (id && !db.run) start('practice', [id]); else draw();
   }
+  // the game resumes at once; the sheet slides away like the panel, then the dialog closes
   function exit() {
-    if (typeof box.close === 'function') box.close();
-    else {
-      box.removeAttribute('open');
-      for (const element of document.querySelectorAll('[data-relief-inert]')) {
-        element.inert = false;
-        delete element.dataset.reliefInert;
-      }
-    }
+    if (box.classList.contains('out')) return;
     world.H.training = false;
     ui.resetClock();
-    previous?.focus();
+    const close = () => {
+      box.classList.remove('out');
+      if (typeof box.close === 'function') box.close();
+      else {
+        box.removeAttribute('open');
+        for (const element of document.querySelectorAll('[data-relief-inert]')) {
+          element.inert = false;
+          delete element.dataset.reliefInert;
+        }
+      }
+      previous?.focus();
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !box.getAnimations) return close();
+    box.classList.add('out');
+    setTimeout(close, 450);
   }
   // The dialog owns its keyboard. Keep native controls and scrolling, suppress village shortcuts.
   window.addEventListener('keydown',e=>{
@@ -167,7 +180,7 @@ export function installRelief(campaign,world,ui) {
     return html+'<div class="rel-actions">'+button('submit',mode==='exam'?'Enregistrer et poursuivre':'Soumettre au conseil','primary')+button('reset','Recommencer cette étape')+'</div>';
   }
   function draw() {
-    const old=box.scrollTop;
+    const old=page_.scrollTop;
     let html;
     if(page==='home') html=dashboard();
     if(page==='confirm') html='<h2 id="relief-heading">Abandonner cet essai ?</h2><p>Seule la tournée en cours sera effacée.</p>'+button('abandonYes','Effacer cet essai')+button('home','Conserver','primary');
@@ -178,14 +191,14 @@ export function installRelief(campaign,world,ui) {
       const r=chosen.log.at(-1), c=list().find(x=>x.id===r.id);
       html='<h2 id="relief-heading">'+(r.ok?'Accord du conseil':'Décision à revoir')+'</h2><p>'+c.why+'</p><p>'+escape(expected(c).map((v,i)=>['pair','budget'].includes(c.kind)?c.items[i]+' → '+v:v).join(' · '))+'</p>'+button('next','Poursuivre','primary');
     }
-    box.innerHTML='<header><b>THALEOLITHIC</b><div>'+(page==='home'?'':button('home','Carnet'))+'</div><button type="button" class="rel-x" data-do="exit" aria-label="Fermer"><svg class="ico"><use href="#i-cross"/></svg></button></header>'+html+
+    page_.innerHTML='<header><b>THALEOLITHIC</b><div>'+(page==='home'?'':button('home','Carnet'))+'</div><button type="button" class="rel-x" data-do="exit" aria-label="Fermer"><svg class="ico"><use href="#i-cross"/></svg></button></header>'+html+
       '<p role="status">'+escape(note)+'</p>'+(volatile?'<p>Stockage indisponible. Le suivi reste en mémoire pour cet onglet.</p>':'');
     const map=box.querySelector('.rel-map');
     if(map) map.querySelectorAll('button').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',landmark(chosen.round.order[i])));
     if(map && world.navMap?.image) map.style.setProperty('--village','url("'+world.navMap.image+'")');
     const control=focus && box.querySelector('[data-do="'+focus+'"]:not(:disabled)');
     const target=control||box.querySelector('h2'); target.tabIndex=control?0:-1; target.focus({preventScroll:true});
-    box.scrollTop=focus?old:0; focus=null;
+    page_.scrollTop=focus?old:0; focus=null;
     if(note) box.querySelector('[role=status]').scrollIntoView({block:'nearest'});
   }
   box.addEventListener('click',event=>{
