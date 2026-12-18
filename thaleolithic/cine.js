@@ -3,7 +3,7 @@
 // plans où la caméra glisse, des bandes de papier en haut et en bas, le titre en lettres découpées, une feuille de
 // sous-titres, des acteurs qui jouent (un porteur qui tombe, Brok qui reprend son poste), la pluie de la métamorphose,
 // la roue qui roule. Chaque cinématique se joue une fois (mémorisée avec la partie) ; Échap ou « Passer » l'abrège.
-import { clean } from './ui.js?v=pierres-2';
+import { clean } from './ui.js?v=combat-1';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
 

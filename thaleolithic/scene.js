@@ -1224,17 +1224,30 @@ export function buildVillage(campaign) {
   const ARENA = { x: 1.8, z: -14.8, d: 2.5 };
   const shield = popup(...wicker(), { x: ARENA.x - ARENA.d + 1.0, z: ARENA.z + 0.45, yaw: 0, scale: 0.45 }); shield.held = true;
   const dz = { on: false, back: null, guard: false, crowd: [], shake: 0 };
-  // the duel's effects, all cut paper: a spiky impact star where a blow lands (red, gold for a decision that strikes
-  // home, grey on the wicker guard), a swoosh arc on each swing, wood chips off the shield, dust under the charge,
-  // confetti at the victory, and the camera shaken by the big blows
+  // the duel's effects: the arcade impacts of the old fight (below) where blows land, wood chips off the shield, dust
+  // under the charge, confetti at the victory, the camera shaken by the big blows; a gold paper star on each carving
   const starCard = (cols, seed, spikes = 12) => { const [pts, paint] = P2.drawnPiece((g, ink) => { cols.forEach((c, k) => { const R = 1.1 - k * 0.3, r = R * 0.45; g.fillStyle = ink(c); g.beginPath(); for (let i = 0; i < spikes * 2; i++) { const a = i / (spikes * 2) * 6.283 + k * 0.2, rr = i % 2 ? r : R * (0.8 + 0.2 * Math.sin(i * 7.1 + seed)); g.lineTo(Math.cos(a) * rr, 1.2 + Math.sin(a) * rr); } g.closePath(); g.fill(); }); }, { w: 2.6, h: 2.6, name: 'impact' }); const m = flatCard(pts, paint, seed); m.scale.setScalar(0.001); H.scene.add(m); return { m, t: 9, dur: 0.45 }; };
-  const FX = { red: starCard(['#c8282a', '#e0a24a', '#fbf1de'], 901), red2: starCard(['#c8282a', '#f0c050', '#fbf1de'], 903, 10), gold: starCard(['#e0a24a', '#f8e08a', '#fbf1de'], 905, 16), grey: starCard(['#8f8aa0', '#d8d0e0', '#fbf6ea'], 907, 9) };
-  const [swp, swpaint] = P2.drawnPiece((g, ink) => { g.fillStyle = ink('#fbf1de'); g.beginPath(); g.arc(0, 0.2, 1.6, -0.2, 1.9); g.arc(0.25, 0.35, 1.25, 1.9, -0.2, true); g.closePath(); g.fill(); g.strokeStyle = ink('#2a1a1e', 'print'); g.lineWidth = 0.05; for (let k = 0; k < 4; k++) { const a = 0.1 + k * 0.4; g.beginPath(); g.arc(0.1, 0.25, 1.45 - k * 0.04, a, a + 0.25); g.stroke(); } }, { w: 3.6, h: 3.6, name: 'swoosh' });
-  FX.swoosh = { m: flatCard(swp, swpaint, 911), t: 9, dur: 0.32 }; FX.swoosh.m.scale.setScalar(0.001); H.scene.add(FX.swoosh.m);
+  const FX = { gold: starCard(['#e0a24a', '#f8e08a', '#fbf1de'], 905, 16) };
   const fx = (k, x, y, z, s = 1) => { const f = FX[k]; Object.assign(f, { t: 0, x, y, z, s, a0: Math.random() * 6.283 }); };
   const chipMats = ['#8a5a32', '#a8885a', '#c8b090', '#e0a24a', '#c84a2a', '#f4e6c6'].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, side: THREE.DoubleSide }));
   const burst = (x, y, z, n, mats, up = 6, spread = 4) => { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(bitGeo, chipMats[mats[i % mats.length]]); m.scale.set(0.12 + Math.random() * 0.12, 0.08 + Math.random() * 0.1, 1); m.position.set(x, y, z); H.scene.add(m); bits.push({ m, v: [(Math.random() - 0.5) * spread, up * (0.4 + Math.random() * 0.8), (Math.random() - 0.2) * 2], w: [Math.random() * 12, Math.random() * 12], life: 3 + Math.random() * 2, down: false }); } };
-  H.onStep((t, dt) => { for (const f of Object.values(FX)) { if (f.t > f.dur) { if (f.m.scale.x > 0.001) f.m.scale.setScalar(0.001); continue; } f.t += dt; const u = Math.min(1, f.t / f.dur), k = u < 0.3 ? u / 0.3 * 1.15 : 1.15 - (u - 0.3) / 0.7 * 1.15; f.m.scale.setScalar(Math.max(0.001, k * f.s)); f.m.position.set(f.x, f.y, f.z); f.m.rotation.set(0, 0, f.a0 + u * (f === FX.swoosh ? -1.6 : 0.6)); } });
+  H.onStep((t, dt) => { for (const f of Object.values(FX)) { if (f.t > f.dur) { if (f.m.scale.x > 0.001) f.m.scale.setScalar(0.001); continue; } f.t += dt; const u = Math.min(1, f.t / f.dur), k = u < 0.3 ? u / 0.3 * 1.15 : 1.15 - (u - 0.3) / 0.7 * 1.15; f.m.scale.setScalar(Math.max(0.001, k * f.s)); f.m.position.set(f.x, f.y, f.z); f.m.rotation.set(0, 0, f.a0 + u * 0.6); } });
+  // the arcade effects of the old fight against Aurélien (a 4 x 3 sheet of drawn impacts), on cards that face the lens
+  const ARC = { impact: 0, coup: 1, pointe: 2, electrique: 3, tampon: 4, choc: 5, eau: 6, voix: 7, cafe: 8, stress: 9, aura: 10, final: 11 };
+  const arcTex = new THREE.TextureLoader().load('img/combat/effets.webp'); arcTex.colorSpace = THREE.SRGBColorSpace; arcTex.magFilter = THREE.NearestFilter;
+  const arcGeo = new THREE.PlaneGeometry(1, 1), arcs = Array.from({ length: 6 }, () => {
+    const map = arcTex.clone(); map.repeat.set(1 / 4, 1 / 3);
+    const m = new THREE.Mesh(arcGeo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, alphaTest: 0.02, side: THREE.DoubleSide }));
+    m.visible = false; m.renderOrder = 20; H.scene.add(m); return { m, t: 9, dur: 0.5 }; });
+  const arc = (kind, x, y, z, size = 1.6, dir = 1, dur = 0.5) => {
+    const a = arcs.reduce((o, e) => (e.t > o.t ? e : o)), i = ARC[kind];
+    a.m.material.map.offset.set((i % 4) / 4, 1 - (Math.floor(i / 4) + 1) / 3);
+    Object.assign(a, { t: 0, x, y, z, size, dir, dur, spin: (Math.random() - 0.5) * 0.5 }); a.m.visible = true; };
+  H.onStep((t, dt) => { for (const a of arcs) { if (!a.m.visible) continue; a.t += dt; const u = a.t / a.dur;
+    if (u >= 1) { a.m.visible = false; continue; }
+    const k = a.size * (u < 0.22 ? 0.35 + (u / 0.22) * 0.8 : 1.15 - (u - 0.22) * 0.2);
+    a.m.position.set(a.x, a.y, a.z); a.m.quaternion.copy(H.camera.quaternion); a.m.rotateZ(a.spin * u); a.m.scale.set(k * a.dir, k, 1);
+    a.m.material.opacity = u < 0.6 ? 1 : 1 - (u - 0.6) / 0.4; } });
   const _cw = new THREE.Vector3();
   function duelStep(dt, s, active) {
     const A = people.aurelien;
@@ -1268,12 +1281,13 @@ export function buildVillage(campaign) {
     // effects: where the blows land (read from the lives that drop), the swing, the charge, the guard, the victory
     const hp = hero.group.position, dx0 = hp.x + doll.position.x, dyz = ARENA.z + 0.6;
     if (dz.chief == null) { dz.chief = s.chief; dz.dylan = s.dylan; }
-    if (s.chief < dz.chief - 0.01) { const big = dz.chief - s.chief >= 10; fx(big ? 'gold' : 'red', A.h.group.position.x - 0.5, 2.0, dyz, big ? 1.6 : 1); burst(A.h.group.position.x - 0.4, 2.0, dyz, big ? 18 : 8, big ? [3, 5, 4] : [4, 3, 5]); dz.shake = Math.max(dz.shake, big ? 0.45 : 0.18); }
-    if (s.dylan < dz.dylan - 0.01) { fx('red2', dx0 + 0.3, 2.0, dyz, 1.1); burst(dx0 + 0.2, 2.0, dyz, 8, [4, 5]); dz.shake = Math.max(dz.shake, 0.3); }
-    dz.chief = s.chief; dz.dylan = s.dylan;
-    if ((s.lastHit ?? -9) !== dz.fxHit && s.lastHit != null) { dz.fxHit = s.lastHit; fx('swoosh', dx0 + 0.9, 1.9, dyz + 0.1, 0.8); }
-    if ((s.lastBoss ?? -9) !== dz.fxBoss && s.lastBoss != null) { dz.fxBoss = s.lastBoss; burst(A.x, 0.2, A.z + 0.4, 10, [1, 2], 2.5, 5); if (guarding) { fx('grey', ARENA.x - ARENA.d + 1.2, 1.4, dyz + 0.2, 0.9); burst(ARENA.x - ARENA.d + 1.1, 1.3, dyz, 12, [0, 1]); } }
-    if (won && !dz.won) { dz.won = true; burst(A.h.group.position.x, 3.2, dyz, 40, [3, 4, 5, 2], 9, 7); fx('gold', A.h.group.position.x, 2.6, dyz, 1.8); dz.shake = 0.3; }
+    if (s.chief < dz.chief - 0.01) { const big = dz.chief - s.chief >= 10; arc(big ? 'final' : 'impact', A.h.group.position.x - 0.5, 2.1, dyz + 0.3, big ? 3 : 1.9, 1, big ? 0.7 : 0.48); burst(A.h.group.position.x - 0.4, 2.0, dyz, big ? 18 : 8, big ? [3, 5, 4] : [4, 3, 5]); dz.shake = Math.max(dz.shake, big ? 0.45 : 0.18); }
+    if (s.dylan < dz.dylan - 0.01) { arc(((s.chief ?? 100) < 30 ? 3 : (s.chief ?? 100) < 65 ? 2 : 1) === 1 ? 'voix' : ((s.chief ?? 100) < 30 ? 3 : (s.chief ?? 100) < 65 ? 2 : 1) === 2 ? 'electrique' : 'stress', dx0 + 0.3, 2.0, dyz + 0.3, 2.1, -1, 0.6); burst(dx0 + 0.2, 2.0, dyz, 8, [4, 5]); dz.shake = Math.max(dz.shake, 0.3); }
+    if (s.energy > (dz.energy ?? 100) + 15) arc('aura', dx0, 1.7, dyz + 0.2, 3, 1, 0.9);
+    dz.chief = s.chief; dz.dylan = s.dylan; dz.energy = s.energy;
+    if ((s.lastHit ?? -9) !== dz.fxHit && s.lastHit != null) { dz.fxHit = s.lastHit; arc('coup', dx0 + 1.1, 1.9, dyz + 0.25, 1.5, 1, 0.37); }
+    if ((s.lastBoss ?? -9) !== dz.fxBoss && s.lastBoss != null) { dz.fxBoss = s.lastBoss; burst(A.x, 0.2, A.z + 0.4, 10, [1, 2], 2.5, 5); if (guarding) { arc('choc', ARENA.x - ARENA.d + 1.2, 1.4, dyz + 0.3, 1.6, -1, 0.65); burst(ARENA.x - ARENA.d + 1.1, 1.3, dyz, 12, [0, 1]); } }
+    if (won && !dz.won) { dz.won = true; burst(A.h.group.position.x, 3.2, dyz, 40, [3, 4, 5, 2], 9, 7); arc('final', A.h.group.position.x, 2.6, dyz + 0.3, 3.6, 1, 0.8); dz.shake = 0.3; }
     if (!won) dz.won = false;
     dz.shake = Math.max(0, dz.shake - dt * 1.4); const sk = dz.shake * dz.shake * 2.2;
     // each trial won is cut into the Grand Menhir behind them at once: the lens turns to the stone, the burin bites, chips

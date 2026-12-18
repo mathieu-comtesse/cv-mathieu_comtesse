@@ -67,12 +67,12 @@
   <a class="back" href="./">Retour au village</a>
 </main>
 <div id="tip" role="status"></div>
-<script src="../jeux/talas-config.js?v=2"></script>
+<script src="supabase-config.js?v=3"></script>
 <script type="module">
   import { installTiles, paperize, cutLetters } from './paper-ui.js';
   import { createTalk, voiceOf } from './talk.js';
   installTiles();
-  const SB = window.THALEO_SB || window.TALAS_SB, RES = 'Source/Resources/';
+  const SB = window.THALEO_SB, RES = 'Source/Resources/';
   const $ = (id) => document.getElementById(id), tip = $('tip');
   const KIND = { tree: 'Arbre abattu', rock: 'Bloc de carrière', mammoth: 'Mammouth', hut: 'Toiture effondrée', fire: 'Feu', stock: 'Pile des réserves', river: 'Berge', workshop: 'Poste de l’atelier', beast: 'Bête sauvage (prédateur)', trample: 'Grand herbivore effrayé' };
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
