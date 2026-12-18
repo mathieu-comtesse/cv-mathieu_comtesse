@@ -1367,10 +1367,10 @@ export function createUI(campaign, world) {
   function fightHud(s) {
     const d = campaign.duel;
     if (!fightEl.firstChild) {
-      fightEl.innerHTML = `<div class="fbar l"><b class="who">Dylan</b><div class="life"><s></s><i></i></div><div class="nrg"><i></i></div><span class="face"><img src="img/combat/dylan.webp" alt=""></span></div>
+      fightEl.innerHTML = `<div class="fbar l"><b class="who">Dylan</b><div class="life"><s></s><i></i></div><div class="nrg"><i></i></div><span class="face">D</span></div>
         <div class="fmid"><p class="pips"></p><small>Épreuves</small></div>
-        <div class="fbar r"><b class="who">Aurélien</b><div class="life"><s></s><i></i></div><span class="face"><img src="img/combat/aurelien.webp" alt=""></span></div>
-        <p class="call"></p><img class="finale" alt="" hidden><p class="line"></p>
+        <div class="fbar r"><b class="who">Aurélien</b><div class="life"><s></s><i></i></div><span class="face">A</span></div>
+        <p class="call"></p><p class="line"></p>
         <div class="fpad"><div class="moves"></div><div class="go-row"></div></div>`;
       const mv = fightEl.querySelector('.moves');
       mv.append(btn('Frapper <kbd>J</kbd>', () => d.attack(false)), btn('Coup de pied <kbd>K</kbd>', () => d.attack(true)), btn('Garde <kbd>L</kbd>', () => d.guard()), btn('Sauter <kbd>Espace</kbd>', () => d.jump()));
@@ -1378,10 +1378,6 @@ export function createUI(campaign, world) {
     const set = (sel, v) => { for (const el of fightEl.querySelectorAll(sel)) el.style.width = Math.max(0, Math.min(100, v)) + '%'; };
     set('.l .life i', s.dylan); set('.l .life s', s.dylan); set('.l .nrg i', s.energy); set('.r .life i', s.chief); set('.r .life s', s.chief);
     fightEl.querySelector('.l .life').classList.toggle('low', s.dylan < 30);
-    // the portrait that takes a blow shakes; the outcome shows the winner's illustration from the old arcade fight
-    for (const [side, v] of [['l', s.dylan], ['r', s.chief]]) { const f = fightEl.querySelector(`.${side} .face`); if (f.dataset.v && v < +f.dataset.v) { f.classList.remove('hurt'); void f.offsetWidth; f.classList.add('hurt'); } f.dataset.v = v; }
-    const fin = fightEl.querySelector('.finale'), end = s.phase === 'victory' ? 'dylan' : s.phase === 'defeat' ? 'aurelien' : '';
-    if (fin.dataset.k !== end) { fin.dataset.k = end; fin.hidden = !end; if (end) { fin.src = `img/combat/victoire-${end}.webp`; fin.alt = end === 'dylan' ? 'Dylan brandit le certificat ISO 45001, Aurélien est sonné' : 'Aurélien triomphe dans son bureau'; } }
     const pips = s.cleared.map((c, i) => `<i class="${c ? 'on' : i === s.question && s.phase === 'combat' ? 'now' : ''}"></i>`).join(''), pe = fightEl.querySelector('.pips'); if (pe.dataset.h !== pips) { pe.dataset.h = pips; pe.innerHTML = pips; }
     const call = fightEl.querySelector('.call'); if (call.dataset.t !== s.banner) { call.dataset.t = s.banner; call.textContent = s.banner; call.classList.remove('pop'); void call.offsetWidth; call.classList.add('pop'); }
     fightEl.querySelector('.line').textContent = s.caption || '';
