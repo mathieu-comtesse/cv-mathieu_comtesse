@@ -44,7 +44,7 @@ training.addEventListener('click', async () => {
   }
 });
 
-import('./main.js?v=combat-1').then(() => {
+import('./main.js?v=combat-2').then(() => {
   ready = true;
   indicate('');
   if (queued) play.click();
