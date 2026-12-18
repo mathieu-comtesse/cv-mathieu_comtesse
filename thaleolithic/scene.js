@@ -1224,23 +1224,78 @@ export function buildVillage(campaign) {
   const ARENA = { x: 1.8, z: -14.8, d: 2.5 };
   const shield = popup(...wicker(), { x: ARENA.x - ARENA.d + 1.0, z: ARENA.z + 0.45, yaw: 0, scale: 0.45 }); shield.held = true;
   const dz = { on: false, back: null, guard: false, crowd: [], shake: 0 };
-  // the duel's effects, all cut paper: a spiky impact star where a blow lands (red, gold for a decision that strikes
-  // home, grey on the wicker guard), a swoosh arc on each swing, wood chips off the shield, dust under the charge,
-  // confetti at the victory, and the camera shaken by the big blows
+  // the duel's effects: the arcade impacts of the old fight (below) where blows land, wood chips off the shield, dust
+  // under the charge, confetti at the victory, the camera shaken by the big blows; a gold paper star on each carving
   const starCard = (cols, seed, spikes = 12) => { const [pts, paint] = P2.drawnPiece((g, ink) => { cols.forEach((c, k) => { const R = 1.1 - k * 0.3, r = R * 0.45; g.fillStyle = ink(c); g.beginPath(); for (let i = 0; i < spikes * 2; i++) { const a = i / (spikes * 2) * 6.283 + k * 0.2, rr = i % 2 ? r : R * (0.8 + 0.2 * Math.sin(i * 7.1 + seed)); g.lineTo(Math.cos(a) * rr, 1.2 + Math.sin(a) * rr); } g.closePath(); g.fill(); }); }, { w: 2.6, h: 2.6, name: 'impact' }); const m = flatCard(pts, paint, seed); m.scale.setScalar(0.001); H.scene.add(m); return { m, t: 9, dur: 0.45 }; };
-  const FX = { red: starCard(['#c8282a', '#e0a24a', '#fbf1de'], 901), red2: starCard(['#c8282a', '#f0c050', '#fbf1de'], 903, 10), gold: starCard(['#e0a24a', '#f8e08a', '#fbf1de'], 905, 16), grey: starCard(['#8f8aa0', '#d8d0e0', '#fbf6ea'], 907, 9) };
-  const [swp, swpaint] = P2.drawnPiece((g, ink) => { g.fillStyle = ink('#fbf1de'); g.beginPath(); g.arc(0, 0.2, 1.6, -0.2, 1.9); g.arc(0.25, 0.35, 1.25, 1.9, -0.2, true); g.closePath(); g.fill(); g.strokeStyle = ink('#2a1a1e', 'print'); g.lineWidth = 0.05; for (let k = 0; k < 4; k++) { const a = 0.1 + k * 0.4; g.beginPath(); g.arc(0.1, 0.25, 1.45 - k * 0.04, a, a + 0.25); g.stroke(); } }, { w: 3.6, h: 3.6, name: 'swoosh' });
-  FX.swoosh = { m: flatCard(swp, swpaint, 911), t: 9, dur: 0.32 }; FX.swoosh.m.scale.setScalar(0.001); H.scene.add(FX.swoosh.m);
+  const FX = { gold: starCard(['#e0a24a', '#f8e08a', '#fbf1de'], 905, 16) };
   const fx = (k, x, y, z, s = 1) => { const f = FX[k]; Object.assign(f, { t: 0, x, y, z, s, a0: Math.random() * 6.283 }); };
   const chipMats = ['#8a5a32', '#a8885a', '#c8b090', '#e0a24a', '#c84a2a', '#f4e6c6'].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, side: THREE.DoubleSide }));
   const burst = (x, y, z, n, mats, up = 6, spread = 4) => { for (let i = 0; i < n; i++) { const m = new THREE.Mesh(bitGeo, chipMats[mats[i % mats.length]]); m.scale.set(0.12 + Math.random() * 0.12, 0.08 + Math.random() * 0.1, 1); m.position.set(x, y, z); H.scene.add(m); bits.push({ m, v: [(Math.random() - 0.5) * spread, up * (0.4 + Math.random() * 0.8), (Math.random() - 0.2) * 2], w: [Math.random() * 12, Math.random() * 12], life: 3 + Math.random() * 2, down: false }); } };
-  H.onStep((t, dt) => { for (const f of Object.values(FX)) { if (f.t > f.dur) { if (f.m.scale.x > 0.001) f.m.scale.setScalar(0.001); continue; } f.t += dt; const u = Math.min(1, f.t / f.dur), k = u < 0.3 ? u / 0.3 * 1.15 : 1.15 - (u - 0.3) / 0.7 * 1.15; f.m.scale.setScalar(Math.max(0.001, k * f.s)); f.m.position.set(f.x, f.y, f.z); f.m.rotation.set(0, 0, f.a0 + u * (f === FX.swoosh ? -1.6 : 0.6)); } });
+  H.onStep((t, dt) => { for (const f of Object.values(FX)) { if (f.t > f.dur) { if (f.m.scale.x > 0.001) f.m.scale.setScalar(0.001); continue; } f.t += dt; const u = Math.min(1, f.t / f.dur), k = u < 0.3 ? u / 0.3 * 1.15 : 1.15 - (u - 0.3) / 0.7 * 1.15; f.m.scale.setScalar(Math.max(0.001, k * f.s)); f.m.position.set(f.x, f.y, f.z); f.m.rotation.set(0, 0, f.a0 + u * 0.6); } });
+  // the blows of the old arcade fight against Aurélien (impact, slash, dart, lightning, stamp, dust, splash, voice,
+  // coffee, fire, aura, final burst), redrawn as printed cut cards: 3-5 inks laid as cut layers with a printed ornament,
+  // the village's own colours. Each one stands up on its hinge facing the lens with one overshoot, then folds back
+  // flat: hinge rotation only, nothing scales or fades. Built when the first duel starts (a few prints, ~20 ms each).
+  const FXC = { red: '#c8282a', blood: '#a83a2a', gold: '#e0a24a', sun: '#f0c050', pale: '#f8e08a', cream: '#fbf1de', ink: C.ink,
+    blue: '#3a6a98', sky: '#8ac8e0', water: C.water, dust: '#c8a47c', earth: '#a0683e', bark: '#7a4a2a', coffee: '#5a3a22', stone: C.stone };
+  const star = (g, cx, cy, R, r, n, rot = 0, seed = 1) => { g.beginPath(); for (let k = 0; k < n * 2; k++) { const a = rot + k / (n * 2) * 6.283, rr = k % 2 ? r : R * (0.82 + 0.18 * Math.sin(k * 7.1 + seed)); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.closePath(); g.fill(); };
+  const drop = (g, x, y, r, a = Math.PI / 2) => { const c = Math.cos(a), s2 = Math.sin(a); g.beginPath(); g.moveTo(x + c * r * 2.4, y + s2 * r * 2.4); g.arc(x, y, r, a + 1.2, a - 1.2 + 6.283); g.closePath(); g.fill(); };
+  const band = (g, cx, cy, R0, R1, a0, a1) => { g.beginPath(); g.arc(cx, cy, R1, a0, a1); g.arc(cx, cy, R0, a1, a0, true); g.closePath(); g.fill(); };
+  const tongue = (g, x, y, w, h, lean = 0) => { g.beginPath(); g.moveTo(x - w, y); g.quadraticCurveTo(x - w * 1.1, y + h * 0.55, x + lean, y + h); g.quadraticCurveTo(x + w * 0.4, y + h * 0.5, x + w * 0.7, y + h * 0.62); g.quadraticCurveTo(x + w * 1.15, y + h * 0.3, x + w, y); g.closePath(); g.fill(); };
+  const bolt = (g, pts, w) => { const L = pts.map(([x, y]) => [x - w, y]), R = pts.map(([x, y]) => [x + w, y]).reverse(); D.poly(g, L.concat(R)); };
+  const PAINT = {
+    impact: (g, ink) => {
+      g.fillStyle = ink(FXC.red); star(g, 0, 1.3, 1.0, 0.5, 11, 0.1, 2); g.fillStyle = ink(FXC.gold); star(g, 0, 1.3, 0.72, 0.36, 9, 0.3, 5); g.fillStyle = ink(FXC.cream); star(g, 0, 1.3, 0.42, 0.22, 7, 0.5, 9);
+      g.fillStyle = ink(FXC.blood, 'print'); for (let k = 0; k < 6; k++) { const a = k * 1.05; D.ell(g, Math.cos(a) * 0.6, 1.3 + Math.sin(a) * 0.6, 0.06, 0.06); } },
+    final: (g, ink) => { g.fillStyle = ink(FXC.blood); for (let k = 0; k < 8; k++) { const a = k * 0.785 + 0.2; D.poly(g, [[Math.cos(a - 0.14) * 0.5, 1.3 + Math.sin(a - 0.14) * 0.5], [Math.cos(a) * 1.28, 1.3 + Math.sin(a) * 1.28], [Math.cos(a + 0.14) * 0.5, 1.3 + Math.sin(a + 0.14) * 0.5]]); }
+      g.fillStyle = ink(FXC.red); star(g, 0, 1.3, 1.05, 0.55, 15, 0, 3); g.fillStyle = ink(FXC.sun); star(g, 0, 1.3, 0.8, 0.42, 13, 0.2, 6); g.fillStyle = ink(FXC.gold); star(g, 0, 1.3, 0.55, 0.3, 10, 0.4, 8); g.fillStyle = ink(FXC.cream); D.ell(g, 0, 1.3, 0.24, 0.24);
+      g.fillStyle = ink(FXC.ink, 'print'); for (let k = 0; k < 8; k++) { const a = k * 0.785; D.ell(g, Math.cos(a) * 0.38, 1.3 + Math.sin(a) * 0.38, 0.045, 0.045); } },
+    coup: (g, ink) => { g.fillStyle = ink(FXC.gold); band(g, -0.35, 1.3, 0.62, 1.15, -1.25, 1.25); g.fillStyle = ink(FXC.sun); band(g, -0.35, 1.3, 0.7, 1.02, -1.05, 1.05); g.fillStyle = ink(FXC.cream); band(g, -0.35, 1.3, 0.78, 0.92, -0.8, 0.8);
+      g.fillStyle = ink(FXC.ink, 'print'); for (const a of [-0.95, 0, 0.95]) { const c = Math.cos(a), s2 = Math.sin(a); D.poly(g, [[-0.35 + c * 0.66, 1.3 + s2 * 0.66 - 0.04], [-0.35 + c * 1.1, 1.3 + s2 * 1.1 - 0.04], [-0.35 + c * 1.1, 1.3 + s2 * 1.1 + 0.04], [-0.35 + c * 0.66, 1.3 + s2 * 0.66 + 0.04]]); } },
+    pointe: (g, ink) => { g.fillStyle = ink(FXC.stone); D.poly(g, [[-1.2, 1.12], [0.6, 1.0], [1.25, 1.3], [0.6, 1.6], [-1.2, 1.48]]); g.fillStyle = ink(FXC.cream); D.poly(g, [[-0.9, 1.22], [0.55, 1.16], [1.0, 1.3], [0.55, 1.44], [-0.9, 1.38]]); g.fillStyle = ink(FXC.ink); D.poly(g, [[0.6, 1.06], [1.25, 1.3], [0.6, 1.54], [0.78, 1.3]]);
+      g.fillStyle = ink(FXC.blue, 'print'); for (const y of [0.85, 1.75]) D.rect(g, -1.15, y, 1.0, 0.07, 0.03); },
+    electrique: (g, ink) => { const Z = [[[-0.5, 0.1], [-0.15, 0.7], [-0.55, 1.1], [0.0, 1.6], [-0.3, 2.0], [0.15, 2.5]], [[0.5, 0.25], [0.75, 0.9], [0.4, 1.25], [0.85, 1.8], [0.6, 2.25]]];
+      g.fillStyle = ink(FXC.blue); star(g, 0, 0.4, 0.75, 0.3, 8, 0.2, 4);
+      for (const [c, w] of [[FXC.blue, 0.2], [FXC.sky, 0.12], [FXC.cream, 0.05]]) { g.fillStyle = ink(c); for (const z of Z) bolt(g, z, w); }
+      g.fillStyle = ink(FXC.pale); star(g, 0, 0.4, 0.42, 0.16, 6, 0.4, 7); g.fillStyle = ink(FXC.ink, 'print'); D.ell(g, 0, 0.4, 0.07, 0.07); },
+    tampon: (g, ink) => { for (const [x, y, a] of [[-0.75, 0.55, 0.35], [0.8, 0.7, -0.3], [-0.42, 1.65, 0.3]]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = ink(FXC.cream); D.rect(g, -0.3, -0.38, 0.6, 0.76, 0.03); g.fillStyle = ink(FXC.ink, 'print'); for (let k = 0; k < 3; k++) D.rect(g, -0.2, 0.18 - k * 0.18, 0.4, 0.05); g.restore(); }
+      g.fillStyle = ink(FXC.bark); D.rect(g, -0.16, 1.0, 0.32, 1.0, 0.08); D.ell(g, 0, 2.1, 0.3, 0.26); g.fillStyle = ink(FXC.earth); D.rect(g, -0.55, 0.75, 1.1, 0.3, 0.06); g.fillStyle = ink(FXC.red); D.rect(g, -0.6, 0.55, 1.2, 0.24, 0.04);
+      g.fillStyle = ink(FXC.pale, 'print'); D.ell(g, -0.08, 2.16, 0.1, 0.07); },
+    choc: (g, ink) => { for (const [c, k] of [[FXC.earth, 1], [FXC.dust, 0.78], [FXC.cream, 0.42]]) { g.fillStyle = ink(c); for (const [x, y, r] of [[-0.75, 0.6, 0.5], [0.75, 0.62, 0.48], [0, 0.75, 0.62], [-0.38, 1.25, 0.48], [0.42, 1.2, 0.5], [0, 1.7, 0.4]]) D.ell(g, x, y + (1 - k) * 0.12, r * k, r * k * 0.9); }
+      g.fillStyle = ink(FXC.stone); for (const [x, y, s2] of [[-0.95, 1.15, 0.22], [0.95, 1.2, 0.2], [-0.12, 2.0, 0.17]]) D.poly(g, [[x - s2, y], [x, y + s2 * 1.2], [x + s2, y + s2 * 0.2], [x + s2 * 0.4, y - s2]]); },
+    eau: (g, ink) => { g.fillStyle = ink(FXC.water); D.ell(g, 0, 0.35, 1.15, 0.3); band(g, 0, 0.35, 0.5, 0.82, 0.25, Math.PI - 0.25); for (let k = 0; k < 7; k++) { const a = Math.PI / 2 + (k - 3) * 0.36; drop(g, Math.cos(a) * 0.86, 0.35 + Math.sin(a) * 0.86, 0.17, a); }
+      g.fillStyle = ink(FXC.sky); D.ell(g, 0, 0.42, 0.8, 0.18); band(g, 0, 0.35, 0.58, 0.74, 0.35, Math.PI - 0.35); for (let k = 0; k < 5; k++) { const a = Math.PI / 2 + (k - 2) * 0.45; drop(g, Math.cos(a) * 0.86, 0.35 + Math.sin(a) * 0.86, 0.1, a); }
+      g.fillStyle = ink(FXC.cream, 'print'); D.rect(g, -0.4, 0.3, 0.5, 0.06, 0.03); for (let k = 0; k < 7; k++) { const a = Math.PI / 2 + (k - 3) * 0.36; D.ell(g, Math.cos(a) * 0.9, 0.35 + Math.sin(a) * 0.9, 0.04, 0.05); } },
+    voix: (g, ink) => { [[FXC.gold, 1.2], [FXC.red, 0.95], [FXC.gold, 0.7], [FXC.cream, 0.45]].forEach(([c, R]) => { g.fillStyle = ink(c); band(g, -0.95, 1.3, 0.2, R, -0.95, 0.95); }); g.fillStyle = ink(FXC.ink, 'print'); for (const R of [0.45, 0.7, 0.95]) band(g, -0.95, 1.3, R - 0.03, R, -0.9, 0.9); },
+    cafe: (g, ink) => { g.fillStyle = ink(FXC.coffee); D.ell(g, 0, 0.55, 1.1, 0.42); for (const [x, y, r] of [[-0.6, 1.05, 0.2], [0.55, 1.1, 0.24], [-0.15, 1.45, 0.17]]) drop(g, x, y, r, Math.PI / 2 + x * 0.6);
+      g.fillStyle = ink(FXC.bark); D.ell(g, 0.1, 0.62, 0.75, 0.28); D.ell(g, -0.2, 1.0, 0.32, 0.3); g.fillStyle = ink(FXC.dust); D.ell(g, -0.25, 1.05, 0.2, 0.17); g.fillStyle = ink(FXC.cream); for (const [x, y] of [[-0.35, 1.12], [-0.12, 1.02], [0.3, 0.7]]) D.ell(g, x, y, 0.08, 0.07); },
+    stress: (g, ink) => { for (const [c, k] of [[FXC.red, 1], ['#f0a040', 0.74], [FXC.pale, 0.42]]) { g.fillStyle = ink(c); tongue(g, -0.55 * k, 0.1, 0.38 * k, 1.7 * k, -0.15); tongue(g, 0.5 * k, 0.1, 0.36 * k, 1.5 * k, 0.12); tongue(g, 0, 0.1, 0.5 * k, 2.3 * k, 0.05); }
+      g.fillStyle = ink(FXC.blood, 'print'); for (const [x, y] of [[-0.9, 2.0], [0.95, 1.9], [0.3, 2.45]]) D.ell(g, x, y, 0.07, 0.07); },
+    aura: (g, ink) => { g.fillStyle = ink(FXC.gold); band(g, 0, 0.2, 0.78, 1.0, -0.2, Math.PI + 0.2);
+      for (const [c, k] of [[FXC.gold, 1], [FXC.pale, 0.6]]) { g.fillStyle = ink(c); for (let i = 0; i < 9; i++) { const a = -0.1 + i / 8 * (Math.PI + 0.2); g.save(); g.translate(Math.cos(a) * 0.95, 0.2 + Math.sin(a) * 0.95); g.rotate(a - Math.PI / 2); tongue(g, 0, -0.05, 0.17 * k + 0.03, 0.55 * k + 0.12, 0.05); g.restore(); } }
+      g.fillStyle = ink(FXC.cream); band(g, 0, 0.2, 0.84, 0.92, 0.1, Math.PI - 0.1); },
+  };
+  const ARC = { built: false, pool: [] };
+  const arcBuild = () => { ARC.built = true; let seed = 951;
+    for (const [kind, paint] of Object.entries(PAINT)) { const [pts, pp] = P2.drawnPiece(paint, { w: 2.8, h: 2.7, name: 'fx ' + kind }), card = flatCard(pts, pp, seed++);
+      for (let n = 0; n < (kind === 'impact' || kind === 'coup' ? 2 : 1); n++) { const g = new THREE.Group(), hinge = new THREE.Group(), m = n ? card.clone() : card; hinge.add(m); g.add(hinge); g.visible = false; H.scene.add(g); ARC.pool.push({ kind, g, hinge, t: 9, dur: 0.5 }); } } };
+  const arc = (kind, x, y, z, size = 1.6, dir = 1, dur = 0.5) => {
+    if (!ARC.built) arcBuild();
+    const a = ARC.pool.filter((e) => e.kind === kind).reduce((o, e) => (e.t > o.t ? e : o)), k = size / 2.7;
+    Object.assign(a, { t: 0, dur: Math.max(0.5, dur) }); a.g.visible = true;
+    a.g.position.set(x, y - size * 0.5, z); a.g.quaternion.copy(H.camera.quaternion); a.g.rotateZ((Math.random() - 0.5) * 0.4); a.g.scale.set(k * dir, k, k); };
+  // the hinge: lying back (-1.45 rad) it springs up past upright (~12 % overshoot, settled in ~0.3 s), then folds back
+  const HW = 24, HZ = 0.55, HWD = HW * Math.sqrt(1 - HZ * HZ);
+  H.onStep((t, dt) => { for (const a of ARC.pool) { if (!a.g.visible) continue; a.t += dt; const u = a.t / a.dur;
+    if (u >= 1) { a.g.visible = false; continue; }
+    const rise = -1.45 * Math.exp(-HZ * HW * a.t) * (Math.cos(HWD * a.t) + (HZ * HW / HWD) * Math.sin(HWD * a.t)), fold = u > 0.7 ? -1.5 * ((u - 0.7) / 0.3) ** 2 : 0;
+    a.hinge.rotation.x = rise + fold; } });
   const _cw = new THREE.Vector3();
   function duelStep(dt, s, active) {
     const A = people.aurelien;
     shield.group.visible = !shield.held || shield.p > 0.02;
     if (active && s && !dz.on) {
-      dz.on = true; dz.back = H.heroAt(); A.busy = true; A.target = null;
+      dz.on = true; dz.back = H.heroAt(); A.busy = true; A.target = null; if (!ARC.built) arcBuild();
       H.placeHero(ARENA.x - ARENA.d, ARENA.z);
       A.x = ARENA.x + ARENA.d; A.z = ARENA.z; A.h.group.position.x = A.x; A.h.group.position.z = A.z;
       H.look(ARENA.x, ARENA.z - 0.6, 21);
@@ -1268,12 +1323,13 @@ export function buildVillage(campaign) {
     // effects: where the blows land (read from the lives that drop), the swing, the charge, the guard, the victory
     const hp = hero.group.position, dx0 = hp.x + doll.position.x, dyz = ARENA.z + 0.6;
     if (dz.chief == null) { dz.chief = s.chief; dz.dylan = s.dylan; }
-    if (s.chief < dz.chief - 0.01) { const big = dz.chief - s.chief >= 10; fx(big ? 'gold' : 'red', A.h.group.position.x - 0.5, 2.0, dyz, big ? 1.6 : 1); burst(A.h.group.position.x - 0.4, 2.0, dyz, big ? 18 : 8, big ? [3, 5, 4] : [4, 3, 5]); dz.shake = Math.max(dz.shake, big ? 0.45 : 0.18); }
-    if (s.dylan < dz.dylan - 0.01) { fx('red2', dx0 + 0.3, 2.0, dyz, 1.1); burst(dx0 + 0.2, 2.0, dyz, 8, [4, 5]); dz.shake = Math.max(dz.shake, 0.3); }
-    dz.chief = s.chief; dz.dylan = s.dylan;
-    if ((s.lastHit ?? -9) !== dz.fxHit && s.lastHit != null) { dz.fxHit = s.lastHit; fx('swoosh', dx0 + 0.9, 1.9, dyz + 0.1, 0.8); }
-    if ((s.lastBoss ?? -9) !== dz.fxBoss && s.lastBoss != null) { dz.fxBoss = s.lastBoss; burst(A.x, 0.2, A.z + 0.4, 10, [1, 2], 2.5, 5); if (guarding) { fx('grey', ARENA.x - ARENA.d + 1.2, 1.4, dyz + 0.2, 0.9); burst(ARENA.x - ARENA.d + 1.1, 1.3, dyz, 12, [0, 1]); } }
-    if (won && !dz.won) { dz.won = true; burst(A.h.group.position.x, 3.2, dyz, 40, [3, 4, 5, 2], 9, 7); fx('gold', A.h.group.position.x, 2.6, dyz, 1.8); dz.shake = 0.3; }
+    if (s.chief < dz.chief - 0.01) { const big = dz.chief - s.chief >= 10; arc(big ? 'final' : 'impact', A.h.group.position.x - 0.5, 2.1, dyz + 0.3, big ? 3.4 : 2.2, 1, big ? 0.7 : 0.5); burst(A.h.group.position.x - 0.4, 2.0, dyz, big ? 18 : 8, big ? [3, 5, 4] : [4, 3, 5]); dz.shake = Math.max(dz.shake, big ? 0.45 : 0.18); }
+    if (s.dylan < dz.dylan - 0.01) { arc(((s.chief ?? 100) < 30 ? 3 : (s.chief ?? 100) < 65 ? 2 : 1) === 1 ? 'voix' : ((s.chief ?? 100) < 30 ? 3 : (s.chief ?? 100) < 65 ? 2 : 1) === 2 ? 'electrique' : 'stress', dx0 + 0.3, 2.0, dyz + 0.3, 2.4, -1, 0.6); burst(dx0 + 0.2, 2.0, dyz, 8, [4, 5]); dz.shake = Math.max(dz.shake, 0.3); }
+    if (s.energy > (dz.energy ?? 100) + 15) arc('aura', dx0, 1.7, dyz + 0.2, 3, 1, 0.9);
+    dz.chief = s.chief; dz.dylan = s.dylan; dz.energy = s.energy;
+    if ((s.lastHit ?? -9) !== dz.fxHit && s.lastHit != null) { dz.fxHit = s.lastHit; arc('coup', dx0 + 1.1, 1.9, dyz + 0.25, 1.8, 1, 0.5); }
+    if ((s.lastBoss ?? -9) !== dz.fxBoss && s.lastBoss != null) { dz.fxBoss = s.lastBoss; burst(A.x, 0.2, A.z + 0.4, 10, [1, 2], 2.5, 5); if (guarding) { arc('choc', ARENA.x - ARENA.d + 1.2, 1.4, dyz + 0.3, 1.6, -1, 0.65); burst(ARENA.x - ARENA.d + 1.1, 1.3, dyz, 12, [0, 1]); } }
+    if (won && !dz.won) { dz.won = true; burst(A.h.group.position.x, 3.2, dyz, 40, [3, 4, 5, 2], 9, 7); arc('final', A.h.group.position.x, 2.6, dyz + 0.3, 3.6, 1, 0.8); dz.shake = 0.3; }
     if (!won) dz.won = false;
     dz.shake = Math.max(0, dz.shake - dt * 1.4); const sk = dz.shake * dz.shake * 2.2;
     // each trial won is cut into the Grand Menhir behind them at once: the lens turns to the stone, the burin bites, chips
@@ -1408,5 +1464,5 @@ export function buildVillage(campaign) {
   const fireNear = (x, z) => [...firePlaces, ...burn.lit.map((b) => [b.x, b.z, 1.6 * b.level])].reduce((m, [fx, fz, k]) => Math.max(m, Math.min(1.6, k * Math.max(0, 1 - Math.hypot(x - fx, z - fz) / 16))), 0);
   const onPath = (x, z) => Math.hypot((x - SITES.foyer.x) / 8.5, (z - SITES.foyer.z) / 5.8) < 1 || PATHS.some((pl) => P2.pathLine(pl, { step: 1 }).dist(x, z) < 1.2);
   const talkPulse = (id, d) => { const p = people[id]; if (p && !p.dying) p.talkT = Math.max(p.talkT || 0, d + 0.05); };
-  return { H, SITES, RIVER, people, hero, herds: HERD, talkPulse, accident, route, wild, burn, duelStep, weather, fireNear, riverNear, quest, deaths, bits, engraving, takeSwaps: () => swaps.splice(0), onPath, sendToAssembly, sendHome, assemblyRoster, fete, lead, arrivedAt, moving: (id) => !!people[id]?.target, sync, near: (site, r = 3.4) => { const s = SITES[site], p = H.hero.group.position; return !!s && Math.hypot(p.x - s.x, p.z - s.z) < r; }, hearth };
+  return { H, SITES, RIVER, people, hero, herds: HERD, talkPulse, accident, route, wild, burn, duelStep, duelFx: arc, weather, fireNear, riverNear, quest, deaths, bits, engraving, takeSwaps: () => swaps.splice(0), onPath, sendToAssembly, sendHome, assemblyRoster, fete, lead, arrivedAt, moving: (id) => !!people[id]?.target, sync, near: (site, r = 3.4) => { const s = SITES[site], p = H.hero.group.position; return !!s && Math.hypot(p.x - s.x, p.z - s.z) < r; }, hearth };
 }

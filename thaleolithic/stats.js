@@ -2,12 +2,12 @@
 // événement par étape : quête terminée, preuve vérifiée, erreur, mort (accident, type, victime), reprise de Dylan,
 // duel gagné ou perdu, fin de campagne. Écriture seule (la clé « anon » ne peut rien lire) ; rien n'est envoyé si la
 // configuration est vide, en capture (?capture) ou si le réseau échoue : le jeu n'attend jamais la base.
-// Schéma : supabase/schema.sql ; lecture des agrégats : stats.html (fonction thaleo_stats()).
+// Lecture des agrégats : stats.html (fonction thaleo_stats()).
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => ((Math.random() * 16) | 0).toString(16)));
 
 export function createStats(campaign, { touch = false, off = false } = {}) {
-  const SB = window.THALEO_SB || window.TALAS_SB;
+  const SB = window.THALEO_SB;
   const on = !off && !!(SB && SB.url && SB.key);
   const post = (table, row) => on ? fetch(SB.url.replace(/\/+$/, '') + '/rest/v1/' + table, { method: 'POST', keepalive: true,
     headers: { apikey: SB.key, Authorization: 'Bearer ' + SB.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(() => {}) : Promise.resolve();
