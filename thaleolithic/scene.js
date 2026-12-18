@@ -641,7 +641,8 @@ export function buildVillage(campaign) {
   // [image, width / height, mouth height from the top (0-1), resting tilt]
   const PHOTO = { alban: ['img/alban-tete.webp', 240 / 328, 0.73, 0.1], nork: ['img/ouways-tete.webp', 240 / 319, 0.73, -0.1], milena: ['img/milena-tete.webp', 240 / 270, 0.68, 0.08],
     mathilde: ['img/mathilde-tete.webp', 240 / 308, 0.67, -0.08], eliott: ['img/eliott-tete.webp', 240 / 300, 0.72, 0.1],
-    georges: ['img/georges-tete.webp', 240 / 344, 0.74, 0.09], neila: ['img/neila-tete.webp', 240 / 342, 0.77, -0.06] };
+    georges: ['img/georges-tete.webp', 240 / 344, 0.74, 0.09], neila: ['img/neila-tete.webp', 240 / 342, 0.77, -0.06],
+    mathieu: ['img/mathieu-tete.webp', 240 / 264, 0.72, 0.05] };
   // ---- the villagers -------------------------------------------------------------------------------------------------
   const lips = new THREE.CircleGeometry(1,10);
   const lipInk = new THREE.MeshStandardMaterial({color:0x49232b,roughness:1,side:THREE.DoubleSide});   // printed ink: lit and shaded like the card it is on
