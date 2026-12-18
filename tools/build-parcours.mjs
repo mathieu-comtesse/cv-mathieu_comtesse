@@ -104,7 +104,7 @@ const projets = PRO.map((t, i) => `<section class="pc-sec" data-section="${NAV[i
   ${t.tiles.map((x) => proj(x.href)).join('\n  ')}
 </section>`).join('\n\n');
 
-// la page Gains du site : son tableau de bord (tirelire, chiffres, graphique, méthode) et son tableau sont construits par ses propres scripts
+// la page Gains du site : son tableau de bord (chiffres, graphique, méthode) et son tableau sont construits par ses propres scripts
 const gains = `<section class="pc-sec pc-gx" data-section="Gains" data-color="#05080d" aria-label="Gains">
   <div class="rf rf-gx-page pc-gxwrap" data-plane data-no-piggy>
     <main class="gx-main"><section class="strip rf-tirelire" id="work" aria-label="Tirelire des gains annuels"><header class="strip-head"><h2>Tirelire des gains annuels</h2><p>Le temps libéré par les outils, valorisé au taux horaire de 104,74 €.</p></header></section></main>

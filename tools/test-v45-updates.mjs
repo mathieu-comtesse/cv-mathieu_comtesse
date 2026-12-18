@@ -13,8 +13,6 @@ page.setDefaultTimeout(120000);page.on('console',m=>{if(['error','warning'].incl
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.glb':'model/gltf-binary','.svg':'image/svg+xml','.mp3':'audio/mpeg','.woff2':'font/woff2'};
 if(!process.env.SCENE_PUBLIC_URL)await context.route('http://scene.test/**',async route=>{const u=new URL(route.request().url()),f=path.resolve(root,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));try{await route.fulfill({body:await readFile(f),contentType:types[path.extname(f)]||'application/octet-stream'});}catch{await route.fulfill({status:404,body:u.pathname});}});
 
-let releasePig;const pigGate=new Promise(resolve=>releasePig=resolve);
-await context.route('**/assets/piggy-bank-user.glb*',async route=>{await pigGate;await route.fallback();});
 try{
  await page.goto(process.env.SCENE_PUBLIC_URL||'http://scene.test/',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.getElementById('room')?.dataset.sceneReady==='true');
@@ -33,16 +31,9 @@ try{
  states.modelClick=await power();
  assert.equal(await page.locator('.room-led').count(),0);
  await page.locator('#theme').click();assert.equal((await power()).on,true);await page.locator('#theme').click();assert.equal((await power()).on,true);
- await page.locator('.annual-gains').scrollIntoViewIfNeeded();await page.locator('.piggy-status').waitFor();
- assert.equal(await page.locator('.annual-pig,.annual-coins,.pig-coin').count(),0);
- assert.equal(await page.locator('.annual-pig-wrap svg').count(),0);
- await page.screenshot({path:path.join(output,'piggy-loading.png')});
- releasePig();await page.waitForFunction(()=>document.querySelector('.annual-pig-wrap')?.dataset.piggy==='ready');
- assert.equal(await page.locator('.piggy-status').count(),0);
  const motor=page.getByRole('button',{name:'Explorer Reporteur Q18'});const motorText=await motor.innerText();
  assert.match(motorText,/4 000–5 000 rapports/);assert.match(motorText,/104 740–130 925/);
  assert.equal(await page.locator('.process-consultation-gain').count(),0);
- const annual=await page.locator('.annual-gains').innerText();assert.match(annual,/3.?194/);assert.match(annual,/postes/);assert.doesNotMatch(annual,/744.?745/);
  const cascade=await page.locator('.automation-cascade').innerText();assert.match(cascade,/invisibles/);assert.match(cascade,/points de blocage/);
  await page.screenshot({path:path.join(output,'gains.png')});
  await page.locator('.automation-cascade').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(output,'cascade.png')});
@@ -53,5 +44,5 @@ try{
  await page.setViewportSize({width:390,height:844});await soft.scrollIntoViewIfNeeded();await page.waitForTimeout(300);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:path.join(output,'info-mobile.png')});
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
- await writeFile(path.join(output,'validation-v45.json'),JSON.stringify({states,hit,motorText,annual,errors,missing},null,2));console.log('V45_UPDATES_OK');
-}finally{releasePig();await browser.close();}
+ await writeFile(path.join(output,'validation-v45.json'),JSON.stringify({states,hit,motorText,errors,missing},null,2));console.log('V45_UPDATES_OK');
+}finally{await browser.close();}

@@ -1,6 +1,5 @@
 import { createRoom } from './room.js?v=cv-light-v92';
 import { initUI } from './ui.js?v=cv-ui-34';
-import { initHome } from './home.js?v=cv-light-v22';
 initUI();
 
 const host = document.getElementById('room');
@@ -13,7 +12,6 @@ const refreshMute=()=>{muteButton.setAttribute('aria-pressed',String(sceneMuted)
 muteButton.addEventListener('click',()=>{sceneMuted=!sceneMuted;try{localStorage.setItem('scene-muted',sceneMuted?'1':'0');}catch{}refreshMute();});
 refreshMute();
 document.addEventListener('project-workshop',event=>{if(event.detail.open)roomRef?.pauseAutonomy(3600000);else roomRef?.pauseAutonomy(3000);});
-initHome();
 createRoom(host, bubble).then((room) => { window.room = room; roomRef = room; refreshMute(); }).catch((e) => {
   console.error(e);
   host.insertAdjacentHTML('beforeend', '<p class="hint">La pièce 3D ne peut pas s’afficher sur cet appareil.</p>');
