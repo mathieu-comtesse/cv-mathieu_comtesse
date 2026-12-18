@@ -627,7 +627,7 @@ export function buildVillage(campaign) {
   }
 
   // ---- real heads: a photo printed on a card and cut out with scissors (a dark cut edge behind it), set on a neck
-  // pivot so it can loll; Dylan wears his, and so do Alban, Ouways, Milena, Mathilde and Eliott. The card's bottom sits just under the neck.
+  // pivot so it can loll; Dylan wears his, and so do Alban, Ouways, Milena, Mathilde, Eliott and Georges. The card's bottom sits just under the neck.
   const photoHead = (url, HW, HH) => {
     const head = new THREE.Group(), tex = new THREE.TextureLoader().load(url); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const geo = new THREE.PlaneGeometry(HW, HH); geo.translate(0, HH / 2 - 0.12, 0);
@@ -640,7 +640,8 @@ export function buildVillage(campaign) {
   };
   // [image, width / height, mouth height from the top (0-1), resting tilt]
   const PHOTO = { alban: ['img/alban-tete.webp', 240 / 328, 0.73, 0.1], nork: ['img/ouways-tete.webp', 240 / 319, 0.73, -0.1], milena: ['img/milena-tete.webp', 240 / 270, 0.68, 0.08],
-    mathilde: ['img/mathilde-tete.webp', 240 / 308, 0.67, -0.08], eliott: ['img/eliott-tete.webp', 240 / 300, 0.72, 0.1] };
+    mathilde: ['img/mathilde-tete.webp', 240 / 308, 0.67, -0.08], eliott: ['img/eliott-tete.webp', 240 / 300, 0.72, 0.1],
+    georges: ['img/georges-tete.webp', 240 / 344, 0.74, 0.09] };
   // ---- the villagers -------------------------------------------------------------------------------------------------
   const lips = new THREE.CircleGeometry(1,10);
   const lipInk = new THREE.MeshStandardMaterial({color:0x49232b,roughness:1,side:THREE.DoubleSide});   // printed ink: lit and shaded like the card it is on
