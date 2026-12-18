@@ -11,6 +11,7 @@
 //          greniers, séchoirs), menhir taillé et cromlech, eau imprimée (rivière), voiles (crêtes du fond).
 // PLAN     une enceinte ovale de pieux autour de la place du foyer ; huttes en anneau ; sanctuaire au nord ; métiers à
 //          l'ouest, réserves à l'est ; porte au sud ; le village change avec les chapitres et les choix (STAGES).
+import { createDuelPixels } from './duel-pixels.js';
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { makeCard, clusterLayout, boxFold, paperMaterial } from 'papercraft/lib/paperkit-3d.js';
@@ -697,6 +698,16 @@ export function buildVillage(campaign) {
     g.userData.face = (n, secs = 1.5) => { held = n; holdT = secs; show(n); };
     g.userData.faceTick = (dt, walking) => { if (holdT > 0) { holdT -= dt; if (holdT <= 0) held = ''; } show(held || (walking ? 'effort' : '')); };
     const arms = [-0.46, 0.46].map((x, i) => { const s = new THREE.Group(); s.position.set(x, 1.96, 0); body.add(s); const art = (c) => P2.drawnPiece((gg, ink) => { gg.fillStyle = ink(c); D.rect(gg, -0.09, 0.12, 0.18, 0.68, 0.08); gg.fillStyle = ink(tunic); D.rect(gg, -0.12, 0.55, 0.24, 0.27, 0.08); }, { w: 0.26, h: 0.84, name: 'arm' }); card(art(skin), 430 + i, { y: -0.82, parent: s }); return s; });
+    // Les pièces d'origine pivotent uniquement pendant le geste du duel.
+    g.userData.duelPose = (hit = 0, kick = false, guard = false, jump = false, recoil = 0, won = false) => {
+      const lead = hero.pivot.scale.x < 0 ? 0 : 1, dir = lead ? 1 : -1;
+      const raised = won ? 2.5 : guard ? 1.9 : jump ? 1.1 : 0;
+      arms[lead].rotation.z = dir * (raised + (kick ? 0 : hit * 1.52) + recoil);
+      arms[1-lead].rotation.z = -dir * (raised + hit * .6 + recoil * 1.4);
+      legs[lead].rotation.z = dir * ((kick ? hit * 1.6 : hit * .37) + (jump ? .7 : 0));
+      legs[1-lead].rotation.z = -dir * (hit * .4 + (jump ? .55 : 0));
+      head.rotation.z = -.12 + dir * (recoil * .32 - hit * .15);
+    };
     const legLen = 1.2, stepLen = 1.15, R = stepLen / (2 * legLen);
     const leg = (ph, gait) => { const u = (ph / Math.PI) % 2, A = gait * R; if (u >= 1) return A * (3 - 2 * u); const e = u * u * (3 - 2 * u); return A * (2 * e - 1); };
     g.userData.stride = (walked, gait) => { g.userData.walked = walked; const ph = walked / stepLen * Math.PI, l0 = leg(ph, gait), l1 = leg(ph + Math.PI, gait); legs[0].rotation.x = -l0; legs[1].rotation.x = -l1; arms[0].rotation.x = l0 * 0.7; arms[1].rotation.x = l1 * 0.7; body.position.y = Math.abs(Math.sin(ph)) * 0.04 * gait; head.rotation.z = -0.12 + Math.sin(ph - 0.6) * 0.16 * gait; head.rotation.x = Math.abs(Math.sin(ph)) * 0.05 * gait; };
@@ -1224,6 +1235,7 @@ export function buildVillage(campaign) {
   const ARENA = { x: 1.8, z: -14.8, d: 2.5 };
   const shield = popup(...wicker(), { x: ARENA.x - ARENA.d + 1.0, z: ARENA.z + 0.45, yaw: 0, scale: 0.45 }); shield.held = true;
   const dz = { on: false, back: null, guard: false, crowd: [], shake: 0 };
+  const spells = createDuelPixels(H);
   // the duel's effects: the arcade impacts of the old fight (below) where blows land, wood chips off the shield, dust
   // under the charge, confetti at the victory, the camera shaken by the big blows; a gold paper star on each carving
   const starCard = (cols, seed, spikes = 12) => { const [pts, paint] = P2.drawnPiece((g, ink) => { cols.forEach((c, k) => { const R = 1.1 - k * 0.3, r = R * 0.45; g.fillStyle = ink(c); g.beginPath(); for (let i = 0; i < spikes * 2; i++) { const a = i / (spikes * 2) * 6.283 + k * 0.2, rr = i % 2 ? r : R * (0.8 + 0.2 * Math.sin(i * 7.1 + seed)); g.lineTo(Math.cos(a) * rr, 1.2 + Math.sin(a) * rr); } g.closePath(); g.fill(); }); }, { w: 2.6, h: 2.6, name: 'impact' }); const m = flatCard(pts, paint, seed); m.scale.setScalar(0.001); H.scene.add(m); return { m, t: 9, dur: 0.45 }; };
@@ -1295,6 +1307,7 @@ export function buildVillage(campaign) {
     const A = people.aurelien;
     shield.group.visible = !shield.held || shield.p > 0.02;
     if (active && s && !dz.on) {
+      spells.prepare();
       dz.on = true; dz.back = H.heroAt(); A.busy = true; A.target = null; if (!ARC.built) arcBuild();
       H.placeHero(ARENA.x - ARENA.d, ARENA.z);
       A.x = ARENA.x + ARENA.d; A.z = ARENA.z; A.h.group.position.x = A.x; A.h.group.position.z = A.z;
@@ -1305,45 +1318,104 @@ export function buildVillage(campaign) {
     }
     if (!dz.on) return;
     if (!active || !s) {
-      dz.on = false; dz.chief = null; A.busy = false; doll.position.set(0, 0, 0); doll.rotation.set(0, 0, 0); A.h.group.rotation.z = 0;
+      spells.clear(); doll.userData.duelPose(); H.heroFace('', 0);
+      A.mouth.visible = false; A.propG.rotation.z = 0; A.propG.position.y = A.propY;
+      dz.phase = null; dz.jumping = false; dz.carve = 0; dz.energy = null;
+      for (const effect of ARC.pool) effect.g.visible = false;
+      dz.on = false; A.busy = false; doll.position.set(0, 0, 0); doll.rotation.set(0, 0, 0); A.h.group.rotation.z = 0;
       shield.held = true; shield.set(0, 0); dz.guard = false;
       if (dz.back) H.placeHero(dz.back[0], dz.back[1]); A.target = A.home.slice(); H.unlook();
       for (const id of dz.crowd || []) { people[id].busy = false; people[id].target = people[id].home.slice(); } return;
     }
-    const t = s.t || 0, bump = (since, len) => { const u = since / len; return u >= 0 && u < 1 ? Math.sin(u * Math.PI) : 0; };
-    const hit = bump(t - (s.lastHit ?? -9), 0.3), boss = bump(t - (s.lastBoss ?? -9), 0.45), jumping = t < (s.jumpUntil ?? 0), guarding = t < (s.guardUntil ?? 0);
-    const down = s.phase === 'defeat', won = s.phase === 'victory';
-    doll.rotation.y = -hero.group.rotation.y;   // the card faces the lens: turned toward the chief it would show its edges
-    doll.position.x = hit * 1.1 - (guarding ? 0 : boss * 0.7);
-    doll.position.y = jumping ? Math.sin(Math.min(1, (s.jumpUntil - t) / 0.6) * Math.PI) * 1.6 : 0;
-    doll.rotation.z = down ? -1.35 : hit * 0.12 - (guarding ? 0 : boss * 0.4);
-    A.h.group.position.x = A.x - boss * 1.5 + hit * 0.35;
-    A.h.group.rotation.z = won ? 0.55 : boss * 0.25 - hit * 0.32;
-    if (guarding !== dz.guard) { dz.guard = guarding; shield.held = !guarding; shield.set(guarding ? 1 : 0, 0); if (guarding) H.sfx?.play('rustle'); }
-    // effects: where the blows land (read from the lives that drop), the swing, the charge, the guard, the victory
-    const hp = hero.group.position, dx0 = hp.x + doll.position.x, dyz = ARENA.z + 0.6;
-    if (dz.chief == null) { dz.chief = s.chief; dz.dylan = s.dylan; }
-    if (s.chief < dz.chief - 0.01) { const big = dz.chief - s.chief >= 10; arc(big ? 'final' : 'impact', A.h.group.position.x - 0.5, 2.1, dyz + 0.3, big ? 3.4 : 2.2, 1, big ? 0.7 : 0.5); burst(A.h.group.position.x - 0.4, 2.0, dyz, big ? 18 : 8, big ? [3, 5, 4] : [4, 3, 5]); dz.shake = Math.max(dz.shake, big ? 0.45 : 0.18); }
-    if (s.dylan < dz.dylan - 0.01) { arc(((s.chief ?? 100) < 30 ? 3 : (s.chief ?? 100) < 65 ? 2 : 1) === 1 ? 'voix' : ((s.chief ?? 100) < 30 ? 3 : (s.chief ?? 100) < 65 ? 2 : 1) === 2 ? 'electrique' : 'stress', dx0 + 0.3, 2.0, dyz + 0.3, 2.4, -1, 0.6); burst(dx0 + 0.2, 2.0, dyz, 8, [4, 5]); dz.shake = Math.max(dz.shake, 0.3); }
-    if (s.energy > (dz.energy ?? 100) + 15) arc('aura', dx0, 1.7, dyz + 0.2, 3, 1, 0.9);
-    dz.chief = s.chief; dz.dylan = s.dylan; dz.energy = s.energy;
-    if ((s.lastHit ?? -9) !== dz.fxHit && s.lastHit != null) { dz.fxHit = s.lastHit; arc('coup', dx0 + 1.1, 1.9, dyz + 0.25, 1.8, 1, 0.5); }
-    if ((s.lastBoss ?? -9) !== dz.fxBoss && s.lastBoss != null) { dz.fxBoss = s.lastBoss; burst(A.x, 0.2, A.z + 0.4, 10, [1, 2], 2.5, 5); if (guarding) { arc('choc', ARENA.x - ARENA.d + 1.2, 1.4, dyz + 0.3, 1.6, -1, 0.65); burst(ARENA.x - ARENA.d + 1.1, 1.3, dyz, 12, [0, 1]); } }
-    if (won && !dz.won) { dz.won = true; burst(A.h.group.position.x, 3.2, dyz, 40, [3, 4, 5, 2], 9, 7); arc('final', A.h.group.position.x, 2.6, dyz + 0.3, 3.6, 1, 0.8); dz.shake = 0.3; }
-    if (!won) dz.won = false;
-    dz.shake = Math.max(0, dz.shake - dt * 1.4); const sk = dz.shake * dz.shake * 2.2;
+    const t = s.t || 0, combat = s.phase === 'combat', down = s.phase === 'defeat', won = s.phase === 'victory';
+    const bump = (since, len) => since >= 0 && since < len ? Math.sin(Math.PI * since / len) : 0;
+    const hit = combat ? bump(t - (s.lastHit ?? -9), .3) : 0;
+    const boss = combat ? bump(t - (s.lastBoss ?? -9), .45) : 0;
+    const jumping = combat && t < s.jumpUntil, guarding = combat && t < s.guardUntil;
+    const left = ARENA.x - ARENA.d, right = A.x, z = ARENA.z + .45;
+    const move = s.keys === 'JJK' ? 'combo' : s.keys?.endsWith('K') ? 'pied' : 'poing';
+    if (s.phase !== dz.phase) {
+      spells.clear();
+      dz.shake = 0;
+      if (won) {
+        burst(right, 3.2, z, 40, [3, 4, 5, 2], 9, 7);
+        arc('final', right, 2.6, z + .3, 3.6, 1, .8);
+        spells.play('victoire', ARENA.x, 2.6, z, .43, 850);
+        H.heroFace('grin', 1.8);
+      } else H.heroFace(down ? 'hit' : '', .65);
+    }
+    if (combat && s.lastHit != null && t - s.lastHit < .3 && dz.fxHit !== s.lastHit) {
+      dz.fxHit = s.lastHit;
+      arc('coup', left + 1.1, 1.9, z + .25, 1.8, 1, .5);
+      if (!spells.ready()) arc('impact', right - .5, 2.1, z + .3, 2.2);
+      burst(right - .4, 2, z, 8, [4, 3, 5]);
+      spells.play(move, right - .55, 1.95, z, move === 'combo' ? .43 : .33);
+      H.heroFace('effort', move === 'poing' ? .27 : .4);
+      dz.shake = Math.max(dz.shake, move === 'combo' ? .33 : .17);
+    }
+    if (jumping && !dz.jumping) {
+      spells.play('saut', left, .15, z, .29);
+      H.heroFace('grin', .45);
+    }
+    if (guarding !== dz.guard) {
+      dz.guard = guarding; shield.held = !guarding; shield.set(guarding ? 1 : 0, 0);
+      if (guarding) {
+        H.sfx?.play('rustle');
+        spells.play('garde', left + 1.1, 1.5, z, .30);
+        H.heroFace('effort', .45);
+      }
+    }
+    // Mémoriser la défense au contact pour éviter qu'une garde tardive annule le recul.
+    if ((combat || down) && s.lastBoss != null && s.lastBoss !== dz.fxBoss && t - s.lastBoss < .45) {
+      dz.fxBoss = s.lastBoss;
+      burst(right, .2, z, 10, [1, 2], 2.5, 5);
+      dz.avoided = jumping;
+      dz.blocked = !jumping && guarding;
+      spells.play('chef', left + (dz.blocked ? 1.75 : .35), 1.0, z, jumping ? .2 : .31);
+      if (!jumping) {
+        const kind = s.chief < 30 ? 'stress' : s.chief < 65 ? 'electrique' : 'voix';
+        arc(kind, right - 1.7, 2, z + .3, 1.7, -1, .6);
+        if (guarding) {
+          arc('choc', left + 1.2, 1.4, z + .3, 1.6, -1, .65);
+          burst(left + 1.1, 1.3, z, 12, [0, 1]);
+        } else burst(left + .2, 2, z, 8, [4, 5]);
+        spells.impact(guarding);
+        dz.shake = guarding ? .23 : .46;
+        H.heroFace(guarding ? 'effort' : 'hit', guarding ? .25 : .48);
+      }
+    }
+    if (s.energy > (dz.energy ?? 100) + 15) arc('aura', left, 1.7, z + .2, 3, 1, .9);
+    dz.energy = s.energy;
+    const recoil = dz.avoided ? 0 : boss * (dz.blocked ? .16 : 1);
+    const wind = combat && s.mode === 0 ? Math.max(0, 1 - (s.bossAt - t) / .42) : 0;
+    doll.rotation.y = -hero.group.rotation.y;
+    doll.position.x = hit * 1.1 - recoil * .75;
+    doll.position.y = jumping ? bump(s.jumpUntil - t, .7) * 1.6 : 0;
+    doll.rotation.z = down ? -1.35 : hit * .12 - recoil * .4;
+    doll.userData.duelPose(hit, move === 'pied', guarding, jumping, recoil, won);
+    A.h.group.position.x = right - boss * 1.5 + hit * .35 + wind * .2;
+    A.h.group.rotation.z = won ? .55 : boss * .25 - hit * .32 - wind * .12;
+    A.propG.rotation.z = wind * .92 - boss * 1.15 + hit * .3;
+    A.propG.position.y = A.propY + wind * .4;
+    A.mouth.visible = wind > .5 || hit > .1 || boss > .1;
+    A.mouth.scale.set(.085, .03 + .07 * Math.max(wind, hit, boss), 1);
+    dz.shake = Math.max(0, dz.shake - dt * 1.5);
+    const sk = quiet.matches ? 0 : dz.shake ** 2 * 1.4;
     // each trial won is cut into the Grand Menhir behind them at once: the lens turns to the stone, the burin bites, chips
     // fly and the stone rumbles, then back to the fight
     if (!engraving.job && (s.phase === 'combat' || s.phase === 'victory' || s.phase === 'carve')) { const k = (s.cleared || []).findIndex((c, i) => c && !engraving.shown[i]);
-      if (k >= 0) { engraving.show(k, true, 1.9); dz.carve = 2.6; dz.carveK = k; H.sfx?.play('rumble', { dur: 1.4 }); H.sfx?.play('chant', { dur: 1.2 }); const c = engraving.cards[k]; c.getWorldPosition(_cw); fx('gold', _cw.x, _cw.y, _cw.z + 0.3, 1.3); burst(_cw.x, _cw.y, _cw.z + 0.2, 16, [0, 1, 2], 4, 3); } }
+      if (k >= 0) { engraving.show(k, true, 1.9); dz.carve = 2.6; dz.carveK = k; H.sfx?.play('rumble', { dur: 1.4 }); H.sfx?.play('chant', { dur: 1.2 }); const c = engraving.cards[k]; c.getWorldPosition(_cw); if (spells.ready()) spells.play('gravure', _cw.x, _cw.y, _cw.z, .3); else fx('gold', _cw.x, _cw.y, _cw.z + .3, 1.3); burst(_cw.x, _cw.y, _cw.z + 0.2, 16, [0, 1, 2], 4, 3); } }
     if (dz.carve > 0) { dz.carve -= dt; engraving.cards[dz.carveK].getWorldPosition(_cw); H.look(_cw.x, _cw.z, 17, _cw.y - 1.2); }
-    else H.look(ARENA.x + (Math.random() - 0.5) * sk, ARENA.z - 0.6 + (Math.random() - 0.5) * sk, 21);
+    else H.look(ARENA.x + Math.cos(t * 91) * sk, ARENA.z - .6 + Math.sin(t * 127) * sk, 21);
+    spells.draw(dt);
     // the duel's sounds: skin drums while they fight, a bone crack on each blow, the chief's horn as he charges
+    const rising = jumping && !dz.jumping, changed = s.phase !== dz.phase;
+    dz.phase = s.phase; dz.jumping = jumping;
     const sx = H.sfx; if (!sx) return;
     if ((s.lastHit ?? -9) !== dz.hitAt && s.lastHit != null) { dz.hitAt = s.lastHit; sx.play('hit'); }
     if ((s.lastBoss ?? -9) !== dz.bossAt && s.lastBoss != null) { dz.bossAt = s.lastBoss; sx.play('horn', { f: 82, dur: 0.6, v: 0.2 }); sx.play(guarding ? 'bone' : 'hit', guarding ? { f: 1200, v: 0.4 } : {}); }
-    if (jumping && !dz.jumping) sx.play('whoosh'); dz.jumping = jumping;
-    if (s.phase !== dz.phase) { if (s.phase === 'question') sx.play('evidence'); if (s.phase === 'victory') sx.play('chant', { dur: 2 }); if (s.phase === 'defeat') { sx.play('slide'); sx.play('log'); } dz.phase = s.phase; }
+    if (rising) sx.play('whoosh');
+    if (changed) { if (s.phase === 'question') sx.play('evidence'); if (s.phase === 'victory') sx.play('chant', { dur: 2 }); if (s.phase === 'defeat') { sx.play('slide'); sx.play('log'); } }
     if (s.phase === 'combat') { dz.beat = (dz.beat ?? 0) - dt; if (dz.beat <= 0) { dz.beat = 0.3; dz.n = (dz.n ?? 0) + 1; sx.play('drum', { f: dz.n % 4 === 0 ? 62 : dz.n % 2 ? 96 : 80, v: dz.n % 4 === 0 ? 0.32 : 0.16, slap: 0.4 }); } }
   }
 
