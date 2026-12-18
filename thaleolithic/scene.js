@@ -13,9 +13,10 @@
 //          l'ouest, réserves à l'est ; porte au sud ; le village change avec les chapitres et les choix (STAGES).
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
-import { makeCard, clusterLayout, boxFold } from 'papercraft/lib/paperkit-3d.js';
+import { makeCard, clusterLayout, boxFold, paperMaterial } from 'papercraft/lib/paperkit-3d.js';
 import { createLife } from 'papercraft/lib/paper-life.js';
 import { createHarness } from './harness.js';
+import { faceCanvas } from './dylan-face.js';
 import { MENHIR_QUEST } from './campaign.js';
 import { EVACUATION_ROUTES } from './evacuation.js';
 import { PROFILE, DEFAULT, GESTURE, PROPS, dress, dressTop } from './characters.js';
@@ -661,16 +662,35 @@ export function buildVillage(campaign) {
     const tunic = '#a0683e', sash = '#4a6a8a', skin = C.skin, hair = '#4a2a18';
     const legs = [-0.13, 0.13].map((x, i) => { const hip = new THREE.Group(); hip.position.set(x, 0.95, 0); body.add(hip); const art = (side) => P2.drawnPiece((gg, ink) => { gg.fillStyle = ink(C.skinB); D.rect(gg, -0.1, 0.2, 0.2, 0.82, 0.06); gg.fillStyle = ink('#6a4a2a'); D.rect(gg, -0.13, 0, side ? 0.36 : 0.26, 0.26, 0.08); gg.fillStyle = ink(C.bone, 'print'); D.rect(gg, -0.13, 0.22, side ? 0.36 : 0.26, 0.05); }, { w: side ? 0.5 : 0.32, h: 1.05, name: 'leg' }); card(art(false), 410 + i, { y: -0.97, parent: hip }); return hip; });
     card(P2.drawnPiece((gg, ink) => { gg.fillStyle = ink(tunic); D.poly(gg, [[-0.45, 0], [0.45, 0], [0.38, 1.3], [-0.38, 1.3]]); gg.fillStyle = ink(sash); D.poly(gg, [[-0.38, 1.25], [-0.2, 1.3], [0.42, 0.2], [0.28, 0.12]]); gg.fillStyle = ink(C.bone, 'print'); for (let k = 0; k < 5; k++) D.poly(gg, [[-0.45 + k * 0.18, 0], [-0.36 + k * 0.18, 0.16], [-0.27 + k * 0.18, 0]]); gg.fillStyle = ink(C.stoneB); D.rect(gg, -0.36, 0.35, 0.32, 0.42, 0.04); gg.fillStyle = ink(C.ink, 'print'); for (let k = 0; k < 3; k++) D.rect(gg, -0.32, 0.45 + k * 0.1, 0.24, 0.03); }, { w: 0.95, h: 1.35, name: 'tunic' }), 401, { y: 0.72 });
-    card(P2.drawnPiece((gg, ink) => { gg.fillStyle = ink(hair); D.ell(gg, 0, 0.46, 0.42, 0.4); gg.fillStyle = ink(skin); D.ell(gg, 0, 0.36, 0.34, 0.36); gg.fillStyle = ink(hair); D.poly(gg, [[-0.38, 0.55], [0.38, 0.55], [0.3, 0.75], [-0.1, 0.66], [-0.34, 0.74]]); gg.fillStyle = ink(C.ink, 'print'); D.ell(gg, -0.12, 0.36, 0.04, 0.05); D.ell(gg, 0.12, 0.36, 0.04, 0.05); gg.fillStyle = ink('#8a3a22', 'print'); D.rect(gg, -0.08, 0.18, 0.16, 0.03); }, { w: 0.9, h: 0.88, name: 'face' }), 404, { y: 1.88 });
+    // his own head, printed on a card and cut out with scissors: oversized, set askew on a neck pivot, it lolls as he walks
+    const head = new THREE.Group(); head.position.set(0, 1.98, 0.04); head.rotation.z = -0.12; body.add(head);
+    const faceTex = new THREE.TextureLoader().load('img/dylan-tete.webp'); faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 4;
+    const HW = 1.32, HH = 1.83, faceGeo = new THREE.PlaneGeometry(HW, HH); faceGeo.translate(0, HH / 2 - 0.12, 0);
+    const faceMat = paperMaterial({ map: faceTex, side: THREE.DoubleSide }); faceMat.alphaTest = 0.5;
+    const face = new THREE.Mesh(faceGeo, faceMat); face.castShadow = true; face.receiveShadow = true;
+    face.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: faceTex, alphaTest: 0.5 });
+    const cut = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ map: faceTex, color: '#1a0e0c', alphaTest: 0.5, side: THREE.DoubleSide }));   // the card's dark cut edge
+    cut.scale.set(1.045, 1.03, 1); cut.position.set(0, -0.02, -0.025); head.add(cut, face);
+    // his grotesque faces, cut paper glued on the photo: one overlay card, its print swapped by expression
+    const exprMat = paperMaterial({ side: THREE.DoubleSide }); exprMat.alphaTest = 0.5;
+    const expr = new THREE.Mesh(faceGeo, exprMat); expr.position.z = 0.012; expr.visible = false; head.add(expr);
+    const exprTex = {}; for (const n of ['effort', 'scared', 'hit', 'grin']) faceCanvas(n, 2).then((c) => { if (!c) return; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; exprTex[n] = t; });
+    let held = '', holdT = 0, shown = '';
+    const show = (n) => { if (n === shown) return; shown = n; const t = n && exprTex[n]; expr.visible = !!t; if (t) { exprMat.map = t; exprMat.needsUpdate = true; } };
+    g.userData.head = head;
+    g.userData.face = (n, secs = 1.5) => { held = n; holdT = secs; show(n); };
+    g.userData.faceTick = (dt, walking) => { if (holdT > 0) { holdT -= dt; if (holdT <= 0) held = ''; } show(held || (walking ? 'effort' : '')); };
     const arms = [-0.46, 0.46].map((x, i) => { const s = new THREE.Group(); s.position.set(x, 1.96, 0); body.add(s); const art = (c) => P2.drawnPiece((gg, ink) => { gg.fillStyle = ink(c); D.rect(gg, -0.09, 0.12, 0.18, 0.68, 0.08); gg.fillStyle = ink(tunic); D.rect(gg, -0.12, 0.55, 0.24, 0.27, 0.08); }, { w: 0.26, h: 0.84, name: 'arm' }); card(art(skin), 430 + i, { y: -0.82, parent: s }); return s; });
     const legLen = 1.2, stepLen = 1.15, R = stepLen / (2 * legLen);
     const leg = (ph, gait) => { const u = (ph / Math.PI) % 2, A = gait * R; if (u >= 1) return A * (3 - 2 * u); const e = u * u * (3 - 2 * u); return A * (2 * e - 1); };
-    g.userData.stride = (walked, gait) => { const ph = walked / stepLen * Math.PI, l0 = leg(ph, gait), l1 = leg(ph + Math.PI, gait); legs[0].rotation.x = -l0; legs[1].rotation.x = -l1; arms[0].rotation.x = l0 * 0.7; arms[1].rotation.x = l1 * 0.7; body.position.y = Math.abs(Math.sin(ph)) * 0.04 * gait; };
+    g.userData.stride = (walked, gait) => { g.userData.walked = walked; const ph = walked / stepLen * Math.PI, l0 = leg(ph, gait), l1 = leg(ph + Math.PI, gait); legs[0].rotation.x = -l0; legs[1].rotation.x = -l1; arms[0].rotation.x = l0 * 0.7; arms[1].rotation.x = l1 * 0.7; body.position.y = Math.abs(Math.sin(ph)) * 0.04 * gait; head.rotation.z = -0.12 + Math.sin(ph - 0.6) * 0.16 * gait; head.rotation.x = Math.abs(Math.sin(ph)) * 0.05 * gait; };
     return g;
   };
   const doll = dylan();
   const hero = popup(null, null, { node: doll, height: 3.1, x: 2, z: 3, sway: 0.1, scale: 1.3 });
   H.setHero(hero, { stride: doll.userData.stride, turn: 'flip' });
+  { let last = 0; H.onStep((t, dt) => { const w = doll.userData.walked ?? 0; doll.userData.faceTick(dt, Math.abs(w - last) > 0.002); last = w; }); }
+  H.heroFace = (n, secs) => doll.userData.face(n, secs);
   // ---- the beasts outside the stakes (wild.js): an attack that reaches Dylan becomes an accident of the game
   // the tribe's working grounds outside the stakes (the quarry, the hunting clearing, the bank, the gathering point, the
   // cemetery) and the trails from the gates to them are guarded: no beast goes there, nobody is attacked there. The wild
@@ -1282,7 +1302,7 @@ export function buildVillage(campaign) {
   const heroGore = [];
   function dieHero() {
     const x = hero.group.position.x, z = hero.group.position.z;
-    const face = flatCard(...deadFace, 621); face.position.set(0, 1.88, 0.1); doll.add(face); heroGore.push([doll, face]);
+    const face = flatCard(...deadFace, 621); face.position.set(0, 1.88, 0.1); doll.add(face); heroGore.push([doll, face]); doll.userData.head.visible = false;
     const splat = flatCard(...splatShape, 623); splat.rotation.x = -Math.PI / 2; splat.position.set(x, 0.03, z - 1.0); splat.scale.setScalar(0.001); H.scene.add(splat); heroGore.push([H.scene, splat]);
     const ghost = flatCard(...ghostShape, 627); ghost.position.set(x, 0.5, z); ghost.scale.setScalar(0.001); H.scene.add(ghost); heroGore.push([H.scene, ghost]);
     ACC.gore = { t: 0, splat, ghost, x, z };
@@ -1316,7 +1336,7 @@ export function buildVillage(campaign) {
     clear(quiet = false) {
       for (const h of Object.values(P)) hide(h); for (const f of fireOn) { f.group.visible = false; f.held = true; }
       const c = ACC.cur; ACC.cur = null; ACC.t = -1; if (c?.ag) c.ag.held = false; for (const t of ACC.hidden || []) t.group.visible = true; ACC.hidden = null;
-      if (c?.victim === 'dylan') { for (const [par, o] of heroGore) par.remove(o); heroGore.length = 0; ACC.gore = null; doll.rotation.set(0, 0, 0); doll.position.set(0, 0, 0); doll.scale.set(1, 1, 1); for (const f of fireOn) if (f.group.parent !== H.scene) H.scene.add(f.group); const s0 = SITES[c.spec.site] || SITES.foyer; if (!quiet) { if (c.spec.beast) H.placeHero(0, 7); else H.placeHero(s0.x, s0.z + 4.5); } }   // after a beast: back inside the gate
+      if (c?.victim === 'dylan') { for (const [par, o] of heroGore) par.remove(o); heroGore.length = 0; doll.userData.head.visible = true; ACC.gore = null; doll.rotation.set(0, 0, 0); doll.position.set(0, 0, 0); doll.scale.set(1, 1, 1); for (const f of fireOn) if (f.group.parent !== H.scene) H.scene.add(f.group); const s0 = SITES[c.spec.site] || SITES.foyer; if (!quiet) { if (c.spec.beast) H.placeHero(0, 7); else H.placeHero(s0.x, s0.z + 4.5); } }   // after a beast: back inside the gate
       else if (c && !ACC.killed) { const p = people[c.victim]; p.acting = false; p.busy = false; p.target = p.home.slice(); }
     },
   };
