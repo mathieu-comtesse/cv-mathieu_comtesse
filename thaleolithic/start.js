@@ -44,7 +44,7 @@ training.addEventListener('click', async () => {
   }
 });
 
-import('./main.js?v=tetes-4').then(() => {
+import('./main.js?v=tetes-5').then(() => {
   ready = true;
   indicate('');
   if (queued) play.click();
