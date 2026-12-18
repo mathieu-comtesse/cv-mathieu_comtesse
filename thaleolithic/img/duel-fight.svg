@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-39 -42 430 196">
+  <title>Fight</title>
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#ff422a"/><stop offset=".23" stop-color="#ff2927"/>
+      <stop offset=".52" stop-color="#ef0011"/><stop offset=".78" stop-color="#b00018"/><stop offset="1" stop-color="#fd141f"/>
+    </linearGradient>
+    <g id="letters" fill-rule="evenodd">
+    <path transform="translate(0 -4) rotate(-4 32 50) scale(1 1.08)" d="M-20 -26 Q4 -2 28 -3 L44 -5 37 2 56 -6 71 -11 58 22 51 15 33 16 31 44 44 41 54 31 51 62 42 57 30 60 29 82 35 79 4 128 10 94 9 66 0 71 8 53 9 20 -3 26 3 12Z"/>
+    <path transform="translate(68 6) rotate(2 17 50) scale(1 0.94)" d="M-4 5 L14 -3 18 -16 23 -4 39 1 29 14 27 42 32 40 27 50 26 83 32 91 17 102 11 113 9 103 -3 93 4 82 6 16Z"/>
+    <path transform="translate(109 -1) rotate(-3 38 50) scale(1 1.03)" d="M70 1 L62 32 51 18 37 12 26 19 24 72 42 86 48 82 49 58 31 66 40 43 75 37 70 48 70 86 78 100 59 94 40 107 4 87 1 55 -4 59 1 48 2 19 34 -6 56 1 75 -10Z"/>
+    <path transform="translate(192 3) rotate(2 37 50) scale(1 0.97)" d="M-6 4 L18 -14 30 0 25 10 24 43 48 38 47 10 40 3 66 -10 78 -4 70 9 69 36 77 30 69 47 70 89 78 96 53 113 42 99 48 87 47 56 24 62 23 85 29 89 8 115 -3 97 2 85 1 64 -4 70 1 53 2 13Z"/>
+    <path transform="translate(273 -5) rotate(3 40 50) scale(1 1.07)" d="M-3 -14 Q11 0 32 -3L28 2 45 -4 L75 -9 95 -24 77 7 82 4 69 29 61 14 49 17 47 86 55 96 39 92 43 125 20 93 26 81 25 19 12 18 -3 32 1 12Z"/>
+    </g>
+    <clipPath id="face">
+    <path clip-rule="evenodd" transform="translate(0 -4) rotate(-4 32 50) scale(1 1.08)" d="M-20 -26 Q4 -2 28 -3 L44 -5 37 2 56 -6 71 -11 58 22 51 15 33 16 31 44 44 41 54 31 51 62 42 57 30 60 29 82 35 79 4 128 10 94 9 66 0 71 8 53 9 20 -3 26 3 12Z"/>
+    <path clip-rule="evenodd" transform="translate(68 6) rotate(2 17 50) scale(1 0.94)" d="M-4 5 L14 -3 18 -16 23 -4 39 1 29 14 27 42 32 40 27 50 26 83 32 91 17 102 11 113 9 103 -3 93 4 82 6 16Z"/>
+    <path clip-rule="evenodd" transform="translate(109 -1) rotate(-3 38 50) scale(1 1.03)" d="M70 1 L62 32 51 18 37 12 26 19 24 72 42 86 48 82 49 58 31 66 40 43 75 37 70 48 70 86 78 100 59 94 40 107 4 87 1 55 -4 59 1 48 2 19 34 -6 56 1 75 -10Z"/>
+    <path clip-rule="evenodd" transform="translate(192 3) rotate(2 37 50) scale(1 0.97)" d="M-6 4 L18 -14 30 0 25 10 24 43 48 38 47 10 40 3 66 -10 78 -4 70 9 69 36 77 30 69 47 70 89 78 96 53 113 42 99 48 87 47 56 24 62 23 85 29 89 8 115 -3 97 2 85 1 64 -4 70 1 53 2 13Z"/>
+    <path clip-rule="evenodd" transform="translate(273 -5) rotate(3 40 50) scale(1 1.07)" d="M-3 -14 Q11 0 32 -3L28 2 45 -4 L75 -9 95 -24 77 7 82 4 69 29 61 14 49 17 47 86 55 96 39 92 43 125 20 93 26 81 25 19 12 18 -3 32 1 12Z"/>
+    </clipPath>
+    <clipPath id="upper"><path d="M-50 -50H402V10L-50 89Z"/></clipPath>
+    <clipPath id="lower"><path d="M-50 92L402 13V165H-50Z"/></clipPath>
+  </defs>
+  <g transform="translate(5) skewX(-5)" stroke-linejoin="round">
+    <path d="M200 126l4 -2 0 2ZM302 -12l3 -10 0 7ZM253 119l5 -4 0 3ZM366 -10l3 -9 0 7ZM-12 118l3 -5 0 4ZM172 -9l2 -7 0 5ZM141 120l2 -4 0 3ZM72 -18l2 -3 0 3ZM163 104l5 -9 0 7ZM213 -11l2 -8 0 6ZM7 109l2 -3 0 3ZM64 -7l3 -6 0 5ZM21 105l3 -8 0 6ZM82 -25l3 -8 0 6ZM150 125l2 -9 0 7ZM280 -3l5 -4 0 3ZM84 114l3 -3 0 3ZM129 -9l4 -11 0 8ZM332 104l3 -11 0 8ZM203 -6l4 -12 0 9ZM196 120l2 -7 0 5ZM316 -13l4 -6 0 5ZM310 125l4 -11 0 8ZM205 -16l4 -10 0 7ZM60 110l5 -4 0 3ZM343 -18l3 -11 0 8ZM371 115l2 -12 0 9ZM51 -14l5 -12 0 9ZM170 115l3 -6 0 5ZM176 -7l4 -7 0 5ZM237 108l2 -3 0 3ZM243 -5l4 -11 0 8ZM320 122l5 -3 0 3ZM175 -13l3 -6 0 5ZM8 124l4 -2 0 2ZM121 -20l5 -2 0 2ZM137 118l5 -12 0 9ZM6 -6l2 -11 0 8ZM283 106l5 -10 0 7ZM14 -6l2 -7 0 5ZM13 117l4 -8 0 6ZM-17 -7l2 -4 0 3ZM269 105l2 -10 0 7ZM149 -10l4 -2 0 2ZM21 116l5 -4 0 3ZM-21 -23l3 -3 0 3ZM329 120l5 -5 0 4ZM-25 -15l5 -11 0 8ZM39 116l5 -9 0 7ZM361 -23l2 -10 0 7Z" fill="#f5231a" stroke="#26050e" stroke-width="1"/>
+    <defs><g id="carved">
+    <use xlink:href="#letters" transform="translate(1 5)" stroke="#16060e" stroke-width="9"/>
+    <use xlink:href="#letters" stroke="#18070f" stroke-width="9"/>
+    <use xlink:href="#letters" transform="translate(0 2)" stroke="#740018" stroke-width="4"/>
+    <use xlink:href="#letters" stroke="#ff935e" stroke-width="2.3"/>
+    <use xlink:href="#letters" fill="url(#red)"/>
+    <g clip-path="url(#face)">
+      <use xlink:href="#letters" fill="none" stroke="#800015" stroke-width="3" transform="translate(-1 -2)"/>
+      <g fill="#ff7453">
+    <path transform="translate(0 -4) rotate(-4 32 50) scale(1 1.08)" d="M11 5L24 15 14 95 14 18Z M32 48L49 42 44 48Z"/>
+    <path transform="translate(68 6) rotate(2 17 50) scale(1 0.94)" d="M6 6L17 2 11 80 10 13Z M14 96L23 80 22 89Z"/>
+    <path transform="translate(109 -1) rotate(-3 38 50) scale(1 1.03)" d="M8 21L31 1 13 21 9 74Z M10 83L36 94 41 101Z M45 47L66 43 54 51 53 70 52 50Z"/>
+    <path transform="translate(192 3) rotate(2 37 50) scale(1 0.97)" d="M6 8L18 -2 9 50Z M53 10L63 1 53 84Z M13 57L46 44 27 55Z"/>
+    <path transform="translate(273 -5) rotate(3 40 50) scale(1 1.07)" d="M5 0Q24 6 69 -4L56 3 12 8 6 17Z M31 17L41 13 32 85Z"/>
+      </g>
+      <path d="M36 48l5 -7 -3 3ZM12 25l6 -6 -4 2ZM13 45l8 -6 -6 1ZM60 18l3 -8 -4 2ZM61 57l10 -6 -5 1ZM16 3l13 -11 -6 1ZM12 64l3 -12 -5 2ZM9 94l11 -4 -5 3ZM23 102l8 -4 -2 2ZM51 33l7 -6 -5 2ZM30 30l10 -7 -4 3ZM35 72l3 -6 -4 3ZM42 29l12 -4 -5 1ZM28 13l4 -4 -5 1ZM28 33l13 -10 -4 2ZM80 100l8 -14 -5 1ZM72 62l13 -6 -3 1ZM96 62l11 -7 -5 3ZM78 42l3 -13 -6 1ZM101 39l12 -8 -6 1ZM89 45l5 -12 -5 1ZM89 79l13 -14 -6 1ZM96 38l9 -4 -6 2ZM70 22l14 -15 -4 3ZM77 101l8 -10 -4 2ZM80 22l5 -8 -3 1ZM73 62l4 -15 -6 2ZM93 71l14 -5 -3 2ZM73 105l12 -15 -6 2ZM70 27l10 -11 -3 1ZM126 38l13 -14 -2 3ZM116 4l13 -7 -3 1ZM159 34l5 -12 -3 3ZM160 43l13 -4 -4 3ZM121 47l5 -11 -2 3ZM179 62l8 -11 -3 3ZM168 -3l6 -5 -5 2ZM127 75l11 -13 -2 2ZM135 61l7 -9 -3 3ZM118 55l3 -10 -2 1ZM109 53l7 -12 -5 2ZM114 53l12 -15 -5 2ZM146 8l5 -7 -6 3ZM178 2l9 -13 -2 1ZM144 34l12 -13 -4 1ZM233 87l5 -8 -5 1ZM208 64l6 -13 -2 2ZM251 65l4 -4 -4 1ZM211 34l3 -4 -2 1ZM254 19l13 -13 -6 3ZM255 81l13 -6 -5 1ZM228 101l9 -4 -4 3ZM212 30l5 -5 -3 3ZM220 29l14 -9 -5 3ZM235 1l7 -6 -6 1ZM231 48l12 -9 -5 2ZM202 51l10 -14 -5 3ZM206 81l14 -13 -2 1ZM258 60l7 -14 -4 1ZM247 44l3 -15 -6 2ZM324 35l9 -14 -4 1ZM275 -4l4 -7 -3 2ZM302 14l14 -13 -3 1ZM315 54l8 -8 -6 2ZM308 12l4 -4 -6 2ZM291 17l12 -9 -5 2ZM327 15l7 -4 -2 1ZM348 2l6 -13 -2 3ZM347 82l8 -5 -5 3ZM319 7l10 -11 -5 2ZM280 68l13 -10 -5 3ZM324 76l7 -5 -5 1ZM324 65l8 -13 -2 2ZM337 37l10 -6 -4 2ZM278 42l4 -14 -2 2Z" fill="#530019" opacity=".8"/>
+      <path d="M-18 37L80 18 36 31 53 26Z M-15 111L89 67 34 95 46 86Z M256 87l142 -37 -68 23 11 -6Z" transform="translate(0 1.5)" fill="#ff955d"/>
+      <path d="M-18 37L80 18 36 31 53 26Z M-15 111L89 67 34 95 46 86Z M256 87l142 -37 -68 23 11 -6Z" fill="#180611"/>
+    </g>
+    </g></defs>
+    <use xlink:href="#carved" clip-path="url(#upper)" transform="translate(3)"/>
+    <use xlink:href="#carved" clip-path="url(#lower)" transform="translate(-3)"/>
+  </g>
+</svg>

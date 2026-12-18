@@ -1370,6 +1370,9 @@ export function createUI(campaign, world) {
       fightEl.innerHTML = `<div class="fbar l"><b class="who">Dylan</b><div class="life"><s></s><i></i></div><div class="nrg"><i></i></div><span class="face">D</span></div>
         <div class="fmid"><p class="pips"></p><small>Épreuves</small></div>
         <div class="fbar r"><b class="who">Aurélien</b><div class="life"><s></s><i></i></div><span class="face">A</span></div>
+        <img class="duel-word fight" src="img/duel-fight.svg" alt="Fight" lang="en">
+        <img class="duel-word victory" src="img/duel-victory.svg" alt="Victory" lang="en">
+        <img class="duel-word defeat" src="img/duel-defeat.svg" alt="Defeat" lang="en">
         <p class="call"></p><p class="line"></p>
         <div class="fpad"><div class="moves"></div><div class="go-row"></div></div>`;
       const mv = fightEl.querySelector('.moves');
@@ -1395,6 +1398,7 @@ export function createUI(campaign, world) {
   }
   function renderDuel() {
     const d = campaign.duel, s = d.s; if (!s) return close();
+    if (fightEl.dataset.phase !== s.phase) fightEl.dataset.phase = s.phase;
     const fighting = s.phase === 'combat' || s.phase === 'defeat' || s.phase === 'victory' || s.phase === 'carve';
     root.classList.toggle('away', fighting); root.classList.toggle('full', !fighting); fightEl.hidden = !fighting; document.body.classList.add('dueling');
     if (fighting) { fightHud(s); body.innerHTML = ''; return; }
