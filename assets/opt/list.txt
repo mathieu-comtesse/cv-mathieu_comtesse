@@ -26,8 +26,6 @@ mx-master-user-v43.glb
 nb992-fitted-v27.glb
 nb992.glb
 olivetti-user-v41.glb
-one-euro-coin-user.glb
-piggy-bank-user.glb
 post-it-user-v49.glb
 power-plugs.glb
 powerstrip-user-v43.glb
