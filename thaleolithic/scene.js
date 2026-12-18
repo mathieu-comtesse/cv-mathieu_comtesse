@@ -626,6 +626,21 @@ export function buildVillage(campaign) {
     return pts.filter((q, i) => { if (i === 0 || i === pts.length - 1) return true; const a = pts[i - 1], c = pts[i + 1], ux = q[0] - a[0], uz = q[1] - a[1], vx = c[0] - q[0], vz = c[1] - q[1]; return Math.abs(ux * vz - uz * vx) > 0.25 * Math.hypot(ux, uz) * Math.hypot(vx, vz) * 0.2 + 0.05 || !clear(a, c); });   // a point is dropped only if the shortcut is clear
   }
 
+  // ---- real heads: a photo printed on a card and cut out with scissors (a dark cut edge behind it), set on a neck
+  // pivot so it can loll; Dylan wears his, and so do Alban, Ouways, Milena, Mathilde and Eliott. The card's bottom sits just under the neck.
+  const photoHead = (url, HW, HH) => {
+    const head = new THREE.Group(), tex = new THREE.TextureLoader().load(url); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const geo = new THREE.PlaneGeometry(HW, HH); geo.translate(0, HH / 2 - 0.12, 0);
+    const mat = paperMaterial({ map: tex, side: THREE.DoubleSide }); mat.alphaTest = 0.5;
+    const face = new THREE.Mesh(geo, mat); face.castShadow = true; face.receiveShadow = true;
+    face.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+    const cut = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, color: '#1a0e0c', alphaTest: 0.5, side: THREE.DoubleSide }));   // the card's dark cut edge
+    cut.scale.set(1.045, 1.03, 1); cut.position.set(0, -0.02, -0.025); head.add(cut, face);
+    return { head, geo };
+  };
+  // [image, width / height, mouth height from the top (0-1), resting tilt]
+  const PHOTO = { alban: ['img/alban-tete.webp', 240 / 328, 0.73, 0.1], nork: ['img/ouways-tete.webp', 240 / 319, 0.73, -0.1], milena: ['img/milena-tete.webp', 240 / 270, 0.68, 0.08],
+    mathilde: ['img/mathilde-tete.webp', 240 / 308, 0.67, -0.08], eliott: ['img/eliott-tete.webp', 240 / 300, 0.72, 0.1] };
   // ---- the villagers -------------------------------------------------------------------------------------------------
   const lips = new THREE.CircleGeometry(1,10);
   const lipInk = new THREE.MeshStandardMaterial({color:0x49232b,roughness:1,side:THREE.DoubleSide});   // printed ink: lit and shaded like the card it is on
@@ -639,6 +654,11 @@ export function buildVillage(campaign) {
     p.mouth.position.set(0,2.18*tall,.055);
     p.mouth.visible = false;
     h.pivot.add(p.mouth);
+    if (PHOTO[id]) {   // the photo head over the printed one; the talking lips move on to the photo's mouth
+      const [url, aspect, mv, tilt] = PHOTO[id], HW = 1.2, HH = HW / aspect, { head } = photoHead(url, HW, HH);
+      head.position.set(0, 2.0 * tall, 0.06); head.rotation.z = tilt; h.pivot.add(head); p.head = head; p.headTilt = tilt;
+      p.mouth.position.set(0, HH * (1 - mv) - 0.12, 0.02); head.add(p.mouth);
+    }
     if (pr.prop) {   // the accessory turns about the right hand
       const A = PROPS[pr.prop], [ppts, ppaint] = P2.drawnPiece((g, ink) => A.draw(g, ink, D, P2, C), { w: A.w + 0.4, h: A.h + 1.6, name: 'prop ' + pr.prop }), card = makeCard(ppts, { paint: ppaint, paper: H.paper, thickness: 0.04, edgeWidth: 0.03, pxPerUnit: 56, seed: 800 + p.seed * 10, back: 'mirror', folds: [] });
       const g = new THREE.Group(); g.position.set(0.6, 1.5 * tall, 0.05); g.add(card); h.pivot.add(g); p.propG = g; p.propY = g.position.y;
@@ -664,13 +684,7 @@ export function buildVillage(campaign) {
     card(P2.drawnPiece((gg, ink) => { gg.fillStyle = ink(tunic); D.poly(gg, [[-0.45, 0], [0.45, 0], [0.38, 1.3], [-0.38, 1.3]]); gg.fillStyle = ink(sash); D.poly(gg, [[-0.38, 1.25], [-0.2, 1.3], [0.42, 0.2], [0.28, 0.12]]); gg.fillStyle = ink(C.bone, 'print'); for (let k = 0; k < 5; k++) D.poly(gg, [[-0.45 + k * 0.18, 0], [-0.36 + k * 0.18, 0.16], [-0.27 + k * 0.18, 0]]); gg.fillStyle = ink(C.stoneB); D.rect(gg, -0.36, 0.35, 0.32, 0.42, 0.04); gg.fillStyle = ink(C.ink, 'print'); for (let k = 0; k < 3; k++) D.rect(gg, -0.32, 0.45 + k * 0.1, 0.24, 0.03); }, { w: 0.95, h: 1.35, name: 'tunic' }), 401, { y: 0.72 });
     // his own head, printed on a card and cut out with scissors: oversized, set askew on a neck pivot, it lolls as he walks
     const head = new THREE.Group(); head.position.set(0, 1.98, 0.04); head.rotation.z = -0.12; body.add(head);
-    const faceTex = new THREE.TextureLoader().load('img/dylan-tete.webp'); faceTex.colorSpace = THREE.SRGBColorSpace; faceTex.anisotropy = 4;
-    const HW = 1.32, HH = 1.83, faceGeo = new THREE.PlaneGeometry(HW, HH); faceGeo.translate(0, HH / 2 - 0.12, 0);
-    const faceMat = paperMaterial({ map: faceTex, side: THREE.DoubleSide }); faceMat.alphaTest = 0.5;
-    const face = new THREE.Mesh(faceGeo, faceMat); face.castShadow = true; face.receiveShadow = true;
-    face.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: faceTex, alphaTest: 0.5 });
-    const cut = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ map: faceTex, color: '#1a0e0c', alphaTest: 0.5, side: THREE.DoubleSide }));   // the card's dark cut edge
-    cut.scale.set(1.045, 1.03, 1); cut.position.set(0, -0.02, -0.025); head.add(cut, face);
+    const HW = 1.32, HH = 1.83, { head: ph, geo: faceGeo } = photoHead('img/dylan-tete.webp', HW, HH); head.add(ph);
     // his grotesque faces, cut paper glued on the photo: one overlay card, its print swapped by expression
     const exprMat = paperMaterial({ side: THREE.DoubleSide }); exprMat.alphaTest = 0.5;
     const expr = new THREE.Mesh(faceGeo, exprMat); expr.position.z = 0.012; expr.visible = false; head.add(expr);
@@ -893,7 +907,7 @@ export function buildVillage(campaign) {
   const bitMats = ['#b8202a', '#8e1a22', '#d84a3a', '#e0a24a'].map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 1, side: THREE.DoubleSide }));
   function die(id, animate) {
     const p = people[id], h = p.h, d = { t: animate ? 0 : 9, parts: [] }; deaths.set(id, d); p.dying = d; p.busy = true; p.target = null; h.held = true;
-    const face = flatCard(...deadFace, 611); face.position.set(0, 2.0 * (id === 'petit_os' ? 0.7 : 1), 0.06); h.pivot.add(face); d.parts.push([h.pivot, face]);
+    const face = flatCard(...deadFace, 611); face.position.set(0, 2.0 * (id === 'petit_os' ? 0.7 : 1), 0.06); h.pivot.add(face); d.parts.push([h.pivot, face]); if (p.head) p.head.visible = false;
     const splat = flatCard(...splatShape, 613); splat.rotation.x = -Math.PI / 2; splat.position.set(p.x, 0.03, p.z - 1.0); splat.scale.setScalar(animate ? 0.001 : 1); H.scene.add(splat); d.splat = splat; d.parts.push([H.scene, splat]);
     if (!animate) { h.reset(0); return; }
     const ghost = flatCard(...ghostShape, 617); ghost.position.set(p.x, 0.5, p.z); ghost.scale.setScalar(0.001); H.scene.add(ghost); d.ghost = ghost; d.parts.push([H.scene, ghost]);
@@ -909,7 +923,7 @@ export function buildVillage(campaign) {
   function revive(id) {
     const p = people[id], d = deaths.get(id); deaths.delete(id);
     for (const [par, o] of d.parts) par.remove(o);
-    p.dying = null; p.busy = false; p.acting = false; p.h.held = false; p.h.group.rotation.z = 0; p.h.group.scale.set(1, 1, 1); p.h.set(1, 0);
+    if (p.head) p.head.visible = true; p.dying = null; p.busy = false; p.acting = false; p.h.held = false; p.h.group.rotation.z = 0; p.h.group.scale.set(1, 1, 1); p.h.set(1, 0);
   }
   // ---- the Grand Menhir engraved: the duel's five decisions cut into its face, one after the other, each a sunken
   // plaque with a pale edge and dark grooves: a hand over the flame (5.1), the policy tablet (5.2), the three roles
@@ -1105,6 +1119,7 @@ export function buildVillage(campaign) {
       flipTo(p.face); p.gait = (p.gait || 0) + (1 - (p.gait || 0)) * Math.min(1, dt * 16);   // the stride grows in, never snaps
       h.group.position.y = p.y0 + pr.hop * p.gait * Math.abs(Math.sin(p.ph)); h.group.rotation.z = (pr.rock * Math.sin(p.ph) - pr.lean * p.face) * p.gait; h.group.rotation.x = 0;
       if (p.propG) p.propG.rotation.z = 0.12 * Math.sin(p.ph) * (pr.prop === 'beam' ? 0.3 : 1);
+      if (p.head) p.head.rotation.z = p.headTilt + Math.sin(p.ph - 0.6) * 0.16 * p.gait;
     }
   });
 
