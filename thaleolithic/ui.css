@@ -299,20 +299,22 @@
      round in big cut letters, the moves at the bottom */
   #fight { position: fixed; inset: 0; z-index: 5; pointer-events: none; font: 400 15px/1.2 var(--caps); color: #fbf1de; }
   #fight > * { pointer-events: auto; }
-  /* Le trait traverse l'écran à l'entrée de la phase, puis laisse place au titre de l'épreuve. */
+  /* L'annonce frappe au centre, puis s'efface en diagonale avant le titre de l'épreuve. */
   #fight .duel-word {
     display: none; position: absolute; pointer-events: none; left: 50%; top: 41%;
-    width: min(78vw, 58vh, 550px); height: min(26vh, 260px); object-fit: contain;
-    transform: translate(-50%, -50%); filter: drop-shadow(0 4px 2px #32131c66);
+    width: min(86vw, 74vh, 660px); height: min(29vh, 280px); object-fit: contain;
+    transform: translate(-50%, -50%); filter: drop-shadow(0 4px 3px #21000db3);
   }
   #fight[data-phase="combat"] .fight, #fight[data-phase="victory"] .victory, #fight[data-phase="defeat"] .defeat {
     display: block; animation: duel-ink .85s ease-out both;
   }
   #fight:is([data-phase="combat"], [data-phase="victory"], [data-phase="defeat"]) .call.pop { animation-delay: .78s; }
   @keyframes duel-ink {
-    0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: translate(-55%, -47%) scale(1.13); }
-    24%, 79% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translate(-50%, -50%); opacity: 1; }
-    100% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 88% 100%); transform: translate(-45%, -53%); opacity: 0; }
+    0% { transform: translate(-50%, -50%) rotate(-5deg) scale(1.45); opacity: 0; }
+    12% { transform: translate(-50%, -48%) scale(.91, .86); opacity: 1; }
+    21% { transform: translate(-50%, -51%) scale(1.04); }
+    31%, 79% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translate(-50%, -50%); opacity: 1; }
+    100% { clip-path: polygon(0 66%, 100% 29%, 100% 29%, 0 66%); transform: translate(-50%, -50%) scaleX(1.14); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     #fight[data-phase] .duel-word { animation-name: duel-hold; }
