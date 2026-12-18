@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-81 -32 287 179">
+  <title>Fight</title>
+  <defs>
+  <g id="ink" fill-rule="nonzero" transform="matrix(1 -.225 -.32 1 0 0)">
+    <path transform="translate(0 0)" d="M-31 34Q-9 13 54 8L75 5L69 16C44 17 2 20 -28 38Z M17 17L31 12C24 43 23 85 25 106L11 114Q11 54 17 17Z M-8 71Q7 53 54 49L49 59Q16 60 -6 75Z M-31 127Q-5 110 36 102L32 110Q7 115 -32 132Z"/>
+    <path transform="translate(55 0)" d="M-6 79L5 57L14 56L9 89L27 77L27 81L5 102L0 99L4 73L-4 82Z M6 48L9 35L19 32L15 45Z"/>
+    <path transform="translate(77 0)" d="M31 63C27 56 9 81 10 92Q19 88 30 65L35 71Q14 105 3 102C-7 93 13 52 29 54Q36 54 35 64Z M31 62L41 56Q38 72 35 86L51 76L51 81L34 94C31 125 23 151 7 151C-12 148 -5 122 25 94L27 83ZM24 103C11 118 -2 144 7 141Q18 137 24 103Z"/>
+    <path transform="translate(122 0)" d="M0 99Q8 25 19 6L23 9L11 80C19 69 34 52 39 55Q41 58 30 90L47 77L48 82L26 102L20 98L27 73Q14 85 9 99Z"/>
+    <path transform="translate(165 0)" d="M13 99L6 102Q3 98 11 45L19 28L24 25Q15 62 15 91L33 79L34 84Z M-11 58Q5 48 50 46L44 54L-11 63Z"/>
+  </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#ink" transform="translate(1 4)" stroke="#25111e" stroke-width="5"/>
+    <use xlink:href="#ink" transform="translate(0 2.5)" stroke="#922b18" stroke-width="4"/>
+    <use xlink:href="#ink" fill="#fff1ce" stroke="#291520" stroke-width="3.3"/>
+    <use xlink:href="#ink" fill="#fff1ce"/>
+  </g>
+</svg>

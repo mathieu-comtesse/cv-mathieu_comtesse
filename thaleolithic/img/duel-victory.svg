@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-44 -22 303 141">
+  <title>Victory</title>
+  <defs>
+  <g id="ink" fill-rule="nonzero" transform="matrix(1 -.225 -.32 1 0 0)">
+    <path transform="translate(0 0)" d="M-26 35Q-5 12 38 6L34 16L20 21C19 46 22 70 26 91C34 62 47 21 67 0L72 1C50 37 39 83 32 109L19 116C12 92 6 54 8 24L-23 39Z"/>
+    <path transform="translate(60 0)" d="M-6 79L5 57L14 56L9 89L27 77L27 81L5 102L0 99L4 73L-4 82Z M6 48L9 35L19 32L15 45Z"/>
+    <path transform="translate(82 0)" d="M31 68L23 72L25 63C15 68 6 92 12 93Q22 93 41 74L42 79Q20 104 6 102C-10 97 11 56 29 54Q36 54 31 68Z"/>
+    <path transform="translate(117 0)" d="M13 99L6 102Q3 98 11 45L19 28L24 25Q15 62 15 91L33 79L34 84Z M-11 58Q5 48 50 46L44 54L-11 63Z"/>
+    <path transform="translate(145 0)" d="M26 58Q43 50 46 49L42 57L34 62C41 77 19 106 6 102C-9 99 5 61 24 54L28 54ZM24 65C17 64 3 96 12 94C19 93 32 71 24 65Z"/>
+    <path transform="translate(185 0)" d="M-3 81Q1 73 5 60L15 55L12 75Q24 54 33 53L32 65Q17 66 10 98L0 102L5 75L-2 84Z"/>
+    <path transform="translate(219 0)" d="M4 61L15 54L10 88Q26 73 32 56L42 53L35 87L59 78L58 83L33 96Q30 117 28 143L16 134L25 95L26 80Q5 107 0 100Q-2 94 4 61Z"/>
+  </g>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#ink" transform="translate(1 4)" stroke="#25111e" stroke-width="5"/>
+    <use xlink:href="#ink" transform="translate(0 2.5)" stroke="#a45414" stroke-width="4"/>
+    <use xlink:href="#ink" fill="#fff1ce" stroke="#291520" stroke-width="3.3"/>
+    <use xlink:href="#ink" fill="#fff1ce"/>
+  </g>
+</svg>
