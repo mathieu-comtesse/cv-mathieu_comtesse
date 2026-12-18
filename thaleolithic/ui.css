@@ -299,6 +299,27 @@
      round in big cut letters, the moves at the bottom */
   #fight { position: fixed; inset: 0; z-index: 5; pointer-events: none; font: 400 15px/1.2 var(--caps); color: #fbf1de; }
   #fight > * { pointer-events: auto; }
+  /* Le trait traverse l'écran à l'entrée de la phase, puis laisse place au titre de l'épreuve. */
+  #fight .duel-word {
+    display: none; position: absolute; pointer-events: none; left: 50%; top: 41%;
+    width: min(78vw, 58vh, 550px); height: min(26vh, 260px); object-fit: contain;
+    transform: translate(-50%, -50%); filter: drop-shadow(0 4px 2px #32131c66);
+  }
+  #fight[data-phase="combat"] .fight, #fight[data-phase="victory"] .victory, #fight[data-phase="defeat"] .defeat {
+    display: block; animation: duel-ink .85s ease-out both;
+  }
+  #fight:is([data-phase="combat"], [data-phase="victory"], [data-phase="defeat"]) .call.pop { animation-delay: .78s; }
+  @keyframes duel-ink {
+    0% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transform: translate(-55%, -47%) scale(1.13); }
+    24%, 79% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translate(-50%, -50%); opacity: 1; }
+    100% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 88% 100%); transform: translate(-45%, -53%); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #fight[data-phase] .duel-word { animation-name: duel-hold; }
+    #fight[data-phase] .call.pop { animation-name: duel-banner; animation-duration: .08s; animation-timing-function: linear; }
+  }
+  @keyframes duel-hold { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes duel-banner { from { opacity: 0; } to { opacity: 1; } }
   #fight .fbar { position: absolute; top: max(16px, env(safe-area-inset-top)); width: min(38vw, 440px); padding-top: 4px; }
   #fight .fbar.l { left: 86px; } #fight .fbar.r { right: 86px; text-align: right; }
   #fight .who { display: inline-block; margin-bottom: 5px; padding: 3px 12px 4px; font: 400 19px/1 var(--title); letter-spacing: .04em; background: var(--blood-t, none) #2a1a1e; border-radius: 10px 3px 12px 4px; box-shadow: var(--cut); transform: rotate(-1.5deg); }
