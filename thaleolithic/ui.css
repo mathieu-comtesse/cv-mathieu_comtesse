@@ -299,6 +299,29 @@
      round in big cut letters, the moves at the bottom */
   #fight { position: fixed; inset: 0; z-index: 5; pointer-events: none; font: 400 15px/1.2 var(--caps); color: #fbf1de; }
   #fight > * { pointer-events: auto; }
+  /* L'annonce frappe au centre, puis s'efface en diagonale avant le titre de l'épreuve. */
+  #fight .duel-word {
+    display: none; position: absolute; pointer-events: none; left: 50%; top: 41%;
+    width: min(86vw, 74vh, 660px); height: min(29vh, 280px); object-fit: contain;
+    transform: translate(-50%, -50%); filter: drop-shadow(0 4px 3px #21000db3);
+  }
+  #fight[data-phase="combat"] .fight, #fight[data-phase="victory"] .victory, #fight[data-phase="defeat"] .defeat {
+    display: block; animation: duel-ink .85s ease-out both;
+  }
+  #fight:is([data-phase="combat"], [data-phase="victory"], [data-phase="defeat"]) .call.pop { animation-delay: .78s; }
+  @keyframes duel-ink {
+    0% { transform: translate(-50%, -50%) rotate(-5deg) scale(1.45); opacity: 0; }
+    12% { transform: translate(-50%, -48%) scale(.91, .86); opacity: 1; }
+    21% { transform: translate(-50%, -51%) scale(1.04); }
+    31%, 79% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translate(-50%, -50%); opacity: 1; }
+    100% { clip-path: polygon(0 66%, 100% 29%, 100% 29%, 0 66%); transform: translate(-50%, -50%) scaleX(1.14); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #fight[data-phase] .duel-word { animation-name: duel-hold; }
+    #fight[data-phase] .call.pop { animation-name: duel-banner; animation-duration: .08s; animation-timing-function: linear; }
+  }
+  @keyframes duel-hold { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes duel-banner { from { opacity: 0; } to { opacity: 1; } }
   #fight .fbar { position: absolute; top: max(16px, env(safe-area-inset-top)); width: min(38vw, 440px); padding-top: 4px; }
   #fight .fbar.l { left: 86px; } #fight .fbar.r { right: 86px; text-align: right; }
   #fight .who { display: inline-block; margin-bottom: 5px; padding: 3px 12px 4px; font: 400 19px/1 var(--title); letter-spacing: .04em; background: var(--blood-t, none) #2a1a1e; border-radius: 10px 3px 12px 4px; box-shadow: var(--cut); transform: rotate(-1.5deg); }
