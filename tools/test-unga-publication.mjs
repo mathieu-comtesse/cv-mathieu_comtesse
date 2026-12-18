@@ -33,15 +33,6 @@ assert.match(html,/<script type="module" src="\.\/start\.js\?v=[^"]+"><\/script>
 for(const file of ['start.js','main.js','campaign.js','scene.js','ui.js','ui.css','harness.js','paper-ui.js','sound.js','talk.js','nav.js','wild.js','fauna.js','cine.js','stats.js'])assert.ok(fs.statSync(path.join(game,file)).size>0,file);
 for(const name of ['UngaBungaCampaign.json','UngaBungaQuests.json','MenhirDuel.json'])JSON.parse(fs.readFileSync(path.join(game,'Source','Resources',name),'utf8'));
 const bytes=fs.readdirSync(path.join(game,'fonts')).filter((f)=>f.endsWith('.woff2')).reduce((n,f)=>n+fs.statSync(path.join(game,'fonts',f)).size,0);
-// the old site's folders were removed from main (404.html now sends their addresses home): check the ones left
-for(const alias of ['talas-refonte','unga-bunga-45001'].filter((a)=>fs.existsSync(path.join(root,a,'index.html')))){
-  const legacy=fs.readFileSync(path.join(root,alias,'index.html'),'utf8');
-  const script=legacy.match(/<script>([\s\S]*?)<\/script>/)[1];
-  let destination;
-  const current=new URL(`https://comtesse.me/${alias}/?source=ancien&lang=fr#chapitre-2`);
-  vm.runInNewContext(script,{URL,location:{href:current.href,search:current.search,hash:current.hash,replace(value){destination=String(value);}},document:{querySelector(){return {};}}});
-  assert.equal(destination,'https://comtesse.me/thaleolithic/?source=ancien&lang=fr#chapitre-2');
-}
 // the project pages of the old site are gone; the ones that remain must not carry the obsolete title
 assert.ok(!/UNGA\s+BUNGA/.test(html));
 for(const page of ['index.html','projet-talas.html','blog.html','projet-gares.html','projet-lettres.html'].filter((f)=>fs.existsSync(path.join(root,f))))assert.ok(!/UNGA\s+BUNGA/.test(fs.readFileSync(path.join(root,page),'utf8')),`${page}: obsolete public game title`);
