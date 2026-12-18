@@ -312,6 +312,11 @@
   #fight .nrg { width: 62%; height: 9px; margin-top: 9px; background: #2a1a1e; border-radius: 2px 6px 2px 5px; box-shadow: 0 0 0 2px #ead9b8; overflow: hidden; }
   #fight .nrg i { display: block; height: 100%; background: linear-gradient(90deg, #3a7aa8, #8ac8e0); transition: width .2s; }
   #fight .face { position: absolute; top: 0; width: 64px; height: 64px; display: grid; place-items: center; font: 400 34px/1 var(--title); color: #fbf1de; background: var(--stone-t, none) #6a5a7a; border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; box-shadow: var(--cut), 0 0 0 3px #ead9b8, 0 0 0 5px #2a1a1e, 3px 6px 0 4px rgb(var(--sh) / .35); }
+  #fight .face { overflow: hidden; padding: 0; } #fight .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #fight .face.hurt { animation: hurt .42s steps(2); } @keyframes hurt { 0%, 100% { filter: none; } 25% { transform: translate(-4px, 2px) rotate(-4deg); filter: brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4); } 60% { transform: translate(3px, -2px) rotate(3deg); } }
+  #fight .finale { position: absolute; left: 50%; top: 214px; width: min(600px, 84vw); max-height: calc(100vh - 400px); object-fit: contain; transform: translateX(-50%) rotate(-1.5deg); border-radius: 6px 14px 8px 12px; box-shadow: 0 0 0 4px #ead9b8, 0 0 0 6px #2a1a1e, 6px 10px 0 6px rgb(var(--sh) / .35); animation: finale .8s cubic-bezier(.2, 1.6, .4, 1) both; pointer-events: none; }
+  @keyframes finale { 0% { transform: translateX(-50%) scale(.3) rotate(-14deg); opacity: 0; } 100% { transform: translateX(-50%) rotate(-1.5deg); } }
+  @media (prefers-reduced-motion: reduce) { #fight .face.hurt, #fight .finale { animation: none; } }
   #fight .l .face { left: -76px; } #fight .r .face { right: -76px; background-color: #9a3328; }
   #fight .fmid { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); text-align: center; }
   #fight .fmid small { display: block; margin-top: 2px; font-size: 12px; letter-spacing: .08em; text-shadow: 1px 1px 0 #2a1a1e; }
