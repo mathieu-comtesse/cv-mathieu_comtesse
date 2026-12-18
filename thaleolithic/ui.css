@@ -116,29 +116,39 @@
   .tablets, .diffs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7px; } .diffs .btn { font-size: 12px; padding: 6px 8px; }
 
   /* the briefing under falling stones and the duel's stage: kraft paper, cut-paper figures */
-  .lanes { position: relative; height: 176px; margin: 10px 0; display: grid; grid-template-columns: repeat(3, 1fr); background: linear-gradient(#b9c6c0, #d8cfb4 55%), var(--kraft); border-radius: 2px; box-shadow: inset 1px 1px 3px rgb(var(--sh) / .35); overflow: hidden; isolation: isolate; }
+  .lanes { position: relative; height: 230px; margin: 10px 0; display: grid; grid-template-columns: repeat(3, 1fr); background: linear-gradient(#b9c6c0, #d8cfb4 60%), var(--kraft); border-radius: 2px; box-shadow: inset 1px 1px 3px rgb(var(--sh) / .35); overflow: hidden; isolation: isolate; user-select: none; }
   .lanes > * { pointer-events: none; }
-  .lanes .cliff { position: absolute; inset: 0 -4px auto; height: 26px; z-index: 3; background: var(--stone-t, none) #7d7591; clip-path: polygon(0 0, 100% 0, 100% 55%, 93% 80%, 86% 58%, 77% 92%, 66% 62%, 57% 100%, 47% 66%, 38% 88%, 28% 56%, 19% 86%, 10% 60%, 0 82%); filter: drop-shadow(0 3px 0 rgb(var(--sh) / .45)); }
-  .lanes .ground { position: absolute; inset: auto 0 0; height: 24px; background: var(--kraft-t, none) #b0895a; clip-path: polygon(0 26%, 12% 10%, 26% 22%, 41% 6%, 55% 20%, 70% 4%, 84% 18%, 100% 8%, 100% 100%, 0 100%); box-shadow: inset 0 2px 0 rgb(251 246 234 / .35); }
+  .lanes .cliff { position: absolute; inset: 0 -4px auto; height: 28px; z-index: 4; background: var(--stone-t, none) #7d7591; clip-path: polygon(0 0, 100% 0, 100% 55%, 93% 80%, 86% 58%, 77% 92%, 66% 62%, 57% 100%, 47% 66%, 38% 88%, 28% 56%, 19% 86%, 10% 60%, 0 82%); filter: drop-shadow(0 3px 0 rgb(var(--sh) / .45)); }
+  .lanes .ground { position: absolute; inset: auto 0 0; height: 28px; background: var(--kraft-t, none) #b0895a; clip-path: polygon(0 26%, 12% 10%, 26% 22%, 41% 6%, 55% 20%, 70% 4%, 84% 18%, 100% 8%, 100% 100%, 0 100%); box-shadow: inset 0 2px 0 rgb(251 246 234 / .35); }
   .lanes i { border-right: 1.5px dashed var(--ink-30); } .lanes i:last-of-type { border: 0; }
-  .lanes em { position: absolute; top: 0; will-change: transform; }
-  .lanes .stone { z-index: 2; top: -20px; width: 38px; height: 32px; margin-left: -19px; background: radial-gradient(circle at 32% 28%, rgb(255 250 240 / .4), transparent 50%), radial-gradient(circle at 70% 80%, rgb(30 20 40 / .35), transparent 55%), #6f6886; filter: drop-shadow(0 0 1px rgb(42 26 30)) drop-shadow(3px 4px 0 rgb(var(--sh) / .4)); }
-  .lanes .warn { top: auto; bottom: 13px; width: 44px; height: 11px; margin-left: -22px; border-radius: 50%; background: rgb(var(--sh) / .55); transform-origin: center; }
-  .lanes .warn.mine { background: rgb(163 52 42 / .75); box-shadow: 0 0 0 2px rgb(163 52 42 / .35); }
-  .lanes .shard { z-index: 2; width: var(--w); height: var(--w); margin: -3px 0 0 -3px; background: #6f6886; filter: drop-shadow(0 0 .6px rgb(42 26 30)); }
+  .lanes em { position: absolute; top: 0; will-change: transform; font-style: normal; }
+  .lanes .stone { z-index: 3; top: -20px; width: 40px; height: 34px; margin-left: -20px; background: radial-gradient(circle at 32% 28%, rgb(255 250 240 / .4), transparent 50%), radial-gradient(circle at 70% 80%, rgb(30 20 40 / .35), transparent 55%), #6f6886; filter: drop-shadow(0 0 1px rgb(42 26 30)) drop-shadow(3px 4px 0 rgb(var(--sh) / .4)); }
+  .lanes .stone.big { top: -26px; width: 52px; height: 44px; margin-left: -26px; }
+  .lanes .warn { top: auto; bottom: 15px; width: 48px; height: 12px; margin-left: -24px; border-radius: 50%; background: rgb(var(--sh) / .55); transform-origin: center; }
+  .lanes .warn.mine { background: rgb(163 52 42 / .8); box-shadow: 0 0 0 2px rgb(163 52 42 / .35); }
+  .lanes .shard { z-index: 3; width: var(--w); height: var(--w); margin: -3px 0 0 -3px; background: #6f6886; filter: drop-shadow(0 0 .6px rgb(42 26 30)); }
   .lanes .dust { z-index: 1; width: var(--w); height: var(--w); margin: -8px 0 0 calc(var(--w) / -2); border-radius: 50%; background: #e4dccb; box-shadow: inset 0 0 0 1px rgb(var(--sh) / .2); }
-  .lanes .dylan { position: absolute; bottom: 12px; z-index: 2; width: 30px; height: 50px; margin-left: -15px; transform-origin: 50% 100%; }
-  .lanes .dylan u { position: absolute; left: -4px; right: -4px; bottom: -3px; height: 7px; border-radius: 50%; background: rgb(var(--sh) / .35); }
-  .lanes .dylan .body { position: absolute; left: 4px; right: 4px; bottom: 0; height: 30px; background: #9a5a32; border-radius: 10px 10px 3px 3px; box-shadow: var(--cut); }
-  .lanes .dylan .head { position: absolute; left: 1px; top: -19px; width: 20px; height: 19px; border-radius: 48% 52% 46% 54%; background: #e2b48a; box-shadow: var(--cut); }
-  .lanes .dylan .hair { position: absolute; left: -1px; top: -22px; width: 24px; height: 10px; background: #3a2418; clip-path: polygon(0 100%, 6% 30%, 22% 50%, 34% 0, 50% 40%, 64% 4%, 78% 46%, 94% 20%, 100% 100%); }
-  .lanes .dylan .arm { position: absolute; top: 4px; width: 7px; height: 18px; border-radius: 4px; background: #e2b48a; box-shadow: var(--cut); transform-origin: 50% 2px; }
-  .lanes .dylan .arm.l { left: -6px; transform: rotate(14deg); } .lanes .dylan .arm.r { right: -6px; transform: rotate(-14deg); }
-  .lanes .dylan .stars { position: absolute; left: 50%; top: -34px; width: 34px; height: 12px; margin-left: -17px; opacity: 0; animation: stars-spin .7s linear infinite; }
-  .lanes .dylan .stars s { position: absolute; top: 2px; width: 9px; height: 9px; background: #f2c14e; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); filter: drop-shadow(0 0 .6px #5a3410); }
-  .lanes .dylan .stars s:nth-child(1) { left: 0; } .lanes .dylan .stars s:nth-child(2) { left: 12px; top: -3px; } .lanes .dylan .stars s:nth-child(3) { right: 0; }
-  .lanes .dylan.stunned .stars { opacity: 1; } .lanes .dylan.stunned .body, .lanes .dylan.stunned .head { background-color: #d9826a; }
-  .lanes .dylan.stunned .arm.l { transform: rotate(150deg); } .lanes .dylan.stunned .arm.r { transform: rotate(-150deg); }
+  .lanes .pop { z-index: 5; margin-left: -60px; width: 120px; text-align: center; font: 400 19px/1 var(--rock, var(--caps)); color: #f6d98a; -webkit-text-stroke: 1px #2a1a1e; paint-order: stroke; text-shadow: 2px 2px 0 #2a1a1e; white-space: nowrap; }
+  .lanes .pop.bad { color: #e86a4a; font-size: 22px; }
+  .lanes .tally { position: absolute; top: 34px; right: 8px; z-index: 5; padding: 3px 9px 4px; font: 400 13px/1 var(--caps); color: #2a1a1e; background: var(--card-t, none) #ead9b8; border-radius: 3px 6px 4px 7px; box-shadow: var(--cut), 1px 2px 0 rgb(var(--sh) / .35); transform: rotate(3deg); }
+  .lanes .tally span { font: 400 16px/1 'Kavoon', var(--caps); }
+  .lanes .flash { position: absolute; inset: 0; z-index: 6; background: radial-gradient(circle, transparent 35%, rgb(180 40 30 / .55)); opacity: 0; }
+  /* Dylan: a small paper body under his own printed head, oversized and set askew; the head lags and wobbles */
+  .lanes .dylan { position: absolute; bottom: 14px; z-index: 2; width: 34px; height: 34px; margin-left: -17px; transform-origin: 50% 100%; }
+  .lanes .dylan u { position: absolute; left: -10px; right: -10px; bottom: -4px; height: 9px; border-radius: 50%; background: rgb(var(--sh) / .35); }
+  .lanes .dylan .torso { position: absolute; left: 6px; right: 6px; bottom: 9px; height: 22px; background: #9a5a32; border-radius: 9px 9px 4px 4px; box-shadow: var(--cut); clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 82% 86%, 64% 100%, 46% 86%, 28% 100%, 10% 86%, 0 100%); }
+  .lanes .dylan .leg { position: absolute; bottom: 0; width: 7px; height: 13px; border-radius: 3px; background: #e2b48a; box-shadow: var(--cut); transform-origin: 50% 1px; }
+  .lanes .dylan .leg.l { left: 9px; } .lanes .dylan .leg.r { right: 9px; }
+  .lanes .dylan .arm { position: absolute; bottom: 14px; width: 6px; height: 16px; border-radius: 3px; background: #e2b48a; box-shadow: var(--cut); transform-origin: 50% 2px; }
+  .lanes .dylan .arm.l { left: 1px; } .lanes .dylan .arm.r { right: 1px; }
+  .lanes .dylan .noggin { position: absolute; left: 50%; bottom: 24px; width: 84px; height: 116px; margin-left: -38px; transform-origin: 50% 96%; }
+  .lanes .dylan .face { position: absolute; inset: 0; transform: rotate(-13deg); }
+  .lanes .dylan .expr, .lanes .dylan .expr svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .lanes .dylan .noggin img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 .8px #2a1a1e) drop-shadow(0 0 .4px #2a1a1e) drop-shadow(3px 4px 0 rgb(var(--sh) / .4)); }
+  .lanes .dylan .stars { position: absolute; left: 50%; top: -14px; width: 48px; height: 14px; margin-left: -24px; opacity: 0; animation: stars-spin .7s linear infinite; }
+  .lanes .dylan .stars s { position: absolute; top: 2px; width: 12px; height: 12px; background: #f2c14e; clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); filter: drop-shadow(0 0 .6px #5a3410); }
+  .lanes .dylan .stars s:nth-child(1) { left: 0; } .lanes .dylan .stars s:nth-child(2) { left: 18px; top: -4px; } .lanes .dylan .stars s:nth-child(3) { right: 0; }
+  .lanes .dylan.stunned .stars { opacity: 1; } .lanes .dylan.stunned .noggin img { filter: sepia(.25) saturate(1.35) hue-rotate(-8deg) drop-shadow(0 0 .8px #2a1a1e) drop-shadow(3px 4px 0 rgb(var(--sh) / .4)); }
   @keyframes stars-spin { from { transform: rotateY(0) } to { transform: rotateY(360deg) } }
   .arena { position: relative; height: 128px; margin: 8px 0; background: var(--kraft-t, none) #e2c697; border-radius: 2px; box-shadow: inset 1px 1px 3px rgb(var(--sh) / .35); overflow: hidden; }
   .arena::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: var(--kraft-t, none) #c4a476; box-shadow: 0 -1px 0 rgb(var(--sh) / .35); }

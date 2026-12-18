@@ -1,10 +1,10 @@
 // THALEOLITHIC papier : charge les données du jeu Unity telles quelles, puis relie la campagne, le village et l'interface.
 import { createCampaign } from './campaign.js';
-import { buildVillage } from './scene.js';
-import { createUI } from './ui.js?v=pierres-1';
+import { buildVillage } from './scene.js?v=tete-1';
+import { createUI } from './ui.js?v=pierres-2';
 import { installTiles, paperize, cutLetters } from './paper-ui.js';
 import { createSound } from './sound.js';
-import { createCinema } from './cine.js?v=pierres-1';
+import { createCinema } from './cine.js?v=pierres-2';
 import { createTalk } from './talk.js';
 import { createStats } from './stats.js';
 import { createNav } from './nav.js';
@@ -47,6 +47,7 @@ campaign.on(() => {
   const now = tally();
   if (now.ending && !was.ending) sfx.play('ending'); else if (now.quests > was.quests) sfx.play('quest'); else if (now.proofs > was.proofs) sfx.play('evidence'); else if (now.done > was.done) sfx.play('action');
   if (now.mistakes > was.mistakes) sfx.play('log');
+  if (now.mistakes > was.mistakes) H.heroFace?.('hit', 1.6); else if (now.done > was.done || now.quests > was.quests) H.heroFace?.('grin', 2.5);   // his grotesque faces in the village
   if (now.frontier === 'V17_EMERGENCY' && was.frontier !== 'V17_EMERGENCY') sfx.play('alarm');
   const acc = campaign.state.accident; if (acc && !acc.played && acc !== accShown) { accShown = acc; ui.close(); cinema.accident(acc); }   // a death: its cinematic
   cinema.tour(world.takeSwaps());   // the dwellings that change, one after the other, before the chapter's own cinematic

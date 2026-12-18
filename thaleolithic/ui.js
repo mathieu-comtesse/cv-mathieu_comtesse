@@ -16,6 +16,7 @@ import { AUDIT, AUDIT_CRITERIA, AUDIT_SCOPE, MISSING, auditRecord, auditFindings
 import { PERFORMANCE_BOARD, VERDICTS } from './performance-board.js';
 import { benches, workbench } from './workbench.js';
 import { installRelief } from './relief-ui.js?v=accueil-2';
+import { faceSvg } from './dylan-face.js';
 import { CLAUSES } from './knowledge.js';
 import { cutLetters } from './paper-ui.js';
 import { voiceOf } from './talk.js';
@@ -1248,67 +1249,112 @@ export function createUI(campaign, world) {
       if (Math.hypot(hero.x - x, hero.z - z) <= CHECKPOINT_RADIUS) campaign.reachEvacuationCheckpoint();
     }
   }
-  // the safety briefing under projectiles: three lanes under a cliff, paper stones tumbling down; ← → moves Dylan; a hit
-  // stuns him. The stage is built once and kept across panel re-renders; everything moves on transforms from the frame
-  // loop (glide, lean, spin, warning shadows, shards), so a re-render never restarts or freezes the motion.
+  // the safety briefing under projectiles: three lanes under a cliff, paper stones tumbling down faster and faster;
+  // ← → moves Dylan, a paper puppet with his own oversized printed head; a hit stuns him. The stage is built once and
+  // kept across panel re-renders; everything moves on transforms from the frame loop, so a re-render never freezes it.
+  // The rule is the campaign's: a stone reaching HIT_Y in Dylan's lane is one mistake. The rest is feel: the head sits
+  // at HIT_Y on screen, missed stones fall on to the ground, near misses say so, dodges count up.
   const STONE_CUTS = ['polygon(18% 8%, 64% 0, 96% 30%, 88% 78%, 46% 100%, 6% 74%, 0 34%)', 'polygon(30% 0, 82% 10%, 100% 56%, 70% 96%, 20% 90%, 0 48%)', 'polygon(10% 20%, 50% 0, 92% 16%, 100% 66%, 60% 100%, 14% 86%)'];
-  const laneX = (l) => l * 33.333 + 16.667, calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let laneEl = null, laneId = '', falling = [], bits = [], nextDrop = 1.2, dylanX = laneX(1), stun = 0, shake = 0;
+  const HIT_Y = 0.86, laneX = (l) => l * 33.333 + 16.667, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let laneEl = null, laneId = '', falling = [], bits = [], nextDrop = 1, dylanX = laneX(1), vx = 0, tilt = 0, vt = 0;
+  let stun = 0, shake = 0, flash = 0, squash = 0, lastLane = 1, leftAt = -9, leftLane = 1, clock = 0, dodged = 0, grin = 0, face = '';
   function lanes(a, p) {
     if (!laneEl || laneId !== a.id) {
-      laneId = a.id; falling = []; bits = []; nextDrop = 1.2; dylanX = laneX(p.lane); stun = 0; shake = 0;
+      laneId = a.id; falling = []; bits = []; nextDrop = 1; dylanX = laneX(p.lane); vx = tilt = vt = 0;
+      stun = shake = flash = squash = grin = 0; face = ''; lastLane = p.lane; leftAt = -9; clock = 0; dodged = 0;
       laneEl = document.createElement('div'); laneEl.className = 'lanes';
-      laneEl.innerHTML = '<span class="cliff"></span><span class="ground"></span><i></i><i></i><i></i>'
-        + '<div class="dylan"><u></u><span class="body"><s class="arm l"></s><s class="arm r"></s><s class="head"></s><s class="hair"></s></span><span class="stars"><s></s><s></s><s></s></span></div>';
+      laneEl.innerHTML = '<span class="cliff"></span><span class="ground"></span><i></i><i></i><i></i><b class="tally">Esquives <span>0</span></b><span class="flash"></span>'
+        + '<div class="dylan"><u></u><s class="leg l"></s><s class="leg r"></s><span class="torso"></span><s class="arm l"></s><s class="arm r"></s>'
+        + '<div class="noggin"><div class="face"><img src="img/dylan-tete.webp" alt="" draggable="false"><span class="expr"></span></div><span class="stars"><s></s><s></s><s></s></span></div></div>';
     }
     drawLanes(p);
     return laneEl;
   }
-  function addBit(cls, x, y, vx, vy, life, size) {
+  const stageH = () => laneEl.clientHeight || 230;
+  const headPx = () => stageH() - 112;                       // the centre of Dylan's head on screen
+  const groundPx = () => stageH() - 26;
+  const toPx = (y) => y <= HIT_Y ? y / HIT_Y * headPx() : headPx() + (y - HIT_Y) / HIT_Y * headPx();
+  function addBit(cls, x, y, vx0, vy0, life, size, text) {
     const el = document.createElement('em'); el.className = cls; el.style.setProperty('--w', size + 'px');
     if (cls === 'shard') el.style.clipPath = STONE_CUTS[Math.floor(Math.random() * 3)];
-    laneEl.append(el); bits.push({ el, x, y, vx, vy, life, max: life, r: Math.random() * 360, vr: (Math.random() - 0.5) * 900 });
+    if (text) el.textContent = text;
+    laneEl.append(el); bits.push({ el, cls, x, y, vx: vx0, vy: vy0, life, max: life, r: cls.startsWith('pop') ? (Math.random() - 0.5) * 12 : Math.random() * 360, vr: cls.startsWith('pop') ? 0 : (Math.random() - 0.5) * 900 });
   }
-  function burst(f, onDylan) {
-    const h = laneEl.clientHeight || 170, y = f.y * h;
-    for (let k = 0; k < 7; k++) addBit('shard', laneX(f.lane), y, (Math.random() - 0.5) * 34, -90 - Math.random() * 110, 0.55 + Math.random() * 0.25, 7 + Math.random() * 7);
-    for (let k = 0; k < 3; k++) addBit('dust', laneX(f.lane) + (k - 1) * 3, y + 6, (k - 1) * 10, -18, 0.7, 14 + k * 4);
-    if (onDylan) { stun = 0.9; shake = 0.35; }
+  function burst(lane, y, big) {
+    for (let k = 0; k < (big ? 10 : 7); k++) addBit('shard', laneX(lane), y, (Math.random() - 0.5) * 50, -110 - Math.random() * 140, 0.6 + Math.random() * 0.3, 7 + Math.random() * 8);
+    for (let k = 0; k < 3; k++) addBit('dust', laneX(lane) + (k - 1) * 3, y + 4, (k - 1) * 12, -18, 0.7, 16 + k * 5);
   }
   function drawLanes(p) {
     if (!laneEl) return;
-    const h = laneEl.clientHeight || 170, dy = laneEl.querySelector('.dylan'), still = calm.matches;
-    const lean = still ? 0 : Math.max(-16, Math.min(16, (laneX(p.lane) - dylanX) * -1.2));
-    const wob = stun > 0 && !still ? Math.sin(stun * 40) * 6 : 0;
-    dy.style.left = dylanX + '%'; dy.style.transform = `rotate(${lean + wob}deg)`;
+    const still = calm.matches, dy = laneEl.querySelector('.dylan');
+    dy.style.left = dylanX + '%';
+    const wob = stun > 0 && !still ? Math.sin(stun * 38) * 9 : 0, sq = 1 - squash * 0.28;
+    dy.style.transform = still ? '' : `rotate(${(-vx * 0.05).toFixed(2)}deg) scale(${(1 + squash * 0.18).toFixed(3)}, ${sq.toFixed(3)})`;
+    dy.querySelector('.noggin').style.transform = still ? '' : `rotate(${(tilt + wob + Math.sin(clock * 2.6) * 5).toFixed(2)}deg) translateY(${(Math.abs(Math.sin(clock * 5.2)) * -2.5 + (stun > 0 ? 6 : 0)).toFixed(1)}px) scaleY(${stun > 0.6 ? 0.82 : 1})`;
+    const run = Math.min(1, Math.abs(vx) / 60), sw = still ? 0 : Math.sin(clock * 22) * 40 * run;
+    dy.querySelector('.leg.l').style.transform = `rotate(${sw}deg)`; dy.querySelector('.leg.r').style.transform = `rotate(${-sw}deg)`;
+    dy.querySelector('.arm.l').style.transform = `rotate(${stun > 0 ? 150 : 18 - sw}deg)`; dy.querySelector('.arm.r').style.transform = `rotate(${stun > 0 ? -150 : -18 + sw}deg)`;
     dy.classList.toggle('stunned', stun > 0);
-    laneEl.style.transform = shake > 0 && !still ? `translate(${(Math.random() - 0.5) * 6 * shake / 0.35}px, ${(Math.random() - 0.5) * 4 * shake / 0.35}px)` : '';
+    const danger = falling.some((f) => !f.passed && f.lane === p.lane && f.y > 0.4);
+    const want = stun > 0 ? 'hit' : grin > 0 ? 'grin' : danger ? 'scared' : Math.abs(vx) > 25 ? 'effort' : '';
+    if (want !== face) { face = want; dy.querySelector('.expr').innerHTML = want ? faceSvg(want) : ''; }
+    laneEl.style.transform = shake > 0 && !still ? `translate(${((Math.random() - 0.5) * 16 * shake).toFixed(1)}px, ${((Math.random() - 0.5) * 10 * shake).toFixed(1)}px)` : '';
+    laneEl.querySelector('.flash').style.opacity = (flash * 2.2).toFixed(2);
     for (const f of falling) {
       if (!f.el) {
-        f.el = document.createElement('em'); f.el.className = 'stone'; f.el.style.clipPath = STONE_CUTS[f.cut];
+        f.el = document.createElement('em'); f.el.className = 'stone' + (f.big ? ' big' : ''); f.el.style.clipPath = STONE_CUTS[f.cut];
         f.sh = document.createElement('em'); f.sh.className = 'warn'; laneEl.append(f.sh, f.el);
       }
-      const near = Math.max(0, Math.min(1, (f.y + 0.15) / 1.0));
+      const near = Math.max(0, Math.min(1, (f.y + 0.1) / HIT_Y));
       f.el.style.left = f.sh.style.left = laneX(f.lane) + '%';
-      f.el.style.transform = `translateY(${f.y * h}px) rotate(${f.r}deg)`;
-      f.sh.style.transform = `scale(${0.25 + near * 0.85})`; f.sh.style.opacity = (0.15 + near * 0.6).toFixed(2);
-      f.sh.classList.toggle('mine', f.lane === p.lane && f.y > 0.35);
+      f.el.style.transform = `translateY(${toPx(f.y).toFixed(1)}px) rotate(${f.r.toFixed(1)}deg)`;
+      f.sh.style.transform = `scale(${(0.2 + near * 0.95).toFixed(3)})`; f.sh.style.opacity = f.passed ? '0' : (0.2 + near * 0.7).toFixed(2);
+      f.sh.classList.toggle('mine', !f.passed && f.lane === p.lane && f.y > 0.25);
     }
-    for (const b of bits) { b.el.style.left = b.x + '%'; b.el.style.transform = `translateY(${b.y}px) rotate(${b.r}deg) scale(${b.el.className === 'dust' ? 1 + (1 - b.life / b.max) * 1.4 : 1})`; b.el.style.opacity = Math.min(1, b.life / b.max * 1.6).toFixed(2); }
+    for (const b of bits) {
+      const grow = b.cls === 'dust' ? 1 + (1 - b.life / b.max) * 1.4 : b.cls.startsWith('pop') ? Math.min(1, (b.max - b.life) * 9) : 1;
+      b.el.style.left = b.x + '%'; b.el.style.transform = `translateY(${b.y.toFixed(1)}px) rotate(${b.r.toFixed(1)}deg) scale(${grow.toFixed(2)})`;
+      b.el.style.opacity = Math.min(1, b.life / b.max * 1.8).toFixed(2);
+    }
+    laneEl.querySelector('.tally span').textContent = dodged;
   }
   function stepLanes(dt) {
     const a = campaign.current; if (mode !== 'activity' || a?.mode !== 'briefing' || campaign.guideOpen() || campaign.timedOut) { falling = []; return; }
-    const p = campaign.progress(a.id);
-    if ((nextDrop -= dt) <= 0) { nextDrop = 1.1 + Math.random() * 0.8; falling.push({ lane: Math.floor(Math.random() * 3), y: -0.12, r: Math.random() * 360, vr: (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 220), cut: Math.floor(Math.random() * 3) }); }
-    for (const f of falling) { f.y += dt * 0.7; f.r += f.vr * dt; }
-    for (const f of falling.filter((f) => f.y >= 0.86 && !f.hit)) { f.hit = true; const on = f.lane === p.lane; if (laneEl) burst(f, on); if (on) campaign.projectileHit(); }
-    for (const f of falling.filter((f) => f.hit)) { f.el?.remove(); f.sh?.remove(); }
-    falling = falling.filter((f) => !f.hit);
-    for (const b of bits) { b.life -= dt; b.vy += 420 * dt; if (b.el.className === 'dust') b.vy = -14; b.x += b.vx * dt * 0.3; b.y += b.vy * dt; b.r += b.vr * dt; }
+    const p = campaign.progress(a.id), heat = Math.min(1, (p.seconds || 0) / (a.duration || 30));   // 0 at the start, 1 at the end
+    clock += dt;
+    if (p.lane !== lastLane) { leftLane = lastLane; leftAt = clock; squash = 0.6; if (laneEl) for (let k = 0; k < 2; k++) addBit('dust', dylanX - Math.sign(p.lane - lastLane) * (4 + k * 3), groundPx() - 6, -Math.sign(p.lane - lastLane) * 20, -10, 0.45, 10 + k * 4); lastLane = p.lane; }
+    if ((nextDrop -= dt) <= 0) {
+      nextDrop = 1.2 - 0.6 * heat + Math.random() * 0.35;
+      const speed = 0.72 + 0.5 * heat, first = Math.floor(Math.random() * 3), stone = (lane) => ({ lane, y: -0.18, speed: speed * (0.92 + Math.random() * 0.16), r: Math.random() * 360, vr: (Math.random() < 0.5 ? -1 : 1) * (160 + Math.random() * 260), cut: Math.floor(Math.random() * 3), big: Math.random() < 0.25 });
+      falling.push(stone(first));
+      if (heat > 0.35 && Math.random() < 0.45 * heat) falling.push(stone((first + 1 + Math.floor(Math.random() * 2)) % 3));   // two at once, never three
+    }
+    for (const f of falling) { f.y += dt * f.speed; f.r += f.vr * dt; }
+    for (const f of falling.filter((f) => f.y >= HIT_Y && !f.passed)) {
+      f.passed = true;
+      if (f.lane === p.lane) {
+        f.done = true; stun = 0.9; shake = 0.45; flash = 0.25; dodged = 0;
+        if (laneEl) { burst(f.lane, headPx(), true); addBit('pop bad', laneX(f.lane), headPx() - 70, 0, -40, 0.9, 0, 'Aïe !'); }
+        campaign.projectileHit();
+      } else {
+        dodged++;
+        if (f.lane === leftLane && clock - leftAt < 0.75) grin = 0.8;
+        if (laneEl && f.lane === leftLane && clock - leftAt < 0.75) addBit('pop', laneX(f.lane), headPx() - 50, 0, -55, 0.8, 0, dodged > 2 ? `Esquivé ! x${dodged}` : 'Esquivé !');
+      }
+    }
+    for (const f of falling.filter((f) => !f.done && toPx(f.y) >= groundPx() - 14)) { f.done = true; if (laneEl) burst(f.lane, groundPx() - 6, f.big); }
+    for (const f of falling.filter((f) => f.done)) { f.el?.remove(); f.sh?.remove(); }
+    falling = falling.filter((f) => !f.done);
+    for (const b of bits) { b.life -= dt; if (b.cls === 'shard') b.vy += 520 * dt; if (b.cls === 'dust') b.vy = -14; if (b.cls.startsWith('pop')) b.vy *= 1 - dt * 2; b.x += b.vx * dt * 0.3; b.y += b.vy * dt; b.r += b.vr * dt; }
     for (const b of bits.filter((b) => b.life <= 0)) b.el.remove();
     bits = bits.filter((b) => b.life > 0);
-    dylanX += (laneX(p.lane) - dylanX) * Math.min(1, dt * (stun > 0 ? 6 : 16));
-    stun = Math.max(0, stun - dt); shake = Math.max(0, shake - dt);
+    // the body runs to its lane on a stiff spring; the big head lags behind on a softer one and wobbles back
+    const target = laneX(p.lane), k = stun > 0 ? 90 : 420, c = stun > 0 ? 14 : 34, n = Math.ceil(dt / 0.004), h = dt / n;
+    for (let i = 0; i < n; i++) {   // small sub-steps keep both springs stable at any frame rate
+      vx += ((target - dylanX) * k - vx * c) * h; dylanX += vx * h;
+      vt += ((-vx * 0.2 - tilt) * 120 - vt * 5) * h; tilt += vt * h;
+    }
+    grin = Math.max(0, grin - dt); stun = Math.max(0, stun - dt); shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt); squash = Math.max(0, squash - dt * 4);
     if (laneEl?.isConnected) drawLanes(p);
   }
   function suspend() { document.querySelector('.context-ghost')?.remove(); campaign.suspend(); close(); }
