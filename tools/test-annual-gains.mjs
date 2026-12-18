@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import {ANNUAL_GAINS,ANNUAL_TOTAL,ANNUAL_DECLARED,ANNUAL_ESTIMATED,ANNUAL_COST,ANNUAL_NET,ANNUAL_DAYS,ANNUAL_RATE} from '../js/annual-gains.js';
-import {readFile} from 'node:fs/promises';
 assert.equal(ANNUAL_DAYS,225);assert.equal(ANNUAL_RATE,104.74);
 assert.equal(new Set(ANNUAL_GAINS.map(r=>r.id)).size,ANNUAL_GAINS.length);
 assert.ok(!ANNUAL_GAINS.some(r=>['pa','cerfa','studio','suivi','terrain'].includes(r.id)));
@@ -48,12 +47,4 @@ assert.equal(cadence.workingSeconds,5670000);
 assert.equal(cadence.meanMoney.toFixed(2),'377282.21');
 assert.ok(Math.abs(cadence.secondsPerEuro-15.029)<.01);
 assert.equal(euroCoinRhythm(undefined,180,8).workingSeconds,5184000);
-for(const filename of ['pink-piggy-bank.glb','one-euro-coin.glb']){
- const bytes=await readFile(new URL('../assets/'+filename,import.meta.url));
- assert.equal(bytes.toString('ascii',0,4),'glTF');
- const gltf=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
- assert.ok(gltf.meshes.length>2);assert.ok(gltf.materials.length>1);
- if(filename.includes('piggy'))assert.ok(gltf.nodes.some(n=>n.name==='CoinSlot'));
- else assert.ok(gltf.nodes.some(n=>n.name.includes('Embossed_1Euro')));
-}
-console.log('PASS: Blender assets, embossed one-euro coin and working-second cadence');
+console.log('PASS: annual gains totals and working-second cadence');

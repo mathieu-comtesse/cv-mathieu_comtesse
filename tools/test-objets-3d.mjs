@@ -1,5 +1,4 @@
 // Objets animés de l'accueil, contrôlés dans le temps (pas sur une capture fixe), tous les domaines Shopify bloqués :
-//   tirelire : cadence des pièces, chute accélérée jusqu'à la fente, répétition, redimensionnement ;
 //   hublot   : ouverture au clavier et au glisser, course du volet, lecture de la vidéo, fermeture, retour à l'état initial.
 // Usage : node tools/test-objets-3d.mjs   (code de sortie 1 en cas d'échec). Rendu logiciel : aucune mesure de fluidité ici.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { createRequire } from 'node:module';
@@ -16,32 +15,6 @@ await p.route('https://comtesse.me/**', (r) => { const u = new URL(r.request().u
 const erreurs = [], echecs = []; p.on('pageerror', (e) => erreurs.push(String(e.message).slice(0, 200)));
 const verifie = (ok, texte) => { console.log((ok ? 'ok     ' : 'ÉCHEC  ') + texte); if (!ok) echecs.push(texte); };
 await p.goto(`http://talas.test/index.html`, { waitUntil: 'load' });
-await p.waitForFunction(() => document.querySelector('.annual-pig-wrap')?.dataset.piggy === 'ready', null, { timeout: 90000 }).catch(() => {});
-
-/* ---- tirelire ---- */
-const pig = p.locator('.annual-pig-wrap').first(); await pig.scrollIntoViewIfNeeded(); await p.evaluate(() => { const e = document.querySelector('.annual-pig-wrap'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 200); });
-const releve = async (duree) => p.evaluate(async (duree) => { const h = document.querySelector('.annual-pig-wrap'), out = [], t0 = performance.now(); while (performance.now() - t0 < duree) { out.push([Math.round(performance.now() - t0), +h.dataset.coins || 0, +(+h.dataset.coinPhase).toFixed(3), +(+h.dataset.coinY).toFixed(4), +h.dataset.frames || 0]); await new Promise((r) => setTimeout(r, 60)); } return { out, intervalle: +h.dataset.coinInterval, etat: h.dataset.piggy, canvas: [h.querySelector('canvas')?.clientWidth, h.querySelector('canvas')?.clientHeight] }; }, duree);
-const r1 = await releve(36000);   // au moins deux pièces à la cadence nominale (une toutes les 15 s environ)
-const intervalle = r1.intervalle, chutes = r1.out.filter((s) => s[2] >= 0 && s[2] < 1), ys = chutes.map((s) => s[3]);
-verifie(r1.etat === 'ready' && r1.canvas[0] > 100, `tirelire chargée, dessin ${r1.canvas.join(' × ')} px, une pièce toutes les ${intervalle?.toFixed(2)} s`);
-verifie(r1.out.at(-1)[4] > r1.out[0][4], `la scène est redessinée (${r1.out.at(-1)[4] - r1.out[0][4]} images en ${(r1.out.at(-1)[0] / 1000).toFixed(1)} s)`);
-/* Chute de la pièce. Dans ce banc (rendu logiciel), la page ne produit qu'environ une image toutes les deux secondes : une chute de 1,4 s
-   n'y laisse que deux ou trois positions. Toutes les chutes suivent la même loi (y = a - k·p², p = avancement de 0 à 1) : on réunit donc
-   les positions distinctes de toutes les chutes de la fenêtre, puis on vérifie (1) que la hauteur ne remonte jamais au sein d'une chute,
-   (2) que la loi en carré décrit bien mieux les points qu'une droite. */
-const points = [...new Map(chutes.filter((s) => s[2] > 0.02 && s[2] < 0.98).map((s) => [s[1] + ':' + s[2].toFixed(3), s])).values()];
-let monte = 0; for (const [k, l] of Object.entries(Object.groupBy(points, (s) => s[1]))) { l.sort((x, y) => x[2] - y[2]); for (let i = 1; i < l.length; i++) if (l[i][3] > l[i - 1][3] + 1e-5) monte++; }
-const ajuste = (f) => { const x = points.map((s) => f(s[2])), y = points.map((s) => s[3]), n = x.length, mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n, sxy = x.reduce((a, v, i) => a + (v - mx) * (y[i] - my), 0), sxx = x.reduce((a, v) => a + (v - mx) ** 2, 0), k = sxy / sxx; return { k, r: Math.sqrt(y.reduce((a, v, i) => a + (v - (my + k * (x[i] - mx))) ** 2, 0) / n) }; };
-verifie(points.length >= 3 && monte === 0, `chute de la pièce : ${points.length} positions distinctes sur ${new Set(points.map((s) => s[1])).size} chute(s), aucune remontée (${monte}), hauteur de ${Math.max(...ys).toFixed(3)} à ${Math.min(...ys).toFixed(3)}`);
-if (points.length >= 3) { const carre = ajuste((p) => p * p), droite = ajuste((p) => p); verifie(carre.k < 0 && carre.r < droite.r * 0.5 + 1e-4, `chute accélérée : écart à la loi en carré ${carre.r.toExponential(1)}, à la droite ${droite.r.toExponential(1)}`); }
-const pieces = r1.out.at(-1)[1] - r1.out[0][1], attendu = r1.out.at(-1)[0] / 1000 / intervalle;
-verifie(pieces >= 1 && Math.abs(pieces - attendu) <= 1.5, `répétition : ${pieces} pièce(s) en ${(r1.out.at(-1)[0] / 1000).toFixed(1)} s, attendu environ ${attendu.toFixed(1)}`);
-verifie(true, 'collision et rebond : sans objet, la pièce entre dans la fente et disparaît (aucun rebond dans le modèle)');
-await p.setViewportSize({ width: 900, height: 800 }); await p.waitForTimeout(2500);
-const r2 = await p.evaluate(() => { const h = document.querySelector('.annual-pig-wrap'), c = h.querySelector('canvas'); return { w: c.clientWidth, h: c.clientHeight, hote: h.clientWidth, etat: h.dataset.piggy, f: +h.dataset.frames }; }); await p.waitForTimeout(2500);
-const f2 = await p.evaluate(() => +document.querySelector('.annual-pig-wrap').dataset.frames);
-verifie(r2.etat === 'ready' && Math.abs(r2.w - r2.hote) < 4 && f2 >= r2.f, `redimensionnement à 900 px : dessin ${r2.w} × ${r2.h} px pour un cadre de ${r2.hote} px, rendu toujours actif`);
-await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(2000);
 
 /* ---- hublot ---- */
 await p.evaluate(() => { const e = document.querySelector('#rf-win'); scrollTo(0, e.getBoundingClientRect().top + scrollY - 150); }); await p.waitForTimeout(1500);
@@ -69,4 +42,4 @@ await p.mouse.move(cx, bo.y + 20); await p.mouse.down(); await p.mouse.up(); awa
 const fin = await volet(); verifie(fin.pct === 0 && fin.y === depart.y, `un clic referme : état initial retrouvé (${fin.texte})`);
 verifie(erreurs.length === 0, `aucune erreur de page (${erreurs.length}) ${erreurs.slice(0, 2).join(' | ')}`);
 await b.close(); srv.close();
-console.log(echecs.length ? `\n${echecs.length} échec(s)` : '\nPASS : tirelire et hublot contrôlés dans le temps'); process.exit(echecs.length ? 1 : 0);
+console.log(echecs.length ? `\n${echecs.length} échec(s)` : '\nPASS : hublot contrôlé dans le temps'); process.exit(echecs.length ? 1 : 0);

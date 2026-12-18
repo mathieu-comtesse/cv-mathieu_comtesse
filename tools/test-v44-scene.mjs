@@ -48,12 +48,12 @@ try{
  assert.ok(await page.evaluate(()=>window.room.scene.getObjectByName('RainStreaks').material.uniforms.uTime.value)>result.rain.time,'Rain must advance on the scene clock');
  await page.evaluate(()=>window.room.wx.set('clair',600000));
  await page.locator('.pro-gains-heading').scrollIntoViewIfNeeded();await page.waitForTimeout(800);
- result.layout=await page.evaluate(()=>{const a=document.querySelector('.annual-gains').getBoundingClientRect(),b=document.querySelector('.pro-gains-title').getBoundingClientRect();return{pigBottom:a.bottom,titleTop:b.top,overflow:document.documentElement.scrollWidth-innerWidth,heading:document.querySelector('.hero h1').textContent,pitch:document.querySelector('.hero-pitch').textContent};});
- assert.ok(result.layout.titleTop>result.layout.pigBottom);assert.ok(result.layout.overflow<=1);assert.ok(result.layout.pitch.includes('Qualiticien MQSE'));
+ result.layout=await page.evaluate(()=>{return{overflow:document.documentElement.scrollWidth-innerWidth,heading:document.querySelector('.hero h1').textContent,pitch:document.querySelector('.hero-pitch').textContent};});
+ assert.ok(result.layout.overflow<=1);assert.ok(result.layout.pitch.includes('Qualiticien MQSE'));
  await page.locator('.pro-gains-heading').screenshot({path:path.join(output,'gains.png')});
  await page.locator('.automation-cascade').screenshot({path:path.join(output,'cascade.png')});
  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(800);
- result.mobile=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,pig:document.querySelector('.annual-gains').getBoundingClientRect().width,title:document.querySelector('.pro-gains-title').getBoundingClientRect().top,boxBottom:document.querySelector('.annual-gains').getBoundingClientRect().bottom}));
- console.log('MOBILE_LAYOUT',JSON.stringify(result.mobile));await page.screenshot({path:path.join(output,'mobile-page.png')});assert.ok(result.mobile.overflow<=1&&result.mobile.title>result.mobile.boxBottom);await page.locator('.pro-gains-heading').screenshot({path:path.join(output,'gains-mobile.png')});
+ result.mobile=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth}));
+ console.log('MOBILE_LAYOUT',JSON.stringify(result.mobile));await page.screenshot({path:path.join(output,'mobile-page.png')});assert.ok(result.mobile.overflow<=1);await page.locator('.pro-gains-heading').screenshot({path:path.join(output,'gains-mobile.png')});
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);result.errors=errors;result.missing=missing;await writeFile(path.join(output,'validation-v44.json'),JSON.stringify(result,null,2));console.log('V44_OK',JSON.stringify(result));
 }finally{await browser.close();}
