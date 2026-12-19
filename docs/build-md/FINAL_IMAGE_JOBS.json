@@ -1,0 +1,1180 @@
+{
+  "version": 1,
+  "status": "WAITING_APPROVED_RETURNS",
+  "budget_api_eur": 0,
+  "identity_constraints": [
+    "visage, chevelure, barbe et lunettes approuvés",
+    "pyjama et chaussons d’origine",
+    "proportions, tatouages et raccord du cou conformes aux références",
+    "aucune prise provisoire publiée"
+  ],
+  "source_queue": "production ChatGPT Image déjà ouverte. Reprendre ses retours au prochain import.",
+  "jobs": [
+    {
+      "id": "J001",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-dress",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J002",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-dress",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J003",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J004",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J005",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P2",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J006",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J007",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J008",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-her-step",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J009",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-her-step",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J010",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-her-step",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J011",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-her-step",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J012",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-her-step",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J013",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J014",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-her-walk",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J015",
+      "kind": "reuse_or_edit",
+      "scene": "c1s-her-walk",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J016",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J017",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J018",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J019",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J020",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J021",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J022",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": "sk2g-lead-press",
+        "kind": "quasi identique (vérifier)",
+        "shift_px": [
+          -7,
+          -9
+        ],
+        "diff": 7.2
+      }
+    },
+    {
+      "id": "J023",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J024",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J025",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J026",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J027",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J028",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J029",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P2",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J030",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J031",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J032",
+      "kind": "reuse_or_edit",
+      "scene": "sk3-me-walk",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J033",
+      "kind": "reuse_or_edit",
+      "scene": "sk3-me-walk",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J034",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J035",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J036",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J037",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J038",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P2",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J039",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J040",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J041",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J042",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J043",
+      "kind": "reuse_or_edit",
+      "scene": "c7m-her-tick",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J044",
+      "kind": "reuse_or_edit",
+      "scene": "c7m-her-tick",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J045",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": "c7m-her-tick1",
+        "kind": "quasi identique (vérifier)",
+        "shift_px": [
+          -3,
+          -2
+        ],
+        "diff": 8.7
+      }
+    },
+    {
+      "id": "J046",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J047",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": "c7m-her-tick1",
+        "kind": "quasi identique (vérifier)",
+        "shift_px": [
+          -6,
+          -1
+        ],
+        "diff": 7.95
+      }
+    },
+    {
+      "id": "J048",
+      "kind": "reuse_or_edit",
+      "scene": "c7m-her-walk",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J049",
+      "kind": "reuse_or_edit",
+      "scene": "c7m-her-walk",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J050",
+      "kind": "reuse_or_edit",
+      "scene": "c7m-her-wipe",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J051",
+      "kind": "reuse_or_edit",
+      "scene": "c7m-her-wipe",
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J052",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J053",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J054",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J055",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J056",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P4",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J057",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J058",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J059",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J060",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J061",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J062",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J063",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J064",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P3",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J065",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P1",
+      "atlas_cell": 0,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J066",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P1",
+      "atlas_cell": 1,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J067",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P1",
+      "atlas_cell": 0,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J068",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_REUSABLE_APPROVED_SOURCE",
+      "priority": "P1",
+      "atlas_cell": 1,
+      "reuse": {
+        "of": "open[0]",
+        "kind": "identique",
+        "shift_px": [
+          0,
+          0
+        ],
+        "diff": 2.92
+      }
+    },
+    {
+      "id": "J069",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_REUSABLE_APPROVED_SOURCE",
+      "priority": "P1",
+      "atlas_cell": 2,
+      "reuse": {
+        "of": "open[0]",
+        "kind": "identique",
+        "shift_px": [
+          0,
+          0
+        ],
+        "diff": 2.32
+      }
+    },
+    {
+      "id": "J070",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_REUSABLE_APPROVED_SOURCE",
+      "priority": "P1",
+      "atlas_cell": 3,
+      "reuse": {
+        "of": "open[0]",
+        "kind": "identique",
+        "shift_px": [
+          0,
+          0
+        ],
+        "diff": 3.41
+      }
+    },
+    {
+      "id": "J071",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_REUSABLE_APPROVED_SOURCE",
+      "priority": "P1",
+      "atlas_cell": 4,
+      "reuse": {
+        "of": "open[0]",
+        "kind": "identique",
+        "shift_px": [
+          0,
+          0
+        ],
+        "diff": 1.99
+      }
+    },
+    {
+      "id": "J072",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_REUSABLE_APPROVED_SOURCE",
+      "priority": "P1",
+      "atlas_cell": 5,
+      "reuse": {
+        "of": "open[0]",
+        "kind": "identique",
+        "shift_px": [
+          0,
+          0
+        ],
+        "diff": 2.93
+      }
+    },
+    {
+      "id": "J073",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P5",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J074",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P2",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J075",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P2",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J076",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P1",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J077",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P1",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J078",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P1",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "J079",
+      "kind": "reuse_or_edit",
+      "scene": null,
+      "status": "WAITING_APPROVED_RETURN",
+      "priority": "P1",
+      "atlas_cell": null,
+      "reuse": {
+        "of": null,
+        "kind": "édition individuelle",
+        "shift_px": null,
+        "diff": null
+      }
+    },
+    {
+      "id": "AD23",
+      "kind": "original_identity_sitting",
+      "scene": "R01E",
+      "status": "WAITING_APPROVED_RETURN",
+      "poses": [
+        "entrée",
+        "appuis",
+        "flexion",
+        "contact",
+        "stabilisation",
+        "lecture asymétrique"
+      ]
+    },
+    {
+      "id": "AD24",
+      "kind": "original_identity_sitting",
+      "scene": "R02",
+      "status": "WAITING_APPROVED_RETURN",
+      "poses": [
+        "assise naturelle",
+        "observation du plateau"
+      ]
+    },
+    {
+      "id": "R20-MATHIEU",
+      "kind": "transmission",
+      "scene": "R20",
+      "status": "OPTIONAL",
+      "poses": [
+        "présenter",
+        "donner",
+        "recevoir"
+      ]
+    }
+  ],
+  "handoff": "REMAINING_PHOTOGRAPHIC_DEPENDENCIES.json"
+}

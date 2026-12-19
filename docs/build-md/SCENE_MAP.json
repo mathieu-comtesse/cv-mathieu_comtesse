@@ -1,0 +1,363 @@
+{
+ "generated_by": "tools/build-md/scene-map.mjs",
+ "engine": {
+  "scrub": 1.1,
+  "px_per_second": "0,78 × hauteur d’écran (0,62 sous 760 px)",
+  "beat_back_speed": 1.6
+ },
+ "film": {
+  "1920x1080": {
+   "duration_s": 257.23,
+   "virtual_length": 412.93,
+   "scroll_height_px": 348949,
+   "holds": 89,
+   "beats": 188
+  },
+  "1440x900": {
+   "duration_s": 257.23,
+   "virtual_length": 412.93,
+   "scroll_height_px": 290794,
+   "holds": 89,
+   "beats": 188
+  },
+  "1280x720": {
+   "duration_s": 257.23,
+   "virtual_length": 412.93,
+   "scroll_height_px": 232638,
+   "holds": 89,
+   "beats": 188
+  },
+  "390x844": {
+   "duration_s": 257.23,
+   "virtual_length": 412.93,
+   "scroll_height_px": 216939,
+   "holds": 89,
+   "beats": 188
+  }
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "num": null,
+   "crumb": null,
+   "room": "#1f3fd1",
+   "floor": "#efe9df",
+   "hud": "light",
+   "start_s": 0,
+   "end_s": 0.6,
+   "share_of_duration": 0,
+   "scroll_px": {
+    "1920x1080": 0,
+    "1440x900": 0,
+    "1280x720": 0,
+    "390x844": 0
+   },
+   "guest": null,
+   "device": "pièce d’ouverture : mur cobalt, titre BUILD·md, portrait encadré, machine sur socle, signal ferroviaire ; démontage du décor au défilement"
+  },
+  {
+   "id": "file",
+   "num": null,
+   "crumb": "## ce que ce fichier est",
+   "room": "#e4572e",
+   "floor": "#f2ece3",
+   "hud": "light",
+   "start_s": 0.6,
+   "end_s": 23.69,
+   "share_of_duration": 0.0023,
+   "scroll_px": {
+    "1920x1080": 505,
+    "1440x900": 421,
+    "1280x720": 337,
+    "390x844": 314
+   },
+   "guest": null,
+   "device": "surface et dessous : la caméra descend sous le sol, engrenages liés au défilement ; trois fragments ponctués par le point ; deux-points final"
+  },
+  {
+   "id": "job",
+   "num": null,
+   "crumb": "## le vrai travail",
+   "room": "#c99a2e",
+   "floor": "#f6f2ea",
+   "hud": "dark",
+   "start_s": 23.69,
+   "end_s": 27.71,
+   "share_of_duration": 0.0921,
+   "scroll_px": {
+    "1920x1080": 33351,
+    "1440x900": 27792,
+    "1280x720": 22234,
+    "390x844": 20717
+   },
+   "guest": null,
+   "device": "longue table nappée, hôte (portrait sur chevalet), tasse ; parenthèse « (de terrain) » qui se glisse"
+  },
+  {
+   "id": "ch1",
+   "num": "01",
+   "crumb": "### 01. observer avant de résoudre",
+   "room": "#f2c230",
+   "floor": "#f6f2ea",
+   "hud": "dark",
+   "start_s": 27.71,
+   "end_s": 47.67,
+   "share_of_duration": 0.1077,
+   "scroll_px": {
+    "1920x1080": 38759,
+    "1440x900": 32299,
+    "1280x720": 25839,
+    "390x844": 24076
+   },
+   "guest": "suivi",
+   "device": "arête d’Ishikawa tracée au défilement (6 M), escalier des cinq pourquoi"
+  },
+  {
+   "id": "ch2",
+   "num": "02",
+   "crumb": "### 02. relier les informations",
+   "room": "#5b9fd0",
+   "floor": "#ebe4d8",
+   "hud": "dark",
+   "start_s": 47.67,
+   "end_s": 65.28,
+   "share_of_duration": 0.1853,
+   "scroll_px": {
+    "1920x1080": 64839,
+    "1440x900": 54033,
+    "1280x720": 43226,
+    "390x844": 40277
+   },
+   "guest": "vmvre",
+   "device": "feuille de rapport, graphe RAPPORT, ÉQUIPEMENT, OT, ÉCHÉANCE dont les liens se tendent"
+  },
+  {
+   "id": "ch3",
+   "num": "03",
+   "crumb": "### 03. maintenir autrement",
+   "room": "#a9bf73",
+   "floor": "#efe8dc",
+   "hud": "dark",
+   "start_s": 65.28,
+   "end_s": 80.99,
+   "share_of_duration": 0.2538,
+   "scroll_px": {
+    "1920x1080": 88941,
+    "1440x900": 74117,
+    "1280x720": 59294,
+    "390x844": 55248
+   },
+   "guest": "gares",
+   "device": "clé qui tourne, quatre caisses, jauge de criticité"
+  },
+  {
+   "id": "ch4",
+   "num": "04",
+   "crumb": "### 04. construire la qualité",
+   "room": "#c69cf2",
+   "floor": "#e9542f",
+   "hud": "dark",
+   "start_s": 80.99,
+   "end_s": 100.4,
+   "share_of_duration": 0.3149,
+   "scroll_px": {
+    "1920x1080": 111610,
+    "1440x900": 93008,
+    "1280x720": 74406,
+    "390x844": 69329
+   },
+   "guest": "powerbi",
+   "device": "voyant vert dont le couvercle s’ouvre sur le rouge ; roue PDCA qui gravit la pente, retenue par la cale « standard »"
+  },
+  {
+   "id": "ch5",
+   "num": "05",
+   "crumb": "### 05. construire ce qui manque",
+   "room": "#1f3fd1",
+   "floor": "#e4572e",
+   "hud": "light",
+   "start_s": 100.4,
+   "end_s": 118.63,
+   "share_of_duration": 0.3903,
+   "scroll_px": {
+    "1920x1080": 138575,
+    "1440x900": 115479,
+    "1280x720": 92383,
+    "390x844": 86080
+   },
+   "guest": "studio",
+   "device": "pile dont on retire le bloc « difficulté » ; trois fenêtres d’outils"
+  },
+  {
+   "id": "ch6",
+   "num": "06",
+   "crumb": "### 06. structurer avant d’automatiser",
+   "room": "#e4572e",
+   "floor": "#f2ece3",
+   "hud": "light",
+   "start_s": 118.63,
+   "end_s": 139.95,
+   "share_of_duration": 0.4612,
+   "scroll_px": {
+    "1920x1080": 165894,
+    "1440x900": 138245,
+    "1280x720": 110596,
+    "390x844": 103050
+   },
+   "guest": "cerfa",
+   "device": "machine à laver de l’extracteur CERFA : fiches dans le tambour, essorage, 20 à 25 h devenant 1 min 20 s, lignes structurées"
+  },
+  {
+   "id": "ch7",
+   "num": "07",
+   "crumb": "### 07. voir le risque avant l’événement",
+   "room": "#24366e",
+   "floor": "#d9d2c4",
+   "hud": "light",
+   "start_s": 139.95,
+   "end_s": 169.3,
+   "share_of_duration": 0.5441,
+   "scroll_px": {
+    "1920x1080": 194805,
+    "1440x900": 162338,
+    "1280x720": 129870,
+    "390x844": 121008
+   },
+   "guest": "pa",
+   "device": "hublot à volet manipulable (vidéo du paysage), trois coches de prévention, « ennuyeux » qui bâille"
+  },
+  {
+   "id": "ch8",
+   "num": "08",
+   "crumb": "### 08. interroger l’immobilisme",
+   "room": "#66b386",
+   "floor": "#d8402b",
+   "hud": "dark",
+   "start_s": 169.3,
+   "end_s": 187.44,
+   "share_of_duration": 0.6582,
+   "scroll_px": {
+    "1920x1080": 229470,
+    "1440x900": 191225,
+    "1280x720": 152980,
+    "390x844": 142541
+   },
+   "guest": "finance",
+   "device": "compteur du coût de l’immobilisme, ticket, total recalculé (93,75 h × 104,74 €/h)"
+  },
+  {
+   "id": "ch9",
+   "num": "09",
+   "crumb": "### 09. transmettre ce qui fonctionne",
+   "room": "#ffadc6",
+   "floor": "#2a49c9",
+   "hud": "dark",
+   "start_s": 187.44,
+   "end_s": 208.91,
+   "share_of_duration": 0.7287,
+   "scroll_px": {
+    "1920x1080": 255702,
+    "1440x900": 213085,
+    "1280x720": 170468,
+    "390x844": 158836
+   },
+   "guest": "vre",
+   "device": "deux mains se passent le dossier « procédure de reprise », trois fiches ; fenêtre Nisaru"
+  },
+  {
+   "id": "ch10",
+   "num": "10",
+   "crumb": "### 10. expérimenter",
+   "room": "#f8d867",
+   "floor": "#ffadc6",
+   "hud": "dark",
+   "start_s": 208.91,
+   "end_s": 224.11,
+   "share_of_duration": 0.8122,
+   "scroll_px": {
+    "1920x1080": 283392,
+    "1440x900": 236160,
+    "1280x720": 188927,
+    "390x844": 176037
+   },
+   "guest": "talas",
+   "device": "quatre verbes (Échouer tombe, Recommencer le relève), fosse Matter.js de 14 expérimentations à lancer"
+  },
+  {
+   "id": "stop",
+   "num": null,
+   "crumb": "## ce que j’essaie d’arrêter",
+   "room": "#e4572e",
+   "floor": "#f5f0e6",
+   "hud": "dark",
+   "start_s": 224.11,
+   "end_s": 235.83,
+   "share_of_duration": 0.8712,
+   "scroll_px": {
+    "1920x1080": 305126,
+    "1440x900": 254272,
+    "1280x720": 203417,
+    "390x844": 189537
+   },
+   "guest": null,
+   "device": "page de carnet, chaque ligne barrée au crayon"
+  },
+  {
+   "id": "more",
+   "num": null,
+   "crumb": "## ce que j’essaie de faire plus",
+   "room": "#e4572e",
+   "floor": "#f5f0e6",
+   "hud": "dark",
+   "start_s": 235.83,
+   "end_s": 247.21,
+   "share_of_duration": 0.9168,
+   "scroll_px": {
+    "1920x1080": 317694,
+    "1440x900": 264745,
+    "1280x720": 211796,
+    "390x844": 197345
+   },
+   "guest": null,
+   "device": "même page, chaque ligne surlignée au feutre"
+  },
+  {
+   "id": "outro",
+   "num": null,
+   "crumb": "— m.",
+   "room": "#14204a",
+   "floor": "#e9e2d6",
+   "hud": "light",
+   "start_s": 247.21,
+   "end_s": 255.23,
+   "share_of_duration": 0.961,
+   "scroll_px": {
+    "1920x1080": 330313,
+    "1440x900": 275261,
+    "1280x720": 220209,
+    "390x844": 205183
+   },
+   "guest": null,
+   "device": "cinq lignes dans la pièce bleu nuit, retour de la pièce d’ouverture, signature, le point rentre dans la lanterne"
+  },
+  {
+   "id": "md",
+   "num": null,
+   "crumb": "— m.",
+   "room": null,
+   "floor": null,
+   "hud": null,
+   "start_s": 255.23,
+   "end_s": 257.23,
+   "share_of_duration": 0.9922,
+   "scroll_px": {
+    "1920x1080": 343640,
+    "1440x900": 286367,
+    "1280x720": 229093,
+    "390x844": 213462
+   },
+   "guest": null,
+   "device": "carte du fichier : lire, télécharger, projets, CV, LinkedIn, version classique"
+  }
+ ]
+}

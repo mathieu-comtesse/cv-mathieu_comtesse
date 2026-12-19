@@ -1,0 +1,2372 @@
+{
+ "bmd-chashitsu-accessoires-paysage": {
+  "src": "bmd/img/inserts/img/bmd-chashitsu-accessoires-paysage.webp",
+  "bytes": 24566,
+  "sha256": "8a6a88c9d97ee9df3b02aca05adf2ef485ea5806345751ad704f903bf56b96f6",
+  "w": 386,
+  "h": 242,
+  "rights": "cleared-sources",
+  "job": "R02-ACCESSOIRES-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-chashitsu-accessoires-portrait": {
+  "src": "bmd/img/inserts/img/bmd-chashitsu-accessoires-portrait.webp",
+  "bytes": 9438,
+  "sha256": "3aa76b5f56b98722728c2c2f04d31231e8a953ab61caa7bd5f71443982cd4b21",
+  "w": 201,
+  "h": 127,
+  "rights": "cleared-sources",
+  "job": "R02-ACCESSOIRES-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r01e-chaise-bois": {
+  "src": "bmd/img/inserts/img/bmd-r01e-chaise-bois.webp",
+  "bytes": 59976,
+  "sha256": "0b659a5c044aee412f091c8d086693b11822b43f1113a1b2fb3f159f870e5cff",
+  "w": 847,
+  "h": 1399,
+  "rights": "cleared-sources",
+  "job": "E-CHAIR",
+  "credits": []
+ },
+ "bmd-r01e-corps-adjust": {
+  "src": "bmd/img/inserts/img/bmd-r01e-corps-adjust.webp",
+  "bytes": 48076,
+  "sha256": "947b9f199447203e2a89e1762e8f07f83b51210538bbc2d8e841276c7e69b88b",
+  "w": 332,
+  "h": 700,
+  "rights": "cleared-sources",
+  "job": "E04-assise-ajustee",
+  "credits": []
+ },
+ "bmd-r01e-corps-half": {
+  "src": "bmd/img/inserts/img/bmd-r01e-corps-half.webp",
+  "bytes": 48722,
+  "sha256": "be1e93441b8cb0c99391e1040e663cb6cadb2fd0f2b0b658c6199d3b687d6553",
+  "w": 302,
+  "h": 700,
+  "rights": "cleared-sources",
+  "job": "E02-descente",
+  "credits": []
+ },
+ "bmd-r01e-corps-prep": {
+  "src": "bmd/img/inserts/img/bmd-r01e-corps-prep.webp",
+  "bytes": 40466,
+  "sha256": "04c424210c5fad864b5705003bb63d3fa1038bfb74b4143f491ddb5a0c4cd994",
+  "w": 249,
+  "h": 700,
+  "rights": "cleared-sources",
+  "job": "E01-preparation",
+  "credits": []
+ },
+ "bmd-r01e-corps-sit": {
+  "src": "bmd/img/inserts/img/bmd-r01e-corps-sit.webp",
+  "bytes": 49238,
+  "sha256": "cf3697624b5d0ee5d7091a81572af4a8afbe4d996b5d22adbe1d06ddc1119443",
+  "w": 321,
+  "h": 700,
+  "rights": "cleared-sources",
+  "job": "E03-assise",
+  "credits": []
+ },
+ "bmd-r01e-ekstrem-face": {
+  "src": "bmd/img/inserts/img/bmd-r01e-ekstrem-face.webp",
+  "bytes": 151888,
+  "sha256": "010b2e744ec8dab1e4dee51017aa770065870a9b6e130045cad9f3f293f63aab",
+  "w": 791,
+  "h": 928,
+  "rights": "cleared-sources",
+  "job": "E05",
+  "credits": []
+ },
+ "bmd-r01e-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r01e-fond-paysage.webp",
+  "bytes": 17666,
+  "sha256": "d44891d4953b72908e3ff16cd4f1a062e0b2c33b5a341cfd710b8f6852a89994",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R01E-F-paysage",
+  "credits": []
+ },
+ "bmd-r01e-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r01e-fond-portrait.webp",
+  "bytes": 6094,
+  "sha256": "d566059a1abc814246bbc391e57daf202f7da0045680a3d0ced0bc822f2a88e1",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R01E-F-portrait",
+  "credits": []
+ },
+ "bmd-r01e-ombres-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r01e-ombres-paysage.webp",
+  "bytes": 2854,
+  "sha256": "e0997f014fa1c63565be4d9e416f81ebe579482202f6f249e4b05eece95aed68",
+  "w": 875,
+  "h": 38,
+  "rights": "cleared-sources",
+  "job": "E-SHADOW-paysage",
+  "credits": []
+ },
+ "bmd-r01e-ombres-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r01e-ombres-portrait.webp",
+  "bytes": 1034,
+  "sha256": "1b5a029085e6382e7f8f0d9c495575489748083aa26ffe5633d51f0538f07530",
+  "w": 381,
+  "h": 18,
+  "rights": "cleared-sources",
+  "job": "E-SHADOW-portrait",
+  "credits": []
+ },
+ "bmd-r01e-original-down": {
+  "src": "bmd/img/inserts/img/bmd-r01e-original-down.webp",
+  "bytes": 17582,
+  "sha256": "1afcc8005b7033e4c0dce07f3da5a52153acce3c0a83675556f0d82d38cc2a03",
+  "w": 220,
+  "h": 732,
+  "rights": "cleared-sources",
+  "job": "E-ORIG-down",
+  "credits": []
+ },
+ "bmd-r01e-original-stand": {
+  "src": "bmd/img/inserts/img/bmd-r01e-original-stand.webp",
+  "bytes": 18840,
+  "sha256": "85838f2a9b9dbbbc3245da16d24743d4fdd1faa20dd0474c91e25c086faa58c3",
+  "w": 221,
+  "h": 743,
+  "rights": "cleared-sources",
+  "job": "E-ORIG-stand",
+  "credits": []
+ },
+ "bmd-r01e-tete-down": {
+  "src": "bmd/img/inserts/img/bmd-r01e-tete-down.webp",
+  "bytes": 3450,
+  "sha256": "8ed8e1756a2a64fddefd288d3df07b78e6d8e6f6b45eb9b60c4c037b7143e02f",
+  "w": 146,
+  "h": 144,
+  "rights": "cleared-sources",
+  "job": "E-TETE-down",
+  "credits": []
+ },
+ "bmd-r01e-tete-stand": {
+  "src": "bmd/img/inserts/img/bmd-r01e-tete-stand.webp",
+  "bytes": 3430,
+  "sha256": "cfbd6b7ee1747e7d48f22b895b27df5888c105a9f9dc570324b81e2b1a57fa2e",
+  "w": 103,
+  "h": 132,
+  "rights": "cleared-sources",
+  "job": "E-TETE-stand",
+  "credits": []
+ },
+ "bmd-r02-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r02-fond-paysage.webp",
+  "bytes": 150204,
+  "sha256": "5b5e6a40406c79a820888f9053de79154f1c70288f9d522e76b7c14780bbd000",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R02-F-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r02-fond-portrait.webp",
+  "bytes": 25078,
+  "sha256": "aebf13312b8d43c6c7d72fa3ecb84a923d83cc51c0a1e79ad1d65dc66a668153",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R02-F-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r02-paysage-etat-00.webp",
+  "bytes": 24566,
+  "sha256": "8a6a88c9d97ee9df3b02aca05adf2ef485ea5806345751ad704f903bf56b96f6",
+  "w": 386,
+  "h": 242,
+  "rights": "cleared-sources",
+  "job": "R02-E00-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r02-paysage-etat-01.webp",
+  "bytes": 25148,
+  "sha256": "03ea50fa5829065fcea790d87d29e3d2bebdca946384d3ce431d79b93cc25594",
+  "w": 386,
+  "h": 242,
+  "rights": "cleared-sources",
+  "job": "R02-E01-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r02-paysage-etat-02.webp",
+  "bytes": 25368,
+  "sha256": "d2bfce3dc28f422c1a65df21f585044187c32270684711054735a488f3d8058b",
+  "w": 386,
+  "h": 242,
+  "rights": "cleared-sources",
+  "job": "R02-E02-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r02-paysage-etat-03.webp",
+  "bytes": 25438,
+  "sha256": "4a07aa89be83b9996975bc4a644f19374d0e26aea280d635967795c758fb4212",
+  "w": 386,
+  "h": 242,
+  "rights": "cleared-sources",
+  "job": "R02-E03-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r02-paysage-etat-04.webp",
+  "bytes": 25480,
+  "sha256": "c4feb8c90b684a3c80559490e3bfdad3e4d1de14efb9cef958676aac6c4ec186",
+  "w": 386,
+  "h": 242,
+  "rights": "cleared-sources",
+  "job": "R02-E04-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r02-portrait-etat-00.webp",
+  "bytes": 9438,
+  "sha256": "3aa76b5f56b98722728c2c2f04d31231e8a953ab61caa7bd5f71443982cd4b21",
+  "w": 201,
+  "h": 127,
+  "rights": "cleared-sources",
+  "job": "R02-E00-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r02-portrait-etat-01.webp",
+  "bytes": 9790,
+  "sha256": "da424900da6baf181dcf15e29d21933639cd3eae1965b0447a78c3d8bb97925f",
+  "w": 201,
+  "h": 127,
+  "rights": "cleared-sources",
+  "job": "R02-E01-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r02-portrait-etat-02.webp",
+  "bytes": 9816,
+  "sha256": "9ad26f456805d374575bdd3f89b8a0ae78c7448d406489ef18a477bc394f1217",
+  "w": 201,
+  "h": 127,
+  "rights": "cleared-sources",
+  "job": "R02-E02-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r02-portrait-etat-03.webp",
+  "bytes": 9896,
+  "sha256": "eb1a2bdf4034568684d0d06a653a039952eaa099426affb645504f41c6a21eb9",
+  "w": 201,
+  "h": 127,
+  "rights": "cleared-sources",
+  "job": "R02-E03-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r02-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r02-portrait-etat-04.webp",
+  "bytes": 10006,
+  "sha256": "938ed9bdbecad0f6049e8e3de742fb7a9d08771b27a2bfcbb90caf6568902d55",
+  "w": 201,
+  "h": 127,
+  "rights": "cleared-sources",
+  "job": "R02-E04-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r03-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r03-fond-paysage.webp",
+  "bytes": 14278,
+  "sha256": "29f3324e77368cc5094cfbf277b2013186e93e7bc63b206f7f40d8803a1d0c38",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R03-F-paysage",
+  "credits": []
+ },
+ "bmd-r03-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r03-fond-portrait.webp",
+  "bytes": 5180,
+  "sha256": "dd959b1444878e255d7b50098edc47ab346778bc8ef60b26e13f40f0cf333d8b",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R03-F-portrait",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-00.webp",
+  "bytes": 28812,
+  "sha256": "4346e048ef27192e3ea15218f8f3b5e637509828ee13e1f326373eefc984bcbc",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E00-paysage",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-01.webp",
+  "bytes": 27540,
+  "sha256": "21ead4aa6f48ca964d1cc4812266e40ba8a63bec7b0723e040aa52d6ac24564e",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E01-paysage",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-02.webp",
+  "bytes": 27450,
+  "sha256": "191fcd69b8ef2e081fac2bdcc2b3c4624ac8a024513bcd303d7a92976d95d246",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E02-paysage",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-03.webp",
+  "bytes": 28474,
+  "sha256": "4bd91d98aa5fc225c8af849bf93586b54b52eb30fb57d2322c9eeb628bb0f79a",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E03-paysage",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-04.webp",
+  "bytes": 27896,
+  "sha256": "85b0a6c5017cb24cb3f1fa4eab1f6455cbaa0153c06e1f57dfd73adff37dec71",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E04-paysage",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-05.webp",
+  "bytes": 27850,
+  "sha256": "aed08dd6bbd12b945c8be27899260f46b56e19e5657b95a48737c85d740a529a",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E05-paysage",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-06": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-06.webp",
+  "bytes": 28256,
+  "sha256": "fdc8dc3fbe6cbfcad98ed85432117af1e93bdc91a25d3c01a9a1161022fe62bd",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E06-paysage",
+  "credits": []
+ },
+ "bmd-r03-paysage-etat-07": {
+  "src": "bmd/img/inserts/img/bmd-r03-paysage-etat-07.webp",
+  "bytes": 27146,
+  "sha256": "1071e1cba167f3e3eaaa77a723d95ee5059e782a08cb6343cb18864d48537e8e",
+  "w": 448,
+  "h": 293,
+  "rights": "cleared-sources",
+  "job": "R03-E07-paysage",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-00.webp",
+  "bytes": 13360,
+  "sha256": "258b1d4c903f5903778b5454a2bca254c25ea6798df4f4234c71b507c6dceb06",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E00-portrait",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-01.webp",
+  "bytes": 12842,
+  "sha256": "e570d5d27a1b0aed52e857b5104c71cb59978ed35843571bfbc236fca70d9081",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E01-portrait",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-02.webp",
+  "bytes": 12764,
+  "sha256": "cd8a4ad451bc45dbe88355cddd1820943e4dcf96727afdd22869487b9ee0b764",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E02-portrait",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-03.webp",
+  "bytes": 13230,
+  "sha256": "61d04e70898043e464b4558db8621b67ae446fe27896393043c3c4cb6d1337b3",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E03-portrait",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-04.webp",
+  "bytes": 13132,
+  "sha256": "342b4f5b31988a4657b6cb0807919a187a25a2b0adb001181a83346928272f64",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E04-portrait",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-05.webp",
+  "bytes": 13070,
+  "sha256": "2891a5b00387b9f5916526b48e0ed695318e0e2cf600e4e85fafd3eded06bc19",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E05-portrait",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-06": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-06.webp",
+  "bytes": 13158,
+  "sha256": "ea6b50149b5b4b1ca234c46875306ea87cc431ac868e792bd5f234aa2028a73b",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E06-portrait",
+  "credits": []
+ },
+ "bmd-r03-portrait-etat-07": {
+  "src": "bmd/img/inserts/img/bmd-r03-portrait-etat-07.webp",
+  "bytes": 12664,
+  "sha256": "90d2bf7ed43c482677027daaf7d424157ef522f067840d0eba5620e245d53e75",
+  "w": 258,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R03-E07-portrait",
+  "credits": []
+ },
+ "bmd-r04-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r04-fond-paysage.webp",
+  "bytes": 34912,
+  "sha256": "cec29098886e6d53b64ef7aac996a0ae934dacc9a99699e2ffbff4655d6dedd1",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R04-F-paysage",
+  "credits": []
+ },
+ "bmd-r04-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r04-fond-portrait.webp",
+  "bytes": 9042,
+  "sha256": "33729d0a437db9ca2217fb0a7f7d14dd89ee55908f3d5f8e89ffd7c29326047e",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R04-F-portrait",
+  "credits": []
+ },
+ "bmd-r04-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r04-paysage-etat-00.webp",
+  "bytes": 25584,
+  "sha256": "71712c483779a8b5a341c8eb5bde4e165609229af6eeafe2b003d641a670ac13",
+  "w": 637,
+  "h": 304,
+  "rights": "cleared-sources",
+  "job": "R04-E00-paysage",
+  "credits": []
+ },
+ "bmd-r04-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r04-paysage-etat-01.webp",
+  "bytes": 25320,
+  "sha256": "27606a16628408fb2b44375384c0eed3740dd9947e9de4c9367a805feaab1960",
+  "w": 637,
+  "h": 304,
+  "rights": "cleared-sources",
+  "job": "R04-E01-paysage",
+  "credits": []
+ },
+ "bmd-r04-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r04-paysage-etat-02.webp",
+  "bytes": 25746,
+  "sha256": "972cd3153f264fb30d22ac9a64bfb6e783abf657fb189e8421aa509aec5f43eb",
+  "w": 637,
+  "h": 304,
+  "rights": "cleared-sources",
+  "job": "R04-E02-paysage",
+  "credits": []
+ },
+ "bmd-r04-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r04-paysage-etat-03.webp",
+  "bytes": 25014,
+  "sha256": "757b76d2ed3ab75d423dfae6dc73657f9d35aff3d06e9261beb34a57d4c39e57",
+  "w": 637,
+  "h": 304,
+  "rights": "cleared-sources",
+  "job": "R04-E03-paysage",
+  "credits": []
+ },
+ "bmd-r04-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r04-paysage-etat-04.webp",
+  "bytes": 24994,
+  "sha256": "148db20d8a8943e8c3d9fb99459b98a76946add9644c26cb91901c833a52934d",
+  "w": 637,
+  "h": 304,
+  "rights": "cleared-sources",
+  "job": "R04-E04-paysage",
+  "credits": []
+ },
+ "bmd-r04-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r04-portrait-etat-00.webp",
+  "bytes": 11576,
+  "sha256": "b4dabb4cf3dac8258fb5036224984996c5e2d077d85d36edcba541667fad5a67",
+  "w": 337,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R04-E00-portrait",
+  "credits": []
+ },
+ "bmd-r04-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r04-portrait-etat-01.webp",
+  "bytes": 11410,
+  "sha256": "26228e5295cf7a4a40c555268836c98dc1cbc0b0558416549cd69705d83d32d3",
+  "w": 337,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R04-E01-portrait",
+  "credits": []
+ },
+ "bmd-r04-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r04-portrait-etat-02.webp",
+  "bytes": 11326,
+  "sha256": "1cc8d02b14e83cc2bc0a988b3f3c700f23d3c5132baee6004d424df8afa8058b",
+  "w": 337,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R04-E02-portrait",
+  "credits": []
+ },
+ "bmd-r04-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r04-portrait-etat-03.webp",
+  "bytes": 11244,
+  "sha256": "9df871e674b87c885455b95ed497320c2d6838af7fba120553181e7df725e4e7",
+  "w": 337,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R04-E03-portrait",
+  "credits": []
+ },
+ "bmd-r04-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r04-portrait-etat-04.webp",
+  "bytes": 10956,
+  "sha256": "425adf11d382e69cb0d90328597908d7877789e90f3d36a494f2b2b720a722e4",
+  "w": 337,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R04-E04-portrait",
+  "credits": []
+ },
+ "bmd-r05-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r05-fond-paysage.webp",
+  "bytes": 34912,
+  "sha256": "cec29098886e6d53b64ef7aac996a0ae934dacc9a99699e2ffbff4655d6dedd1",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R05-F-paysage",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r05-fond-portrait.webp",
+  "bytes": 9042,
+  "sha256": "33729d0a437db9ca2217fb0a7f7d14dd89ee55908f3d5f8e89ffd7c29326047e",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R05-F-portrait",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r05-paysage-etat-00.webp",
+  "bytes": 28498,
+  "sha256": "f1f8ea282a6189db64199a4d2d73d174c091d1fd91dd2766acfe31cb12ae037a",
+  "w": 450,
+  "h": 331,
+  "rights": "cleared-sources",
+  "job": "R05-E00-paysage",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r05-paysage-etat-01.webp",
+  "bytes": 28480,
+  "sha256": "5d870483ef3d8e6ce2952a35756e1057cb418a9e8d353509fd67168b6f9c6f9e",
+  "w": 450,
+  "h": 331,
+  "rights": "cleared-sources",
+  "job": "R05-E01-paysage",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r05-paysage-etat-02.webp",
+  "bytes": 28758,
+  "sha256": "9e5f4a693a93c956c0eba5ba90d6d91fafe72ea7a3c819b0054e11ce82f200f1",
+  "w": 450,
+  "h": 331,
+  "rights": "cleared-sources",
+  "job": "R05-E02-paysage",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r05-paysage-etat-03.webp",
+  "bytes": 29970,
+  "sha256": "85002e831a34956027cfca7afe6368276c31de5ae437b23436a4b2c4447d2778",
+  "w": 450,
+  "h": 331,
+  "rights": "cleared-sources",
+  "job": "R05-E03-paysage",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r05-paysage-etat-04.webp",
+  "bytes": 30414,
+  "sha256": "86f9b9f6490ca5caef160d3a1a4be333ba39dd56ecaf1b5a4d79cd05e8d85128",
+  "w": 450,
+  "h": 331,
+  "rights": "cleared-sources",
+  "job": "R05-E04-paysage",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-paysage-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r05-paysage-etat-05.webp",
+  "bytes": 31752,
+  "sha256": "2d28b7c468429086ac61f676b7e9d8901ae18b9159aa7d773df45a9cb5863b3b",
+  "w": 450,
+  "h": 331,
+  "rights": "cleared-sources",
+  "job": "R05-E05-paysage",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r05-portrait-etat-00.webp",
+  "bytes": 14338,
+  "sha256": "533f23cbd2d27c3bd01e82d12f9bf771bfea985417f0295d497b29da45a50a59",
+  "w": 262,
+  "h": 193,
+  "rights": "cleared-sources",
+  "job": "R05-E00-portrait",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r05-portrait-etat-01.webp",
+  "bytes": 14414,
+  "sha256": "323a50ea1333884601ee1aaeee008ff65dba4735276954ac7c226d25ebbe3723",
+  "w": 262,
+  "h": 193,
+  "rights": "cleared-sources",
+  "job": "R05-E01-portrait",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r05-portrait-etat-02.webp",
+  "bytes": 14500,
+  "sha256": "1de51b1f8f604a5869db628dfca2f831bb9cab4e9f51c10e29119d2bce839ba2",
+  "w": 262,
+  "h": 193,
+  "rights": "cleared-sources",
+  "job": "R05-E02-portrait",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r05-portrait-etat-03.webp",
+  "bytes": 15074,
+  "sha256": "c5ca4d9e65c44c6c84cb97830dc7b674deced420264e640bc1b7595ab7b120c8",
+  "w": 262,
+  "h": 193,
+  "rights": "cleared-sources",
+  "job": "R05-E03-portrait",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r05-portrait-etat-04.webp",
+  "bytes": 15332,
+  "sha256": "45f10386376c52688682ba0ba3c867e2c90652f3df643e3547c7f5943cbb918a",
+  "w": 262,
+  "h": 193,
+  "rights": "cleared-sources",
+  "job": "R05-E04-portrait",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r05-portrait-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r05-portrait-etat-05.webp",
+  "bytes": 15618,
+  "sha256": "6569d7c88f8e501cb7b0c8d8068fcf7e75483821e19c19291d58e557346bda20",
+  "w": 262,
+  "h": 193,
+  "rights": "cleared-sources",
+  "job": "R05-E05-portrait",
+  "credits": [
+   "Olivetti Underwood 280, modeldump (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r06-fond-paysage.webp",
+  "bytes": 44840,
+  "sha256": "88101a5f35171d6d49888c3b04dcc6118c3bdb578f7223f334d0caf4019e5819",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R06-F-paysage",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r06-fond-portrait.webp",
+  "bytes": 9486,
+  "sha256": "538c5bd7867d9d1d67ef738335189b0796670e9c1388b0047c56c188ca400387",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R06-F-portrait",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r06-paysage-etat-00.webp",
+  "bytes": 28990,
+  "sha256": "e46f1241723aa7c9a2f8502e9916200f23a708864a4e753a816bf78639bdc42d",
+  "w": 284,
+  "h": 497,
+  "rights": "cleared-sources",
+  "job": "R06-E00-paysage",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r06-paysage-etat-01.webp",
+  "bytes": 7630,
+  "sha256": "bc0617c264a83ad5652a71e0861643f4f771a50890d0fe76c5aafd6ac6b026c9",
+  "w": 284,
+  "h": 497,
+  "rights": "cleared-sources",
+  "job": "R06-E01-paysage",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r06-paysage-etat-02.webp",
+  "bytes": 18332,
+  "sha256": "4cc36132404ee78cc477791e6ce598e84de124cfa5f8ed172cfdae7c5678c8f5",
+  "w": 284,
+  "h": 497,
+  "rights": "cleared-sources",
+  "job": "R06-E02-paysage",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r06-portrait-etat-00.webp",
+  "bytes": 17334,
+  "sha256": "8e185f5872574b9ae8e9c6303e5f45f3b2f61111c73ad0f43818daac469512d3",
+  "w": 238,
+  "h": 571,
+  "rights": "cleared-sources",
+  "job": "R06-E00-portrait",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r06-portrait-etat-01.webp",
+  "bytes": 6600,
+  "sha256": "97a4ae6dc140a5b14962b9840a2eadfee3ebf954a72a1d698929778cb5410089",
+  "w": 238,
+  "h": 571,
+  "rights": "cleared-sources",
+  "job": "R06-E01-portrait",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r06-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r06-portrait-etat-02.webp",
+  "bytes": 22062,
+  "sha256": "19e0ba06935825dd2df835f37feb14182880677d4de3caeb9fdc66ed384896c3",
+  "w": 238,
+  "h": 571,
+  "rights": "cleared-sources",
+  "job": "R06-E02-portrait",
+  "credits": [
+   "Mamiya 645 1000S, Forpinik (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r08-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r08-fond-paysage.webp",
+  "bytes": 34912,
+  "sha256": "cec29098886e6d53b64ef7aac996a0ae934dacc9a99699e2ffbff4655d6dedd1",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R08-F-paysage",
+  "credits": []
+ },
+ "bmd-r08-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r08-fond-portrait.webp",
+  "bytes": 9042,
+  "sha256": "33729d0a437db9ca2217fb0a7f7d14dd89ee55908f3d5f8e89ffd7c29326047e",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R08-F-portrait",
+  "credits": []
+ },
+ "bmd-r08-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r08-paysage-etat-00.webp",
+  "bytes": 26806,
+  "sha256": "38e4ee6833fa964da796186d685ade390012100f8bb323ba7428c5aa308071ce",
+  "w": 645,
+  "h": 275,
+  "rights": "cleared-sources",
+  "job": "R08-E00-paysage",
+  "credits": []
+ },
+ "bmd-r08-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r08-paysage-etat-01.webp",
+  "bytes": 26596,
+  "sha256": "a6e18d75b43067aee3c549a3daf2eaa4b9cf4091f7f202920cb0098e3f2715b0",
+  "w": 645,
+  "h": 275,
+  "rights": "cleared-sources",
+  "job": "R08-E01-paysage",
+  "credits": []
+ },
+ "bmd-r08-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r08-paysage-etat-02.webp",
+  "bytes": 24668,
+  "sha256": "2907cce887967e0ea24e34ea512c81f6c034fdae9964daed62a8f28eeb4be6cb",
+  "w": 645,
+  "h": 275,
+  "rights": "cleared-sources",
+  "job": "R08-E02-paysage",
+  "credits": []
+ },
+ "bmd-r08-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r08-paysage-etat-03.webp",
+  "bytes": 24398,
+  "sha256": "b58fd830bdd5f601eeca87dd3a834f6f6ea4a99444ebe6ff80e1ea74efe76777",
+  "w": 645,
+  "h": 275,
+  "rights": "cleared-sources",
+  "job": "R08-E03-paysage",
+  "credits": []
+ },
+ "bmd-r08-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r08-portrait-etat-00.webp",
+  "bytes": 8404,
+  "sha256": "e3e038c7ada0a34bd1dafa662c2435d4d4bf4513d10c2e30d959ceb75485a3b1",
+  "w": 263,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R08-E00-portrait",
+  "credits": []
+ },
+ "bmd-r08-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r08-portrait-etat-01.webp",
+  "bytes": 8342,
+  "sha256": "6915eb8d475d42976535169c5acd881fc8077a97b46078f3f8cf3a7ad0986179",
+  "w": 263,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R08-E01-portrait",
+  "credits": []
+ },
+ "bmd-r08-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r08-portrait-etat-02.webp",
+  "bytes": 8232,
+  "sha256": "4795799d64aa2da26848983ae4c4a7981b482a4b7764c214ea16411362c94a66",
+  "w": 263,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R08-E02-portrait",
+  "credits": []
+ },
+ "bmd-r08-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r08-portrait-etat-03.webp",
+  "bytes": 7884,
+  "sha256": "e2570db9e3ffa3ca07c3f6101a07b785b10b7774d91c0e058aa2357c661242fb",
+  "w": 263,
+  "h": 168,
+  "rights": "cleared-sources",
+  "job": "R08-E03-portrait",
+  "credits": []
+ },
+ "bmd-r09-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r09-paysage-etat-00.webp",
+  "bytes": 19620,
+  "sha256": "ae8d949c71a9b362622ad00312a1562eff352575a0844ba2f605cbaa4c7714e0",
+  "w": 886,
+  "h": 315,
+  "rights": "cleared-sources",
+  "job": "R09-E00-paysage",
+  "credits": []
+ },
+ "bmd-r09-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r09-paysage-etat-01.webp",
+  "bytes": 23172,
+  "sha256": "50510be544a4573ccdc508fdc9103a68e4370671ebfc7e0ce14cfcb8f5d779e9",
+  "w": 886,
+  "h": 315,
+  "rights": "cleared-sources",
+  "job": "R09-E01-paysage",
+  "credits": []
+ },
+ "bmd-r09-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r09-portrait-etat-00.webp",
+  "bytes": 7968,
+  "sha256": "776c5f2b14ed94a7ef4af2e94a6fcec62587056cf6097e246150253932902342",
+  "w": 272,
+  "h": 180,
+  "rights": "cleared-sources",
+  "job": "R09-E00-portrait",
+  "credits": []
+ },
+ "bmd-r09-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r09-portrait-etat-01.webp",
+  "bytes": 9980,
+  "sha256": "4f5e8081a9466960157999391da8c85dd0304f142b19f312d66c42122ee6dc74",
+  "w": 272,
+  "h": 180,
+  "rights": "cleared-sources",
+  "job": "R09-E01-portrait",
+  "credits": []
+ },
+ "bmd-r10-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r10-paysage-etat-00.webp",
+  "bytes": 12232,
+  "sha256": "d1aaffc397de3970d54664aa3c603434eb2d4253d6f35a92ecc94bf1de53f47d",
+  "w": 784,
+  "h": 388,
+  "rights": "cleared-sources",
+  "job": "R10-E00-paysage",
+  "credits": []
+ },
+ "bmd-r10-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r10-paysage-etat-01.webp",
+  "bytes": 12640,
+  "sha256": "a9cafc1de45d291277fd09aa72bcd947d5c1433542a77bb6f7349c6276b4d990",
+  "w": 784,
+  "h": 388,
+  "rights": "cleared-sources",
+  "job": "R10-E01-paysage",
+  "credits": []
+ },
+ "bmd-r10-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r10-paysage-etat-02.webp",
+  "bytes": 12492,
+  "sha256": "fa9ee92eeee99be906702fece548a6af2423a8432ba7dc4ad1d746a2700c6bfe",
+  "w": 784,
+  "h": 388,
+  "rights": "cleared-sources",
+  "job": "R10-E02-paysage",
+  "credits": []
+ },
+ "bmd-r10-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r10-paysage-etat-03.webp",
+  "bytes": 12244,
+  "sha256": "bbd22c9307a144a58ce00281c2f731f0a4cee5f46cba52fce20cc14a95ece421",
+  "w": 784,
+  "h": 388,
+  "rights": "cleared-sources",
+  "job": "R10-E03-paysage",
+  "credits": []
+ },
+ "bmd-r10-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r10-paysage-etat-04.webp",
+  "bytes": 11796,
+  "sha256": "f7387751724907ca6920f0833eae612d0994bb6cd67915717e58f8935063e484",
+  "w": 784,
+  "h": 388,
+  "rights": "cleared-sources",
+  "job": "R10-E04-paysage",
+  "credits": []
+ },
+ "bmd-r10-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r10-portrait-etat-00.webp",
+  "bytes": 8436,
+  "sha256": "ba3353c695037f99ae261d372bb3d0fb51e6ec952a6870e774269f01c3d26a00",
+  "w": 298,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R10-E00-portrait",
+  "credits": []
+ },
+ "bmd-r10-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r10-portrait-etat-01.webp",
+  "bytes": 9014,
+  "sha256": "ed5360684d3d07127f48adf328f82b4c4b712c74736776ffd6c7f94abd717f5d",
+  "w": 298,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R10-E01-portrait",
+  "credits": []
+ },
+ "bmd-r10-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r10-portrait-etat-02.webp",
+  "bytes": 8852,
+  "sha256": "ae44318a1361907d3ba12d6330f6d5b3786d74894e19ce2dc2dc95a3a8339609",
+  "w": 298,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R10-E02-portrait",
+  "credits": []
+ },
+ "bmd-r10-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r10-portrait-etat-03.webp",
+  "bytes": 9004,
+  "sha256": "566221aa1d466fbe5debbcce086c7d693a25defe7a8efca91588dd88c00e66bb",
+  "w": 298,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R10-E03-portrait",
+  "credits": []
+ },
+ "bmd-r10-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r10-portrait-etat-04.webp",
+  "bytes": 8810,
+  "sha256": "c559c749ed182aa59290696f0e4c1cf5e17fed044a2f15b693b03d05281bd627",
+  "w": 298,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R10-E04-portrait",
+  "credits": []
+ },
+ "bmd-r11-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r11-paysage-etat-00.webp",
+  "bytes": 24524,
+  "sha256": "2d95678fdb801339e585d6db7b8976711a599c826e9d6f9e183c2db5bb9b1a46",
+  "w": 447,
+  "h": 343,
+  "rights": "cleared-sources",
+  "job": "R11-E00-paysage",
+  "credits": []
+ },
+ "bmd-r11-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r11-paysage-etat-01.webp",
+  "bytes": 24892,
+  "sha256": "ecb61cdbe36769e5a67f951977e46ac88f87f3de4826901dcd0566381d03c63b",
+  "w": 447,
+  "h": 343,
+  "rights": "cleared-sources",
+  "job": "R11-E01-paysage",
+  "credits": []
+ },
+ "bmd-r11-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r11-paysage-etat-02.webp",
+  "bytes": 24958,
+  "sha256": "477fa53459695b64a116305af614090a7ca7da4cf4d2b1fd266b3428c25a36b7",
+  "w": 447,
+  "h": 343,
+  "rights": "cleared-sources",
+  "job": "R11-E02-paysage",
+  "credits": []
+ },
+ "bmd-r11-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r11-paysage-etat-03.webp",
+  "bytes": 25104,
+  "sha256": "1c16e1f8b35ca8779140c89968ac70f307910673104b1d3019176c13e3975210",
+  "w": 447,
+  "h": 343,
+  "rights": "cleared-sources",
+  "job": "R11-E03-paysage",
+  "credits": []
+ },
+ "bmd-r11-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r11-paysage-etat-04.webp",
+  "bytes": 24974,
+  "sha256": "fa771e0c7a333cf139ba0db8001a184081dc4012d5eab3e2399018516430ff92",
+  "w": 447,
+  "h": 343,
+  "rights": "cleared-sources",
+  "job": "R11-E04-paysage",
+  "credits": []
+ },
+ "bmd-r11-paysage-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r11-paysage-etat-05.webp",
+  "bytes": 24980,
+  "sha256": "3ea76bfa1bdb397645741d595742757bd60d0bcecf000382d815464c20e08774",
+  "w": 447,
+  "h": 343,
+  "rights": "cleared-sources",
+  "job": "R11-E05-paysage",
+  "credits": []
+ },
+ "bmd-r11-paysage-etat-06": {
+  "src": "bmd/img/inserts/img/bmd-r11-paysage-etat-06.webp",
+  "bytes": 25216,
+  "sha256": "208eb7cec3c53132c7b44382be05ff7ff696b0fdaec4a982d008dd9ac4fc4db3",
+  "w": 447,
+  "h": 343,
+  "rights": "cleared-sources",
+  "job": "R11-E06-paysage",
+  "credits": []
+ },
+ "bmd-r11-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r11-portrait-etat-00.webp",
+  "bytes": 12638,
+  "sha256": "9ca8aca6fcb8dd722b80da9936f312cd6def7bb5647719b8d5f0c5b389c689bf",
+  "w": 279,
+  "h": 218,
+  "rights": "cleared-sources",
+  "job": "R11-E00-portrait",
+  "credits": []
+ },
+ "bmd-r11-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r11-portrait-etat-01.webp",
+  "bytes": 12636,
+  "sha256": "ede8061d0e753409e066f3613ae2fbefb8fe59a8ee83609c7dc67bac6b5442b7",
+  "w": 279,
+  "h": 218,
+  "rights": "cleared-sources",
+  "job": "R11-E01-portrait",
+  "credits": []
+ },
+ "bmd-r11-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r11-portrait-etat-02.webp",
+  "bytes": 12826,
+  "sha256": "31c738ffa4f35e998045e053fa34bcc92cfa9f5a3ed391b91a5d19bfcf933228",
+  "w": 279,
+  "h": 218,
+  "rights": "cleared-sources",
+  "job": "R11-E02-portrait",
+  "credits": []
+ },
+ "bmd-r11-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r11-portrait-etat-03.webp",
+  "bytes": 12800,
+  "sha256": "eb4b50a04cb7672bda4ad8c15f3bc8e2ccd895181416c2adf6820cc5d2a3c8d6",
+  "w": 279,
+  "h": 218,
+  "rights": "cleared-sources",
+  "job": "R11-E03-portrait",
+  "credits": []
+ },
+ "bmd-r11-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r11-portrait-etat-04.webp",
+  "bytes": 12754,
+  "sha256": "9363be7ca0b084cb4de889d07528c7cdfec447d47b97b4abd20687e37676f346",
+  "w": 279,
+  "h": 218,
+  "rights": "cleared-sources",
+  "job": "R11-E04-portrait",
+  "credits": []
+ },
+ "bmd-r11-portrait-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r11-portrait-etat-05.webp",
+  "bytes": 12886,
+  "sha256": "fe6879c68b15dcd4a4e1d2926ab2f008a81cfd9ea5a7c0507dfe5fd419ce2275",
+  "w": 279,
+  "h": 218,
+  "rights": "cleared-sources",
+  "job": "R11-E05-portrait",
+  "credits": []
+ },
+ "bmd-r11-portrait-etat-06": {
+  "src": "bmd/img/inserts/img/bmd-r11-portrait-etat-06.webp",
+  "bytes": 12884,
+  "sha256": "808e8f50dcd6d5e5dbc51965bbf3d6c474d4caf70f61c08264f853cd8c7ce5f5",
+  "w": 279,
+  "h": 218,
+  "rights": "cleared-sources",
+  "job": "R11-E06-portrait",
+  "credits": []
+ },
+ "bmd-r12-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r12-paysage-etat-00.webp",
+  "bytes": 31568,
+  "sha256": "d40af16586c37930351035da07698c62cb1a72c8a493f6fe58e70b75b255aeca",
+  "w": 480,
+  "h": 410,
+  "rights": "cleared-sources",
+  "job": "R12-E00-paysage",
+  "credits": []
+ },
+ "bmd-r12-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r12-paysage-etat-01.webp",
+  "bytes": 34248,
+  "sha256": "34e59a5fd7b949d71952f8a6928202501f2a76d7c6ba34512438673e2a058947",
+  "w": 480,
+  "h": 410,
+  "rights": "cleared-sources",
+  "job": "R12-E01-paysage",
+  "credits": []
+ },
+ "bmd-r12-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r12-paysage-etat-02.webp",
+  "bytes": 34876,
+  "sha256": "11ff0c72b02fbb42518c8dad0ac23db6b384ff002040e90b4491d07a606f9345",
+  "w": 480,
+  "h": 410,
+  "rights": "cleared-sources",
+  "job": "R12-E02-paysage",
+  "credits": []
+ },
+ "bmd-r12-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r12-paysage-etat-03.webp",
+  "bytes": 35944,
+  "sha256": "917f9e868835306e8b2cc28637ca92004b335fa9c330e8dd89cf3a72352ac0ab",
+  "w": 480,
+  "h": 410,
+  "rights": "cleared-sources",
+  "job": "R12-E03-paysage",
+  "credits": []
+ },
+ "bmd-r12-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r12-paysage-etat-04.webp",
+  "bytes": 36544,
+  "sha256": "312e9c61adfb2a22b2f120a3119e0228a827ac0a479697d4b496b0417c2451e6",
+  "w": 480,
+  "h": 410,
+  "rights": "cleared-sources",
+  "job": "R12-E04-paysage",
+  "credits": []
+ },
+ "bmd-r12-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r12-portrait-etat-00.webp",
+  "bytes": 15318,
+  "sha256": "d1d01d4898fb1e8a2890c75cf382f16fa832c41a36bef8f156c63e26400bc189",
+  "w": 297,
+  "h": 263,
+  "rights": "cleared-sources",
+  "job": "R12-E00-portrait",
+  "credits": []
+ },
+ "bmd-r12-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r12-portrait-etat-01.webp",
+  "bytes": 17192,
+  "sha256": "0a1e23f6f5886fbd89018873669fc3f110298952fb52e06dddcccbd6db2a1345",
+  "w": 297,
+  "h": 263,
+  "rights": "cleared-sources",
+  "job": "R12-E01-portrait",
+  "credits": []
+ },
+ "bmd-r12-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r12-portrait-etat-02.webp",
+  "bytes": 17676,
+  "sha256": "69fc5799708ff6699c293d5c0abeafebdf9ae92fe4d5cd679a67c3379653ea7f",
+  "w": 297,
+  "h": 263,
+  "rights": "cleared-sources",
+  "job": "R12-E02-portrait",
+  "credits": []
+ },
+ "bmd-r12-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r12-portrait-etat-03.webp",
+  "bytes": 18270,
+  "sha256": "40d5026e4b523d4e50ab7324ab6b05759c23da4e35ec9ba10e58c588cc9a3273",
+  "w": 297,
+  "h": 263,
+  "rights": "cleared-sources",
+  "job": "R12-E03-portrait",
+  "credits": []
+ },
+ "bmd-r12-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r12-portrait-etat-04.webp",
+  "bytes": 19018,
+  "sha256": "6d09a15bfe8246cc23405512686392f46127f7f295a42370d03350d75d731487",
+  "w": 297,
+  "h": 263,
+  "rights": "cleared-sources",
+  "job": "R12-E04-portrait",
+  "credits": []
+ },
+ "bmd-r13-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r13-fond-paysage.webp",
+  "bytes": 7276,
+  "sha256": "ac658752b482cc3ad90ce461ad8b6e8835e90b17a15859df815faac60d657b42",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R13-F-paysage",
+  "credits": []
+ },
+ "bmd-r13-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r13-fond-portrait.webp",
+  "bytes": 2404,
+  "sha256": "c20aca7bb3602876818b688640be63ed89ea280bf4ecc00a0227fc61f3d79bca",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R13-F-portrait",
+  "credits": []
+ },
+ "bmd-r13-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r13-paysage-etat-00.webp",
+  "bytes": 9520,
+  "sha256": "df8b16f5184dbf3c7ff54295cc77544de642bc563128b9e220d281c8dd4ced08",
+  "w": 902,
+  "h": 276,
+  "rights": "cleared-sources",
+  "job": "R13-E00-paysage",
+  "credits": []
+ },
+ "bmd-r13-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r13-paysage-etat-01.webp",
+  "bytes": 9606,
+  "sha256": "336455ad43989e82f736f36753f684fdb700d576d0c74ec31e4b513697680dc2",
+  "w": 902,
+  "h": 276,
+  "rights": "cleared-sources",
+  "job": "R13-E01-paysage",
+  "credits": []
+ },
+ "bmd-r13-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r13-paysage-etat-02.webp",
+  "bytes": 14932,
+  "sha256": "b793ae9b4fbf802f53d1b0603a536cbd6b0f48a4be5b65caecc14f096917b4ac",
+  "w": 902,
+  "h": 276,
+  "rights": "cleared-sources",
+  "job": "R13-E02-paysage",
+  "credits": []
+ },
+ "bmd-r13-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r13-paysage-etat-03.webp",
+  "bytes": 20064,
+  "sha256": "b2620a3d78a9063fe507f6578d8847d751ab1e375e0b1a2dea928a25581ac59d",
+  "w": 902,
+  "h": 276,
+  "rights": "cleared-sources",
+  "job": "R13-E03-paysage",
+  "credits": []
+ },
+ "bmd-r13-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r13-paysage-etat-04.webp",
+  "bytes": 21946,
+  "sha256": "54c34719c838c3e27b9924617a9fb46f25eaca424b3c7267a6ca57a24227a889",
+  "w": 902,
+  "h": 276,
+  "rights": "cleared-sources",
+  "job": "R13-E04-paysage",
+  "credits": []
+ },
+ "bmd-r13-paysage-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r13-paysage-etat-05.webp",
+  "bytes": 15844,
+  "sha256": "73a51abc127284bb4ab81ae1f8b9dfcccac143498a4e60c506fe34aa0885365c",
+  "w": 902,
+  "h": 276,
+  "rights": "cleared-sources",
+  "job": "R13-E05-paysage",
+  "credits": []
+ },
+ "bmd-r13-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r13-portrait-etat-00.webp",
+  "bytes": 5044,
+  "sha256": "5912c768c8c63dfb50dda51e771bd6db11ec597fc32679eccc9459ca81ce561d",
+  "w": 300,
+  "h": 179,
+  "rights": "cleared-sources",
+  "job": "R13-E00-portrait",
+  "credits": []
+ },
+ "bmd-r13-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r13-portrait-etat-01.webp",
+  "bytes": 4644,
+  "sha256": "efbb63e7793c7455646982e2a8ee021170afba410857da38a93f9e17296d9874",
+  "w": 300,
+  "h": 179,
+  "rights": "cleared-sources",
+  "job": "R13-E01-portrait",
+  "credits": []
+ },
+ "bmd-r13-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r13-portrait-etat-02.webp",
+  "bytes": 6614,
+  "sha256": "0be44c322157cdfd03991902bee5c2b1350c3d4afbdd765abc6b94a6f3145eab",
+  "w": 300,
+  "h": 179,
+  "rights": "cleared-sources",
+  "job": "R13-E02-portrait",
+  "credits": []
+ },
+ "bmd-r13-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r13-portrait-etat-03.webp",
+  "bytes": 7972,
+  "sha256": "e495cd28e30c482af5ba24381bb7837599ad3b91c8e04c78eb8a023692be7ed5",
+  "w": 300,
+  "h": 179,
+  "rights": "cleared-sources",
+  "job": "R13-E03-portrait",
+  "credits": []
+ },
+ "bmd-r13-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r13-portrait-etat-04.webp",
+  "bytes": 8592,
+  "sha256": "3b1f3e070a186f17b1fdc081fa899bcf49f534ba1adbbd76747ab6063cef8dd2",
+  "w": 300,
+  "h": 179,
+  "rights": "cleared-sources",
+  "job": "R13-E04-portrait",
+  "credits": []
+ },
+ "bmd-r13-portrait-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r13-portrait-etat-05.webp",
+  "bytes": 5492,
+  "sha256": "c78570aa0cb4b1666695f7cbb6716cba1477fb556c35613644fcd4bd59991c64",
+  "w": 300,
+  "h": 179,
+  "rights": "cleared-sources",
+  "job": "R13-E05-portrait",
+  "credits": []
+ },
+ "bmd-r14-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r14-paysage-etat-00.webp",
+  "bytes": 21036,
+  "sha256": "ea8f203097fabee5a7d689d6535b842bf27f81d143787d4484f13d047e9e6b82",
+  "w": 197,
+  "h": 201,
+  "rights": "cleared-sources",
+  "job": "R14-E00-paysage",
+  "credits": []
+ },
+ "bmd-r14-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r14-paysage-etat-01.webp",
+  "bytes": 21008,
+  "sha256": "c69cc0c527158bab4d464cbac2e37d26c614a26aaa50f62558067f8b1d5e69d9",
+  "w": 197,
+  "h": 201,
+  "rights": "cleared-sources",
+  "job": "R14-E01-paysage",
+  "credits": []
+ },
+ "bmd-r14-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r14-paysage-etat-02.webp",
+  "bytes": 21268,
+  "sha256": "a6a3902fba3585b4a1a5f6463a5c20d2928c726d8214404a135cb992185eb6a1",
+  "w": 197,
+  "h": 201,
+  "rights": "cleared-sources",
+  "job": "R14-E02-paysage",
+  "credits": []
+ },
+ "bmd-r14-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r14-paysage-etat-03.webp",
+  "bytes": 21170,
+  "sha256": "dce38517cecc9c3ba49abd9c213712a62a610c7a5f555003d7538569ada0d740",
+  "w": 197,
+  "h": 201,
+  "rights": "cleared-sources",
+  "job": "R14-E03-paysage",
+  "credits": []
+ },
+ "bmd-r14-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r14-paysage-etat-04.webp",
+  "bytes": 21182,
+  "sha256": "20cff4f7940a287208042b75191151fd9eecca6c2548f8a0f1dd21c7dcdc7168",
+  "w": 197,
+  "h": 201,
+  "rights": "cleared-sources",
+  "job": "R14-E04-paysage",
+  "credits": []
+ },
+ "bmd-r14-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r14-portrait-etat-00.webp",
+  "bytes": 12280,
+  "sha256": "b28fb6355da5f81f5d93376c1057ce72faedae08264acd67360c8aaaa0d05e19",
+  "w": 134,
+  "h": 137,
+  "rights": "cleared-sources",
+  "job": "R14-E00-portrait",
+  "credits": []
+ },
+ "bmd-r14-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r14-portrait-etat-01.webp",
+  "bytes": 12408,
+  "sha256": "3c9df263848b0f5f26723d351c35a17eaa65357e8458a482171d4f2b184a7305",
+  "w": 134,
+  "h": 137,
+  "rights": "cleared-sources",
+  "job": "R14-E01-portrait",
+  "credits": []
+ },
+ "bmd-r14-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r14-portrait-etat-02.webp",
+  "bytes": 12422,
+  "sha256": "46f2954f8dd6cb087fac2d9dbc41ffd1f6df60a2be151e897490362a437673e8",
+  "w": 134,
+  "h": 137,
+  "rights": "cleared-sources",
+  "job": "R14-E02-portrait",
+  "credits": []
+ },
+ "bmd-r14-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r14-portrait-etat-03.webp",
+  "bytes": 12400,
+  "sha256": "d7f4609467885809d69502aa57cd4e0b649c44093f6d5693995872dc3f954491",
+  "w": 134,
+  "h": 137,
+  "rights": "cleared-sources",
+  "job": "R14-E03-portrait",
+  "credits": []
+ },
+ "bmd-r14-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r14-portrait-etat-04.webp",
+  "bytes": 12372,
+  "sha256": "d9f053de53cd64c825b619f04f98fb0330235a9a352d6b3b81accc6a479bde38",
+  "w": 134,
+  "h": 137,
+  "rights": "cleared-sources",
+  "job": "R14-E04-portrait",
+  "credits": []
+ },
+ "bmd-r15-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r15-fond-paysage.webp",
+  "bytes": 14278,
+  "sha256": "29f3324e77368cc5094cfbf277b2013186e93e7bc63b206f7f40d8803a1d0c38",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R15-F-paysage",
+  "credits": []
+ },
+ "bmd-r15-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r15-fond-portrait.webp",
+  "bytes": 5180,
+  "sha256": "dd959b1444878e255d7b50098edc47ab346778bc8ef60b26e13f40f0cf333d8b",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R15-F-portrait",
+  "credits": []
+ },
+ "bmd-r15-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r15-paysage-etat-00.webp",
+  "bytes": 22466,
+  "sha256": "af460b0a32caacee4d7d6d58e6e1817187a0c2077fb29155e0294d47bcc310c8",
+  "w": 453,
+  "h": 260,
+  "rights": "cleared-sources",
+  "job": "R15-E00-paysage",
+  "credits": []
+ },
+ "bmd-r15-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r15-paysage-etat-01.webp",
+  "bytes": 23268,
+  "sha256": "c935eb6afd95e8b1adedfe5d24614e7681a7c854578e8f8e38b8f1be029e3ecc",
+  "w": 453,
+  "h": 260,
+  "rights": "cleared-sources",
+  "job": "R15-E01-paysage",
+  "credits": []
+ },
+ "bmd-r15-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r15-paysage-etat-02.webp",
+  "bytes": 22914,
+  "sha256": "b2f497b95a32c95171aef3e587a139babceb935f64333d5623ea43b441d17f3e",
+  "w": 453,
+  "h": 260,
+  "rights": "cleared-sources",
+  "job": "R15-E02-paysage",
+  "credits": []
+ },
+ "bmd-r15-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r15-paysage-etat-03.webp",
+  "bytes": 24418,
+  "sha256": "a986347d25e76544f03380b75f7e1694102e4c5ec7ded4bc7396e183361db406",
+  "w": 453,
+  "h": 260,
+  "rights": "cleared-sources",
+  "job": "R15-E03-paysage",
+  "credits": []
+ },
+ "bmd-r15-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r15-portrait-etat-00.webp",
+  "bytes": 10834,
+  "sha256": "bccd7b2cae0e898ee5be1287fb750df8065528d9976ce1a0e18ea76dececcf21",
+  "w": 262,
+  "h": 150,
+  "rights": "cleared-sources",
+  "job": "R15-E00-portrait",
+  "credits": []
+ },
+ "bmd-r15-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r15-portrait-etat-01.webp",
+  "bytes": 11202,
+  "sha256": "0fc802aa64fb2c5638cd0dfd9416eb0b6c2606787055df4876cad0ad26121da2",
+  "w": 262,
+  "h": 150,
+  "rights": "cleared-sources",
+  "job": "R15-E01-portrait",
+  "credits": []
+ },
+ "bmd-r15-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r15-portrait-etat-02.webp",
+  "bytes": 11146,
+  "sha256": "d346d7229d46f0b9d507c32690833a5c32fec3f0dada35b15ea5b8ca07d63bf8",
+  "w": 262,
+  "h": 150,
+  "rights": "cleared-sources",
+  "job": "R15-E02-portrait",
+  "credits": []
+ },
+ "bmd-r15-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r15-portrait-etat-03.webp",
+  "bytes": 11822,
+  "sha256": "c5cb79596fcf1aacbfafa91f81e7af3eb93444071c64c81f7f19d59fd2164147",
+  "w": 262,
+  "h": 150,
+  "rights": "cleared-sources",
+  "job": "R15-E03-portrait",
+  "credits": []
+ },
+ "bmd-r16-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r16-paysage-etat-00.webp",
+  "bytes": 9188,
+  "sha256": "6896d8042b979ed9b3e9b742308f0ba3a07a30d2e3949ec644ee0e00a66ef299",
+  "w": 450,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R16-E00-paysage",
+  "credits": []
+ },
+ "bmd-r16-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r16-paysage-etat-01.webp",
+  "bytes": 9262,
+  "sha256": "2bc2f35ed8a19ca3f2a96cab90df2ad5fc25234471d54d10b9f8bf002af36c49",
+  "w": 450,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R16-E01-paysage",
+  "credits": []
+ },
+ "bmd-r16-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r16-paysage-etat-02.webp",
+  "bytes": 14346,
+  "sha256": "8244506bdedcecc39955afd3d1db252b071444bdf8f65ff5a23e1b65dc3a816a",
+  "w": 450,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R16-E02-paysage",
+  "credits": []
+ },
+ "bmd-r16-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r16-paysage-etat-03.webp",
+  "bytes": 14308,
+  "sha256": "03e172c16b77b7bfc4aa8a7f46b786402b3a4301237a45a46bb4c07d8fc75072",
+  "w": 450,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R16-E03-paysage",
+  "credits": []
+ },
+ "bmd-r16-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r16-paysage-etat-04.webp",
+  "bytes": 14320,
+  "sha256": "03d5bcf74fcb03b73357c72c39925b06938e71275bd13da74976d27aca660b54",
+  "w": 450,
+  "h": 306,
+  "rights": "cleared-sources",
+  "job": "R16-E04-paysage",
+  "credits": []
+ },
+ "bmd-r16-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r16-portrait-etat-00.webp",
+  "bytes": 3770,
+  "sha256": "9bd9d4b93273717f8c770988d80332236e367a9397e55fd65dc7b6cd96368a7c",
+  "w": 196,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R16-E00-portrait",
+  "credits": []
+ },
+ "bmd-r16-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r16-portrait-etat-01.webp",
+  "bytes": 3938,
+  "sha256": "d5a4cf1d56e59fa8403bdf251949e19e1c7cb8b483dac22bb58775545b39c6ff",
+  "w": 196,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R16-E01-portrait",
+  "credits": []
+ },
+ "bmd-r16-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r16-portrait-etat-02.webp",
+  "bytes": 6504,
+  "sha256": "d9e9e413a4484509a297eb63f0e0e6df53e56ed5a1ff98d51a49480c55dddf89",
+  "w": 196,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R16-E02-portrait",
+  "credits": []
+ },
+ "bmd-r16-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r16-portrait-etat-03.webp",
+  "bytes": 6616,
+  "sha256": "58e3fd2749771ce4a7483f170f5695d047cdbb37d9a33be1da46f64e9f6a334f",
+  "w": 196,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R16-E03-portrait",
+  "credits": []
+ },
+ "bmd-r16-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r16-portrait-etat-04.webp",
+  "bytes": 6656,
+  "sha256": "34a13470d23e485321571411a3b36186907909e4ea24d9e3a7c95f58a743ee9b",
+  "w": 196,
+  "h": 173,
+  "rights": "cleared-sources",
+  "job": "R16-E04-portrait",
+  "credits": []
+ },
+ "bmd-r17-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r17-fond-paysage.webp",
+  "bytes": 24570,
+  "sha256": "3cf1841ae93f24a42ee2718525fa4416d08b017e4ddf16ecc44cfbbe1ff05f90",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R17-F-paysage",
+  "credits": []
+ },
+ "bmd-r17-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r17-fond-portrait.webp",
+  "bytes": 7034,
+  "sha256": "da60344576c84e69e927a29ce6506563515d1aeb58c3e6a7ea120ee281c67968",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R17-F-portrait",
+  "credits": []
+ },
+ "bmd-r17-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r17-paysage-etat-00.webp",
+  "bytes": 23462,
+  "sha256": "cce48de70956660c71cbfbcf65394f750fdd47b14bed014dbaf0130854dde856",
+  "w": 444,
+  "h": 383,
+  "rights": "cleared-sources",
+  "job": "R17-E00-paysage",
+  "credits": []
+ },
+ "bmd-r17-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r17-paysage-etat-01.webp",
+  "bytes": 24626,
+  "sha256": "89afb934c86f14f65c0fefc60fcd9ad7ea9bed8be0d7291a3b94e585adebeca2",
+  "w": 444,
+  "h": 383,
+  "rights": "cleared-sources",
+  "job": "R17-E01-paysage",
+  "credits": []
+ },
+ "bmd-r17-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r17-paysage-etat-02.webp",
+  "bytes": 24754,
+  "sha256": "8ae887bfebfda0b04eaa21bc85204cefa55201457fd8a87139c00ef4fd2647c8",
+  "w": 444,
+  "h": 383,
+  "rights": "cleared-sources",
+  "job": "R17-E02-paysage",
+  "credits": []
+ },
+ "bmd-r17-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r17-portrait-etat-00.webp",
+  "bytes": 11884,
+  "sha256": "ced93cbe89a1af8e37f51fb333a135576fc95accd5c63165135b3376c0692254",
+  "w": 276,
+  "h": 237,
+  "rights": "cleared-sources",
+  "job": "R17-E00-portrait",
+  "credits": []
+ },
+ "bmd-r17-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r17-portrait-etat-01.webp",
+  "bytes": 12246,
+  "sha256": "cf4038418bcca3abe9c5af2c423a5b2445b90fd3c9894aa5d8f3f4640297f72b",
+  "w": 276,
+  "h": 237,
+  "rights": "cleared-sources",
+  "job": "R17-E01-portrait",
+  "credits": []
+ },
+ "bmd-r17-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r17-portrait-etat-02.webp",
+  "bytes": 12362,
+  "sha256": "17b346f9c1432b91882a69db214803e1edb9219eab080bf359bfb385c1e1aec4",
+  "w": 276,
+  "h": 237,
+  "rights": "cleared-sources",
+  "job": "R17-E02-portrait",
+  "credits": []
+ },
+ "bmd-r18-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r18-paysage-etat-00.webp",
+  "bytes": 36090,
+  "sha256": "ffa4d0d0ffb8369bd8f4a459f26e7c71ce7d67ac0f081bd3e53cbc096957b4b7",
+  "w": 472,
+  "h": 391,
+  "rights": "cleared-sources",
+  "job": "R18-E00-paysage",
+  "credits": []
+ },
+ "bmd-r18-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r18-paysage-etat-01.webp",
+  "bytes": 36140,
+  "sha256": "80751791066dce5fa5c29680650e3ffdee05fe60dc7eb1f479f8629403b3a936",
+  "w": 472,
+  "h": 391,
+  "rights": "cleared-sources",
+  "job": "R18-E01-paysage",
+  "credits": []
+ },
+ "bmd-r18-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r18-paysage-etat-02.webp",
+  "bytes": 36176,
+  "sha256": "013e856be4134ddd49e37900b5f2752a612cda60d6e2de9c60d70d56fea61406",
+  "w": 472,
+  "h": 391,
+  "rights": "cleared-sources",
+  "job": "R18-E02-paysage",
+  "credits": []
+ },
+ "bmd-r18-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r18-paysage-etat-03.webp",
+  "bytes": 36450,
+  "sha256": "9ce2fa02beebe2009e7c10c6dc90bc737f168d7c3518180fc4938ac40be95895",
+  "w": 472,
+  "h": 391,
+  "rights": "cleared-sources",
+  "job": "R18-E03-paysage",
+  "credits": []
+ },
+ "bmd-r18-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r18-paysage-etat-04.webp",
+  "bytes": 36150,
+  "sha256": "98bdd2b51cb3e102075da9e347c780f8dd6631a07200c2beb4416a7536f4785b",
+  "w": 472,
+  "h": 391,
+  "rights": "cleared-sources",
+  "job": "R18-E04-paysage",
+  "credits": []
+ },
+ "bmd-r18-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r18-portrait-etat-00.webp",
+  "bytes": 16942,
+  "sha256": "9d9b5c29006a511dbed866823dd51bd6b40c12b98c4aaa3f33138c2428c6635b",
+  "w": 248,
+  "h": 221,
+  "rights": "cleared-sources",
+  "job": "R18-E00-portrait",
+  "credits": []
+ },
+ "bmd-r18-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r18-portrait-etat-01.webp",
+  "bytes": 16960,
+  "sha256": "679725b00b04178667ddc478c597fb5a60170ac1c9e9156e2c1c6e597ed9a32e",
+  "w": 248,
+  "h": 221,
+  "rights": "cleared-sources",
+  "job": "R18-E01-portrait",
+  "credits": []
+ },
+ "bmd-r18-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r18-portrait-etat-02.webp",
+  "bytes": 16968,
+  "sha256": "3a437db09c80ca14dc857e14f92af9db1f69421bfb47b0e3ddc4eae32408949a",
+  "w": 248,
+  "h": 221,
+  "rights": "cleared-sources",
+  "job": "R18-E02-portrait",
+  "credits": []
+ },
+ "bmd-r18-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r18-portrait-etat-03.webp",
+  "bytes": 17082,
+  "sha256": "12ce0529ccb3a63fecbc48a6eb97cffbfbee19e3384e6b08c499c96bbc54abab",
+  "w": 248,
+  "h": 221,
+  "rights": "cleared-sources",
+  "job": "R18-E03-portrait",
+  "credits": []
+ },
+ "bmd-r18-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r18-portrait-etat-04.webp",
+  "bytes": 16922,
+  "sha256": "f59cc6dbf2c7963a2d79d9cb9ff3771706d524331797838dee020ff2707ce908",
+  "w": 248,
+  "h": 221,
+  "rights": "cleared-sources",
+  "job": "R18-E04-portrait",
+  "credits": []
+ },
+ "bmd-r19-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r19-fond-paysage.webp",
+  "bytes": 138358,
+  "sha256": "8c081d2921b34f1e9059872ae893c3ad9956c265b599b4196a9c5f189f494465",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R19-F-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r19-fond-portrait.webp",
+  "bytes": 22552,
+  "sha256": "b03dfa5ff8c7a72019948ddfb8c170beb5da84ceca13130c71006152a926fea2",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R19-F-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r19-paysage-etat-00.webp",
+  "bytes": 24366,
+  "sha256": "a474e9f7bda4414a22b9d20d76e9972d1f69133e7ef5da3a752e225a46c691ba",
+  "w": 401,
+  "h": 244,
+  "rights": "cleared-sources",
+  "job": "R19-E00-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r19-paysage-etat-01.webp",
+  "bytes": 24388,
+  "sha256": "21fb5ad9c14c06b343a8ad3f2e64fd6ecc7dd718ff4fdde54543b02746f80e61",
+  "w": 401,
+  "h": 244,
+  "rights": "cleared-sources",
+  "job": "R19-E01-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r19-paysage-etat-02.webp",
+  "bytes": 24288,
+  "sha256": "c0c3ed1383109193c44704f8bda53bdacd4d49547592c7d1a3bc33f805ccd029",
+  "w": 401,
+  "h": 244,
+  "rights": "cleared-sources",
+  "job": "R19-E02-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r19-paysage-etat-03.webp",
+  "bytes": 24262,
+  "sha256": "cf172f43deb8c88c377f66b751c8e6d09de95c6b981f06f1a3258e83147e468b",
+  "w": 401,
+  "h": 244,
+  "rights": "cleared-sources",
+  "job": "R19-E03-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r19-paysage-etat-04.webp",
+  "bytes": 23774,
+  "sha256": "4dfe47962a17e9bccf8da593c92aee4a90ee5516afb1c885fad7e1d9ce47734f",
+  "w": 401,
+  "h": 244,
+  "rights": "cleared-sources",
+  "job": "R19-E04-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-paysage-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r19-paysage-etat-05.webp",
+  "bytes": 23712,
+  "sha256": "684ced4b70bf0237ce919b9c24426a0ebf5c416aa33023854d35cf7032d1c48b",
+  "w": 401,
+  "h": 244,
+  "rights": "cleared-sources",
+  "job": "R19-E05-paysage",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r19-portrait-etat-00.webp",
+  "bytes": 9326,
+  "sha256": "38a52648f7f9040ca82a7961a68a3f4e96d12872daaa7dc921af41fc90140426",
+  "w": 203,
+  "h": 121,
+  "rights": "cleared-sources",
+  "job": "R19-E00-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r19-portrait-etat-01.webp",
+  "bytes": 9320,
+  "sha256": "27355c3505c5d95277db453b02f346f5ef82481b744cb64b1547ea633ad6c63d",
+  "w": 203,
+  "h": 121,
+  "rights": "cleared-sources",
+  "job": "R19-E01-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r19-portrait-etat-02.webp",
+  "bytes": 9452,
+  "sha256": "4d2547b5c4e718c5e9b92371e5f8ea1e91ffac72816bd7ceaab5ee6ea0268166",
+  "w": 203,
+  "h": 121,
+  "rights": "cleared-sources",
+  "job": "R19-E02-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r19-portrait-etat-03.webp",
+  "bytes": 9318,
+  "sha256": "a060870374afe3c64ea7221eaf1ab7fd82cca57cd933503420bad6d44fb84481",
+  "w": 203,
+  "h": 121,
+  "rights": "cleared-sources",
+  "job": "R19-E03-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r19-portrait-etat-04.webp",
+  "bytes": 9212,
+  "sha256": "06cf52b9c70ababe2ebde88b7a96c5ef853b9fc02c4af7e24eeb8b9edcd6049d",
+  "w": 203,
+  "h": 121,
+  "rights": "cleared-sources",
+  "job": "R19-E04-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r19-portrait-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r19-portrait-etat-05.webp",
+  "bytes": 9220,
+  "sha256": "3df671758af8166b7d5847fb1b4cb52b79d81b2d9f3c366fe07ce00c65d20948",
+  "w": 203,
+  "h": 121,
+  "rights": "cleared-sources",
+  "job": "R19-E05-portrait",
+  "credits": [
+   "Bonsai_Tree, Mermaid (Sketchfab), CC BY 4.0"
+  ]
+ },
+ "bmd-r20-donneur": {
+  "src": "bmd/img/inserts/img/bmd-r20-donneur.webp",
+  "bytes": 68378,
+  "sha256": "570007bb590ae4335328acbbcda8f43740635924a24f1177965d38e67d160e58",
+  "w": 489,
+  "h": 880,
+  "rights": "cleared-sources",
+  "job": "R20-donneur",
+  "credits": []
+ },
+ "bmd-r20-donneur-initial": {
+  "src": "bmd/img/inserts/img/bmd-r20-donneur-initial.webp",
+  "bytes": 72024,
+  "sha256": "524bb132e4f2cd726346c8c0c68b9877313cd9f015dc1a12502e1dc208051405",
+  "w": 460,
+  "h": 813,
+  "rights": "cleared-sources",
+  "job": "R20-donneur-initial",
+  "credits": []
+ },
+ "bmd-r20-fond-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r20-fond-paysage.webp",
+  "bytes": 45070,
+  "sha256": "f8a2f7fb421c2c6c11a03f2ddd5dde1412d3457abdf884b42a4836e84f1ef77d",
+  "w": 1440,
+  "h": 900,
+  "rights": "cleared-sources",
+  "job": "R20-F-paysage",
+  "credits": []
+ },
+ "bmd-r20-fond-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r20-fond-portrait.webp",
+  "bytes": 10884,
+  "sha256": "d05c4be53b34bb4ecec090cd833f5c767c29693d27fcecb869093114028de2b3",
+  "w": 390,
+  "h": 844,
+  "rights": "cleared-sources",
+  "job": "R20-F-portrait",
+  "credits": []
+ },
+ "bmd-r20-ombres-paysage": {
+  "src": "bmd/img/inserts/img/bmd-r20-ombres-paysage.webp",
+  "bytes": 1814,
+  "sha256": "24307e5ef871d26611b5f1e29c55a022a43121271349f95847e82c948f4ce60c",
+  "w": 518,
+  "h": 16,
+  "rights": "cleared-sources",
+  "job": "R20-OMBRES-paysage",
+  "credits": []
+ },
+ "bmd-r20-ombres-portrait": {
+  "src": "bmd/img/inserts/img/bmd-r20-ombres-portrait.webp",
+  "bytes": 1050,
+  "sha256": "d627dc99726dca3a5d3697014350f3fee5013a35557393d76245739a219e01ce",
+  "w": 291,
+  "h": 10,
+  "rights": "cleared-sources",
+  "job": "R20-OMBRES-portrait",
+  "credits": []
+ },
+ "bmd-r20-plateau": {
+  "src": "bmd/img/inserts/img/bmd-r20-plateau.webp",
+  "bytes": 7642,
+  "sha256": "b31845758dedf5d29ffa77b9e6aa53965c11ff90778a51049813c02afb7498f6",
+  "w": 226,
+  "h": 157,
+  "rights": "cleared-sources",
+  "job": "R20-plateau",
+  "credits": []
+ },
+ "bmd-r20-receveur": {
+  "src": "bmd/img/inserts/img/bmd-r20-receveur.webp",
+  "bytes": 44656,
+  "sha256": "154807bf73c3064255559dc97a2e484d91f4bbcb524da9bd803bc3c8b7021454",
+  "w": 622,
+  "h": 1183,
+  "rights": "cleared-sources",
+  "job": "R20-receveur",
+  "credits": []
+ },
+ "bmd-r21-paysage-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r21-paysage-etat-00.webp",
+  "bytes": 48528,
+  "sha256": "f21b671a3459e1ac59c0b810ec1bfce5a558ec0c1dac1f93e5f6efb7b9709d3e",
+  "w": 816,
+  "h": 825,
+  "rights": "cleared-sources",
+  "job": "R21-E00-paysage",
+  "credits": []
+ },
+ "bmd-r21-paysage-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r21-paysage-etat-01.webp",
+  "bytes": 52286,
+  "sha256": "eadf46840952fa86c2480fada55738c356858fea7e97ce972ea48dbeb9c0ccf5",
+  "w": 816,
+  "h": 825,
+  "rights": "cleared-sources",
+  "job": "R21-E01-paysage",
+  "credits": []
+ },
+ "bmd-r21-paysage-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r21-paysage-etat-02.webp",
+  "bytes": 53028,
+  "sha256": "7711f493d56d319ce2da2a12243154d20c773817bdb6048395b9c2b815407040",
+  "w": 816,
+  "h": 825,
+  "rights": "cleared-sources",
+  "job": "R21-E02-paysage",
+  "credits": []
+ },
+ "bmd-r21-paysage-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r21-paysage-etat-03.webp",
+  "bytes": 64082,
+  "sha256": "a182e4bde595174e86b988fabf829f242e5287f2e9e75bfb737b1d12b3812db9",
+  "w": 816,
+  "h": 825,
+  "rights": "cleared-sources",
+  "job": "R21-E03-paysage",
+  "credits": []
+ },
+ "bmd-r21-paysage-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r21-paysage-etat-04.webp",
+  "bytes": 64478,
+  "sha256": "61d0f26689b3b062dbabbddcccc6064af770bc1df2cbf07f415ea43f6f60c4c5",
+  "w": 816,
+  "h": 825,
+  "rights": "cleared-sources",
+  "job": "R21-E04-paysage",
+  "credits": []
+ },
+ "bmd-r21-paysage-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r21-paysage-etat-05.webp",
+  "bytes": 64804,
+  "sha256": "5e0ae17ea0d2f8dc2f4dbf8ebf629ac7d9cbde09b35dc692a4dc869e3341644d",
+  "w": 816,
+  "h": 825,
+  "rights": "cleared-sources",
+  "job": "R21-E05-paysage",
+  "credits": []
+ },
+ "bmd-r21-paysage-etat-06": {
+  "src": "bmd/img/inserts/img/bmd-r21-paysage-etat-06.webp",
+  "bytes": 63938,
+  "sha256": "9d797f63e12bdfda3e4ce5f71b812568c24aed9f3005680adf312e3ea86d60a6",
+  "w": 816,
+  "h": 825,
+  "rights": "cleared-sources",
+  "job": "R21-E06-paysage",
+  "credits": []
+ },
+ "bmd-r21-portrait-etat-00": {
+  "src": "bmd/img/inserts/img/bmd-r21-portrait-etat-00.webp",
+  "bytes": 25044,
+  "sha256": "827e52510a2ba13e8b3f3b8017a0d9e06b653bfdb056fe1432940502be59742b",
+  "w": 390,
+  "h": 772,
+  "rights": "cleared-sources",
+  "job": "R21-E00-portrait",
+  "credits": []
+ },
+ "bmd-r21-portrait-etat-01": {
+  "src": "bmd/img/inserts/img/bmd-r21-portrait-etat-01.webp",
+  "bytes": 27078,
+  "sha256": "03516c079789912e85b647a12fd47a017aa0757b21d8ec656e9735e98aee0186",
+  "w": 390,
+  "h": 772,
+  "rights": "cleared-sources",
+  "job": "R21-E01-portrait",
+  "credits": []
+ },
+ "bmd-r21-portrait-etat-02": {
+  "src": "bmd/img/inserts/img/bmd-r21-portrait-etat-02.webp",
+  "bytes": 26994,
+  "sha256": "14a159af26171cba30f5d213964201d95ca2680bb7382ad55f8fe3387dea4cf6",
+  "w": 390,
+  "h": 772,
+  "rights": "cleared-sources",
+  "job": "R21-E02-portrait",
+  "credits": []
+ },
+ "bmd-r21-portrait-etat-03": {
+  "src": "bmd/img/inserts/img/bmd-r21-portrait-etat-03.webp",
+  "bytes": 36326,
+  "sha256": "fdff7f1ca5e752d6492b7482d322593ea4322274fc73c68f1377805b591422e1",
+  "w": 390,
+  "h": 772,
+  "rights": "cleared-sources",
+  "job": "R21-E03-portrait",
+  "credits": []
+ },
+ "bmd-r21-portrait-etat-04": {
+  "src": "bmd/img/inserts/img/bmd-r21-portrait-etat-04.webp",
+  "bytes": 36618,
+  "sha256": "eeae94303c90c21474b30dd49ab58fb941ed7823eb3ce1f6a974350420687617",
+  "w": 390,
+  "h": 772,
+  "rights": "cleared-sources",
+  "job": "R21-E04-portrait",
+  "credits": []
+ },
+ "bmd-r21-portrait-etat-05": {
+  "src": "bmd/img/inserts/img/bmd-r21-portrait-etat-05.webp",
+  "bytes": 36744,
+  "sha256": "af033c669c72e9fe3ae25e3f61184cab1f5ebcab9e8928e57cf60e0ed9fbc448",
+  "w": 390,
+  "h": 772,
+  "rights": "cleared-sources",
+  "job": "R21-E05-portrait",
+  "credits": []
+ },
+ "bmd-r21-portrait-etat-06": {
+  "src": "bmd/img/inserts/img/bmd-r21-portrait-etat-06.webp",
+  "bytes": 36502,
+  "sha256": "d2515e8d7d7ff1780dd792d34f794d4749bfa4d5aa0f3634ee2d6b8f6d5266c9",
+  "w": 390,
+  "h": 772,
+  "rights": "cleared-sources",
+  "job": "R21-E06-portrait",
+  "credits": []
+ },
+ "bmd-rapport-r17": {
+  "src": "bmd/img/inserts/img/bmd-rapport-r17.webp",
+  "bytes": 4408,
+  "sha256": "70e70d3f80fc16b94b45a7886f56312cfbce00bbc1cbddabee60e5983a16cbc2",
+  "w": 228,
+  "h": 310,
+  "rights": "cleared-sources",
+  "job": "R16-D",
+  "credits": []
+ }
+}
