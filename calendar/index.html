@@ -189,7 +189,12 @@ main{user-select:none;-webkit-user-select:none}
 .lifting .foot:before{visibility:hidden}
 @media(pointer:fine){.foot{cursor:grab}.lifting{cursor:grabbing}}
 }
-.tools button[data-action=profiles]{max-width:49%;font-size:clamp(13px,3.5cqw,17px);color:#704733}
+.tools button[data-action=sound]{width:44px;justify-content:center;color:#79553c}
+.tools button[data-action=sound] svg{width:18px;height:18px}
+.tools button[data-action=sound]:hover{color:var(--red)}
+@media print{.tools button[data-action=sound]{display:none}}
+
+.tools button[data-action=profiles]{max-width:42%;font-size:clamp(13px,3.5cqw,17px);color:#704733}
 .tools button[data-action=profiles] span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tools button[data-action=profiles] svg{width:1.15em;height:1.15em;flex:none}
 #people p{font-size:14px;line-height:1.45;color:#595550}
@@ -199,7 +204,9 @@ main{user-select:none;-webkit-user-select:none}
 #newProfile button{width:100%;padding:12px;background:white;border-radius:12px}
 @media print{.tools button[data-action=profiles]{display:none}}
 @media screen and (max-height:500px) and (orientation:landscape) and (max-width:760px){
-.tools button[data-action=profiles]{position:absolute;top:-28px;left:26%;max-width:44%;min-height:26px}
+.tools{margin-bottom:30px}
+.heading{top:30px;right:13%}
+.grid{grid-auto-rows:calc((100cqh - 186px)/6)}
 }
 </style>
 <body>
@@ -262,10 +269,35 @@ try{
  if(profiles.has(last))profile=last
  loadEvents()
 }catch{$('#storageInfo').textContent='Stockage local indisponible. Les modifications ne pourront pas être enregistrées.'}
+const soundKey=()=>store+':sound:'+profile
+const sessionSound=new Map()
+function readSound(){
+ if(sessionSound.has(profile))return sessionSound.get(profile)
+ try{return localStorage.getItem(soundKey())!=='off'}
+ catch{return true}
+}
+let soundEnabled=readSound()
+function soundIcon(){
+ return icon('M3 9h4l5-4v14l-5-4H3z '+(soundEnabled?'M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12':'M16 9l6 6m0-6-6 6'))
+}
+function soundTitle(){return (soundEnabled?'Couper':'Activer')+' le bruit du papier'}
+function updateSound(enabled){
+ soundEnabled=enabled
+ window.paperAudio?.setEnabled(enabled)
+ const b=current.querySelector('[data-action=sound]')
+ if(b){
+   b.setAttribute('aria-pressed',String(enabled))
+   b.title=soundTitle()
+   b.innerHTML=soundIcon()
+ }
+}
+window.addEventListener('storage',e=>{
+ if(e.key===soundKey()||e.key===null)updateSound(readSound())
+})
 function switchProfile(id){
  try{
    localStorage.setItem(activeKey,id)
-   profile=id;loadEvents()
+   profile=id;loadEvents();updateSound(readSound())
    $('#people').close()
    show(month,day)
  }catch{alert('Impossible d’ouvrir le profil dans ce navigateur.')}
@@ -317,7 +349,7 @@ let d=i-offset+1,k=iso(m,d),h=holidays[k],has=!print&&events.some(e=>e.date===k)
 cells+=d<1||d>n?'<span></span>':'<button data-day="'+d+'" aria-pressed="'+(!print&&d===selected)+'" aria-label="'+dateName(m,d)+(h?', '+h:'')+(has?', événement':'')+'" class="'+(h?'holiday':'')+'"><em>'+d+'</em><small>'+(h?'<i class="red"></i>':'')+(has?'<i></i>':'')+'</small></button>'
 }
 let key=iso(m,selected),data=print?Object.keys(holidays).filter(k=>parts(k)[0]===m).map(k=>rows(k,true)).join(''):rows(key)
-return '<div class="page">'+(print?binding:'')+art(m)+'<section class="frame"><div class="tools"><button data-action="all" aria-label="Vue annuelle 2027">'+left+' 2027</button><button data-action="profiles" aria-label="Changer de profil">'+icon('M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0Z')+'<span>'+safe(profiles.get(profile))+'</span></button><button data-action="add" aria-label="Ajouter un événement">'+plus+'</button></div><div class="heading"><h2>'+months[m]+'</h2><div><button style="display:inline-grid" data-action="prev" aria-label="Reculer">'+left+'</button><button style="display:inline-grid" data-action="next" aria-label="Avancer">'+right+'</button></div></div><div class="grid">'+cells+'</div><div class="summary"><strong>'+(print?'':dateName(m,selected).slice(0,-5))+'</strong><button data-action="add">Ajouter</button></div><div class="entries">'+(data||(!print?'<p class="empty">Aucun événement</p>':''))+'</div></section></div>'
+return '<div class="page">'+(print?binding:'')+art(m)+'<section class="frame"><div class="tools"><button data-action="all" aria-label="Vue annuelle 2027">'+left+' 2027</button><button data-action="profiles" aria-label="Changer de profil">'+icon('M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0Z')+'<span>'+safe(profiles.get(profile))+'</span></button><button data-action="sound" aria-label="Bruit du papier" aria-pressed="'+soundEnabled+'" title="'+soundTitle()+'">'+soundIcon()+'</button><button data-action="add" aria-label="Ajouter un événement">'+plus+'</button></div><div class="heading"><h2>'+months[m]+'</h2><div><button style="display:inline-grid" data-action="prev" aria-label="Reculer">'+left+'</button><button style="display:inline-grid" data-action="next" aria-label="Avancer">'+right+'</button></div></div><div class="grid">'+cells+'</div><div class="summary"><strong>'+(print?'':dateName(m,selected).slice(0,-5))+'</strong><button data-action="add">Ajouter</button></div><div class="entries">'+(data||(!print?'<p class="empty">Aucun événement</p>':''))+'</div></section></div>'
 }
 function turn(html,reverse,target){
 let fly=document.createElement('div'),shade=document.createElement('div')
@@ -359,6 +391,16 @@ let b=e.target.closest('button');if(!b||anim)return
 let {action,day:d,index}=b.dataset
 if(d){show(month,+d);current.querySelector('[data-day="'+d+'"]').focus({preventScroll:true})}
 if(index!=null)edit(events[index])
+if(action==='sound'){
+ updateSound(!soundEnabled)
+ try{
+   localStorage.setItem(soundKey(),soundEnabled?'on':'off')
+   sessionSound.delete(profile)
+ }catch{
+   sessionSound.set(profile,soundEnabled)
+   alert('Stockage indisponible. Le réglage du son sera conservé jusqu’au rechargement de la page.')
+ }
+}
 if(action==='profiles')openProfiles()
 if(action==='all')$('#all').showModal()
 if(action==='add')edit()
@@ -404,4 +446,4 @@ commit(item.date,editing?events.map(v=>v===editing?item:v):[...events,item])
 }
 $('#remove').onclick=()=>{if(confirm('Supprimer cet événement ?')){commit(editing.date,events.filter(v=>v!==editing))}}
 show(0)
-</script><script src="paper.js"></script><script src="curl.js?v=3"></script></body></html>
+</script><script src="paper.js?v=2"></script><script src="curl.js?v=3"></script></body></html>

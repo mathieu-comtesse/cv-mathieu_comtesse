@@ -203,13 +203,23 @@ for(let i=0;i<720;i++)texture[i]=lerp(rub[1.5*sr+i],texture[i],smooth(i/720))
 const impulses=[true,false].map(up=>[1,2,3].map(i=>
   synthFlap({sr,up,seed:377*i,size:up ? .61 : .86,pitch:.79+i*.065,dur:up ? .29 : .2},stock)))
 let ctx,bed,bank,friction
+let enabled=soundEnabled
+const playing=new Set()
+function setEnabled(value){
+  enabled=value
+  if(enabled){unlock();return}
+  stop()
+  // Couper également les sons de contact programmés après la rotation.
+  for(const node of playing)node.stop()
+  playing.clear()
+}
 function buffer(data){
   const b=ctx.createBuffer(1,data.length,sr)
   b.getChannelData(0).set(data)
   return b
 }
 function unlock(){
-  if(document.hidden)return
+  if(!enabled||document.hidden)return
   try{
     if(!ctx){
       const Audio=window.AudioContext||window.webkitAudioContext
@@ -230,11 +240,12 @@ function source(buf,level,rate){
   node.playbackRate.value=rate
   gain.gain.value=level
   node.connect(gain).connect(ctx.destination)
-  node.onended=()=>{node.disconnect();gain.disconnect()}
+  playing.add(node)
+  node.onended=()=>{playing.delete(node);node.disconnect();gain.disconnect()}
   return {node,gain:gain.gain}
 }
 function impulse(landing,dir,strength,delay=0){
-  if(!ctx||document.hidden)return
+  if(!enabled||!ctx||document.hidden)return
   // Certains navigateurs n’autorisent l’audio qu’au premier relâchement.
   // Ne jamais rejouer un geste ancien après le déverrouillage.
   if(ctx.state!=='running'){
@@ -262,7 +273,7 @@ function intensity(speed){return Math.sqrt(clamp(Math.abs(speed)/1.9,0,1))}
 function move(g){
   const amount=intensity(g.v)
   g.power=Math.max(amount,(g.power||0)*.965)
-  if(!ctx||ctx.state!=='running'||document.hidden)return
+  if(!enabled||!ctx||ctx.state!=='running'||document.hidden)return
   if(!friction){
     friction=source(bed,0,1)
     friction.node.loop=true
@@ -287,5 +298,5 @@ function turn(dir,speed){
   impulse(false,dir,power)
   impulse(true,dir,power*.82,matchMedia('(prefers-reduced-motion: reduce)').matches ? .17 : .5)
 }
-return {move,release,stop,turn,land:g=>impulse(true,g.dir,g.landing)}
+return {setEnabled,move,release,stop,turn,land:g=>impulse(true,g.dir,g.landing)}
 })()
