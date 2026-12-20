@@ -1,0 +1,306 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5ecdc"><title>Calendrier illustré • 2027</title>
+<style>
+@font-face{font-family:plume;src:url(plume.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#fff6e1;background:radial-gradient(ellipse at top,#487674,#234747) fixed;font:16px Georgia,serif;--red:#9d2328;--ink:#332d25;--paper:#fff5df}
+body:after,.page:after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23a)' opacity='.34' d='M0 0h160v160H0z'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:multiply}body:after{position:fixed;z-index:-1}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}button:focus-visible{outline:3px solid #d19538;outline-offset:1px}svg{width:20px;height:20px;vertical-align:middle;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+main{width:min(85vw,1150px,calc((100svh - 158px)*1.69));min-width:min(740px,85vw);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between}header{height:74px}header button,.bar button{display:flex;align-items:center;gap:9px;padding:10px 0}header button:hover,nav button:hover{color:#ffcf9b}
+h1{font:normal 25px Georgia;letter-spacing:1px;margin:0}h1 i{color:#efd1a0;font:17px Georgia;margin:0 12px}
+.stage{position:relative;container-type:inline-size}.page{isolation:isolate;position:relative;aspect-ratio:1.69;background:linear-gradient(100deg,#f8ecd5, #fff8e9 43%,#fcf1db);color:var(--ink);box-shadow:0 2px #d5bea0,0 4px #f3e1c8,0 6px #ad987a,0 15px 27px #12272577;border-radius:3px}
+.binding{position:absolute;top:0;left:0;width:100%;height:5%;border-bottom:1px solid #ac9471;box-shadow:0 3px 5px #5d3a1926;background:linear-gradient(#fff9ec,#f3e6ce)}
+.binding:after{content:'';position:absolute;top:136%;left:49.35%;width:1.3%;aspect-ratio:1;background:#294341;border-radius:50%;box-shadow:inset 1px 3px 4px #171106,0 2px white}
+.binding i{position:absolute;width:1.85%;height:89%;top:57%;border-radius:14%;background:linear-gradient(#470605,#e5796d 11%,#ae161c 25%,#790611 78%,#430102);box-shadow:0 -2px 1px #412412,0 2px #3d1d12,1px 4px 4px #3c1d1566}
+.art{position:absolute;right:1%;width:54%;aspect-ratio:1;bottom:0;background-size:200% 200%;background-position:var(--pos);mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 1.5% 98.5%,transparent),linear-gradient(transparent,#000 1.5% 98.5%,transparent);mask-composite:intersect}
+.arrow{position:absolute;top:48%;width:5cqw;height:5cqw;border:1px solid #fff7dc88;border-radius:50%;display:grid;place-items:center}.arrow:hover{background:#ffffff22}.arrow svg{width:55%;height:55%}#prev{left:-7.3%}#next{right:-7.3%}
+nav{height:84px;gap:3px}nav button{padding:9px 0;flex:1;font:600 13px Arial;letter-spacing:.08em;text-transform:uppercase}nav .active{background:#fff2da;color:#882529;border-radius:3px}
+dialog{background:var(--paper);border:0;color:var(--ink);width:min(92vw,480px);padding:24px;box-shadow:0 15px 70px #0006}dialog::backdrop{background:#102725bb}h3{font:normal 25px Georgia;margin:0;color:var(--red)}#all{width:min(92vw,900px)}#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}#tiles button{border:1px solid #bea88d;padding:5px}#tiles button:hover{border-color:var(--red)}#tiles .art{position:static;display:block;width:min(100%,19vh);margin:auto}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--red:#bb3029;--ink:#292722}
+main{width:min(85vw,1170px,calc((100svh - 110px)*1.69));padding-top:16px}
+.stage{box-shadow:0 1px #ab916e,0 3px #fcebd2,0 4px #ad9978,0 6px #fbead1,0 7px #967956,0 9px #e4ceb0,0 23px 34px #0e2324a6;touch-action:pan-y pinch-zoom}
+.page{box-shadow:none;overflow:hidden}.binding{z-index:8;pointer-events:none;border-radius:3px 3px 0 0}
+.binding i{height:116%;top:42%;box-shadow:0 -3px 1px #332419,0 3px 1px #332419,2px 5px 4px #3c1d1570}
+.frame{position:absolute;top:10%;left:4%;width:41%;bottom:3%;display:flex;flex-direction:column}
+.tools,.heading,.summary,.row,.foot{display:flex;align-items:center;justify-content:space-between}
+.tools button,.foot button,.summary button{color:var(--red);display:flex;align-items:center;gap:.45em;font-size:1.65cqw;min-height:3.4cqw}
+.tools button:hover,.foot button:hover,.summary button:hover{color:#69110e}
+.tools svg,.summary svg{width:2cqw;height:2cqw}
+.tools button:first-child svg{width:1.5cqw}.heading{margin:.8cqw 0 1.1cqw}
+h2{margin:0;font:normal 5.2cqw/1.05 plume;color:#8e241e}
+.heading button{color:var(--red);width:3.4cqw;height:3.4cqw;display:grid;place-items:center}
+.heading svg{width:2.6cqw;height:2.6cqw}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:4.35cqw;grid-template-rows:2.3cqw}
+.grid>*{display:grid;place-items:center;position:relative}
+.grid b{font-size:1.15cqw;letter-spacing:.04em;color:#625d51;font-weight:600}
+.grid :is(span,button){border-top:1px solid #876f5138;font-size:1.95cqw;padding-bottom:.55cqw;font-variant-numeric:tabular-nums}
+.grid :nth-child(7n),.grid :nth-child(7n - 1){color:#827969}
+.grid em{display:grid;place-items:center;font-style:normal;width:3.1cqw;height:3.1cqw;border-radius:50%}
+.grid button:hover em{background:#dfc8ab77}.grid button.holiday{color:#ab2e26;font-weight:600}
+.grid button[aria-pressed=true] em{background:var(--red);color:white}
+.grid small{position:absolute;bottom:.11cqw;display:flex;gap:3px}.grid i{display:block;width:.49cqw;height:.49cqw;border-radius:50%;background:#287675}.grid .red{background:var(--red)}
+.summary{border-top:1px solid #8b725c61;padding-top:.35cqw;font-size:1.52cqw;min-height:3.6cqw}
+.entries{overflow:auto;flex:1;scrollbar-width:thin;min-height:0}
+.row{width:100%;text-align:left;justify-content:start;gap:1cqw;font-size:1.45cqw;padding:.55cqw .65cqw;border-left:.32cqw solid #287675;background:#2876750d;border-radius:3px;margin-bottom:4px}
+.row.hol{border-color:var(--red);background:#af37210b}.row span{white-space:nowrap;font-size:.88em;color:#62574b}.row strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.empty{font-size:1.4cqw;color:#756958;margin:.4em 0}
+.foot{height:86px}.foot button{color:#fff8e8;font-size:15px;gap:9px}.foot button:hover{color:#ffdca8}
+dialog{font-family:inherit;background:#f5f5f7;border-radius:20px;padding:20px;color:#19191b;max-height:92svh}
+dialog h3{font:600 18px Arial;color:#222}.bar button,#save{background:none;padding:10px 0;color:var(--red);font-size:16px}#save{font-weight:bold}
+fieldset{margin:16px 0;padding:0 14px;background:white;border:0;border-radius:12px}
+label{display:flex;justify-content:space-between;align-items:center;min-height:46px;gap:6px}
+fieldset>*+*{border-top:1px solid #ddd}input,textarea,select{font:16px inherit;font-family:inherit;font-size:16px;border:0;background:transparent;padding:12px 0;max-width:100%;color:#222}
+input[type=text],textarea{width:100%;margin:0}input[type=checkbox]{accent-color:#288359;width:22px;height:22px}
+#remove{color:var(--red);width:100%;padding:12px;background:white;border-radius:12px;margin-bottom:12px}
+[hidden]{display:none!important}#list h4{margin:18px 0 6px}#list .row{font-size:16px;padding:10px;gap:10px}#list .row strong{white-space:normal;overflow-wrap:anywhere}#list .empty{font-size:16px}
+#tiles button{border-radius:8px;background:#fffaed}
+.fly,.shade{position:absolute;inset:0;pointer-events:none;z-index:4}
+.fly{transform-origin:50% 5%;will-change:transform;clip-path:inset(5% 0 0);background:#f6ead4}
+.fly:after{content:'';position:absolute;inset:0;background:linear-gradient(176deg,transparent 15%,#67360945 42%,#fff8dc88 51%,#4a2a121f 58%,transparent 76%);background-size:100% 300%;animation:curl .8s both}
+.fly.reverse:after{animation-direction:reverse}
+@keyframes curl{from{background-position:0 0}to{background-position:0 100%}}
+.shade{background:linear-gradient(#342011b0,#492f1044);z-index:3}
+@media screen and (max-width:760px){
+main{width:94%;min-width:0;padding-top:10px}.page{aspect-ratio:auto;height:calc(72cqw + 456px)}.art{width:67%;right:16.5%;top:5cqw}.binding{height:3.6cqw}.binding i{width:2.5%}
+.frame{top:72cqw;width:92%;left:4%;bottom:10px}.grid{grid-auto-rows:42px;grid-template-rows:23px}.grid :is(button,span){font-size:18px;padding-bottom:5px}.grid em{width:30px;height:30px}.grid b{font-size:11px}.grid small{bottom:2px}.grid i{width:5px;height:5px}
+.tools button,.summary button{font-size:16px;min-height:34px}.tools svg,.summary svg,.tools button:first-child svg{width:20px;height:20px}.heading{margin:0 0 4px}.heading button{height:38px;width:38px}.heading svg{width:24px;height:24px}h2{font-size:40px}.summary{font-size:15px;min-height:36px}.row,.empty{font-size:14px;padding:7px;gap:8px}.row{border-left-width:3px}.foot{height:66px}.foot button{font-size:14px}.arrow,nav{display:none}#tiles{grid-template-columns:repeat(3,1fr)}dialog{padding:14px}.bar button,#save{font-size:14px}dialog h3{font-size:16px}}
+@page{size:A4 landscape;margin:8mm}
+#printPages{display:none}
+@media print{body{background:white;print-color-adjust:exact}main,body:after,.page:after,.tools button:last-child,.heading button,.summary button{display:none}#printPages{display:block}.stage{break-after:page;box-shadow:none;margin-top:5mm}.stage:last-child{break-after:auto}.entries{overflow:visible}.row{font-size:1.3cqw}.grid button[aria-pressed=true] em{background:none;color:inherit}}
+.fly .page:after{display:none}
+.fly .page{animation:verso .8s cubic-bezier(.45,.04,.3,1) both}
+.fly.reverse .page{animation-direction:reverse}
+@keyframes verso{0%,67%{opacity:1}72%,100%{opacity:.06}}
+@media screen and (max-width:760px){.fly{transform-origin:50% 3.6cqw;clip-path:inset(3.6cqw 0 0)}}
+nav{height:60px}.foot{height:44px;margin-bottom:8px}main{width:min(85vw,1170px,calc((100svh - 140px)*1.69))}@media screen and (max-width:760px){main{width:94%}}@media print{.heading button{display:none!important}.summary{min-height:0}.entries{display:grid;grid-template-columns:1fr 1fr;align-content:start}.row{font-size:1.18cqw}}</style>
+<style>.a0{background-image:url(planche-1.webp)}.a1{background-image:url(planche-2.webp)}.a2{background-image:url(planche-3.webp)}
+.art{filter:url(#paper)}
+@media print{.stage{height:180mm}.page{height:auto;aspect-ratio:1.69}}
+/* Calendrier mural 1949, douze feuilles ivoire, encre carmin et huit anneaux.
+   Papercraft paperSheet, graine 2027, 768 px, fibres .72, grain .049, relief .026.
+   Lumière chaude depuis la gauche, ombre de contact sous la reliure à 5 %. */
+@media screen {
+:root{--sheet:#f5ecdc url(papier.webp) repeat 0 0 / 590px;--bar:clamp(54px,7dvh,76px)}
+body{background:var(--sheet);color:#513f33;overflow-x:clip}
+body:after,.page:after{display:none}
+main{width:100%;max-width:none;min-width:0;margin:0;padding:0;min-height:100dvh;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;position:relative}
+.stage{grid-column:1/-1;width:100%;height:calc(100dvh - var(--bar));min-height:510px;container-type:size;box-shadow:none}
+#current,.page{width:100%;height:100%;aspect-ratio:auto}
+.page,.fly{background:linear-gradient(112deg,#fff8eb3d,transparent 52%,#9d6b2910),var(--sheet);border-radius:0}
+.binding{background:linear-gradient(#fffcf15c,#9d682714),var(--sheet);box-shadow:0 2px 3px #4d2b124d,0 7px 13px -5px #48260755;border-radius:0}
+.binding i{width:min(2.1vw,4cqh);max-height:3vw;top:50%;transform:translateY(-5%)}
+.binding:after{background:#4c3926;width:clamp(9px,1.35vw,22px);left:50%;transform:translateX(-50%)}
+#stage .art{width:min(54cqw,90cqh);top:53%;right:27%;transform:translate(50%,-50%);bottom:auto}
+.frame{left:3.8%;width:min(42%,85cqh);top:10%;bottom:2%;container-type:inline-size}
+.arrow{display:none}
+nav,.foot{height:var(--bar);border-top:1px solid #8b684d61;margin:0;box-shadow:inset 0 1px #fff8;position:relative;z-index:9}
+nav{grid-column:2;grid-row:2;padding:0 2vw 0 0}
+.foot{grid-row:2;grid-column:1;gap:1.6vw;padding:0 2vw}
+.foot button,nav button{color:#6b503c;font-size:clamp(12px,1vw,16px)}
+nav button:hover,.foot button:hover{color:var(--red)}
+nav .active,nav .active:hover{background:#9d2823;color:#fff8ea}
+.foot button:last-child{font-size:0;padding:8px}
+.foot button:last-child svg{width:20px}
+#tiles button{background:var(--sheet)}
+.grid :nth-child(7n),.grid :nth-child(7n - 1){color:#72665b}
+.grid button.holiday{color:#a12622}
+.entries{overscroll-behavior:contain}
+.fly:after{background-position:0 100%}
+}
+@media screen and (min-width:761px) and (min-aspect-ratio:1/1){
+.tools button,.foot button,.summary button{color:var(--red);display:flex;align-items:center;gap:.45em;font-size:3.929cqw;min-height:8.095cqw}
+.tools button:hover,.foot button:hover,.summary button:hover{color:#69110e}
+.tools svg,.summary svg{width:4.762cqw;height:4.762cqw}
+.tools button:first-child svg{width:3.571cqw}.heading{margin:1.905cqw 0 2.619cqw}
+h2{margin:0;font:normal 12.381cqw/1.05 plume;color:#8e241e}
+.heading button{color:var(--red);width:8.095cqw;height:8.095cqw;display:grid;place-items:center}
+.heading svg{width:6.19cqw;height:6.19cqw}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:10.357cqw;grid-template-rows:5.476cqw}
+.grid>*{display:grid;place-items:center;position:relative}
+.grid b{font-size:2.738cqw;letter-spacing:.04em;color:#625d51;font-weight:600}
+.grid :is(span,button){border-top:1px solid #876f5138;font-size:4.643cqw;padding-bottom:1.31cqw;font-variant-numeric:tabular-nums}
+.grid :nth-child(7n),.grid :nth-child(7n - 1){color:#827969}
+.grid em{display:grid;place-items:center;font-style:normal;width:7.381cqw;height:7.381cqw;border-radius:50%}
+.grid button:hover em{background:#dfc8ab77}.grid button.holiday{color:#ab2e26;font-weight:600}
+.grid button[aria-pressed=true] em{background:var(--red);color:white}
+.grid small{position:absolute;bottom:0.262cqw;display:flex;gap:3px}.grid i{display:block;width:1.167cqw;height:1.167cqw;border-radius:50%;background:#287675}.grid .red{background:var(--red)}
+.summary{border-top:1px solid #8b725c61;padding-top:0.833cqw;font-size:3.619cqw;min-height:8.571cqw}
+.entries{overflow:auto;flex:1;scrollbar-width:thin;min-height:0}
+.row{width:100%;text-align:left;justify-content:start;gap:2.381cqw;font-size:3.452cqw;padding:1.31cqw 1.548cqw;border-left:0.762cqw solid #287675;background:#2876750d;border-radius:3px;margin-bottom:4px}
+.row.hol{border-color:var(--red);background:#af37210b}.row span{white-space:nowrap;font-size:.88em;color:#62574b}.row strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.empty{font-size:3.333cqw;color:#756958;margin:.4em 0}
+
+.frame{left:calc(24% - min(21%,42.5cqh));top:54%;height:min(90cqh,57vw);transform:translateY(-50%);bottom:auto}
+.grid{grid-auto-rows:10.45cqw}
+.tools button,.summary button{min-height:8cqw}
+}
+@media screen and (max-width:760px),screen and (max-aspect-ratio:1/1){
+:root{--bar:calc(48px + env(safe-area-inset-bottom))}
+main{display:flex;justify-content:start}
+.stage{--panel:clamp(400px,53dvh,540px);--hinge:clamp(16px,2.8dvh,30px);min-height:calc(var(--panel) + 115px);height:calc(100dvh - var(--bar))}
+.binding{height:var(--hinge)}
+.binding i{width:2.2vw;height:105%;max-height:none;top:54%}
+.binding:after{top:138%}
+.fly{transform-origin:50% var(--hinge);clip-path:inset(var(--hinge) 0 0)}
+#stage .art{width:min(95vw,calc(100cqh - var(--panel) - var(--hinge) - 13px));right:50%;top:calc((100cqh - var(--panel) + var(--hinge) + 10px)/2)}
+.frame{inset:auto 0 0;margin:auto;width:min(92%,590px);height:var(--panel);padding-bottom:5px}
+.tools button,.summary button{font-size:16px;min-height:38px;min-width:44px}
+.tools button:last-child{justify-content:end}
+.tools svg,.tools button:first-child svg{width:21px;height:21px}
+.heading{margin:0 0 2px}.heading button{height:40px;width:44px}.heading svg{width:23px;height:23px}h2{font-size:clamp(36px,4.9dvh,50px)}
+.grid{grid-auto-rows:calc(var(--panel)*.093);grid-template-rows:23px}
+.grid :is(button,span){font-size:clamp(17px,2.2dvh,22px);padding-bottom:5px}
+.grid em{width:calc(var(--panel)*.071);height:calc(var(--panel)*.071)}
+.grid b{font-size:12px}.grid small{bottom:1px}.grid i{width:5px;height:5px}
+.summary{font-size:15px;min-height:38px}.row,.empty{font-size:14px;padding:7px;gap:8px}.row{border-left-width:3px}
+.foot{width:100%;padding:0 5% env(safe-area-inset-bottom)}
+.foot button,.foot button:last-child{font-size:14px;padding:0;gap:7px}
+nav{display:none}
+}
+@media screen and (max-height:500px) and (orientation:landscape) and (min-width:550px) and (max-width:760px){
+.stage{min-height:422px;--panel:385px}
+#stage .art{width:min(43%,87cqh);right:22%;top:54%}
+.frame{width:51%;left:3%;right:auto}
+.heading{position:absolute;top:0;left:26%;right:13%}h2{font-size:29px}
+.grid{grid-auto-rows:36px}.summary{min-height:32px}
+}
+@media screen and (min-width:761px) and (max-height:580px) and (orientation:landscape){
+:root{--bar:42px}.stage{min-height:320px}.foot button{font-size:13px}.foot{gap:6px}.grid button{font-size:5.1cqw}.entries .row{font-size:4cqw}.tools button,.summary,.summary button{font-size:4.3cqw}
+}
+@media screen and (max-width:760px) and (max-height:500px) and (orientation:landscape) and (min-width:550px){
+:root{--bar:38px}.stage{min-height:310px;--panel:calc(100cqh - 32px)}.frame{height:calc(100cqh - 32px)}
+.grid{grid-auto-rows:calc((100cqh - 156px)/6);grid-template-rows:17px}
+.grid em{width:21px;height:21px}.grid :is(button,span){font-size:14px}.grid i{width:3px;height:3px}.summary,.tools button,.summary button{min-height:29px;font-size:13px}.row{padding:3px}.heading button{height:28px}
+}
+@media screen {
+.foot button{min-height:0;height:100%;color:#674735;font-size:clamp(13px,1vw,17px)}
+.foot button svg{width:19px;height:19px}
+.foot button:hover{color:#a02019}
+}
+@media screen and (min-width:761px) and (max-height:580px) and (orientation:landscape){
+.frame{width:min(41%,77cqh);left:calc(24% - min(20.5%,38.5cqh))}
+}
+</style>
+<body>
+<svg style="position:absolute;width:0;height:0"><filter id="paper" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.06"/><feFuncG type="linear" slope="1.13"/><feFuncB type="linear" slope="1.24"/></feComponentTransfer></filter></svg>
+<main>
+<div class="stage" id="stage"><div id="current" aria-live="polite"></div>
+<button class="arrow" id="prev" aria-label="Mois précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="arrow" id="next" aria-label="Mois suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<nav aria-label="Mois"></nav>
+<div class="foot"><button id="agenda"><svg viewBox="0 0 24 24"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg>Agenda</button><button aria-label="Imprimer l’année" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Imprimer l’année</button></div>
+</main>
+<dialog id="all"><div class="bar"><h3>2027</h3><button onclick="this.closest('dialog').close()">Fermer</button></div><div id="tiles"></div></dialog>
+<dialog id="book"><div class="bar"><h3>Agenda 2027</h3><button onclick="this.closest('dialog').close()">Fermer</button></div><div id="list"></div></dialog>
+<dialog id="edit"><form id="form">
+<div class="bar"><button type="button" id="cancel">Annuler</button><h3 id="caption">Événement</h3><button id="save">Ajouter</button></div>
+<fieldset><input name="title" aria-label="Titre" type="text" required maxlength="160" placeholder="Titre"><input aria-label="Lieu" name="place" type="text" placeholder="Lieu" maxlength="200"></fieldset>
+<fieldset><label>Toute la journée<input name="whole" type="checkbox"></label><label>Date<input name="date" type="date" min="2027-01-01" max="2027-12-31" required></label><label>Début<input name="start" type="time" required></label><label>Fin<input name="end" type="time" required></label></fieldset>
+<fieldset><textarea rows="3" name="notes" aria-label="Notes" placeholder="Notes"></textarea></fieldset>
+<button type="button" id="remove">Supprimer l’événement</button>
+<small>Événements enregistrés dans ce navigateur.</small></form></dialog>
+<div id="printPages"></div>
+<script>
+const $=s=>document.querySelector(s), months='Janvier Février Mars Avril Mai Juin Juillet Août Septembre Octobre Novembre Décembre'.split(' '), short='Janv Févr Mars Avr Mai Juin Juil Août Sept Oct Nov Déc'.split(' ')
+function dateName(m,d){const s=new Date(2027,m,d).toLocaleDateString('fr-FR',{dateStyle:'full'});return s[0].toUpperCase()+s.slice(1)}
+function art(m){return '<span class="art a'+Math.floor(m/4)+'" style="--pos:'+m%2*100+'% '+(m%4>1?100:0)+'%"></span>'}
+const holidays={'2027-01-01':'Jour de l’an','2027-03-29':'Lundi de Pâques','2027-05-01':'Fête du Travail','2027-05-06':'Ascension','2027-05-08':'Victoire de 1945','2027-05-17':'Lundi de Pentecôte','2027-07-14':'Fête nationale','2027-08-15':'Assomption','2027-11-01':'Toussaint','2027-11-11':'Armistice de 1918','2027-12-25':'Noël'}
+const pad=x=>String(x).padStart(2,'0'),iso=(m,d)=>'2027-'+pad(m+1)+'-'+pad(d),parts=k=>[+k.slice(5,7)-1,+k.slice(8)]
+const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>',left=icon('M15 5l-7 7 7 7'),right=icon('M9 5l7 7-7 7'),plus=icon('M12 3v18M3 12h18')
+const binding='<div class="binding">'+[17,20,23,26,72,75,78,81].map(x=>'<i style="left:'+x+'%"></i>').join('')+'</div>'
+const stage=$('#stage'),current=$('#current'),form=$('#form'),f=form.elements,store='agenda-illustre-2027'
+let month=0,day=1,events=[],editing=null,anim=null
+try{
+let saved=localStorage.getItem(store)
+if(saved)events=JSON.parse(saved)
+else for(let [k,v] of Object.entries(JSON.parse(localStorage.getItem('calendrier-illustre-2027')||'{}')))events.push({date:iso(...k.split('-').map(Number)),title:'Note',notes:v,whole:true,place:''})
+}catch{}
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function rows(k,print=false){
+let h=holidays[k],s=h?'<div class="row hol"><span>'+(print?+k.slice(8):'Férié')+'</span><strong>'+h+'</strong></div>':''
+if(!print)for(let e of events.filter(e=>e.date===k).sort((a,b)=>(a.whole?'':a.start).localeCompare(b.whole?'':b.start))){
+s+='<button class="row" data-index="'+events.indexOf(e)+'"><span>'+(e.whole?'Journée':e.start+' – '+e.end)+'</span><strong>'+safe(e.title)+(e.place?' · '+safe(e.place):'')+'</strong></button>'
+}
+return s
+}
+function page(m,print=false){
+let offset=(new Date(2027,m,1).getDay()+6)%7,n=new Date(2027,m+1,0).getDate(),cells='L M M J V S D'.split(' ').map(w=>'<b>'+w+'</b>').join('')
+for(let i=0;i<Math.ceil((offset+n)/7)*7;i++){
+let d=i-offset+1,k=iso(m,d),h=holidays[k],has=!print&&events.some(e=>e.date===k)
+cells+=d<1||d>n?'<span></span>':'<button data-day="'+d+'" aria-pressed="'+(!print&&d===day)+'" aria-label="'+dateName(m,d)+(h?', '+h:'')+(has?', événement':'')+'" class="'+(h?'holiday':'')+'"><em>'+d+'</em><small>'+(h?'<i class="red"></i>':'')+(has?'<i></i>':'')+'</small></button>'
+}
+let key=iso(m,day),data=print?Object.keys(holidays).filter(k=>parts(k)[0]===m).map(k=>rows(k,true)).join(''):rows(key)
+return '<div class="page">'+(print?binding:'')+art(m)+'<section class="frame"><div class="tools"><button data-action="all" aria-label="Vue annuelle 2027">'+left+' 2027</button><button data-action="add" aria-label="Ajouter un événement">'+plus+'</button></div><div class="heading"><h2>'+months[m]+'</h2><div><button style="display:inline-grid" data-action="prev" aria-label="Reculer">'+left+'</button><button style="display:inline-grid" data-action="next" aria-label="Avancer">'+right+'</button></div></div><div class="grid">'+cells+'</div><div class="summary"><strong>'+(print?'':dateName(m,day).slice(0,-5))+'</strong><button data-action="add">Ajouter</button></div><div class="entries">'+(data||(!print?'<p class="empty">Aucun événement</p>':''))+'</div></section></div>'
+}
+function turn(html,reverse,target){
+let fly=document.createElement('div'),shade=document.createElement('div')
+fly.className='fly'+(reverse?' reverse':'');fly.inert=true;fly.innerHTML=html;shade.className='shade'
+stage.append(shade,fly)
+const opts={duration:800,easing:'cubic-bezier(.45,.04,.3,1)',direction:reverse?'reverse':'normal'}
+const p=stage.offsetHeight*3.6
+let a=fly.animate([[0,0,0,1],[.17,10,-1.1,1],[.45,54,-1.6,.98],[.63,83,-.55,.94],[.76,95,0,.96],[1,159,0,1]].map(([offset,x,z,s])=>({offset,transform:'perspective('+p+'px) rotateX('+x+'deg) skewX('+z+'deg) scaleY('+s+')'})),opts)
+shade.animate([{opacity:.8},{opacity:0,offset:.72},{opacity:0}],opts)
+let done=()=>{a.onfinish=null;if(reverse)current.innerHTML=target;fly.remove();shade.remove();a.cancel();anim=null};anim=done;a.onfinish=done
+}
+function show(m,d,dir){
+if(anim)anim()
+let old=month,prior=current.innerHTML
+month=(m+12)%12;day=d||1
+let html=page(month);current.innerHTML=html
+if(prior&&old!==month&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+let reverse=(dir||month-old)<0
+if(reverse)current.innerHTML=prior
+turn(reverse?html:prior,reverse,html)
+}
+document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('active',i===month);b.setAttribute('aria-pressed',i===month)})
+}
+stage.insertAdjacentHTML('beforeend',binding)
+months.forEach((name,m)=>{
+let b=document.createElement('button');b.textContent=short[m];b.ariaLabel=name;b.onclick=()=>show(m);$('nav').append(b)
+let t=document.createElement('button');t.innerHTML=art(m)+name;t.onclick=()=>{$('#all').close();show(m)};$('#tiles').append(t)
+$('#printPages').insertAdjacentHTML('beforeend','<div class="stage">'+page(m,true)+'</div>')
+})
+function step(i){show(month+i,1,i)}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+document.onkeydown=e=>{if(!$('dialog[open]')&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
+let start
+stage.ontouchstart=e=>{start=e.touches[0]}
+stage.ontouchend=e=>{if(!start)return;let t=e.changedTouches[0],x=start.clientX-t.clientX,y=start.clientY-t.clientY;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.4)step(Math.sign(x));else if(Math.abs(y)>65&&Math.abs(y)>Math.abs(x)*2&&stage.offsetHeight<innerHeight&&!e.target.closest('.entries'))step(Math.sign(y));start=null}
+current.onclick=e=>{
+let b=e.target.closest('button');if(!b||anim)return
+let {action,day:d,index}=b.dataset
+if(d){show(month,+d);current.querySelector('[data-day="'+d+'"]').focus({preventScroll:true})}
+if(index!=null)edit(events[index])
+if(action==='all')$('#all').showModal()
+if(action==='add')edit()
+if(action==='prev'||action==='next')step(action==='prev'?-1:1)
+}
+$('#agenda').onclick=()=>{
+$('#list').innerHTML=[...new Set([...Object.keys(holidays),...events.map(e=>e.date)])].sort().map(k=>'<h4>'+dateName(...parts(k))+'</h4>'+rows(k)).join('')
+$('#book').showModal()
+}
+$('#list').onclick=e=>{let b=e.target.closest('button');if(b){$('#book').close();edit(events[b.dataset.index])}}
+function times(){for(let input of [f.start,f.end])input.parentElement.hidden=input.disabled=f.whole.checked;f.end.setCustomValidity('')}
+f.whole.onchange=times
+function edit(e){
+editing=e;form.reset()
+for(let key of ['title','place','notes'])f[key].value=e?.[key]||''
+f.date.value=e?.date||iso(month,day);f.whole.checked=!!e?.whole;f.start.value=e?.start||'09:00';f.end.value=e?.end||'10:00';times()
+$('#save').textContent=e?'Enregistrer':'Ajouter';$('#remove').hidden=!e
+$('#edit').showModal();f.title.focus()
+}
+$('#cancel').onclick=()=>$('#edit').close()
+function commit(date){
+try{localStorage.setItem(store,JSON.stringify(events))}catch{alert('Stockage indisponible. Vos changements seront perdus à la fermeture.')}
+$('#edit').close();show(...parts(date))
+}
+form.oninput=()=>{f.end.setCustomValidity('');f.title.setCustomValidity('')}
+form.onsubmit=e=>{
+e.preventDefault()
+let item=Object.fromEntries(new FormData(form));item.whole=f.whole.checked;item.title=item.title.trim()
+if(!item.title)f.title.setCustomValidity('Indiquez un titre.')
+if(!item.whole&&item.start>=item.end)f.end.setCustomValidity('La fin doit suivre le début.')
+if(!form.reportValidity())return
+if(editing)events[events.indexOf(editing)]=item;else events.push(item)
+commit(item.date)
+}
+$('#remove').onclick=()=>{if(confirm('Supprimer cet événement ?')){events.splice(events.indexOf(editing),1);commit(editing.date)}}
+show(0)
+</script></body></html>
