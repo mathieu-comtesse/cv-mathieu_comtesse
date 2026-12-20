@@ -1,0 +1,397 @@
+{
+ "version": 1,
+ "validated_actor_photos": 0,
+ "approval_required": true,
+ "slots": [
+  {
+   "id": "AD23",
+   "sequence": "R01E",
+   "status": "WAITING_APPROVED_PHOTOGRAPHY",
+   "interval_s": [
+    45.3,
+    49.63
+   ],
+   "during_wait": "regard frontal, avant et après le temps réservé à l’entrée",
+   "triggers": {
+    "ready": [
+     "prise validée",
+     "contact bassin et charnière vérifiés dans les deux profils"
+    ],
+    "after": "contact bassin puis stabilisation",
+    "probes_ms": [
+     {
+      "at": 3390,
+      "name": "premier regard"
+     },
+     {
+      "at": 3580,
+      "name": "deux regards"
+     },
+     {
+      "at": 3740,
+      "name": "regard de la rangée"
+     }
+    ]
+   },
+   "profiles": {
+    "paysage": {
+     "status": "WAITING_APPROVED_PHOTOGRAPHY",
+     "frames": [
+      "arrivée",
+      "pression des pieds",
+      "flexion",
+      "contact bassin",
+      "stabiliser",
+      "lecture"
+     ],
+     "seat_anchor_xy": [
+      956,
+      686
+     ],
+     "feet_xy": [
+      [
+       908,
+       805
+      ],
+      [
+       1002,
+       805
+      ]
+     ],
+     "photographic_assets": {
+      "tube_front": "bmd-r01e-ekstrem-tube-paysage",
+      "foot_shadow": "bmd-r01e-ombre-mathieu-paysage"
+     },
+     "pose_guides": [
+      {
+       "state": "entrée",
+       "pelvis": [
+        1048,
+        605
+       ]
+      },
+      {
+       "state": "appui",
+       "pelvis": [
+        956,
+        622
+       ]
+      },
+      {
+       "state": "flexion",
+       "pelvis": [
+        956,
+        653
+       ]
+      },
+      {
+       "state": "contact",
+       "pelvis": [
+        956,
+        686
+       ]
+      },
+      {
+       "state": "lecture",
+       "pelvis": [
+        947,
+        684
+       ]
+      }
+     ],
+     "z_order": [
+      "dossier du fauteuil",
+      "ombre du corps",
+      "Mathieu",
+      "passe du tube avant"
+     ],
+     "reaction_gate": "hold sur regard frontal tant que la prise assise approuvée ne déclenche pas la réaction",
+     "optical_setup": "placer les membres et le bassin au même axe frontal. Zone de lecture asymétrique."
+    },
+    "portrait": {
+     "status": "WAITING_APPROVED_PHOTOGRAPHY",
+     "frames": [
+      "arrivée",
+      "pression des pieds",
+      "flexion",
+      "contact bassin",
+      "stabiliser",
+      "lecture"
+     ],
+     "seat_anchor_xy": [
+      320,
+      692
+     ],
+     "feet_xy": [
+      [
+       296,
+       750
+      ],
+      [
+       342,
+       750
+      ]
+     ],
+     "photographic_assets": {
+      "tube_front": "bmd-r01e-ekstrem-tube-portrait",
+      "foot_shadow": "bmd-r01e-ombre-mathieu-portrait"
+     },
+     "pose_guides": [
+      {
+       "state": "entrée",
+       "pelvis": [
+        365,
+        652
+       ]
+      },
+      {
+       "state": "appui",
+       "pelvis": [
+        320,
+        661
+       ]
+      },
+      {
+       "state": "flexion",
+       "pelvis": [
+        320,
+        676
+       ]
+      },
+      {
+       "state": "contact",
+       "pelvis": [
+        320,
+        692
+       ]
+      },
+      {
+       "state": "lecture",
+       "pelvis": [
+        316,
+        690
+       ]
+      }
+     ],
+     "z_order": [
+      "dossier du fauteuil",
+      "ombre du corps",
+      "Mathieu",
+      "passe du tube avant"
+     ],
+     "reaction_gate": "hold sur regard frontal tant que la prise assise approuvée ne déclenche pas la réaction",
+     "optical_setup": "placer les membres et le bassin au même axe frontal. Zone de lecture asymétrique."
+    }
+   }
+  },
+  {
+   "id": "AD24",
+   "sequence": "R02",
+   "status": "WAITING_APPROVED_PHOTOGRAPHY",
+   "interval_s": [
+    320.996,
+    324.746
+   ],
+   "during_wait": "pièce vide, bonsaï et chawan, espace d’assise préparé",
+   "profiles": {
+    "paysage": {
+     "actor_box_xywh": [
+      608,
+      583,
+      210,
+      259
+     ],
+     "contacts": {
+      "appui_acteur": [
+       712.7364438839849,
+       841.0282258064516
+      ],
+      "centre_shoji": [
+       1045.952080706179,
+       435.48387096774195
+      ],
+      "appui_meuble": [
+       1023.2534678436318,
+       829.233870967742
+      ],
+      "bol_ancre": [
+       1094.981084489281,
+       763.0040322580645
+      ]
+     },
+     "foreground": "bmd-chashitsu-accessoires-paysage",
+     "z_order": [
+      "background",
+      "actor",
+      "objects",
+      "steam"
+     ]
+    },
+    "portrait": {
+     "actor_box_xywh": [
+      31,
+      678,
+      110,
+      136
+     ],
+     "contacts": {
+      "appui_acteur": [
+       85.60975609756098,
+       813.0929577464789
+      ],
+      "centre_shoji": [
+       260.1585365853659,
+       600.5476056338028
+      ],
+      "appui_meuble": [
+       248.26829268292684,
+       806.9115492957746
+      ],
+      "bol_ancre": [
+       285.8414634146341,
+       772.2005633802817
+      ]
+     },
+     "foreground": "bmd-chashitsu-accessoires-portrait",
+     "z_order": [
+      "background",
+      "actor",
+      "objects",
+      "steam"
+     ]
+    }
+   }
+  },
+  {
+   "id": "R20-MATHIEU",
+   "sequence": "R20",
+   "status": "OPTIONAL_WAITING_APPROVED_PHOTOGRAPHY",
+   "during_wait": "donneur et receveur originaux",
+   "track_roles": [
+    "donneur",
+    "receveur",
+    "rapport"
+   ],
+   "contact": "recaler les paumes sur les points de passage du rapport"
+  },
+  {
+   "id": "VISAGES",
+   "sequence": "couche photographique originale",
+   "status": "WAITING_APPROVED_PHOTOGRAPHY",
+   "plan_slots": [
+    "S01",
+    "S03",
+    "S07",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S23",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S30",
+    "S31",
+    "S32",
+    "S33"
+   ],
+   "job_ids": [
+    "J001",
+    "J002",
+    "J003",
+    "J004",
+    "J005",
+    "J006",
+    "J007",
+    "J008",
+    "J009",
+    "J010",
+    "J011",
+    "J012",
+    "J013",
+    "J014",
+    "J015",
+    "J016",
+    "J017",
+    "J018",
+    "J019",
+    "J020",
+    "J021",
+    "J022",
+    "J023",
+    "J024",
+    "J025",
+    "J026",
+    "J027",
+    "J028",
+    "J029",
+    "J030",
+    "J031",
+    "J032",
+    "J033",
+    "J034",
+    "J035",
+    "J036",
+    "J037",
+    "J038",
+    "J039",
+    "J040",
+    "J041",
+    "J042",
+    "J043",
+    "J044",
+    "J045",
+    "J046",
+    "J047",
+    "J048",
+    "J049",
+    "J050",
+    "J051",
+    "J052",
+    "J053",
+    "J054",
+    "J055",
+    "J056",
+    "J057",
+    "J058",
+    "J059",
+    "J060",
+    "J061",
+    "J062",
+    "J063",
+    "J064",
+    "J065",
+    "J066",
+    "J067",
+    "J068",
+    "J069",
+    "J070",
+    "J071",
+    "J072",
+    "J073",
+    "J074",
+    "J075",
+    "J076",
+    "J077",
+    "J078",
+    "J079"
+   ],
+   "publication_gate": "VALIDATED avec profil et raccord vérifiés"
+  },
+  {
+   "id": "EJ01-5S",
+   "sequence": "sous-séquence prévue après S20 (ch4)",
+   "status": "TO_PRODUCE",
+   "during_wait": "non montée : le film passe de S20 à S21 sans plan ni texte réservé ; aucune image non validée n’est publiée",
+   "job": "03_IMAGE_PRODUCTION/ENGINEERING_IMAGE_JOBS.json, fiche EJ01 (prompts : ENGINEERING_IMAGE_PROMPTS.md)",
+   "integration": "pipeline/inserts.py dès que les calques sont VALIDATED, puis une entrée dans studio-edit.js"
+  }
+ ]
+}
