@@ -329,11 +329,12 @@ let a=fly.animate([[0,0,0,1],[.17,10,-1.1,1],[.45,54,-1.6,.98],[.63,83,-.55,.94]
 shade.animate([{opacity:.8},{opacity:0,offset:.72},{opacity:0}],opts)
 let done=()=>{a.onfinish=null;if(reverse)current.innerHTML=target;fly.remove();shade.remove();a.cancel();anim=null};anim=done;a.onfinish=done
 }
-function show(m,d,dir,instant=false){
+function show(m,d,dir,instant=false,speed=.85){
 if(anim)anim()
 let old=month,prior=current.innerHTML
 month=(m+12)%12;day=d||1
 let html=page(month);current.innerHTML=html
+if(!instant&&prior&&old!==month)window.paperAudio?.turn(Math.sign(dir||month-old),speed)
 if(!instant&&prior&&old!==month&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 let reverse=(dir||month-old)<0
 if(reverse)current.innerHTML=prior
@@ -347,12 +348,12 @@ let b=document.createElement('button');b.textContent=short[m];b.ariaLabel=name;b
 let t=document.createElement('button');t.innerHTML=art(m)+name;t.onclick=()=>{$('#all').close();show(m)};$('#tiles').append(t)
 $('#printPages').insertAdjacentHTML('beforeend','<div class="stage">'+page(m,true)+'</div>')
 })
-function step(i){show(month+i,1,i)}
+function step(i,speed){show(month+i,1,i,false,speed)}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
 document.onkeydown=e=>{if(!$('dialog[open]')&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
-let start
-stage.ontouchstart=e=>{start=e.touches[0]}
-stage.ontouchend=e=>{if(!start)return;let t=e.changedTouches[0],x=start.clientX-t.clientX,y=start.clientY-t.clientY;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.4)step(Math.sign(x));else if(Math.abs(y)>65&&Math.abs(y)>Math.abs(x)*2&&stage.offsetHeight<innerHeight&&!e.target.closest('.entries'))step(Math.sign(y));start=null}
+let start,startedAt
+stage.ontouchstart=e=>{start=e.touches[0];startedAt=e.timeStamp}
+stage.ontouchend=e=>{if(!start)return;let t=e.changedTouches[0],x=start.clientX-t.clientX,y=start.clientY-t.clientY,ms=Math.max(1,e.timeStamp-startedAt);if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y)*1.4)step(Math.sign(x),Math.abs(x)/ms);else if(Math.abs(y)>65&&Math.abs(y)>Math.abs(x)*2&&stage.offsetHeight<innerHeight&&!e.target.closest('.entries'))step(Math.sign(y),Math.abs(y)/ms);start=null}
 current.onclick=e=>{
 let b=e.target.closest('button');if(!b||anim)return
 let {action,day:d,index}=b.dataset
@@ -403,4 +404,4 @@ commit(item.date,editing?events.map(v=>v===editing?item:v):[...events,item])
 }
 $('#remove').onclick=()=>{if(confirm('Supprimer cet événement ?')){commit(editing.date,events.filter(v=>v!==editing))}}
 show(0)
-</script><script src="curl.js?v=2"></script></body></html>
+</script><script src="paper.js"></script><script src="curl.js?v=3"></script></body></html>
