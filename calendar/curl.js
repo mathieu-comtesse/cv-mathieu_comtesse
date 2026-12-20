@@ -10,7 +10,7 @@
  function openFold(g){
    const under=document.createElement('div')
    under.className='under';under.inert=true
-   under.innerHTML=page((month+1)%12,false,1)
+   under.innerHTML=page((month+g.dir+12)%12,false,1)
    stage.prepend(under)
    const canvas=document.createElement('canvas'),r=Math.min(2,devicePixelRatio)
    canvas.className='bend'
@@ -25,6 +25,17 @@
    anim=()=>finish(g,false)
  }
  function paint(g){
+   // Même modèle de pli dans les deux sens. Seul le papier est réfléchi,
+   // les deux calendriers restent lisibles et la reliure reste fixe.
+   g.ctx.save()
+   if(g.dir<0){
+     g.ctx.translate(0,g.h)
+     g.ctx.scale(1,-1)
+   }
+   drawFold(g)
+   g.ctx.restore()
+ }
+ function drawFold(g){
    const {w,h,ctx:c,dy,x,dx}=g
    c.clearRect(0,0,w,h)
    const rise=Math.min(1,dy/85), tension=rise*clamp(1.9-dy/h,0,1)
@@ -37,9 +48,10 @@
    const points=[]
    for(let i=0;i<=32;i++){
      const u=w*i/32
-     points.push(u+'px '+roll(u)+'px')
+     points.push(u+'px '+(g.dir<0?h-roll(u):roll(u))+'px')
    }
-   current.style.clipPath='polygon(0 0,100% 0,'+points.reverse().join(',')+')'
+   const fixed=g.dir<0?'100%':'0%'
+   current.style.clipPath='polygon(0 '+fixed+',100% '+fixed+','+points.reverse().join(',')+')'
    if(reduced.matches)return
    const sheet=new Path2D()
    sheet.moveTo(-2,free(-2))
@@ -81,7 +93,7 @@
    grip=null
    if(!g.canvas)return
    anim=null
-   if(advance)show(month+1,1,1,true)
+   if(advance)show(month+g.dir,1,g.dir,true)
  }
  function settle(g,advance){
    g.released=true
@@ -102,14 +114,17 @@
    const box=stage.getBoundingClientRect()
    const list=e.target.closest('.entries')
    if(list&&list.scrollHeight>list.clientHeight+1)return
-   if(e.clientY<box.bottom-Math.min(125,box.height*.19)&&!foot.contains(e.target))return
+   const zone=Math.min(125,box.height*.19)
+   const top=e.clientY-box.top,bottom=box.bottom-e.clientY
+   const dir=top<=zone?-1:1
+   if(dir===1&&bottom>zone&&!foot.contains(e.target))return
    grip={id:e.pointerId,x:e.clientX-box.left,y:e.clientY,w:box.width,h:box.height,
-     last:e.clientY,time:e.timeStamp,v:0,dy:0,dx:0,gap:box.bottom-e.clientY}
+     last:e.clientY,time:e.timeStamp,v:0,dy:0,dx:0,dir,gap:dir<0?top:bottom}
  })
  main.addEventListener('pointermove',e=>{
    const g=grip
    if(!g||g.id!==e.pointerId||g.released)return
-   const distance=g.y-e.clientY
+   const distance=g.dir*(g.y-e.clientY)
    g.dx=e.clientX-g.x
    if(!g.canvas){
      if(Math.abs(g.dx)>10&&Math.abs(g.dx)>distance){grip=null;return}
@@ -119,7 +134,7 @@
      openFold(g)
    }
    const dt=e.timeStamp-g.time
-   if(dt>0)g.v=.4*g.v+.6*(g.last-e.clientY)/dt
+   if(dt>0)g.v=.4*g.v+.6*g.dir*(g.last-e.clientY)/dt
    g.last=e.clientY;g.time=e.timeStamp
    g.dy=Math.max(0,distance+g.gap*clamp(distance/140,0,1))
    cancelAnimationFrame(g.frame)
