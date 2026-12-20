@@ -92,6 +92,7 @@
    main.classList.remove('lifting')
    grip=null
    if(!g.canvas)return
+   window.paperAudio?.stop()
    anim=null
    if(advance)show(month+g.dir,1,g.dir,true)
  }
@@ -102,7 +103,7 @@
    const duration=reduced.matches?0:advance?470:280
    function frame(now){
      const t=duration?clamp((now-begin)/duration,0,1):1
-     if(t>=1)return finish(g,advance)
+     if(t>=1){if(g.landing)window.paperAudio?.land(g);return finish(g,advance)}
      const ease=advance?t*t*(3-2*t):1-(1-t)**3
      g.dy=from+(to-from)*ease
      paint(g);g.frame=requestAnimationFrame(frame)
@@ -135,6 +136,7 @@
    }
    const dt=e.timeStamp-g.time
    if(dt>0)g.v=.4*g.v+.6*g.dir*(g.last-e.clientY)/dt
+   window.paperAudio?.move(g)
    g.last=e.clientY;g.time=e.timeStamp
    g.dy=Math.max(0,distance+g.gap*clamp(distance/140,0,1))
    cancelAnimationFrame(g.frame)
@@ -147,7 +149,10 @@
    if(!g.canvas){grip=null;return}
    blockUntil=performance.now()+350
    const v=e.timeStamp-g.time>100?0:g.v
-   settle(g,e.type==='pointerup'&&v>-.45&&(g.dy>g.h*.39||(v>.55&&g.dy>g.h*.15)))
+   const complete=e.type==='pointerup'&&v>-.45&&(g.dy>g.h*.39||(v>.55&&g.dy>g.h*.15))
+   if(e.type==='pointerup')window.paperAudio?.release(g,complete,v)
+   else window.paperAudio?.stop()
+   settle(g,complete)
  }
  for(const type of ['pointerup','pointercancel','lostpointercapture'])main.addEventListener(type,release)
  main.addEventListener('click',e=>{
