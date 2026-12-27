@@ -1,0 +1,17 @@
+/* Formes natives. Les scènes gardent leurs variables de manipulation. */
+:root {
+  --cv-cursor: auto;
+  --cv-action: pointer;
+  --cv-grab: grab;
+  --cv-grabbing: grabbing;
+  --cv-resize-x: ew-resize;
+  --cv-resize-y: ns-resize;
+}
+
+:where(a[href], button, summary, label, select, [role=button], input[type=checkbox], input[type=radio]) {
+  cursor: var(--cv-action);
+}
+
+input[type=range] { cursor: var(--cv-resize-x); }
+:is(button, select, input):disabled, [aria-disabled=true] { cursor: not-allowed; }
+:is(input[type=text], input[type=search], input[type=email], textarea, [contenteditable=true]) { cursor: text; }
