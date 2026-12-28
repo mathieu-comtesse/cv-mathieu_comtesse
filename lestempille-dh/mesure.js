@@ -45,7 +45,7 @@
   get('map-consent').hidden=enabled;
  }
  const panel=document.createElement('aside');
- panel.id='cookie-panel';
+ panel.id='map-preferences';
  panel.setAttribute('aria-labelledby','cookie-title');
  const multi=active.length>1;
  panel.innerHTML='<div><strong id="cookie-title">Gérer les cookies</strong><p>Pour afficher la carte de l’atelier, Google Maps reçoit votre adresse IP et peut utiliser des cookies. Votre choix est conservé 180 jours. <a href="#confidentialite">Confidentialité</a></p></div>'+
@@ -61,7 +61,8 @@
  const hero=document.querySelector('section#accueil');
  function fitPanel(){
   if(!hero)return;
-  hero.classList.toggle('with-notice',!panel.hidden);
+  entry.hidden=!panel.hidden&&panel.offsetHeight>0;
+  hero.classList.toggle('with-notice',entry.hidden);
   if(panel.hidden)hero.style.removeProperty('--notice');
   else hero.style.setProperty('--notice',Math.ceil(panel.offsetHeight)+'px');
  }

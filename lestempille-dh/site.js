@@ -26,6 +26,60 @@
   // Choisir une seule version avant le premier téléchargement.
   const motion=byId("motion"),ring=motion.querySelector(".progress");
   const portrait=matchMedia("(orientation: portrait) and (max-width: 800px)");
+  // Contrôle facultatif en lecture seule. Aucun envoi de résultat, aucune action sur la vidéo.
+  if(new URLSearchParams(location.search).get("test-safari")==="1"){
+    const label=document.createElement("output");
+    label.setAttribute("role","status");
+    label.id="lecture-locale";
+    label.textContent="Test en cours… Ne touchez pas l’écran.";
+    cover.after(label);
+    let playing=false,done=false,first=null,last=-1,frames=0;
+    const frameAPI=typeof cover.requestVideoFrameCallback==="function";
+    const listeners=["pointerdown","touchstart","mousedown","click","keydown","wheel"];
+    function finish(text){
+      if(done)return;
+      done=true;
+      label.textContent=text;
+      clearTimeout(timer);
+      for(const type of listeners)removeEventListener(type,interrupt,true);
+      cover.removeEventListener("timeupdate",progress);
+    }
+    function interrupt(e){
+      if(e.isTrusted)finish("Test interrompu par une interaction. Rechargez la page sans la toucher.");
+    }
+    for(const type of listeners)addEventListener(type,interrupt,{capture:true,passive:true});
+    const timer=setTimeout(()=>{
+      if(done)return;
+      if(reduced.matches||navigator.connection?.saveData)finish("Lecture désactivée par les préférences de mouvement ou de données.");
+      else if(cover.error)finish("Échec du chargement de la vidéo.");
+      else finish("Lecture automatique non confirmée après 25 secondes.");
+    },25000);
+    cover.addEventListener("playing",()=>{playing=true},{once:true});
+    function progress(){observe(0,null)}
+    function observe(time,meta){
+      if(done)return;
+      const rect=cover.getBoundingClientRect();
+      const pos=meta?meta.mediaTime:cover.currentTime;
+      const visible=!document.hidden&&rect.bottom>0&&rect.top<innerHeight&&rect.width>0;
+      if(playing&&visible&&!cover.paused&&!cover.seeking&&cover.muted&&cover.playsInline&&cover.readyState>=2&&pos>last){
+        if(first===null)first=pos;
+        last=pos;
+        frames++;
+        let played=0;
+        for(let i=0;i<cover.played.length;i++)played+=cover.played.end(i)-cover.played.start(i);
+        if(pos-first>=1&&played>=1&&frames>=(meta?5:3)){
+          const format=cover.videoWidth+" × "+cover.videoHeight;
+          const measurement=meta?"images observées":"relevés du temps de lecture";
+          finish("Lecture automatique confirmée sans interaction. "+format+" px · "+frames+" "+measurement+" en "+(pos-first).toFixed(2).replace(".",",")+" s.");
+          return;
+        }
+      }
+      if(meta)cover.requestVideoFrameCallback(observe)
+    }
+    if(frameAPI)cover.requestVideoFrameCallback(observe);
+    else cover.addEventListener("timeupdate",progress)
+  }
+
   let manual=null, inView=cover.getBoundingClientRect().bottom>0;
   let selected="", resume=0, failed=false;
   cover.defaultMuted=true;
