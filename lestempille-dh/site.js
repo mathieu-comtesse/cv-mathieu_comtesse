@@ -23,30 +23,64 @@
   bar.addEventListener("focusout",e=>{if(e.relatedTarget&&!bar.contains(e.relatedTarget))openMenu(false)});
   matchMedia("(min-width:801px)").addEventListener("change",()=>openMenu(false));
   if(!cover)return;
-  // Stopper le film en dehors de l'écran sans oublier le choix du visiteur.
+  // Choisir une seule version avant le premier téléchargement.
   const motion=byId("motion"),ring=motion.querySelector(".progress");
-  let enabled=!reduced.matches&&!navigator.connection?.saveData, inView=true;
-  function setPlayback(){
-    if(!enabled||!inView||document.hidden){cover.pause();return}
-    if(!cover.hasAttribute("src"))cover.src="gestes.mp4";
-    cover.muted=true;
-    cover.play().catch(e=>{if(e.name!=="AbortError"){enabled=false;updateButton()}});
-  }
+  const portrait=matchMedia("(orientation: portrait) and (max-width: 800px)");
+  let manual=null, inView=cover.getBoundingClientRect().bottom>0;
+  let selected="", resume=0, failed=false;
+  cover.defaultMuted=true;
+  cover.muted=true;
+  cover.playsInline=true;
   function updateButton(){
     const running=!cover.paused;
     motion.classList.toggle("playing",running);
     motion.setAttribute("aria-label",running?"Mettre en pause le film de l’atelier":"Lire le film de l’atelier")
   }
-  motion.addEventListener("click",()=>{enabled=cover.paused;setPlayback()});
+  function setPlayback(){
+    const enabled=manual??(!reduced.matches&&!navigator.connection?.saveData);
+    const visible=inView&&!document.hidden;
+    const source=portrait.matches?"gestes-mobile":"gestes";
+    const run=enabled&&visible&&!failed;
+    cover.autoplay=run;
+    if(selected!==source){
+      const offset=cover.currentTime||resume;
+      cover.pause();
+      cover.poster=source+".webp";
+      if(selected){cover.removeAttribute("src");cover.load()}
+      selected=source;
+      resume=offset;
+    }
+    if(!run){cover.pause();updateButton();return}
+    cover.muted=true;
+    if(!cover.hasAttribute("src"))cover.src=source+".mp4";
+    if(cover.paused){
+      const attempt=cover.play();
+      if(attempt)attempt.catch(()=>updateButton());
+    }
+  }
+  cover.addEventListener("loadedmetadata",()=>{
+    if(resume>0&&cover.duration)cover.currentTime=resume%cover.duration;
+    resume=0
+  });
+  motion.addEventListener("click",()=>{
+    if(failed){cover.removeAttribute("src");failed=false}
+    manual=cover.paused;
+    setPlayback()
+  });
   cover.addEventListener("play",updateButton);
   cover.addEventListener("pause",updateButton);
-  cover.addEventListener("error",()=>{motion.hidden=true});
+  cover.addEventListener("error",()=>{failed=true;cover.autoplay=false;updateButton()});
   cover.addEventListener("timeupdate",()=>{
     if(cover.duration)ring.style.strokeDashoffset=1-cover.currentTime/cover.duration
   });
-  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;setPlayback()}).observe(cover);
-  reduced.addEventListener("change",()=>{enabled=!reduced.matches;setPlayback()});
+  new IntersectionObserver(([entry])=>{
+    if(inView===entry.isIntersecting)return;
+    inView=entry.isIntersecting;setPlayback()
+  }).observe(cover);
+  portrait.addEventListener("change",()=>{failed=false;setPlayback()});
+  reduced.addEventListener("change",()=>{manual=null;setPlayback()});
   document.addEventListener("visibilitychange",setPlayback);
+  addEventListener("pageshow",setPlayback);
   setPlayback();
   const links=all("nav a");
   const scrollSpy=()=>{
