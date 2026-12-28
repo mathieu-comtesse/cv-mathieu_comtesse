@@ -91,6 +91,12 @@ section#accueil.with-notice{--bottom:max(28px,calc(var(--notice) + max(14px,env(
  .cookie-actions{width:100%}
  #cookie-panel .cookie-actions button{min-width:0;padding:10px 8px}
 }
+@media(max-width:800px) and (orientation:portrait) and (max-height:600px){
+ section#accueil{min-height:0}
+}
+@media(min-width:801px) and (min-height:571px) and (max-height:626px){
+ section#accueil.with-notice{min-height:0}
+}
 @media(max-height:570px) and (orientation:landscape){
  #cookie-panel{gap:12px;padding:8px 14px;bottom:max(6px,env(safe-area-inset-bottom));width:97%}
  #cookie-panel p{font-size:.85rem;line-height:1.26}
