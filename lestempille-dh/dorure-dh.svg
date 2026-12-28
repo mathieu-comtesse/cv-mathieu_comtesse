@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 106">
+<title>Estampille DH et rinceaux de feuilles</title>
+<defs>
+ <linearGradient id="or" x1="0" y1="0" x2=".8" y2="1">
+  <stop stop-color="#764713"/><stop offset=".25" stop-color="#b78229"/><stop offset=".43" stop-color="#ead088"/><stop offset=".62" stop-color="#98611a"/><stop offset=".84" stop-color="#c69a46"/><stop offset="1" stop-color="#805017"/>
+ </linearGradient>
+ <g id="branch" fill="url(#or)">
+  <path d="M10 52L260 50C297 50 319 70 351 60Q372 54 387 41Q360 72 325 64C301 60 289 53 260 53Z"/>
+  <path d="M24 57H251C292 57 292 73 320 76C347 79 349 64 342 63C352 63 350 80 320 78C289 75 292 58 251 58Z"/>
+  <path d="M270 52C301 52 328 13 353 25C369 32 365 51 349 51C335 51 334 35 344 34C351 34 352 42 346 42C352 36 342 34 341 41C341 50 357 51 359 39C361 25 341 20 320 33C298 47 282 54 270 52Z"/>
+  <path d="M357 57C320 69 297 53 326 33C310 54 343 57 335 42C345 49 347 57 357 57ZM322 55Q302 55 306 44Q296 54 289 54Q305 61 322 55Z"/>
+  <path d="M364 50Q389 31 363 16Q372 27 360 26Q371 35 364 50ZM387 38Q377 23 384 19Q373 18 375 26Q377 33 387 38Z"/>
+  <path d="M385 57C369 53 342 70 351 83C361 97 379 79 368 74C362 72 358 78 364 80C361 75 370 75 367 81C361 89 349 81 356 72Q362 62 385 57Z"/>
+  <path d="M379 63C352 72 390 78 377 94Q391 86 379 72Q389 81 394 79Q390 69 379 63ZM349 83Q337 90 324 83Q330 91 348 89Z"/>
+  <path d="M293 48Q266 47 267 30Q270 41 280 36Q276 40 293 48ZM302 41Q297 23 279 25Q288 27 290 35Q293 40 302 41Z"/>
+  <path d="M292 68Q280 58 260 62Q273 67 273 75Q278 62 292 68ZM245 52l9-5 9 5-9 5ZM2 52l7-4 7 4-7 4Z"/>
+ </g>
+</defs>
+<use href="#branch"/><use href="#branch" transform="translate(840 0) scale(-1 1)"/>
+<g stroke="url(#or)" fill="none"><circle cx="420" cy="52" r="37" stroke-width="2"/><circle cx="420" cy="52" r="33"/></g>
+<path fill="url(#or)" d="M420 2l5 8-5 8-5-8Zm0 84 5 8-5 9-5-9Z"/>
+<g fill="url(#or)" transform="translate(396 34)">
+ <path fill-rule="evenodd" d="M0 0H13C39 0 39 36 13 36H0V34H4V2H0ZM9 2V34H13C31 34 31 2 13 2Z"/>
+ <path d="M17 0h12v2h-4v14h17V2h-4V0h13v2h-4v32h4v2H38v-2h4V18H25v16h4v2H17v-2h4V2h-4Z"/>
+</g></svg>
