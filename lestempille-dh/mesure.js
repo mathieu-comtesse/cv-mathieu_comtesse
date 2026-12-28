@@ -48,19 +48,37 @@
  panel.id='cookie-panel';
  panel.setAttribute('aria-labelledby','cookie-title');
  const multi=active.length>1;
- panel.innerHTML='<div><strong id="cookie-title">Vos choix de cookies</strong><p>Avec votre accord, Google Maps affiche la carte de l’atelier. Google peut recevoir votre adresse IP et utiliser des cookies. Votre choix est conservé 180 jours. <a href="#confidentialite">Confidentialité</a></p></div>'+
+ panel.innerHTML='<div><strong id="cookie-title">Gérer les cookies</strong><p>Pour afficher la carte de l’atelier, Google Maps reçoit votre adresse IP et peut utiliser des cookies. Votre choix est conservé 180 jours. <a href="#confidentialite">Confidentialité</a></p></div>'+
  (multi?'<div class="preferences">'+active.map(k=>'<label><input type="checkbox" value="'+k+'"> '+services[k]+'</label>').join('')+'</div>':'')+
  '<div class="cookie-actions"><button type="button" id="reject-cookies">Refuser</button><button type="button" id="accept-cookies">Autoriser</button>'+(multi?'<button type="button" id="save-cookies">Enregistrer ma sélection</button>':'')+'</div>';
  const edit=document.createElement('button');
  edit.id='privacy';edit.textContent='Gérer les cookies';edit.setAttribute('aria-controls',panel.id);
  document.querySelector('footer').append(edit);
- document.body.append(panel);
+ document.querySelector('.skip').after(panel);
+ const entry=edit.cloneNode(true);
+ entry.id='cookie-entry';
+ document.querySelector('#atelier, .story article').prepend(entry);
+ const hero=document.querySelector('section#accueil');
+ function fitPanel(){
+  if(!hero)return;
+  hero.classList.toggle('with-notice',!panel.hidden);
+  if(panel.hidden)hero.style.removeProperty('--notice');
+  else hero.style.setProperty('--notice',Math.ceil(panel.offsetHeight)+'px');
+ }
+ if(hero&&'ResizeObserver' in window)new ResizeObserver(fitPanel).observe(panel);
+ window.addEventListener('resize',fitPanel);
+ function visible(show){
+  panel.hidden=!show;
+  entry.hidden=show;
+  for(const button of [edit,entry,settingsButton])button.setAttribute('aria-expanded',String(show));
+  fitPanel()
+ }
  const inputs=[...panel.querySelectorAll('input')];
  let selection=[],expiry,opener=null;
  function open(button){
   opener=button;
   inputs.forEach(i=>i.checked=selection.includes(i.value));
-  panel.hidden=false;
+  visible(true);
   if(button)get('reject-cookies').focus({preventScroll:true})
  }
  function read(){
@@ -75,7 +93,7 @@
   const analyticsChanged=active.some(k=>k!=='maps'&&selection.includes(k)!==next.includes(k));
   displayMap(next.includes('maps'));
 
-  panel.hidden=true;
+  if(data)visible(false);
   if(!initial&&analyticsChanged&&selection.some(k=>k!=='maps')){
    if(selection.includes('clarity')&&!next.includes('clarity'))window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
    if(ga4)window['ga-disable-'+ga4]=true;
@@ -91,7 +109,7 @@
     else expiry=setTimeout(check,Math.min(delay,86400000))
    };
    check()
-  }
+  }else open(null)
  }
  function save(allowed){
   const data={allowed,until:Date.now()+180*86400000};
@@ -100,14 +118,23 @@
   if(opener)(opener===settingsButton&&allowed.includes('maps')?frame:opener).focus({preventScroll:true});
   opener=null;
  }
- panel.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;opener?.focus({preventScroll:true})}});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!panel.hidden&&!document.querySelector('dialog[open],.masthead.expanded')){
+   visible(false);
+   opener?.focus({preventScroll:true});
+   opener=null
+  }
+ });
  get('reject-cookies').onclick=()=>save([]);
  get('accept-cookies').onclick=()=>save(active);
  if(multi)get('save-cookies').onclick=()=>save(inputs.filter(i=>i.checked).map(i=>i.value));
  edit.onclick=()=>open(edit);
+ entry.onclick=()=>open(entry);
  settingsButton.onclick=()=>open(settingsButton);
  off.onclick=()=>{save(selection.filter(k=>k!=='maps'));settingsButton.focus({preventScroll:true})};
- panel.querySelector('a').onclick=()=>{get('confidentialite').open=true;panel.hidden=true};
+ const privacyLink=panel.querySelector('a');
+ privacyLink.href=location.pathname+location.search+'#confidentialite';
+ privacyLink.onclick=()=>{get('confidentialite').open=true;visible(false);opener=null};
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(read())});
  window.addEventListener('pageshow',e=>{if(e.persisted)apply(read())});
  apply(read(),true);
