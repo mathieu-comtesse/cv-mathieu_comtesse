@@ -172,13 +172,13 @@
     "studio": "banquette-pitchpin"
   },
   {
-    "title": "Tracé du profil",
+    "title": "Sculpture d’un ornement",
     "frames": [
-      "photo11.webp"
+      "faconnage-ornement.webp"
     ],
-    "alt": "Tracé au crayon sur une pièce de bois",
+    "alt": "Dominique soulève un copeau en façonnant un ornement en bois.",
     "story": false,
-    "poster": "photo11.webp",
+    "poster": "faconnage-ornement.webp",
     "studio": ""
   },
   {
