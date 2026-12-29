@@ -439,6 +439,62 @@ body.recit42 .hud-hint{opacity:0!important;visibility:hidden;transition:opacity 
 .dormeur42[hidden]{display:none}
 /* cv : mêmes papiers, encres et fontes que les cartes de l'index */
 .panel .panel__box.est-cv42{width:min(1040px,94vw);max-width:none}
+/* Le liseré appartient au cadre. La poignée reste une barre native. */
+body[data-art-ui="d"] #bmd-panel[data-sheet-kind="profile"] .panel__box.est-cv42,
+body[data-art-ui="c"] #bmd-panel .panel__box.est-cv42 {
+  border-top-width: 10px;
+}
+body[data-art-ui="d"] #bmd-panel[data-sheet-kind="profile"] .panel__box.est-cv42::before,
+body[data-art-ui="c"] #bmd-panel .panel__box.est-cv42::before {
+  height: 0;
+}
+@media (forced-colors: none) and (any-pointer: fine) {
+  #bmd-panel .est-cv42 {
+    --curseur-cv: #996320;
+    scrollbar-color: var(--curseur-cv) transparent;
+    scrollbar-width: thin;
+  }
+  @supports selector(::-webkit-scrollbar) {
+    #bmd-panel .est-cv42 {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
+    #bmd-panel .est-cv42::-webkit-scrollbar { width: 16px; background: transparent; }
+    #bmd-panel .est-cv42::-webkit-scrollbar-button { display: none; }
+    #bmd-panel .est-cv42::-webkit-scrollbar-track {
+      margin: 11px 0;
+      background: linear-gradient(#5c49282b, #5c49282b) center / 2px 100% no-repeat;
+    }
+    #bmd-panel .est-cv42::-webkit-scrollbar-thumb {
+      min-height: 42px;
+      border: 5px solid transparent;
+      border-radius: 12px;
+      background: var(--curseur-cv) padding-box;
+    }
+    #bmd-panel .est-cv42::-webkit-scrollbar-thumb:hover { border-width: 4px; background-color: #bf4519; }
+    #bmd-panel .est-cv42::-webkit-scrollbar-thumb:active { background-color: #77300f; }
+  }
+}
+/* Le CV ouvert reste lisible quand le téléphone passe en paysage. */
+#bmd-panel[data-sheet-kind="profile"] { z-index: 91; padding-inline: 0; }
+#bmd-panel .est-cv42 { --marge-cv: clamp(18px, 3vw, 34px); scroll-padding-top: 60px; }
+#bmd-panel .est-cv42 .panel__close { top: 10px; margin-top: 10px; }
+#bmd-panel .est-cv42 .panel__body { padding-top: 0; }
+#bmd-panel .cv42 > .sheet__kicker {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--marge-cv)) 16px;
+  padding-inline: var(--marge-cv);
+  line-height: 56px;
+  font-size: clamp(11px, 3vw, 13px);
+  opacity: 1;
+  background: #efe8db;
+  border-bottom: 1px solid var(--trait);
+}
+#bmd-panel .cv42__tete { padding: 0 0 26px; }
+/* Le récit reste à sa place et seul le CV défile. */
+html:has(> body.panel-open > #bmd-panel[data-sheet-kind="profile"]) { overflow: hidden; }
 .cv42{--papier:#f8f1e3;--trait:rgba(26,25,24,.2);--point:#f4511e;color:#1a1918;font-family:var(--f-display);counter-reset:cv}
 .cv42 ul{list-style:none;margin:0;padding:0}
 .cv42 h2,.cv42 h3,.cv42 h4,.cv42 p{margin:0}
@@ -20998,7 +21054,8 @@ if(new URLSearchParams(location.search).get('mesure')==='index'){
     const cv=h('article','sheet cv42');
     const tete=h('header','cv42__tete');
     const titre=h('h2','sheet__title');titre.append('Mathieu Comtesse',h('em','','maintenance and quality engineer.'));
-    tete.append(h('p','sheet__kicker','CV · December 2026'),titre,
+    cv.append(h('p','sheet__kicker','CV · December 2026'));
+    tete.append(titre,
       h('p','cv42__phrase','I work with station teams to improve maintenance records and automate checks so they can prioritise the right jobs.'));
     const actions=h('p','cv42__actions');
     const mail=h('a','pill pill--solid','Email me');mail.href='https://comtesse.me/?view=creneau';actions.append(documentATS(),mail,...liens);
