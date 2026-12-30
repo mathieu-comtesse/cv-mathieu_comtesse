@@ -2303,6 +2303,9 @@ body[data-chapter=ch9] #liens-rel[data-plan=texte]{bottom:12vh}
 #notes-rel{left:auto;right:4.5vw;max-width:75vw;display:block;color:#241c19;background:#fff5e6f5;padding:.68em .96em;border-radius:.6rem;font:500 clamp(14px,1.1vw,20px)/1.45 var(--f-mono);white-space:pre-wrap;pointer-events:none}
 #essai-rel{padding:0;width:min(44rem,94vw);max-height:89dvh;border:1px solid #ca9337;border-top-width:.48rem;border-radius:.86rem;margin:auto;background:#f5eddf;color:#221f1e;font:400 clamp(17px,1.34vw,21px)/1.41 var(--f-display);overscroll-behavior:contain;overflow:auto;box-shadow:0 1.4em 5em #0b102758}
 #essai-rel::backdrop{background:#101b3b}
+body:has(.v39-candidates.passation:not([hidden])) .dot{outline:1.75px solid #fff9ec;box-shadow:0 0 0 3px #160e1655}
+body:has(#essai-rel[open]) .dot{visibility:hidden!important}
+.point-choix-rel{position:absolute;margin:-6px 0 0 -6px;width:12px;height:12px;pointer-events:none;border-radius:50%;background:var(--dot-accent);box-shadow:0 0 0 1px #fff3daaa}
 #read .read__by{opacity:1}
 .index-v42__links a.langue20.pill{color:#fff6e9!important}
 #read .invitation a{min-height:44px}
@@ -2763,6 +2766,37 @@ const planDirectRel=entreeRel>=142.547&&entreeRel<177.27?'c9-':
   entreeRel>=235.8&&entreeRel<242.8?'sm-r-':
   entreeRel>=284.95&&entreeRel<291.5?'pr8-man-':'';
 const photoDirecteRel=entreeRel>=57.455&&entreeRel<62.408;
+// Les liens directs doivent pouvoir charger les prises visibles en même
+// temps que la couverture. Le reste passe par les lots de l'adaptateur.
+const accesDossierRel=entreeRel<7.67||entreeRel>=74.34&&entreeRel<82.44||
+  entreeRel>=242.8&&entreeRel<254.69||entreeRel>=267.16&&entreeRel<284.95;
+function prisesEnVueRel(t){
+  if(t<7.67)return 'a1 a2 a0';
+  if(t>=50.96&&t<57.455)return 'a0 a1 a2 axe';
+  if(t>=74.34&&t<82.44)return 'a0 a1 a2 serie30';
+  if(t>=82.44&&t<94.955)return 'regardRel1 regardRel2 regardRel3';
+  if(t>=103.49&&t<114.8)return 'a0 a1 regardRel1 regardRel4 metrology_bench caliper_rail caliper_slider';
+  if(t>=114.8&&t<127.835)return 'a0 a1 rapport';
+  if(t>=127.835&&t<141.2)return 'serie30 tapis0 fuite impact';
+  if(t>=142.547&&t<160.547)return 'c9-man-stand c9-man-watch montre43 jet05 posesEau05';
+  if(t>=168.48&&t<177.267)return 'c9-man-stand c9-man-watch c9-girl-11 c9-girl-14';
+  if(t>=193.15&&t<216.76)return 'sk4-ed-0 sk4-ed-1 sk4-ed-2 rapport';
+  if(t>=235.8&&t<242.8)return 'gear sm-r-builder-0 sm-r-builder-3 sm-r-ideas-0 sm-r-ideas-5';
+  if(t>=261.11&&t<284.95)return 'g0 regardRel1 palier axe rapport';
+  if(t>=284.95&&t<291.5)return 'pr8-man-0 pr8-man-1 pr8-man-4 pr8-man-2 palier axe';
+  if(t>=291.5&&t<310.74)return 'f0 f1 f2 g0 g1 g2 trial_bench rapport';
+  if(t>=310.74&&t<320.955)return 'a0 a1 a2 g0 g1 g2 f0 f1 f2 repos rapport prop_etabli';
+  if(t>=320.955&&t<328.94)return 'regardRel3 rapport axe';
+  if(t>=356.7&&t<366.49)return 'a1 a2 a0 repos pas passage avance oppose poussee leve amorce arrivee rapport nuage';
+  return '';
+}
+const visiblesRel=new Set(prisesEnVueRel(entreeRel).split(' '));
+function demanderRel(im,src,prioritaire){
+  im.decoding='async';
+  if(prioritaire)im.fetchPriority='high';
+  if(prioritaire&&entreeRel>0)im.setAttribute('src',src);
+  else im.src=src;
+}
 const tiragesBanc09={};
 for(const [nom,src] of Object.entries({laiton:'76af954dfb224a67691e7b',bois:'a9d7a426bf1de93bfc2450'})){
   const im=tiragesBanc09[nom]=new Image();im.decoding='async';im.fetchPriority='low';im.src='plans05/'+src+'.webp';
@@ -2836,18 +2870,21 @@ const developper43=(()=>{
   const planJet=mat40.jet05=new Image();
   planJet.decoding='async';
   planJet.fetchPriority='low';
-  planJet.src='plans05/jet-cuivre.webp';
+  demanderRel(planJet,'plans05/jet-cuivre.webp',visiblesRel.has('jet05'));
   const posesEau=mat40.posesEau05=new Image();
   posesEau.decoding='async';
   posesEau.fetchPriority='low';
-  posesEau.src='plans05/eau-poses.webp';
+  demanderRel(posesEau,'plans05/eau-poses.webp',visiblesRel.has('posesEau05'));
   let pret;
   return ()=>pret??=(async()=>{
-    const queue=Object.entries(fichiers);
+    const urgent=n=>visiblesRel.has(n)||planDirectRel==='sm-r-'&&n.startsWith('pignon');
+    const queue=Object.entries(fichiers).sort(([a],[b])=>Number(urgent(b))-Number(urgent(a)));
     async function developper(){
       while(queue.length){
         const [n,b]=queue.shift(),im=mat40[n];im.decoding="async";
-        im.src=b;await im.decode();delete fichiers[n];
+        demanderRel(im,b,visiblesRel.has(n));
+        try{await im.decode()}catch{continue}
+        delete fichiers[n];
       }
     }
     await Promise.all([developper(),developper()]);
@@ -2856,8 +2893,7 @@ const developper43=(()=>{
 for(const [nom,b] of Object.entries({"amorce": "plans05/77003fbbcc15f780f61e69.webp", "arrivee": "plans05/18f885fa33ea9e69df978f.webp", "avance": "plans05/c7e19e1d53f153036d1287.webp", "oppose": "plans05/0afeab0963755445a00ef4.webp", "passage": "plans05/ad449712d2faf38c5c928c.webp", "poussee": "plans05/bb4b770d005ff937118309.webp","a0": "plans05/f6a20c24c7cbc99fefdf32.webp", "a1": "plans05/ea50bf0cd5d2834b0dc242.webp", "a2": "plans05/d55ae30e5bd335653f87e0.webp", "articule": "plans05/24322cc3c39e8d8c886c69.webp", "axe": "plans05/ac44187a5a9b393e41b6ca.webp", "cadre": "plans05/c47f9e33b22026263a12d6.webp", "carnet": "plans05/eac0abb2ac62973a37c638.webp", "f0": "plans05/a350c0afa684fe78c80fc7.webp", "f1": "plans05/ee5379f0b4decefb6741a1.webp", "f2": "plans05/176332a50006202aee16fb.webp", "ferme": "plans05/fe793623b3cb1cc369900c.webp", "fleche": "plans05/e715edf00d930e20bb1f81.webp", "fougere": "plans05/0c83a90f32664e3ffc0e1c.webp", "g0": "plans05/8b472f49bb400dbe02e21a.webp", "g1": "plans05/0c091746b1c374bdc7aaa6.webp", "g2": "plans05/c8a0e4ea4ed01cb21c2fba.webp", "leve": "plans05/bc95f74709b7bca9eb0921.webp", "levee": "plans05/2775d7ffe25278a2536aa2.webp", "lune": "plans05/e40efb9f2ab7e6d8cad6f0.webp", "menthe": "plans05/efb9edc66c2f9ac5cf6ce9.webp", "nuage": "plans05/645e0fcafb89e542141ef4.webp", "ouvert": "plans05/d658e0d0414517901cd2bc.webp", "palier": "plans05/bc5e8dd11513c9ccf3483f.webp", "pas": "plans05/8d7b07c56da140718e9582.webp", "plaque": "plans05/6d73c0ab976d70215577d0.webp", "porte": "plans05/9c56c03d7961c5c5be6fcd.webp", "rapport": "plans05/f7fcea310eebfa8406589e.webp", "rayure": "plans05/b19f9a275f5e36a87e59de.webp", "assis43":"plans05/8f1bb5e82594c971acb571.webp","repos":"plans05/6f51f4585ec78b6c9b0f78.webp", "serie30":"plans05/0b243ae48eef94f50e360c.webp", "envolher30":"plans05/b9ee8b8835419c5df0eec3.webp", "envolold30":"plans05/e30aab610e082961c3ec89.webp", "temps30":"plans05/aaedcfcfc78686f2f1ea44.webp", "debout41": "plans05/da695a521cc46e9ba05729.webp", "mur41": "plans05/2c5989068d9f65f6208d6f.webp", "oeil41": "plans05/c0590dcc263355ce74b5e7.webp", "ombre41": "plans05/7b65cd8995977148ba57a2.webp", "pied41": "plans05/25f73d3c3b9c2781b9a5db.webp", "point41": "plans05/b038d71c58b4da561665b7.webp", "soufflet": "plans05/9a09d1933c4212d8af6d61.webp", "table": "plans05/d8f44af436a7a13158dc39.webp", "trace": "plans05/e629ca2ba078160bf3c30f.webp", "voyant": "plans05/8062ca54c479328a9166b5.webp"})){
  const im=mat40[nom]=new Image();
  im.decoding='async';im.dataset.prise=nom;if(["mur41","oeil41","debout41","ombre41","fougere","table","__atelier__/lampadaire-rouge.png","pompe43"].includes(nom))im.fetchPriority="high";
- if(planDirectRel==='pr8-man-'&&(nom==='palier'||nom==='axe'))im.fetchPriority='high';
- im.src=b;
+ demanderRel(im,b,visiblesRel.has(nom));
 }
 
 const contactTasse=(()=>{
@@ -2865,7 +2901,7 @@ const contactTasse=(()=>{
   const pretes=Promise.all(Object.entries({"m_mug":[381,543,233,203,682,2048,"plans05/a615ff3c868dee4ef530b2.webp"],"toast":[131,279,237,207,682,2048,"plans05/a982a2be214e13d97708e9.webp"],"m_gravity_fall":[77,540,331,246,1087,1447,"plans05/e756e6c034137e1d34db55.webp"],"m_crouch_land":[699,527,319,217,1047,1501,"plans05/dfd1c393db8e3c75ddfa49.webp"],"m_mug_transfer":[154,341,225,150,379,1264,"plans05/b0f84daf93428a6d492eb8.webp"],"pocket":[124,642,221,192,715,2048,"plans05/3f8e908db88816cbf8403b.webp"],"step1":[470,516,214,187,725,2170,"plans05/53c76eb4a8e20c5b3d098c.webp"],"m_balustrade_lift":[260,513,337,250,682,2048,"plans05/a298d564b76aca3131d7fc.webp"],"m_balustrade_straddle":[474,349,149,130,768,1376,"plans05/1b2c456c4e8193ca1922b6.webp"],"step4":[258,513,337,250,682,2048,"plans05/e259814962784b1f711656.webp"],"step5":[244,324,131,127,375,1369,"plans05/3daa38bf4c1f87df8b4f53.webp"],"m_walk1":[549,400,199,174,976,1612,"plans05/89de61c1ff18ab9137d076.webp"],"m_walk2":[568,396,199,174,976,1612,"plans05/83a86ccf4dcf8742825bb1.webp"],"repos":[267,305,151,132,432,1292,"plans05/6271f0aad1e6a1a0a7dfd5.webp"],"amorce":[294,277,113,99,480,1016,"plans05/0e45ed2292d7606578f675.webp"],"leve":[277,274,113,99,420,987,"plans05/35864fd24b12d062bce8cf.webp"],"passage":[280,265,96,94,376,982,"plans05/d957824264d96cd8b90b22.webp"],"avance":[213,233,110,95,346,880,"plans05/0780b58fe87b96157ad428.webp"],"arrivee":[295,273,113,99,461,1016,"plans05/e76f88ab0a8c69f54285a1.webp"],"poussee":[301,273,118,102,469,1016,"plans05/00d5dc89925127ea6760eb.webp"],"oppose":[379,216,87,89,550,905,"plans05/6ce1cd6a494b819af51f18.webp"],"pas":[279,271,113,99,478,1003,"plans05/4c1503b2766a38a4e36b53.webp"]}).map(async ([k,[x,y,w,h,W,H,src]])=>{
     const im=new Image();
     im.decoding='async';
-    im.src=src;
+    demanderRel(im,src,visiblesRel.has(k)||photoDirecteRel&&k==='m_mug');
     await im.decode();
     if(im.naturalWidth!==w||im.naturalHeight!==h)throw Error('Dimensions prise '+k);
     plaques[k]={x,y,w,h,W,H,im};
@@ -2893,13 +2929,15 @@ const contactTasse=(()=>{
 const appuiPapier=(()=>{
   const poses=Object.create(null);
   const sources=new Map();
+  const feuilles={};
   const pretes=Promise.all(Object.entries({"fiche1":[543,534,180,152,730,2048,0],"fiche2":[543,534,180,152,730,2048,1],"fiche3":[543,534,180,152,730,2048,2],"entree":[140,587,202,259,542,1531,3],"flexion":[255,614,257,264,801,1467,4],"contact":[278,535,388,291,931,1478,5],"pas":[278,535,388,291,931,1478,5],"levee":[316,526,386,340,1020,1482,6],"lecture":[316,526,386,340,1020,1482,7],"oriente":[444,555,195,272,1024,1536,8],"tourne":[459,552,212,280,1024,1536,9]}).map(async ([k,[x,y,w,h,W,H,n]])=>{
     if(!sources.has(n)){
       const im=new Image();
-      im.src=(["plans05/76ed09dff2b4d037fbc5a3.webp","plans05/f7a2d6348c923227889f12.webp","plans05/8d6e39446322b14f8c10d1.webp","plans05/547695cda60da9e034147f.webp","plans05/420027fd6f83ed39508e5d.webp","plans05/33a250e2596acf95146781.webp","plans05/960d592907138434479f2f.webp","plans05/6a9a7dd3926c3882b9f451.webp","plans05/5a6c737cdd285b1e0f3707.webp","plans05/74e8552e8da94a11814feb.webp"])[n];
+      demanderRel(im,(["plans05/76ed09dff2b4d037fbc5a3.webp","plans05/f7a2d6348c923227889f12.webp","plans05/8d6e39446322b14f8c10d1.webp","plans05/547695cda60da9e034147f.webp","plans05/420027fd6f83ed39508e5d.webp","plans05/33a250e2596acf95146781.webp","plans05/960d592907138434479f2f.webp","plans05/6a9a7dd3926c3882b9f451.webp","plans05/5a6c737cdd285b1e0f3707.webp","plans05/74e8552e8da94a11814feb.webp"])[n],accesDossierRel&&(k==='oriente'||k==='tourne'));
       sources.set(n,im.decode().then(()=>im));
     }
-    const im=await sources.get(n);
+    feuilles[k]=sources.get(n);
+    const im=await feuilles[k];
     if(im.naturalWidth!==w||im.naturalHeight!==h)throw Error('Découpe papier '+k);
     poses[k]={x,y,w,h,W,H,im};
   }));
@@ -2911,7 +2949,7 @@ const appuiPapier=(()=>{
     g.drawImage(a.im,a.x,a.y);
     g.canvas.dataset.feuille=k;
   }
-  return {pretes,poser};
+  return {pretes,poser,premiere:feuilles.oriente,disponible:k=>Boolean(poses[k])};
 })();
 
 const props40={'home-stool':'table','home-fern':'fougere','sk3-mug-a':'menthe','sk3-mug-b':'oeil41','sk3-mug-c':'lune',
@@ -6619,22 +6657,28 @@ function createFilm({ settleWithScroller = false, responsiveDuration = null } = 
   let totalPauses=0,pausesAnimees=[];
   const holdSum = () => holdOffsets ? totalPauses : holds.reduce((s, h2) => s + h2.dur, 0);
   const length = () => tl.duration() + holdSum();
+  // Les ralentis ajoutent des centaines de petites pauses. Les deux
+  // horloges consultent les mêmes cumuls, y compris au défilement inverse.
   function timeOf(v) {
-    let acc = 0;
-    for (const h2 of holds) {
-      if (v < h2.at + acc) break;
-      if (v < h2.at + acc + h2.dur) return h2.at;
-      acc += h2.dur;
+    indexerPauses();
+    let i = 0, fin = holds.length;
+    while (i < fin) {
+      const m = (i + fin) >>> 1, h = holds[m];
+      if (v < h.v0) fin = m;
+      else if (v < h.v0 + h.dur) return h.at;
+      else i = m + 1;
     }
-    return clamp2(v - acc, 0, tl.duration());
+    return clamp2(v - (holds[i]?.cumul ?? totalPauses), 0, tl.duration());
   }
   function virtOf(t) {
-    let acc = 0;
-    for (const h2 of holds) {
-      if (h2.at < t - 1e-6) acc += h2.dur;
-      else break;
+    indexerPauses();
+    let i = 0, fin = holds.length;
+    while (i < fin) {
+      const m = (i + fin) >>> 1;
+      if (holds[m].at < t - 1e-6) i = m + 1;
+      else fin = m;
     }
-    return t + acc;
+    return t + (holds[i]?.cumul ?? totalPauses);
   }
   function sortHolds() {
     holds.sort((a, b) => a.at - b.at);
@@ -6669,17 +6713,20 @@ function createFilm({ settleWithScroller = false, responsiveDuration = null } = 
     }
     prev = t;
   }
-  function applyHolds(v) {
-    if (!holdOffsets) {
-      let a = 0;
-      for (const h2 of holds) {
-        h2.v0 = h2.at + a;
-        a += h2.dur;
-      }
-      totalPauses=a;
-      pausesAnimees=holds.filter(h=>h.fns.length);
-      holdOffsets = true;
+  function indexerPauses() {
+    if (holdOffsets) return;
+    let a = 0;
+    for (const h2 of holds) {
+      h2.cumul = a;
+      h2.v0 = h2.at + a;
+      a += h2.dur;
     }
+    totalPauses = a;
+    pausesAnimees = holds.filter(h => h.fns.length);
+    holdOffsets = true;
+  }
+  function applyHolds(v) {
+    indexerPauses();
     for (const h2 of pausesAnimees) {
       const p = v <= h2.v0 ? 0 : v >= h2.v0 + h2.dur ? 1 : (v - h2.v0) / h2.dur;
       if (p === h2.p) continue;
@@ -10053,8 +10100,7 @@ function prolongerMancheS11(ctx,image,x,y,w,h,miroir,largeur,dpr){
     async function charger43(nom){
       const img=new Image()
       img.dataset.asset=nom
-      if(photoDirecteRel)img.fetchPriority='high'
-      img.src=negatifs[nom]||data.assets[nom].src
+      demanderRel(img,negatifs[nom]||data.assets[nom].src,photoDirecteRel)
       pellicule.set(nom,img)
       await img.decode()
     }
@@ -11266,7 +11312,12 @@ function theatre30(P,tr,s,at){
         continue;
       }
       const s = attache ? photoOuverture(tr,rame,tr0) : poseCadre40(P,tr,t,tr0,exposure,repas);
-      const opacity = s ? s[5] * plateOpacity(tr.a, t) : 0;
+      let opacity = s ? s[5] * plateOpacity(tr.a, t) : 0;
+      // Dégager l'arc du point entre la tasse et la fiche.
+      if(opacity && t>356.7 && t<366.49 && tr.a.startsWith('sm-p-cloud')){
+        const ecart=Math.abs(s[1]+s[3]/2-.5);
+        opacity*=1-Math.min(1,(t-356.7)/.91,(366.49-t)/.91,Math.max(0,(.245-ecart)*8));
+      }
       if (opacity <= 4e-3) {
         if (tr.el && tr.el.style.visibility !== "hidden") tr.el.style.visibility = "hidden";
         continue;
@@ -16315,9 +16366,12 @@ function loadMathieuPhotoFamily(mode, receptionFamily = null) {
   const sources = [...new Set(Object.values(family || {}).flatMap((group) => Object.values(group).map((pose) => pose.href)))];
   const images = /* @__PURE__ */ new Map();
   let active = null;
+  const premiers=new Set();
+  let signalPremier;
+  const posesPretes=new Promise(resolve=>{signalPremier=resolve});
   async function decode(href) {
     const image = new Image();
-    image.src = href;
+    demanderRel(image,href,premiers.has(href)&&(accesDossierRel||photoDirecteRel));
     await image.decode();
     images.set(href, image);
   }
@@ -16328,8 +16382,15 @@ function loadMathieuPhotoFamily(mode, receptionFamily = null) {
     const fiche=family.sc20?.sc20_oriente?.href
     if(fiche&&sources.includes(fiche))priorite.push(fiche)
     for(const href of priorite)if(sources.includes(href))sources.splice(sources.indexOf(href),1)
+    const tourne=family.sc20?.sc20_tourne?.href;
+    if(entreeRel>=74.34&&entreeRel<82.44&&tourne&&sources.includes(tourne)){
+      sources.splice(sources.indexOf(tourne),1);
+      priorite.push(tourne);
+    }
     sources.unshift(...priorite)
-  }
+    for(const href of priorite)premiers.add(href)
+  }else signalPremier()
+  const premierPlan=Promise.all([posesPretes,appuiPapier.premiere,mat40.oeil41.decode()]).catch(()=>null);
   let cursor26=0;
   async function lane26(){
     while(cursor26<sources.length){
@@ -16348,6 +16409,7 @@ function loadMathieuPhotoFamily(mode, receptionFamily = null) {
       } catch (error) {
         console.warn("Prise de r\xE9ception indisponible", href, error);
       }
+      if(premiers.delete(href)&&!premiers.size)signalPremier()
     } else {
       await decode(href);
     }
@@ -16366,12 +16428,14 @@ function loadMathieuPhotoFamily(mode, receptionFamily = null) {
     console.warn("La famille photographique de Mathieu est incompl\xE8te.", error);
   });
   return {
-    ready,
+    ready,premierPlan,
     isActive: () => Boolean(active),
     calque:(el,p)=>atelierRC2.raccorderPrise(el,p,images),
     tasse:(g,x,y,w,h,anse=true)=>atelierRC2.metal(g,images.get("__atelier__/sc20_m_crouch_land_sp450.webp"),images.get("__atelier__/sc20_m_gravity_fall_sp450.webp"),x,y,w,h,true,anse),
     getMode: () => active,
     get(scene, pose) {
+      // Ne pas mémoriser la prise d'un dossier avant le décodage de sa feuille.
+      if(mode==='reception'&&scene==='sc20'&&/^sc20_(oriente|tourne)$/.test(pose)&&!appuiPapier.disponible(pose.slice(5)))return null;
       const entry = active && family[scene]?.[pose];
       const image = entry && images.get(entry.href);
       return image ? { ...entry, image:mode==="reception"?atelierRC2.costumeCanvas(entry,image,images,scene==='ch01'):image } : null;
@@ -16722,6 +16786,7 @@ var V39_CANDIDATE_RANGES = [
   {"id":"rel_controle","ch":"ch7","t0":242.8,"t1":261.11},
   {"id":"rel_bruit","ch":"ch8","t0":261.11,"t1":291.5},
   {"id":"rel_fiche","ch":"ch10","t0":320.955,"t1":328.94},
+  {id:"passation",ch:"fin",t0:356.7,t1:366.49,superpose:true},
 
   { id: "file_tools", ch: "file", t0: 2.74, t1: 7.67, v41Only: true },
   { id: "ch02_archives", ch: "ch2", t0: 74.4, t1: 88.5, v41Only: false },
@@ -16912,33 +16977,72 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
   let loaded = false;
   // Redessiner aussi une scène immobile après un saut direct, dès le
   // décodage de ses photos. Une seule mise à jour par image du film.
+  let dossierPretRel=false;
+  mathieuFamily?.premierPlan?.then(()=>{
+    dossierPretRel=true;
+    actualiserPlanRel();
+  });
   let rappelRel=0;
   function actualiserPlanRel(){
-    if(rappelRel||!activeId||loaded)return;
+    if(rappelRel||(!activeId&&!findRange(film2.time)))return;
     rappelRel=requestAnimationFrame(()=>{
       rappelRel=0;
-      if(activeId&&!loaded)update(film2.time);
+      if(activeId||findRange(film2.time))update(film2.time);
     });
   }
-  if(planDirectRel==='pr8-man-')mat40.palier.addEventListener('load',actualiserPlanRel,{once:true});
-  const preload = (entries, dest) => Object.entries(entries).map(([k, src]) => new Promise((res) => {
-    if (["bmd/img/v38_sc20/BMD_ECLAIREUSE_V38_lookup.webp", "bmd/img/v38_sc20/BMD_ECLAIREUSE_V38_neutral.webp", "bmd/img/v39_scenes/BMD_GARDIEN_CADRE_V39_neutral.webp", "bmd/img/v39_scenes/BMD_GARDIEN_CADRE_V39_react.webp", "bmd/img/v43_cast_candidates/ECL_03_regard_lateral_arpenteur.webp", "bmd/img/v43_cast_candidates/ECL_04_retour_intermediaire.webp", "bmd/img/v43_cast_candidates/GRD_03_regard_lateral_verif.webp", "bmd/img/v43_cast_candidates/GRD_04_ajustement_cadre.webp", "bmd/img/v43_ch10/lampe-00.webp", "bmd/img/v43_ch10/lampe-01.webp", "bmd/img/v43_ch10/lampe-02.webp", "bmd/img/v43_ch10/lampe-03.webp"].includes(src)) {
-      (window.exclusionsV43 ??= /* @__PURE__ */ new Set()).add(src);
-      return res();
+  // À la réception, chaque rôle A, G ou F partage les mêmes trois tirages
+  // pour toutes ses attitudes. Garder les clés de pose et leur métrique.
+  function tirageCommunRel(key){
+    const distribution=/^([GAF])01_(\d+)/.exec(key);
+    if(!distribution)return null;
+    const role=distribution[1], n=Number(distribution[2]);
+    const rang=role==='A' ? ([15,17].includes(n)?2:[11,12,14].includes(n)?1:0)
+      : role==='G' ? ([14,17].includes(n)?2:[11,15,18].includes(n)?1:0)
+      : ([15,16].includes(n)?2:[11,14].includes(n)?1:0);
+    return role.toLowerCase()+rang;
+  }
+  const enVue=k=>prisesEnVueRel(film2.time).split(' ').includes(k);
+  for(const [k,im] of Object.entries(mat40)){
+    if(!im.complete||!im.naturalWidth)im.addEventListener('load',()=>{
+      if(enVue(k)||activeId==='ch07_engrenage'&&k.startsWith('pignon'))actualiserPlanRel();
+    },{once:true});
+  }
+  // Traiter les vues du lien direct en premier, puis puiser dans la file
+  // selon le plan réellement affiché, y compris après un saut dans le récit.
+  const filePhotosRel=[];
+  function recenserRel(entries,dest){
+    for(const [k,src] of Object.entries(entries)){
+      if (["bmd/img/v38_sc20/BMD_ECLAIREUSE_V38_lookup.webp", "bmd/img/v38_sc20/BMD_ECLAIREUSE_V38_neutral.webp", "bmd/img/v39_scenes/BMD_GARDIEN_CADRE_V39_neutral.webp", "bmd/img/v39_scenes/BMD_GARDIEN_CADRE_V39_react.webp", "bmd/img/v43_cast_candidates/ECL_03_regard_lateral_arpenteur.webp", "bmd/img/v43_cast_candidates/ECL_04_retour_intermediaire.webp", "bmd/img/v43_cast_candidates/GRD_03_regard_lateral_verif.webp", "bmd/img/v43_cast_candidates/GRD_04_ajustement_cadre.webp", "bmd/img/v43_ch10/lampe-00.webp", "bmd/img/v43_ch10/lampe-01.webp", "bmd/img/v43_ch10/lampe-02.webp", "bmd/img/v43_ch10/lampe-03.webp"].includes(src)) {
+        (window.exclusionsV43 ??= /* @__PURE__ */ new Set()).add(src);
+        continue;
+      }
+      const vue=tirageCommunRel(k);
+      if(vue&&mat40[vue]){
+        dest[k]=mat40[vue];
+        continue;
+      }
+      filePhotosRel.push({k,src,dest});
     }
-    const im = new Image();
-    const role=Object.hasOwn(interpretes,k);
-    if(role)im.fetchPriority=planDirectRel&&k.startsWith(planDirectRel)?'high':'low';
-    im.onload = () => {
-      dest[k] = im;
-      if(role&&film2.time>=142.547&&film2.time<291.5)actualiserPlanRel();
-      res();
-    };
-    im.onerror = () => res();
-    im.src = src;
-  }));
+  }
+  recenserRel(ASSETS2,imgs);
+  recenserRel(casting,castImgs);
+  recenserRel(f01Binding,f01Imgs);
+  async function chargerPhotosRel(){
+    while(filePhotosRel.length){
+      const t=film2.time||entreeRel;
+      const vues=new Set(prisesEnVueRel(t).split(' '));
+      const i=filePhotosRel.findIndex(item=>vues.has(item.k));
+      const [{k,src,dest}]=filePhotosRel.splice(Math.max(0,i),1);
+      const im=new Image();
+      demanderRel(im,src,i>=0);
+      try{await im.decode()}catch{if(!im.naturalWidth)continue}
+      dest[k]=im;
+      if(enVue(k)||k.startsWith('papier_')&&activeId)actualiserPlanRel();
+    }
+  }
+  const photosRel=Array.from({length:Math.min(5,filePhotosRel.length)},chargerPhotosRel);
   let papierPret43=false;
-  const readyPromise = Promise.all([facsimile05.decode(),appuiPapier.pretes,contactTasse.pretes,mat40.envolher30.decode(),mat40.envolold30.decode(),mat40.repos.decode(),mat40.serie30.decode(),mat40.temps30.decode(),...preload(ASSETS2, imgs), ...preload(casting, castImgs), ...preload(f01Binding, f01Imgs), mathieuFamily?.ready]).then(async () => {
+  const readyPromise = Promise.all([facsimile05.decode(),appuiPapier.pretes,contactTasse.pretes,mat40.envolher30.decode(),mat40.envolold30.decode(),mat40.repos.decode(),mat40.serie30.decode(),mat40.temps30.decode(),...photosRel,...Object.entries(mat40).filter(([k])=>/^[agf][012]$/.test(k)).map(([,im])=>im.decode().catch(()=>null)), mathieuFamily?.ready]).then(async () => {
     await finRessort43()
     const poses = Object.keys(f01Binding);
     f01Ready = poses.length > 0 && poses.every((key) => f01Imgs[key]);
@@ -17046,15 +17150,8 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
     if(marche40&&pas40){cx=pas40.x;footY=pas40.y;visH=pas40.h}
     const pose40=marche40?(pas40?.photo||"repos"):
       ["m_mug","m_mug_transfer","m_crouch"].includes(key) ? "repos":null;
-    const distribution=/^([GAF])01_(\d+)/.exec(key);
-    let vue40=pose40;
-    if(distribution){
-      const role=distribution[1], n=Number(distribution[2]);
-      const rang=role==='A' ? ([15,17].includes(n)?2:[11,12,14].includes(n)?1:0)
-       : role==='G' ? ([14,17].includes(n)?2:[11,15,18].includes(n)?1:0)
-       : ([15,16].includes(n)?2:[11,14].includes(n)?1:0);
-      vue40=role.toLowerCase()+rang;
-    }
+    const distribution=tirageCommunRel(key);
+    const vue40=distribution||pose40;
     const prise40=contactTasse.profil(vue40);
     const photo = dossier02 || !prise40 && actor && (privateGestures.get(key) || (key.endsWith("_libre") ? reposRC2() : mathieuFamily?.get("sc20", binding)));
     const im=prise40||photo?.image||boundF01||alternate||imgs[key];
@@ -17064,7 +17161,7 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
       {visible_height_px:tiragesPas40[pose40][2],foot_bottom_norm:tiragesPas40[pose40][1]/im.naturalHeight,
         sole_center_x_norm:tiragesPas40[pose40][0]/im.naturalWidth})
       :mathieuSceneMetrics(photo,boundF01&&f01.metrics[key]||alternate&&V43_CAST_METRICS[key]||M[key]);
-    if (!im || !m) return null;
+    if (!im?.naturalWidth || !im.naturalHeight || !m) return null;
     const sc = visH / m.visible_height_px;
     const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
     const fx = m.sole_center_x_norm * dw, fy = m.foot_bottom_norm * dh;
@@ -17334,7 +17431,7 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
     const pose=offre?'A01_17_fiche_historique':recue?'A01_01_neutre':'A01_14_comparaison_fiches'
     const ombre=Math.min(52,h*.16)
     drawSprite(pose,xa,sol,h*.97,ombre)
-    const prise=loaded&&mathieuFamily?.get('sc20','sc20_oriente')
+    const prise=(dossierPretRel||loaded)&&mathieuFamily?.get('sc20','sc20_oriente')
     const dossier=recue&&prise?.image?.dataset?.feuille==='oriente'?{...prise,footX:486}:null
     if(dossier)drawSprite('m_dossier',xm,sol,h,ombre,null,false,dossier)
     else drawSprite('m_observe_libre',xm,sol,h,ombre)
@@ -17967,7 +18064,7 @@ function archives27(P,l,r,b,h,source){
       drawIvoryCard(x, topY - w * .532, w, w * .60, 0, 'P-17', '#3e2a1b');
       ctx.restore();
     }
-    const handsFree = privateGestures.has("m_observe_libre") || Boolean(reposRC2());
+    const handsFree = privateGestures.has("m_observe_libre") || Boolean(imgs.regardRel1||imgs.regardRel4||reposRC2());
     const mx = W * (isPortrait ? .196 : .225);
     const mKey = handsFree ? "m_observe_libre" : "m_observe";
     drawSprite(mKey, mx, feet, scH * .96, scH * .13);
@@ -18529,7 +18626,7 @@ function renderQuai(W,H,u,portrait,calme){
     let point=[W/2,H*.54,"repère"],etat='';
     const trace=(x,y,s)=>{point=[x,y,s]};
     const papiers=[];
-    let enVol=false
+    let enVol=false, attente=false
     function chemin(nom,poses){
       let [x,y]=poses[0][1]
       for(let i=1;i<poses.length;i++){
@@ -18707,15 +18804,21 @@ function renderQuai(W,H,u,portrait,calme){
       // Garder le point sur le carter vert, à l'écart de la peinture orange.
       const marque=(s,g=0)=>[W/2+s*d+.23*largeur,sol-largeur*(.28+g)]
       const nom=s=>[W/2+s*d,cible]
+      // Deux élans de moins en moins amples, puis attendre sans suggérer de quai.
+      const entre=s=>[W/2+s*d,sol-largeur*(.32+.34*Math.abs(s))]
       if(!doute){
+        attente=t>=89.7
         chemin('quais',[[0,marque(-1)],[83.6,marque(1),1.28,.112],
           [85.49,nom(1),.72],[86.73,nom(-1),.98,.061],[88.05,nom(1),.92,.061],
-          [89.75,marque(1,.1),.81,.025],[91,marque(-1,.1),1.05,.102],[92.72,nom(0),1,.045]])
+          [89.03,entre(0),.66,.018],[89.84,entre(-.39),.46,.082],
+          [90.36,entre(0),.46,.034],[90.94,entre(.25),.38,.059],[91.44,entre(0),.41,.03]])
       }else{
         chemin('quai effacé',[[0,marque(-1)],[202.15,marque(1),1.04,.094],
           [203.49,nom(1),.66],[204.58,nom(-1),.91,.044],[205.81,nom(1),1.18,.094],
-          [207.8,marque(1),.81,.03],[209.34,nom(1),.71,.022],[210.86,nom(0),.91,.044],
-          [212.94,nom(-1),.65,.054],[213.88,nom(1),1.02,.079],[215.28,nom(0),.8,.047]])
+          [207.8,marque(1),.81,.03],[209.34,nom(1),.71,.022],[210.32,nom(-1),1.06,.072],
+          [211.65,nom(0),.71,.047],[212.94,nom(-1),.65,.054],[213.88,nom(1),1.02,.079],
+          [215.28,entre(0),.8,.047]])
+        attente=t>=215.28
       }
       etat=confirmer?'Q2-P02':libelle?'1 / 2':'?';
     }else if(id==='rel_panne'){
@@ -18820,9 +18923,15 @@ function renderQuai(W,H,u,portrait,calme){
           const x0=pointe+(1-a)*W*.9+b*W*.87;
           photo(mat40.trace,x0+plume*.48,py+hand*.08,plume,0)
         }
-        const v=pas(231.34,234.35);
+        // Suivre le crayon. Chercher la date sur la copie, revenir vérifier
+        // l'original puis retrouver la case vide de la copie.
         const vers=pas(226.5,228.3);
-        trace(pointe*(1-vers)+vers*(xx+(x-xx)*v),base+position*2*v+largeur*.091-.188*H*Math.sin(v*Math.PI),'ligne sautée');
+        const depart=[pointe*(1-vers)+vers*xx,base+largeur*.091];
+        const [original,copie]=papiers;
+        if(original&&copie)chemin('ligne sautée',[[0,depart],
+          [230.12,original(2),.48,.022],[230.81,copie(2),.78,.089],
+          [232.02,original(2),.8,.098],[233.52,copie(2),.74,.083]])
+        else trace(...depart,'ligne sautée');
       }
       const gauche=papiers[0],droite=papiers[papiers.length-1]
       if(gauche&&droite){
@@ -18870,10 +18979,81 @@ function renderQuai(W,H,u,portrait,calme){
     }
     point[0]=Math.max(W*.035,Math.min(W*.965,point[0]));
     point[1]=Math.max(H*.297,Math.min(H*.948,point[1]));
-    const libre=!enVol&&point[2]!=='ligne sautée'&&point[2]!=='roulement';
+    const libre=!enVol&&!attente&&point[2]!=='ligne sautée'&&point[2]!=='roulement';
     setSceneDot(point[0],point[1],{subject:point[2],plane:'top',idle:libre});
     film2.releve={...activeDotTarget,t,enVol};
     return {scene:id,etat,mode:curMode,repere:point[2],cast:presenceRel(id,W,H,t,pas)}
+  }
+  // La même fiche qu'au prologue. La collègue garde la main après le départ
+  // de Mathieu. Les pieds et les appuis du point partagent le repère du nuage.
+  let tirageFinal43=null;
+  function passation43(W,H,t,P,reduit){
+    activeDotTarget=null;
+    const info={scene:'passation',cast:[]};
+    const phase=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+    const doux=(a,b)=>{const u=phase(a,b);return u*u*(3-2*u)};
+    const h=Math.min(.57*W,(P?.35:.4)*H);
+    const fin=365.56;
+    const depart=phase(360.75,362.62);
+    const present=reduit?t<360.75:depart<1;
+    const pose=t<358.14?'a0':t<359.91?'a2':'a1';
+    const lever=reduit?1:doux(356.7,357.66);
+    const sortie=reduit?Number(t>=fin):doux(fin,366.48);
+    const sol=H*(P?.755:.806)+(H*.28+h)*(1-lever+sortie);
+    const xm=W*.5-.47*h, xc=W*.5+.47*h;
+    const pas=present&&depart?pasSurSol40(depart,W-xm,W+.52*h,2*Math.ceil((xm+.52*h)/(.92*h)),sol,sol,h,h):null;
+    const vue=pas?.photo||'repos';
+    if(sol>H+h*1.03||!mat40.nuage.naturalWidth||!mat40[pose].naturalWidth||
+       present&&!mat40[vue]?.naturalWidth){
+      tirageFinal43=null;
+      ctx.clearRect(0,0,W,H);
+      return info;
+    }
+    // Tant que les poses sont identiques, garder le dessin sur le canevas.
+    // Le ciel et le point restent animés dans leurs calques respectifs.
+    const cle=loaded&&[W,H,activeCam.dpr,sol,pose,present,vue,pas?.x].join('|');
+    if(!cle||tirageFinal43?.cle!==cle){
+      ctx.clearRect(0,0,W,H);
+      const nuage=(x,b,w)=>ctx.drawImage(mat40.nuage,x-w*.5,b-w*.07,w,w*mat40.nuage.naturalHeight/mat40.nuage.naturalWidth);
+      for(let i=1;xm-(i-.8)*h>0;i++)nuage(xm-i*.93*h,sol+.025*h,1.43*h);
+      nuage(xm,sol,1.46*h);
+      nuage(xc,sol,1.52*h);
+      const a=drawSprite(pose==='a0'?'A01_01_neutre':pose==='a2'?'A01_17_fiche_historique':'A01_14_comparaison_fiches',xc,sol,h*.97);
+      let m=null;
+      if(pas){
+        ctx.save();ctx.translate(W,0);ctx.scale(-1,1);
+        drawSprite('m_walk1',0,sol,h,52,pas);
+        ctx.restore();
+      }else if(present)m=drawSprite('m_mug',xm,sol,h);
+      tirageFinal43={cle,a,m,mathieu:trackedMathieu};
+    }
+    const {a,m,mathieu}=tirageFinal43;
+    trackedMathieu=mathieu;
+    if(!a)return info;
+    info.cast.push('A01');
+    if(present)info.cast.push('Mathieu');
+    if(t<357.48||t>=fin||!dot)return info;
+    const r=Math.max(4,Math.min(dot.R||9,h*.027));
+    const repere=(b,u,v)=>[b.left+u*b.w,b.top+v*b.h-r];
+    const fiche=pose==='a2'?repere(a,.108,.222):[xc-h*.386,sol-h*.761-r];
+    let position=m?repere(m,.845,.252):fiche,enVol=false;
+    function bond(debut,duree,cible,haut){
+      if(t<debut)return;
+      const k=reduit?Number(t>=debut):phase(debut,debut+duree);
+      const [x,y]=position;
+      position=[x+(cible[0]-x)*k,y+(cible[1]-y)*k-4*haut*h*k*(1-k)];
+      enVol=k>0&&k<1;
+    }
+    bond(358.56,.82,fiche,.173);
+    if(pose==='a1'){
+      bond(359.91,.46,repere(a,.557,.307),.093);
+      bond(361.16,.65,repere(a,.805,.335),.054);
+      bond(363.14,.72,repere(a,.548,.391),.046);
+      bond(364.43,.62,repere(a,.8,.36),.052);
+    }
+    setSceneDot(...position,{subject:'passation',plane:'top',idle:false});
+    if(activeDotTarget)Object.assign(activeDotTarget,{r,rigid:true,rigidR:true,enVol,trajectoire:true,autoDrop:false});
+    return info;
   }
   function renderCh06Flux(W,H2,u,isPortrait,reduced2){
     const hz=drawRoom(W,H2,"#ceabf4","#275039",isPortrait?.70:.75);
@@ -19494,6 +19674,7 @@ function renderQuai(W,H,u,portrait,calme){
     if(!r&&filmTime===2.72&&!papierPret43)preparerRel43()
     if(r?.id!=="file_tools"&&filmTime>=2.74){fondParapet43.liberer();papierPret43=false}
     if(r?.id!=="rel_amorce")fondPompe43.liberer()
+    if(r?.id!=="passation")tirageFinal43=null;
     if(!etatBanc27.hidden&&r?.id!=="ch09_geometre")etatBanc27.hidden=true;
     if (!r) {
       if (activeId) {
@@ -19508,6 +19689,7 @@ function renderQuai(W,H,u,portrait,calme){
     }
     if (!activeId || activeId !== r.id) {
       activeId = r.id;
+      root2.classList.toggle('passation',r.id==='passation');
       lastSceneBeat = "";
       root2.hidden = false;
     }
@@ -19528,6 +19710,7 @@ function renderQuai(W,H,u,portrait,calme){
     let info = {};
     trackedMathieu = null;
     if(r.id.startsWith("rel_"))info=rendreReleve(r.id,vw,vh,u,isPortrait,reduced2);
+    else if (r.id === "passation") info = passation43(vw,vh,filmTime,isPortrait,reduced2);
     else if (r.id === "file_tools") info = renderFileTools(vw, vh, u, isPortrait, reduced2);
     else if (r.id === "ch02_archives") info = renderCh02Archives(vw, vh, u, isPortrait, reduced2);
     else if (r.id === "ch03_terrain") info = renderCh03Terrain(vw, vh, u, isPortrait, reduced2, filmTime);
@@ -19563,11 +19746,36 @@ function renderQuai(W,H,u,portrait,calme){
     if(t<5.2||album43)return;
     album43=developper43().then(()=>{if(activeId)update(film2.time)});
   });
-  let parapet43
-  film2.onUpdate(t=>{
-    if(activeId==='file_tools' && loaded && !film2.seeking && t===parapet43)return
-    update(t)
-    parapet43=activeId==='file_tools' && loaded ? t : null
+  // Pendant les pauses de lecture, le défilement avance sans changer
+  // l'image. Le point, les légendes, le jeu et les engrenages gardent
+  // leurs propres horloges. Toute actualisation explicite reste prioritaire.
+  const tiragesFixes43 = ['pompe43','rapport','axe','palier','plaque','trace'];
+  const tapis43 = ['fuite','impact',...Array.from({length:16},(_,i)=>'tapis'+i)];
+  const pret43 = nom => mat40[nom]?.naturalWidth > 0;
+  function imageFixe43(id) {
+    if (id === 'file_tools' || id === 'ch03_terrain') return true;
+    if (id === 'passation') return ['nuage','a0','a1','a2','repos','pas','passage','avance','oppose','poussee','leve','amorce','arrivee'].every(pret43);
+    if (id === 'ch04_cadre') return tapis43.every(pret43);
+    if (id === 'ch05_quai') return ['montre43','jet05','posesEau05','pompe43'].every(pret43);
+    return id.startsWith('rel_') && id !== 'rel_essai' && id !== 'rel_fiche' &&
+      tiragesFixes43.every(pret43);
+  }
+  let tFixe43 = null, cadreFixe43, calmeFixe43;
+  canvas.addEventListener('contextrestored', () => {
+    tFixe43 = null;
+    tirageFinal43 = null;
+    if (activeId) update(film2.time);
+  });
+  film2.onUpdate((t, _v, source) => {
+    if (source === 'scroll' && !film2.seeking && t === tFixe43 &&
+        mouvementRegardRel.matches === calmeFixe43 && cadreFixe43 === mesurer38()) return;
+    update(t);
+    tFixe43 = null;
+    if (loaded && activeId && !film2.seeking && imageFixe43(activeId)) {
+      tFixe43 = t;
+      cadreFixe43 = mesurer38();
+      calmeFixe43 = mouvementRegardRel.matches;
+    }
   });
   if (window.gsap && dot) {
     // Contrôler le point après le pas du film. Pendant un déplacement,
@@ -19603,7 +19811,7 @@ function renderQuai(W,H,u,portrait,calme){
       update(film2.time);
       return curMode !== "off";
     },
-    isInRange: (t) => Boolean(findRange(t)),
+    isInRange: (t) => {const plan=findRange(t);return Boolean(plan&&!plan.superpose)},
     getBenchGeom: () => lastBenchGeom ? { ...lastBenchGeom } : null,
     getState: () => ({ ...lastState }),
     setPrivateMathieu(photo, pose = "m_observe_libre") {
@@ -21718,7 +21926,53 @@ function sauver(){
  const a=stack.at(-1)
  if(a){a.scroll=ess.open?ess.scrollTop:papier.scrollTop}
 }
+// Le dialogue occupe la couche supérieure du navigateur. Sur la fiche,
+// le point attend en marge de la question, sans désigner une réponse.
+const billeRel=document.createElement('i')
+billeRel.className='point-choix-rel'
+billeRel.setAttribute('aria-hidden','true')
+const calmeRel=matchMedia('(prefers-reduced-motion: reduce)')
+let volRel,choixSuiviRel
+function placerChoixRel(bouton,depuis){
+ if(!ess.open||!billeRel.isConnected)return
+ choixSuiviRel=bouton
+ const cible=bouton||ess.querySelector('.plaque-rel p:nth-child(2),.extrait-rel p:nth-child(2)')||ess.querySelector('h2')
+ const cadre=ess.getBoundingClientRect(),c=cible.getBoundingClientRect()
+ const x=bouton?c.left+Math.min(15,c.width*.18):cadre.left+ess.clientWidth*.03
+ const y=bouton?c.top+3:c.top+c.height*.5
+ const gauche=(x-cadre.left-ess.clientLeft)+'px'
+ const haut=(y-cadre.top-ess.clientTop+ess.scrollTop)+'px'
+ if(depuis===null&&gauche===billeRel.style.left&&haut===billeRel.style.top)return
+ const a=depuis||billeRel.getBoundingClientRect()
+ const dx=a.left+a.width/2-x,dy=a.top+a.height/2-y
+ volRel?.cancel()
+ billeRel.style.left=gauche
+ billeRel.style.top=haut
+ if(depuis===null||calmeRel.matches||Math.hypot(dx,dy)<2||!billeRel.animate)return
+ const hauteur=Math.min(34,.14*Math.hypot(dx,dy))
+ const positions=Array.from({length:11},(_,i)=>{
+   const u=i/10
+   return {transform:'translate('+(dx*(1-u))+'px,'+(dy*(1-u)-hauteur*4*u*(1-u))+'px)'}
+ })
+ volRel=billeRel.animate(positions,{duration:Math.min(345,165+.36*Math.hypot(dx,dy)),easing:'ease-out'})
+}
+const boutonRel=el=>el?.closest?.('button[data-suite]')
+ess.addEventListener('pointerover',e=>{
+ const b=boutonRel(e.target)
+ if(e.pointerType!=='touch'&&b)placerChoixRel(b)
+})
+ess.addEventListener('pointerout',e=>{
+ if(e.pointerType!=='touch'&&boutonRel(e.target)&&!boutonRel(e.relatedTarget))
+   placerChoixRel(ess.querySelector('button[data-suite]:focus-visible'))
+})
+ess.addEventListener('focusin',e=>{
+ if(e.target.matches(':focus-visible'))placerChoixRel(boutonRel(e.target))
+})
+const recalerChoixRel=()=>placerChoixRel(choixSuiviRel?.isConnected?choixSuiviRel:null,null)
+if(window.ResizeObserver)new ResizeObserver(recalerChoixRel).observe(ess)
+else addEventListener('resize',recalerChoixRel)
 function poserEssai(id){
+ const origine=ess.open&&billeRel.isConnected?billeRel.getBoundingClientRect():null
  const x=essai.etats.find(v=>v.id===id)
  const escape=escapeHtml
  let texte=x.textes.map((line,i)=>'<p>'+escape(line)+'</p>')
@@ -21729,6 +21983,8 @@ function poserEssai(id){
  ess.innerHTML='<div class="haut-rel"><span>'+escape(x.mention)+'</span><button data-rel="retour">'+tr('Revenir','Back')+'</button></div><article><h2 id="question-rel" tabindex="-1">'+escape(x.titre)+'</h2>'+texte.join('')+'<div class="choix-rel">'+Object.entries(x.actions).map(([label,target])=>'<button data-suite="'+target+'">'+escape(label)+'</button>').join('')+'</div></article>'
  if(!ess.open)ess.showModal()
  ess.querySelector('h2').focus({preventScroll:true});ess.scrollTop=0
+ ess.append(billeRel)
+ placerChoixRel(null,origine)
 }
 function presenter(){
  const a=stack.at(-1)
