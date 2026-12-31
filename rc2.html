@@ -11596,6 +11596,22 @@ function theatre30(P,tr,s,at){
         x+=(w-nw)/2;y+=(h2-nh)*(cloud?.5:1);w=nw;h2=nh;
         if(modele){c0=c1=0;c2=bottom=1}
       }
+      // Dans le plan du train, les deux lés du mur se chevauchent.
+      // Les dernières lignes du tirage contiennent du sol. Les exclure
+      // avec une marge de filtrage, sans déplacer les bords visibles.
+      if(key==='portrait'&&tr.a==='c5-room-wall'){
+        const mur=.98
+        h2/=mur
+        c1*=mur
+        bottom*=mur
+      }
+      // Le dernier morceau de sol doit couvrir la marge du cadrage et
+      // dépasser de deux pixels. Garder son raccord sous le rail à y+c1*h2.
+      if(key==='portrait'&&tr.n==='c5-room~4'){
+        const ajout=(oy+2)/((1-c1)*rh*sc)
+        y-=c1*ajout
+        h2+=ajout
+      }
       const decor27=tr.a==='pr6-room'||tr.a==='c9-room'
       if(key==='portrait'&&decor27&&y+h2<.8&&y+h2>0&&y<.15){
         // Dans le raccord supérieur on ne garde que le papier du mur.
