@@ -151,14 +151,19 @@ body.index-open:not(.is-reading) .grain {display:block; z-index:60;}
   body:not(.is-loading) .seuil:not(.joue) .extension b{animation-duration:.80s}
   body:not(.is-loading) .seuil:not(.joue) .signature span{animation:rebond-fin .57s 3.03s}
   body:not(.is-loading) .seuil:not(.joue) .legende{animation:note .44s 1.15s both}
-  body:not(.index-open,.is-reading) .seuil:not([hidden]) .matin{animation:frisson .5s steps(1,end) infinite,inspiration 4.4s ease-in-out infinite}
+  body.couverture41 .matin{will-change:transform}
 }
 @keyframes iris-entree{0%,38%{clip-path:circle(0 at var(--origine41,66% 56%))}100%{clip-path:circle(105vmax at var(--origine41,66% 56%))}}
 @keyframes ressort{0%{transform:scale(1.25,0)}32%{transform:scale(.935,1.21)}55%{transform:scale(1.045,.91)}77%{transform:scale(.99,1.035)}100%{transform:none}}
 @keyframes rebond-fin{12%{translate:0 .012em}45%{translate:0 -.008em}}
 @keyframes note{from{opacity:0;transform:translateY(.5em)}}
-@keyframes frisson{0%{translate:-.19px -.07px;rotate:-.028deg}17%{translate:.275px -.18px;rotate:.013deg}34%{translate:.04px .14px;rotate:-.021deg}50%{translate:-.275px .18px;rotate:.028deg}67%{translate:.12px -.11px;rotate:-.013deg}84%{translate:-.04px .06px;rotate:.02deg}}
-@keyframes inspiration{0%,100%{scale:1 .9968}50%{scale:1 1.0032}}
+/* Le mur dépasse le haut du cadre, y compris entre deux hauteurs de
+   la barre de navigation mobile. Le plan suivant ne doit pas affleurer. */
+@media (pointer:coarse),(orientation:portrait){
+  html.is-film:not(.film-agrandi){overscroll-behavior-y:none}
+  body.couverture41:not(.is-reading,.is-loading) #stage{background-color:#0d43b7}
+  body.couverture41 .seuil .mur41{left:-2px;width:calc(100% + 4px)}
+}
 
 #stage .v2-gl{overflow:visible}
 #stage .v2-gl__cloth{left:-100vw;right:-100vw;bottom:-130vh}
@@ -2749,6 +2754,48 @@ const appuisRel=(()=>{
   }
   return {poser,accueil};
 })();
+// Un seul rythme pour les tirages, même quand le récit est en pause.
+// L'horloge du film reste réservée au montage, au son et aux appuis du point.
+const frisson43=(()=>{
+  // Six poses tenues, à douze images/seconde. Les translations sont en
+  // pixels CSS. Dans un même rôle, changer de costume conserve la phase.
+  const poses=[[0,0,0],[.55,-.35,.12],[-.4,.3,-.10],[.25,.45,.06],[-.5,-.2,-.14],[.35,.1,.09]]
+  const peintres=[],panneaux=document.getElementsByTagName('dialog')
+  let rang=-1,souffle=1
+  function lancer(film,calme){
+    let precedent=-1,modifie=false
+    const horloge=window.gsap.ticker
+    // Prélever la pose avant le défilement. Les plans déjà peints par le
+    // geste ne seront pas redessinés en fin d'image.
+    horloge.add(temps=>{
+      const cran=Math.floor(temps*12+1e-5)
+      if(cran===precedent)return
+      precedent=cran
+      if(document.hidden||document.body.matches('.is-loading,.index-open,.panel-open,.is-reading'))return
+      for(const volet of panneaux)if(volet.open)return
+      if(calme.matches&&rang===-1)return
+      rang=calme.matches?-1:cran%poses.length
+      souffle=rang<0?1:1+.0032*Math.sin(cran/12*(2*Math.PI/4.4))
+      modifie=true
+    },false,true)
+    horloge.add(()=>{
+      if(!modifie||film.seeking)return
+      modifie=false
+      for(const peindre of peintres)peindre(film.time)
+    })
+  }
+  function pose(decalage){
+    return rang<0?poses[0]:poses[(rang+decalage)%poses.length]
+  }
+  function pivoter(g,x,y,decalage,force){
+    if(rang<0)return
+    const [dx,dy,angle]=pose(decalage)
+    g.translate(x+dx*force,y+dy*force)
+    g.rotate(angle*force*Math.PI/180)
+    g.translate(-x,-y)
+  }
+  return {lancer,pose,pivoter,abonner:fn=>peintres.push(fn),get rang(){return rang},get souffle(){return souffle}}
+})()
 const mat40=Object.create(null);
 const entreeRel=Number(new URLSearchParams(location.search).get("t"))||0;
 const planDirectRel=entreeRel>=142.547&&entreeRel<177.27?'c9-':
@@ -9167,6 +9214,11 @@ function installerGalerie27(root,film){
     root.appendChild(plan)
   }
   acteur.dataset.galerie='mathieu'
+  frisson43.abonner(()=>{
+    if(acteur.hidden||root.hidden)return
+    const [x,y]=frisson43.pose(0)
+    acteur.style.translate=frisson43.rang<0?'':x*.7+'px '+y*.7+'px'
+  })
   repere.dataset.galerie='compteur'
   const calme=matchMedia('(prefers-reduced-motion: reduce)')
   let source=null, ancien=-1
@@ -9842,6 +9894,31 @@ function pisteEscrime27(root){
   const decoded = /* @__PURE__ */ new WeakMap();
   const surface = atomicRange && HTMLImageElement.prototype.decode ? document.createElement("canvas") : null;
   let paint = null;
+  // Déplacement indépendant de la caméra. Garder les lunettes sur le
+  // visage et ne pas déplacer les fonds, les chaises ou les accessoires.
+  const portraits43=new Map()
+  let reprise43=null,phasePhoto43=-1
+  function role43(nom){
+    if(/^(mathieu-|pantalon|calecon|cape-|c1s-camcloth|c5-ride-|pr6-me-)/.test(nom))return 0
+    if(/^(tir-|sk1-man-|hub3-hub4-archer|c1s-fig|sk4-cav-)/.test(nom))return 3
+    if(/^c1s-pubs?\d$/.test(nom))return Number(nom.slice(-1))
+    if(/^(hub3(lo)?-)?(sk3-(guest-up|specs-)|sm-r-ideas-|c9-girl-|sk4-ed-)/.test(nom))return 1
+    if(/^(hub3(lo)?-)?(sk3-client-|pr6-man-|sm-r-builder-|c9-man-|c5-ride-)/.test(nom))return 4
+    if(/^(hub3(lo)?-)?(sm-i-tourist-|pr8-man-|hub2-girl-)/.test(nom))return 2
+    return -1
+  }
+  frisson43.abonner(t=>{
+    if(root2.hidden||root2.style.visibility==='hidden')return
+    if(surface&&!surface.hidden){
+      if(reprise43&&presentation?.complete&&phasePhoto43!==frisson43.rang)reprise43()
+      return
+    }
+    for(const [im,place] of portraits43){
+      if(im.hidden||im.style.visibility==='hidden')continue
+      const [x,y]=frisson43.pose(place)
+      im.style.translate=frisson43.rang<0||t>=366.5?'':x*.68+'px '+y*.68+'px'
+    }
+  })
   let paintCount = 0;
   let serial = 0;
   let lastFrameKey = "";
@@ -10671,6 +10748,14 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
     const dpr = window.devicePixelRatio || 1;
     const key = JSON.stringify([width, height, dpr, layers.map((l) => [l.serial,l.angle||0,l.mirrorX||false, ...l.geometry])]);
     if (key !== lastFrameKey) {
+      layers.sort((a,b)=>a.z-b.z||a.order-b.order)
+      for(const l of layers)l.place=role43(l.image.dataset.asset)
+      reprise43=layers.some(l=>l.place>=0)?exposer43:null
+      exposer43()
+      lastFrameKey=key
+    }
+    function exposer43(){
+      phasePhoto43=frisson43.rang
       const w = Math.round(width * dpr), h2 = Math.round(height * dpr);
       if (surface.width !== w || surface.height !== h2) {
         surface.width = w;
@@ -10678,7 +10763,7 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
       }
       paint.setTransform(dpr, 0, 0, dpr, 0, 0);
       paint.clearRect(0, 0, width, height);
-      for (const { image, geometry, mirrorX, polygon, angle } of layers.sort((a, b) => a.z - b.z || a.order - b.order)) {
+      for (const { image, geometry, mirrorX, polygon, angle, place } of layers) {
         const [x, y, w2, h3, opacity, left, top, right, bottom] = geometry;
         if (!(right > left && bottom > top && w2 > 0 && h3 > 0)) continue;
         paint.globalAlpha = opacity;
@@ -10717,6 +10802,13 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
           paint.fillRect(-1,-1,2,2)
           paint.restore()
         }
+        if(place>=0){
+          // Retenir l'arc à l'encoche. Le chien, la flèche et le point
+          // conservent leurs propres appuis pendant le rapport.
+          const contact=image.dataset.asset==='sk1-man-draw'||image.dataset.asset==='tir-prend'
+          const pivot=image.dataset.appui?+image.dataset.appui/image.width:.5
+          frisson43.pivoter(paint,x+w2*pivot,y+h3*.99,place,contact?.28:place===0?.6:.7)
+        }
         if (scene === "S11") prolongerMancheS11(paint, image, x, y, w2, h3, mirrorX, width, dpr);
         if (mirrorX) {
           paint.translate(x + w2, y);
@@ -10726,7 +10818,6 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
         paint.restore();
       }
       paintCount++;
-      lastFrameKey = key;
     }
     clearTimeout(expiry);
     expiry = null;
@@ -10748,6 +10839,7 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
     };
   }
   function clearSurface(release2 = true, resetScope = true) {
+    if(reprise43){reprise43=null;lastFrameKey=""}
     if (resetScope) requestedScope = null;
     roomEdge(null);
     if (!surface) return;
@@ -10830,6 +10922,8 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
     img.decoding = colonnes43.has(tr.a) || preservePlateGeometry && ["c5-room", "c5-room-wall", "c7m-glass", "c7m-mirror"].includes(tr.a) ? "sync" : "async";
     img.draggable = false;
     img.className = "photolayer__img";
+    const place=role43(tr.a)
+    if(place>=0)portraits43.set(img,place)
     if (preservePlateGeometry) img.style.maxWidth = "none";
     img.dataset.asset = tr.a;
     if(tr.key==="landscape" && tr.n==="c5-room")img.style.boxShadow="0 -14vh 0 #103fd4";
@@ -10867,6 +10961,7 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
   const keep = ahead * 2;
   function release(tr) {
     if (tr.el) {
+      portraits43.delete(tr.el)
       tr.el.remove();
       tr.el = null;
     }
@@ -17059,6 +17154,13 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
     'pr8-man-4':[.5,575]
   };
   for(const nom of Object.keys(interpretes))ASSETS2[nom]='bmd/img/human/img/'+nom+'.webp';
+  function frissonActeur(nom,x,sol,h){
+    const place=/^(A01|c9-girl|sm-r-ideas)/.test(nom)?3:
+      /^(G01|sk4-ed|gardien)/.test(nom)?5:/^(F01|pr8-)/.test(nom)?1:0;
+    const gain=nom.startsWith('pr8-')?.48:h<240?.85:.7;
+    activeCam.acteurs=true;
+    frisson43.pivoter(ctx,x,sol,place,gain);
+  }
   function silhouette(nom,x,sol,h,miroir=false,alpha=1){
     const im=imgs[nom];
     if(!im?.naturalWidth||!h||alpha<=0)return false;
@@ -17069,6 +17171,7 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
     ctx.translate(x,sol);
     if(miroir)ctx.scale(-1,1);
     drawShadow(0,0,assis?w*.51:h*.139,h*.026,.41);
+    frissonActeur(nom,0,0,h);
     ctx.drawImage(im,-w*axe,-pied*k,w,h);
     ctx.restore();
     return true;
@@ -17309,7 +17412,10 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
     appuisRel.poser(ctx,im,cx-fx,footY-fy,dw,dh,marche40&&Boolean(pas40));
     ctx.imageSmoothingQuality="high";
     const prise30=key==='m_observe_libre'&&(activeId==='ch03_terrain'||activeId==='ch05_quai') ? observateur30(im,dw,dh) : cadre21&&pose40?lumiere21.profil(im,pose40):im
+    ctx.save();
+    if(!marche40||!pas40)frissonActeur(key,cx,footY,visH);
     ctx.drawImage(prise30,cx-fx,footY-fy,dw,dh);
+    ctx.restore();
     const box = { left: cx - fx, top: footY - fy, w: dw, h: dh, cx, footY };
     if (actor) {
       const [accessory, hand] = actor;
@@ -17983,15 +18089,28 @@ function archives27(P,l,r,b,h,source){
  }
  if(!preparer)return meuble(centre,0,2,2,'ivoire',false)
 }
+  const fondArchives43=fondFixe43()
+  let tiroir43
   function renderCh02Archives(W, H2, u, isPortrait, reduced2) {
     const isV41=true;
-    const hz=drawRoom(W,H2,"#004fdf","#dacab1",isPortrait?.70:.765);
+    const hz=H2*(isPortrait?.70:.765);
     const floorY=hz+(H2-hz)*(isPortrait?.245:.38);
     const scH=Math.min(H2*.48,W*(isPortrait?.485:.40)),cabX=W*.50,cabW=scH*.96*1523/1780;
     ctx.save();
     const observe=smooth2((u-.18)/.31)*(1-smooth2((u-.765)/.19));
-    applyCamera(W,H2,1+.045*observe,-W*.014*observe,-H2*.004*observe,reduced2);
-    const drawerAnchor=mobilier20(ctx,W,H2,floorY,scH*.96,cabX,u,isPortrait,reduced2);
+    // Aucun instantané pendant le mouvement de caméra. À l'arrêt, le
+    // tiroir et les armoires restent imprimés derrière les deux figures.
+    const cadrer=()=>applyCamera(W,H2,1+.045*observe,-W*.014*observe,-H2*.004*observe,reduced2);
+    const cle=activeCam.retouche&&loaded&&[u,W,H2,activeCam.dpr,reduced2].join('|');
+    let cadrePose=false;
+    fondArchives43.peindre(ctx,cle,()=>{
+      drawRoom(W,H2,"#004fdf","#dacab1",isPortrait?.70:.765);
+      cadrer();
+      cadrePose=true;
+      tiroir43=mobilier20(ctx,W,H2,floorY,scH*.96,cabX,u,isPortrait,reduced2);
+    });
+    if(!cadrePose)cadrer();
+    const drawerAnchor=tiroir43;
     const dossierRevealed=drawerAnchor.ouvert;
     let aPose = "A01_01_neutre";
     if (u < 0.12) aPose = "A01_01_neutre";
@@ -19159,7 +19278,8 @@ function renderQuai(W,H,u,portrait,calme){
     }
     // Tant que les poses sont identiques, garder le dessin sur le canevas.
     // Le ciel et le point restent animés dans leurs calques respectifs.
-    const cle=loaded&&[W,H,activeCam.dpr,sol,pose,present,vue,pas?.x].join('|');
+    activeCam.acteurs=true;
+    const cle=loaded&&[W,H,activeCam.dpr,activeCam.pose,sol,pose,present,vue,pas?.x].join('|');
     if(!cle||tirageFinal43?.cle!==cle){
       ctx.clearRect(0,0,W,H);
       const nuage=(x,b,w)=>ctx.drawImage(mat40.nuage,x-w*.5,b-w*.07,w,w*mat40.nuage.naturalHeight/mat40.nuage.naturalWidth);
@@ -19821,8 +19941,9 @@ function renderQuai(W,H,u,portrait,calme){
     }
     return null;
   }
-  function update(filmTime) {
+  function update(filmTime,retouche=false) {
     const r = findRange(filmTime);
+    if(activeId==='ch02_archives'&&r?.id!=='ch02_archives')fondArchives43.liberer();
     if(!r&&filmTime===2.72&&!papierPret43)preparerRel43()
     if(r?.id!=="file_tools"&&filmTime>=2.74){fondParapet43.liberer();papierPret43=false}
     if(r?.id!=="rel_amorce")fondPompe43.liberer()
@@ -19848,7 +19969,7 @@ function renderQuai(W,H,u,portrait,calme){
     }
     const {W, H2, dpr, rect} = mesurer38();
     const vw = W / dpr, vh = H2 / dpr;
-    activeCam = { W: vw, H: vh, zoom: 1, panX: 0, panY: 0, reduced: false, dpr, rect: { left: rect.left, top: rect.top } };
+    activeCam = { W: vw, H: vh, pose:frisson43.rang, acteurs:false, retouche, zoom: 1, panX: 0, panY: 0, reduced: false, dpr, rect: { left: rect.left, top: rect.top } };
     ctx.save();
     ctx.scale(dpr, dpr);
     const isPortrait = vh > vw;
@@ -19891,6 +20012,11 @@ function renderQuai(W,H,u,portrait,calme){
     };
     return true;
   }
+  frisson43.abonner(t=>{
+    if(!activeId||!activeCam.acteurs||activeCam.pose===frisson43.rang||root2.hidden)return;
+    if(activeId==='file_tools'&&(t<2.74||t>6.88))return;
+    update(t,true);
+  });
   if(!mat40.pompe43.complete)mat40.pompe43.addEventListener("load",()=>{
     if(activeId==="rel_amorce")update(film2.time);
   },{once:true});
@@ -20951,6 +21077,9 @@ var gestureMode = params.get("dynamique") === "integrale" && params.get("candida
 var gestureTools = gestureMode ? await Promise.resolve().then(() => (init_gesture_transport(), gesture_transport_exports)) : null;
 var artistic = createArtisticConvergence({ params });
 var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+// La lecture de .matches par le film peut précéder la notification
+// du navigateur. Réserver une seconde requête aux changements du système.
+const preferenceMouvement43 = matchMedia(reduced.media);
 var coarse = matchMedia("(hover: none), (pointer: coarse)").matches;
 var low = params.has("eco") || navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2 || navigator.deviceMemory && navigator.deviceMemory <= 2 || !!(navigator.connection && navigator.connection.saveData);
 var errors2 = [];
@@ -21097,7 +21226,15 @@ function buildFilmV2() {
   const buste42=node('div','matin',apparition)
   const tirage=node('img','photo42',buste42)
   tirage.src=mat40.debout41.src
-  appuisRel.accueil(buste42,tirage)
+  appuisRel.accueil(apparition,tirage)
+  frisson43.abonner(t=>{
+    if(t>=.47||intro.hidden)return
+    const [x,y,a]=frisson43.pose(0)
+    // Mathieu est plus petit en portrait. Renforcer le dessin sous le
+    // pixel, sans augmenter la fréquence ni l'amplitude de respiration.
+    const gain=innerWidth<innerHeight?1.42:1.13
+    buste42.style.transform=frisson43.rang<0?'':`translate3d(${x*.5*gain}px,${y*.4*gain}px,0) rotate(${a*.2*gain}deg) scaleY(${frisson43.souffle})`
+  })
   tirage.alt=''
   const mur=node('img','mur41',intro)
   mur.src=mat40.mur41.src
@@ -21204,7 +21341,7 @@ function buildFilmV2() {
     apparition.style.bottom=px((P?22:47)*u)
     const sol=H-(P?244:206)*u
     // Raccorder le sol photographique au cadrage sans étirer la silhouette.
-    const fond=Math.max(sol/.76,(H-sol)/.24)
+    const fond=Math.ceil(Math.max((sol+2)/.76,(H-sol+2)/.24))
     mur.style.top=px(sol-.76*fond)
     mur.style.height=px(fond)
     jardin.style.left=px((P?55:130)*u)
@@ -21560,7 +21697,7 @@ function passagePoint41(t){
     const W=innerWidth,H=innerHeight,P=W<H,r=Math.min(devicePixelRatio||1,2)
     const w=Math.round(W*r),h=Math.round(H*r)
     const fonduTrain=(second||t>=2.74||reduced.matches)?0:ease((film.v-film.virtOf(2.74)+.265)/.265)
-    const cle=[t,W,H,r,fonduTrain,reduced.matches].join('|')
+    const cle=[t,W,H,r,fonduTrain,reduced.matches,second&&t>=6.52&&t<6.88?frisson43.rang:0].join('|')
     if(passagePeint43===cle&&masque.width===w&&masque.height===h)return
     passagePeint43=cle
     if(masque.width!==w||masque.height!==h){masque.width=w;masque.height=h}
@@ -21700,6 +21837,33 @@ function passagePoint41(t){
   // vers l'avant. Les poses restent définies en un seul endroit.
   const nappe43=c.querySelector('.v2-gl__cloth')
   const bras43=[...c.querySelectorAll('img:not(.is-lid,.is-plate,.is-cake)')]
+  const deboutB43=[...b.querySelectorAll('img[data-asset=att]')]
+  const place43=im=>Math.max(0,Math.round((im._x-.1)*5))
+  function stabiliser43(){
+    buste42.style.transform=''
+    for(const im of [...deboutB43,...bras43]){
+      im.style.rotate=''
+      im.style.translate=''
+    }
+  }
+  preferenceMouvement43.addEventListener('change',stabiliser43)
+  addEventListener('resize',stabiliser43)
+  frisson43.abonner(t=>{
+    if(t>=6.52&&t<6.88&&!reduced.matches)passage(t,true)
+    if(t<6.52||t>=12)return
+    const dense=innerWidth<innerHeight&&devicePixelRatio>=2
+    if(t>=8.61&&dense){
+      if(!reduced.matches)serviceMobile43(t,true)
+      return
+    }
+    for(const im of t<8.61?deboutB43:bras43){
+      if(im.style.display==='none')continue
+      const [x,y,a]=frisson43.pose(place43(im))
+      // Le bras tendu a déjà un raccord latéral. Ne pas l'écraser.
+      im.style.rotate=frisson43.rang<0?'':a*.63+'deg'
+      if(im.dataset.asset!=='reach')im.style.translate=frisson43.rang<0?'':x*.63+'px '+y*.63+'px'
+    }
+  })
   const vaisselle43=[...c.querySelectorAll('.is-plate,.is-cake,.is-lid')]
   const assises43=[...c.querySelectorAll('.ombre-assiette')]
   let soie43,toile43,ctx43,cle43,motif43
@@ -21720,7 +21884,7 @@ function passagePoint41(t){
       return
     }
     const w=innerWidth,h=innerHeight,r=Math.min(devicePixelRatio,2,2048/Math.max(w,h))
-    const id=[c.style.transform,c.prise43,w,h,r].join('/')
+    const id=[c.style.transform,c.prise43,w,h,r,frisson43.rang].join('/')
     if(id===cle43)return
     if(!soie43){
       const src=getComputedStyle(c,'::after').backgroundImage.match(/^url\(["']?([^"']+)["']?\)$/)
@@ -21752,7 +21916,12 @@ function passagePoint41(t){
     }
     ctx.setTransform(toile43.width/w,0,0,toile43.height/h,0,0)
     ctx.fillStyle='#ffbed0';ctx.fillRect(0,0,w,h)
-    for(const [im,b] of mannequins)ctx.drawImage(im,b.x,b.y,b.width,b.height)
+    for(const [im,b] of mannequins){
+      ctx.save()
+      frisson43.pivoter(ctx,b.x+b.width*.5,b.bottom,place43(im),.63)
+      ctx.drawImage(im,b.x,b.y,b.width,b.height)
+      ctx.restore()
+    }
     const fond=ctx.createLinearGradient(0,y,0,y+.26*h*echelle)
     fond.addColorStop(0,'#f8f2e9');fond.addColorStop(1,'#efe8db')
     ctx.fillStyle=fond;ctx.fillRect(0,y,w,h-y+1)
@@ -21899,6 +22068,7 @@ function passagePoint41(t){
     film.rythme42=rythmer(film)
   }
   film.start($("#scroll"), lenis);
+  frisson43.lancer(film,reduced)
   if (PHOTO_LAYER) new Promise(resolve=>requestAnimationFrame(()=>resolve(fetch(PHOTO_LAYER,{priority:'high'})))).then((r) => r.ok ? r.json() : null).then((d) => {
     if (!d) return;
     for (const variant of Object.values(d.variants || { l: d })) {
@@ -22609,7 +22779,7 @@ Promise.all([document.fonts.ready,...(wantsRead?[]:['mur41','oeil41','debout41']
     html.dataset.film = "reading";
   } else startFilm();
 });
-reduced.addEventListener("change", (e) => {
+preferenceMouvement43.addEventListener("change", (e) => {
   if (e.matches && !body.classList.contains("is-reading")) setReading(true);
 });
 </script><script type="module">// Mesure passive au sein du document qui affiche le film, y compris en pleine page.
