@@ -534,27 +534,46 @@ html:has(> body.panel-open > #bmd-panel[data-sheet-kind="profile"]) { overflow: 
 .coord42 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .coord42 output{font:650 16px/1.2 var(--f-display);margin-left:4px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.coord42 button{transition:none}}
-/* Créneaux : feuillets d'éphéméride, même papier et même point que le CV. */
+/* Créneaux : un calendrier mensuel qui se feuillette, sur le papier du CV. */
 .creneau42 fieldset{border:0;margin:0;padding:0;min-width:0}
 .creneau42 legend{font:italic 400 30px/1 'Instrument Serif',serif;padding:0;margin:0 0 14px}
-.creneau42 .creneau42__jours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:30px}
-.creneau42 .creneau42__heures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:28px}
-.creneau42 label{position:relative;display:block;cursor:pointer;text-align:center;background:var(--papier);border-radius:8px;box-shadow:0 5px 14px rgba(60,42,12,.13);transform:rotate(var(--r,-.6deg));transition:transform .18s}
-.creneau42 label:nth-of-type(even){--r:.6deg}
-.creneau42 label:hover{transform:rotate(0) translateY(-3px)}
+.creneau42 .creneau42__corps{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(26px,4vw,52px);align-items:start;padding-bottom:30px}
 .creneau42 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.creneau42 label:has(:checked){outline:2px solid #1a1918;transform:none}
-.creneau42 label:has(:focus-visible){outline:3px solid var(--point);outline-offset:3px}
-.creneau42 label:has(:checked)::after{content:"";position:absolute;right:-6px;top:-6px;width:17px;height:17px;border-radius:50%;background:var(--point)}
-.creneau42__jours span{display:block;font:400 12px/1 var(--f-mono);padding:8px 0;border-radius:8px 8px 0 0;background:var(--jour);color:#1a1918}
-.creneau42__jours b{display:block;font:400 clamp(34px,5vw,50px)/1 'Instrument Serif',serif;padding-top:8px;color:#a7350b}
-.creneau42__jours small{display:block;font:500 13px/1 var(--f-display);padding:2px 0 12px}
+.creneau42 .cal42{background:var(--papier);border-radius:10px;border-top:12px solid var(--mois,#f2a7bf);box-shadow:0 3px 0 -1px #e6d8bd,0 6px 0 -2px #d9c8a8,0 12px 24px rgba(60,42,12,.2);padding:12px 12px 10px;transition:border-color .3s;min-width:0}
+.cal42__barre{display:flex;align-items:center;gap:4px;padding:0 4px 8px 8px}
+.cal42__titre{position:relative;margin-right:auto;border-radius:8px}
+.cal42__titre b{white-space:nowrap;font:italic 400 clamp(25px,7vw,32px)/1.1 'Instrument Serif',serif;color:#a7350b}
+.cal42__titre b::after{content:"";display:inline-block;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 6px 11px}
+.cal42__titre select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
+.cal42__barre button{display:grid;place-items:center;min-width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:#a7350b;cursor:pointer;font:650 14px/1 var(--f-display)}
+.cal42__barre button:disabled{opacity:.28;cursor:default}
+.cal42__barre button:not(:disabled):hover{background:#a7350b1a}
+.cal42__barre .cal42__auj{border-radius:22px;padding:0 10px}
+.cal42__barre svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cal42 :is(.cal42__semaine,.cal42__mois){display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal42__semaine{font:400 12px/1 var(--f-mono);text-align:center;padding-bottom:8px;border-bottom:1px solid var(--trait)}
+.cal42__piste{display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;height:calc(var(--rangs,5)*48px);transition:height .25s;touch-action:pan-x pan-y}
+.cal42__piste::-webkit-scrollbar{display:none}
+.cal42__mois{flex:0 0 100%;grid-auto-rows:48px;align-content:start;scroll-snap-align:start;scroll-snap-stop:always}
+.cal42__mois>*{position:relative;display:grid;place-items:center;font:550 18px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.cal42__mois i{display:grid;place-items:center;width:min(40px,92%);aspect-ratio:1;border-radius:50%;font-style:normal;transition:background .15s,transform .15s}
+.cal42__mois span{color:#1a19186e}
+.cal42__mois .est-auj i{color:#a7350b;font-weight:800;box-shadow:inset 0 0 0 1.5px #a7350b}
+.cal42__mois label{cursor:pointer}
+.cal42__mois label:hover i{background:#1a191814}
+.cal42__mois :checked+i{background:var(--point)!important;color:#1a1918;font-weight:800;transform:scale(1.04)}
+.cal42 :is(.cal42__mois :focus-visible+i,.cal42__titre:has(:focus-visible),button:focus-visible){outline:3px solid #1a1918;outline-offset:1px}
+.creneau42__heures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.creneau42__heures label{position:relative;cursor:pointer;text-align:center;background:var(--papier);border-radius:8px;box-shadow:0 5px 14px rgba(60,42,12,.13)}
+.creneau42__heures label:has(:checked){outline:2px solid #1a1918}
+.creneau42__heures label:has(:checked)::after{content:"";position:absolute;right:-6px;top:-6px;width:17px;height:17px;border-radius:50%;background:var(--point)}
+.creneau42__heures label:has(:focus-visible){outline:3px solid var(--point);outline-offset:3px}
 .creneau42__heures b{display:block;font:650 17px/1 var(--f-display);padding:17px 0}
-.creneau42 .creneau42__choix{font:650 clamp(17px,1.8vw,21px)/1.35 var(--f-display);text-wrap:balance}
+.creneau42 .creneau42__choix{font:650 clamp(17px,1.6vw,20px)/1.35 var(--f-display);text-wrap:balance}
 .creneau42 .creneau42__note{font-size:14px;line-height:1.5;margin-top:14px}
-.creneau42 .coord42{margin-bottom:26px}
-@media(max-width:440px){.creneau42 :is(.creneau42__jours,.creneau42__heures){gap:8px}.creneau42__heures b{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.creneau42 label{transition:none}}
+@media(max-width:720px){.creneau42 .creneau42__corps{grid-template-columns:minmax(0,1fr)}.creneau42 .cal42{padding-inline:6px}.cal42__barre{gap:0}.cal42__barre button{min-width:40px}.creneau42__heures{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.creneau42__heures b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.cal42,.cal42 *{transition:none!important}}
+.creneau42 .coord42{margin-bottom:0}
 .cv42 ul{list-style:none;margin:0;padding:0}
 .cv42 h2,.cv42 h3,.cv42 h4,.cv42 p{margin:0}
 .cv42__tete{padding:0 96px 26px 0}
@@ -21259,27 +21278,38 @@ var openCreneau = (opener) => {
   const en = document.documentElement.lang === "en", tr = (a, b) => en ? b : a, langue = tr("fr-FR", "en-GB");
   const date = (j, o) => { const d = j.toLocaleDateString(langue, { ...o, timeZone: "UTC" }); return en ? d : d.replace(/(^|\s)1\s/, "$11er ") };
   const heure = (m) => { const x = Math.floor(m / 60), y = m % 60; return en ? `${x - 12}:${String(y).padStart(2, "0")} pm` : `${x}\u00a0h${y ? "\u00a0" + y : ""}` };
-  const duree = 20, heures = [1080, 1110, 1140, 1170], jours = [];
-  // Le calendrier part du lendemain à Paris, quel que soit le fuseau du visiteur.
-  const j = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" }) + "T12:00:00Z");
-  while (jours.length < 10) {
-    j.setUTCDate(j.getUTCDate() + 1);
-    if (j.getUTCDay() % 6) jours.push(new Date(j));
-  }
-  const couleurs = ["#f2a7bf", "#8cc8a3", "#8fbfdb", "#f2c230", "#f59a72"];
+  const duree = 20, heures = [1080, 1110, 1140, 1170];
+  // Douze mois à feuilleter à partir du lendemain à Paris, quel que soit le fuseau du visiteur.
+  const iso = (d) => d.toISOString().slice(0, 10), midi = (a, m, d) => new Date(Date.UTC(a, m, d, 12));
+  const auj = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" }), [annee, mois0] = auj.split("-").map(Number);
+  const libre = (d) => iso(d) > auj && d.getUTCDay() % 6 !== 0;
+  const mois = Array.from({ length: 12 }, (_, i) => midi(annee, mois0 - 1 + i, 1));
+  const nomMois = (d) => { const n = date(d, { month: "long", year: "numeric" }).replace("1er ", "");return n[0].toUpperCase() + n.slice(1) };
+  const rangs = [], feuilles = mois.map((m) => {
+    const vide = (m.getUTCDay() + 6) % 7, nb = midi(m.getUTCFullYear(), m.getUTCMonth() + 1, 0).getUTCDate();
+    rangs.push(Math.ceil((vide + nb) / 7));
+    return `<div class="cal42__mois" role="group" aria-label="${nomMois(m)}">${Array.from({ length: nb }, (_, k) => {
+      const d = midi(m.getUTCFullYear(), m.getUTCMonth(), k + 1), style = k ? "" : ` style="grid-column:${vide + 1}"`, cls = iso(d) === auj ? ' class="est-auj"' : "";
+      return libre(d) ? `<label${style}><input type="radio" name="jour" value="${iso(d)}" aria-label="${date(d, { weekday: "long", day: "numeric", month: "long" })}"><i>${k + 1}</i></label>` : `<span${style}${cls}><i>${k + 1}</i></span>`;
+    }).join("")}</div>`;
+  }).join("");
+  const fleche = (t) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t}"/></svg>`;
   const fiche = h("form", "sheet cv42 creneau42");
   fiche.innerHTML = `<p class="sheet__kicker">${tr("20 min · téléphone ou visio", "20 min · phone or video call")}</p>
     <header class="cv42__tete"><h2 class="sheet__title">${tr("Échangeons", "Let\u2019s talk")}<em>${tr("après la journée", "after hours")}</em></h2></header>
-    <fieldset><legend>${tr("Le jour", "Day")}</legend><div class="creneau42__jours">${jours.map((d, i) => `<label style="--jour:${couleurs[d.getUTCDay() - 1]};grid-column:${d.getUTCDay()}"><input type="radio" name="jour" value="${i}"${i ? "" : " checked"} aria-label="${date(d, { weekday: "long", day: "numeric", month: "long" })}"><span>${date(d, { weekday: "short" })}</span><b>${d.getUTCDate()}</b><small>${date(d, { month: "short" })}</small></label>`).join("")}</div></fieldset>
+    <div class="creneau42__corps"><fieldset class="cal42" aria-label="${tr("Le jour", "Day")}">
+      <div class="cal42__barre"><span class="cal42__titre"><b aria-hidden="true"></b><select aria-label="${tr("Mois", "Month")}">${mois.map((m, i) => `<option value="${i}">${nomMois(m)}</option>`).join("")}</select></span><button type="button" class="cal42__auj">${tr("Aujourd\u2019hui", "Today")}</button><button type="button" aria-label="${tr("Mois précédent", "Previous month")}">${fleche("m15 5-7 7 7 7")}</button><button type="button" aria-label="${tr("Mois suivant", "Next month")}">${fleche("m9 5 7 7-7 7")}</button></div>
+      <div class="cal42__semaine" aria-hidden="true">${[..."1234567"].map((k) => `<span>${date(midi(2024, 0, +k), { weekday: "narrow" }).toUpperCase()}</span>`).join("")}</div>
+      <div class="cal42__piste" tabindex="-1">${feuilles}</div></fieldset><div>
     <fieldset><legend>${tr("L\u2019heure, à Paris", "Time, in Paris")}</legend><div class="creneau42__heures">${heures.map((m, i) => `<label><input type="radio" name="heure" value="${m}"${i ? "" : " checked"}><b>${heure(m)}</b></label>`).join("")}</div></fieldset>
     <p class="creneau42__choix" aria-live="polite"></p>
     <p class="cv42__actions"><button type="button" class="pill pill--solid">${tr("Proposer ce créneau", "Suggest this time")}</button><button type="button" class="pill">${tr("Copier le message", "Copy message")}</button></p>
-    <p class="creneau42__note">${tr("Votre messagerie s\u2019ouvre avec le message prêt. Je confirme par retour d\u2019email.", "Your email app opens with the message ready to send. I\u2019ll confirm by reply.")}</p>`;
-  fiche.append(coordonnees());
-  const choix = $(".creneau42__choix", fiche), envoyer = $(".pill--solid", fiche), copier = $("button:not(.pill--solid)", fiche);
+    <p class="creneau42__note">${tr("Votre messagerie s\u2019ouvre avec le message prêt. Je confirme par retour d\u2019email.", "Your email app opens with the message ready to send. I\u2019ll confirm by reply.")}</p></div></div>`;
+  $(".creneau42__corps", fiche).lastElementChild.append(coordonnees());
+  const choix = $(".creneau42__choix", fiche), envoyer = $(".pill--solid", fiche), copier = $(".cv42__actions button:not(.pill--solid)", fiche);
   let message = "", suite = "";
   const actualiser = () => {
-    const d = jours[+fiche.elements.jour.value], m = +fiche.elements.heure.value;
+    const d = new Date(fiche.elements.jour.value + "T12:00:00Z"), m = +fiche.elements.heure.value;
     const jour = date(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const moment = tr(`${jour}, de ${heure(m)} à ${heure(m + duree)}`, `${jour}, ${heure(m)} to ${heure(m + duree)}`);
     choix.textContent = moment[0].toUpperCase() + moment.slice(1) + tr(", heure de Paris.", ", Paris time.");
@@ -21295,8 +21325,50 @@ var openCreneau = (opener) => {
     try { await navigator.clipboard.writeText(tr("À : ", "To: ") + coordonnee("mail") + "\n\n" + message); copier.textContent = tr("Message copié", "Message copied") }
     catch { copier.textContent = tr("Copie impossible", "Couldn\u2019t copy") }
   });
+  // Feuilletage : le défilement natif donne l'inertie, les flèches et le menu visent le même mois.
+  const piste = $(".cal42__piste", fiche), menu = $(".cal42__titre select", fiche), [retour, avant, apres] = fiche.querySelectorAll(".cal42__barre button");
+  const teintes = ["#f2a7bf", "#8cc8a3", "#8fbfdb", "#f2c230", "#f59a72"];
+  let vu = -1, cibleMois = 0, largeur = 0, repos = 0;
+  const afficher = () => {
+    const i = Math.min(11, Math.max(0, Math.round(piste.scrollLeft / (piste.clientWidth || 1))));
+    if (i === vu) return;
+    vu = i;menu.value = i;
+    $(".cal42__titre b", fiche).textContent = nomMois(mois[i]);
+    $(".cal42", fiche).style.setProperty("--mois", teintes[i % 5]);
+    piste.style.setProperty("--rangs", rangs[i]);
+    avant.disabled = i === 0;apres.disabled = i === 11;
+  };
+  const aller = (i, doux = true) => {
+    cibleMois = Math.min(11, Math.max(0, i));
+    piste.scrollTo({ left: cibleMois * piste.clientWidth, behavior: doux && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "instant" });
+  };
+  const moisDe = (v) => mois.findIndex((m) => iso(m).slice(0, 7) === v.slice(0, 7));
+  piste.addEventListener("scroll", () => {
+    afficher();
+    clearTimeout(repos);repos = setTimeout(() => { cibleMois = vu }, 140);
+  }, { passive: true });
+  menu.addEventListener("change", (ev) => { ev.stopPropagation();aller(+menu.value) });
+  retour.addEventListener("click", () => aller(0));
+  avant.addEventListener("click", () => aller(cibleMois - 1));
+  apres.addEventListener("click", () => aller(cibleMois + 1));
+  const suivi = new ResizeObserver(() => {
+    // Seule la largeur compte : la hauteur change avec le mois, parfois en plein geste.
+    if (piste.clientWidth && piste.clientWidth !== largeur) { largeur = piste.clientWidth;aller(cibleMois, false) }
+  });
+  suivi.observe(piste);
+  // Clavier : un jour, une semaine ou un mois, en sautant les jours fermés.
+  piste.addEventListener("keydown", (ev) => {
+    const pas = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, PageUp: -28, PageDown: 28 }[ev.key];
+    if (!pas || ev.target.name !== "jour") return;
+    ev.preventDefault();
+    const d = new Date(ev.target.value + "T12:00:00Z");let but = null;
+    for (let k = 0; k < 8 && !but; k++) { d.setUTCDate(d.getUTCDate() + pas);but = piste.querySelector(`[value="${iso(d)}"]`) }
+    if (but) { but.checked = true;but.focus({ preventScroll: true });actualiser();aller(moisDe(but.value)) }
+  });
+  const premier = $("[name=jour]", piste);premier.checked = true;
   actualiser();
-  openPanel(fiche, { opener, lenis, room: "#c7963c", kind: "profile" });
+  openPanel(fiche, { opener, lenis, room: "#c7963c", kind: "profile", onClose: () => suivi.disconnect() });
+  aller(moisDe(premier.value), false);afficher();
   root().querySelector(".panel__box").scrollTop = 0;
 };
 window.__BMD.openCreneau = openCreneau;
