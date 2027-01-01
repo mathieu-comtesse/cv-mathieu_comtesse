@@ -15,6 +15,7 @@
 <link rel="preload" href="plans05/d8f44af436a7a13158dc39.webp" as="image" fetchpriority="high">
 <link rel="preload" href="plans05/8785b1d634ae159691b0ba.png" as="image" fetchpriority="high">
 <link rel="preload" href="plans05/c93382a0874c700fc9fcd9.webp" as="image" fetchpriority="high">
+<link rel="preload" href="plans05/vol-email.webp" as="image" fetchpriority="low">
 <style>html,body.is-loading{background:#202023}body.is-loading{margin:0}body.is-loading #read{display:none}</style>
 
 
@@ -9512,6 +9513,10 @@ function installerManivelle26(film,root,assets){
       if (volPret && film.time>=21.25 && film.time<28.14) dessiner(film.time)
     }).catch(() => { volPret = false }) // Les lettres assurent la lecture de secours.
   }
+  // Le saut par l’index peut arriver avant le premier passage sur les cames.
+  // Décoder en arrière-plan, sans faire attendre le premier plan.
+  fusee.fetchPriority = 'low'
+  preparerVol()
   const vol=document.createElement('div'),tirage=document.createElement('div')
   vol.style.cssText='position:absolute;pointer-events:none;left:0;top:0;z-index:261'
   vol.hidden=true
@@ -9677,7 +9682,10 @@ function installerManivelle26(film,root,assets){
   function dessiner(t){
     film.hublot=null
     if(!vol.hidden&&(t<21.25||t>=28.14))vol.hidden=true
-    if(t>=13.9 && t<29.306 && !fusee.hasAttribute('src')) preparerVol()
+    if(t>=13.9 && t<29.306 && !volPret && fusee.fetchPriority!=='high'){
+      fusee.fetchPriority='high'
+      if(fusee.complete&&!fusee.naturalWidth)preparerVol()
+    }
     if(!charge&&t>=9.78&&t<21.25)charger()
     if(t<15.7||t>=29.306){
       passer(t)
