@@ -490,10 +490,9 @@ body.recit42 .hud-hint{opacity:0!important;visibility:hidden;transition:opacity 
 .nuit42 .reve>.remue{visibility:visible}
 @media (prefers-reduced-motion:no-preference){
  .nuit42 .animal{animation:souffle42 3s steps(30,end) infinite alternate}
- .nuit42 .convive{animation:sommeil42 var(--cycle,4s) steps(24,end) var(--phase,0s) infinite alternate}
+ .nuit42 .convive{transform:scaleY(var(--souffle,1))}
 }
 @keyframes souffle42{to{transform:scaleY(1.013)}}
-@keyframes sommeil42{from{transform:rotate(-.33deg) translateY(.3%)}to{transform:rotate(.33deg) translateY(-.55%)}}
 .nuit42 .nappe:after{
  content:"";position:absolute;inset:auto 0 60%;height:7%;
  background:linear-gradient(transparent 0 9%,#233555 9% 22%,transparent 22% 40%,#203352 40% 88%,transparent 88%);
@@ -2159,7 +2158,17 @@ body:has(.dot-play-layer[data-scene="ch09"]:not([hidden])) .hud-hint {visibility
 #etatBanc27 {position:absolute;left:0;top:0;padding:5px 11px;background:#8c2e28;color:#fffbf6;font:700 clamp(14px,1.2vw,18px)/1.15 var(--f-display);white-space:nowrap;pointer-events:none;}
 #etatBanc27,#etatBanc27.stable {background:transparent;color:#44252c;font-weight:600}
 #etatBanc27.stable {color:#183632}
-@media(orientation:portrait){body:has(.dot-play-layer[data-scene="ch09"]:not([hidden])) #liens-rel[data-plan=texte]{bottom:44dvh}}
+@media(orientation:portrait){
+  /* Entre les pieds du banc, hors de la trajectoire et des deux visages. */
+  body:has(.dot-play-layer[data-scene="ch09"]:not([hidden])) #liens-rel[data-plan=texte]{
+    left:50%;transform:translateX(-50%);bottom:max(12dvh,calc(65px + env(safe-area-inset-bottom,0px)));
+    width:max-content;
+  }
+  body:has(.dot-play-layer[data-scene="ch09"][data-essai]:not([hidden])) #liens-rel[data-plan=texte]{
+    bottom:max(14dvh,calc(98px + env(safe-area-inset-bottom,0px)));
+  }
+  body[data-chapter=ch9] #liens-rel[data-plan=texte] a.lire-rel{position:static}
+}
 body:has(.dot-play-layer[data-scene="ch09"][data-essai]:not([hidden])) :is(#etatBanc27,.v2-line) {visibility:hidden !important;}
 @media (max-width: 942px) {
   .dot-play-layer[data-scene="ch09"] .dot-play-hud__badge {display:none;}
@@ -2880,14 +2889,14 @@ const frisson43=(()=>{
     // Prélever la pose avant le défilement. Les plans déjà peints par le
     // geste ne seront pas redessinés en fin d'image.
     horloge.add(temps=>{
-      const cran=Math.floor(temps*12+1e-5)
-      if(cran===precedent)return
-      precedent=cran
+      // Conserver l'ordre des six poses même après une image longue.
+      if(temps-precedent<1/12-.002)return
+      precedent=temps
       if(document.hidden||document.body.matches('.is-loading,.index-open,.panel-open,.is-reading'))return
       for(const volet of panneaux)if(volet.open)return
       if(calme.matches&&rang===-1)return
-      rang=calme.matches?-1:cran%poses.length
-      souffle=rang<0?1:1+.0032*Math.sin(cran/12*(2*Math.PI/4.4))
+      rang=calme.matches?-1:(rang+1)%poses.length
+      souffle=rang<0?1:1+.0032*Math.sin(temps*(2*Math.PI/4.4))
       modifie=true
     },false,true)
     horloge.add(()=>{
@@ -2899,10 +2908,10 @@ const frisson43=(()=>{
   function pose(decalage){
     return rang<0?poses[0]:poses[(rang+decalage)%poses.length]
   }
-  function pivoter(g,x,y,decalage,force){
+  function pivoter(g,x,y,decalage,force,ancre=false){
     if(rang<0)return
     const [dx,dy,angle]=pose(decalage)
-    g.translate(x+dx*force,y+dy*force)
+    g.translate(ancre?x:x+dx*force,ancre?y:y+dy*force)
     g.rotate(angle*force*Math.PI/180)
     g.translate(-x,-y)
   }
@@ -3141,18 +3150,30 @@ function rebonds43(debut,duree,k,hauteur,vitesse=1){
 // Les phrases donnent le signal du départ. Le temps de lecture peut
 // s'allonger en français ou en anglais sans jamais étirer le saut.
 function appuiVol43(t,film,calme){
-  // L'arc doit tenir dans le temps de passage du hublot.
   const limite=GRAVITY*.42**2/8
   const fin=cle=>{
     const point=film.finVol?.[cle]?.()
-    return point&&{...point,limite}
+    return point&&{...point,bonds:3,limite}
   }
   if(t<22.32)return fin(17.2)
   if(t>=26.2)return fin(26.2)
-  if(!calme&&film.hublot&&film.v>=film.virtOf(24.36)-.20&&film.v<film.virtOf(24.42)+1.2){
-    return {...film.hublot,appui:'hublot',idle:true,limite}
+  const phrase=t<24.42?19.4:23
+  if(calme)return fin(phrase)
+  // Même temps virtuel que survol(), pauses et défilement inverse compris.
+  // Saisir la vitre dans la poussée, la lâcher pour lire la phrase puis
+  // la retrouver au démarrage de la seconde poussée.
+  const debut=film.virtOf(21.25)
+  const u=(film.v-debut)/(film.virtOf(28.14)-debut)
+  const vitre=film.hublot
+  if(vitre&&vitre.x>16&&vitre.x<innerWidth-16&&
+      (u>=.245&&phrase===19.4||u>=.583&&u<.676)){
+    return {...vitre,appui:'hublot',idle:false,settle:false,limite}
   }
-  return t<24.42?fin(19.4):fin(23)
+  if(u>=.676&&phrase===23){
+    const gain=film.gain43?.()
+    if(gain)return {...gain,appui:'trente-minutes',idle:true,bonds:2,limite}
+  }
+  return fin(phrase)
 }
 function createDot(film2, root2, { mode: initialMode, onEvent } = {}) {
   const params2 = new URLSearchParams("candidate=v43&archives=travee&arpenteur=arp02&sc20=retenu&axe=remplacement&dot=v43&dot_play=ch09&photographie=phase4&sc20_decor=reconstruction&art=full&reception=sites&dynamique=integrale");
@@ -3659,6 +3680,9 @@ function bornePoint41(p,r){
   }
   // Entre deux prises, repartir du dernier appui visible. Une trajectoire
   // déjà montée (cloches, chapeaux, flèche...) garde son propre temps.
+  // Un accessoire tenu ne déclenche ni vol de raccord ni rebond de repos.
+  // Une trajectoire montée ou une ligne de texte peut, elle, recevoir le point.
+  const solidaire=p=>p.contact||(p.rigid&&!p.trajectoire&&p.appui==null)
   let dernierRelais=null, liaison=null, repos=null, tempsPoint=0
   document.addEventListener('visibilitychange',()=>{dernierRelais=liaison=repos=null})
   function relierPoint(cible,now,plan,r,ancre,p){
@@ -3666,7 +3690,7 @@ function bornePoint41(p,r){
     dernierRelais={t,W,H,ancre,sujet:p.subject,enVol:p.enVol,frappe:p.frappe,force:p.force}
     if(!prev||W!==prev.W||H!==prev.H||Math.abs(t-prev.t)>.35||
        t===0||reduced2||film2.seeking||physicsProvider||paused||plan!=='top'||
-       !renderState.visible||renderState.plane!=='top'||hop||p.appui!=null||p.contact||
+       !renderState.visible||renderState.plane!=='top'||hop||p.appui!=null||solidaire(p)||
        p.subject==='trait-en-cours'||ancre?.id==='ch01-btr'){
       liaison=null
       return cible
@@ -3712,7 +3736,7 @@ function bornePoint41(p,r){
   function ponctuer(base,now,r,p,op,plan,ancre){
     const corps=document.body.classList
     const libre=!physicsProvider&&!reduced2&&!paused&&!document.hidden&&!film2.seeking&&
-      !liaison&&!hop&&op>.1&&r>=1&&!p.contact&&plan==='top'&&
+      !liaison&&!hop&&op>.1&&r>=1&&!solidaire(p)&&plan==='top'&&
       !corps.contains('index-open')&&!corps.contains('is-reading')&&!corps.contains('panel-open')
     if(!libre){repos=null;return base}
     const t=film2.time
@@ -3758,17 +3782,26 @@ function bornePoint41(p,r){
       repos.retour=0;repos.lift=0;repos.origine=now+1000*IDLE_DELAY
       impact(.35,{cause:'retour',silent:true})
     }
+    repos.origine??=now
     const age=(now-repos.origine)/1000
     if(age<0)return base
+    // Le prochain élan ne commence qu’après une image posée au sol.
     const cycle=IDLE_CROUCH+IDLE_HOP_DUR
-    const tour=Math.floor(age/cycle)
-    if(tour!==repos.tour){
+    const tour=Math.max(0,repos.tour)
+    if(tour>=(p.bonds??Infinity)){repos.lift=0;return base}
+    if(!repos.elan){
+      repos.elan=true
       // L'appui reste tangent au même sol, le ressort se détend avant le vol.
       impact(tour===0?.18:.30,{cause:'ponctuation',silent:true})
       repos.h=Math.min(idleHeight(r),Math.max(0,base.y-r-getHudBottom(performance.now())-7))
       repos.tour=tour
     }
-    const u=Math.max(0,(age-tour*cycle-IDLE_CROUCH)/IDLE_HOP_DUR)
+    if(age>=cycle){
+      repos.origine=null;repos.tour=tour+1;repos.lift=0;repos.elan=false
+      if(repos.tour===(p.bonds??Infinity))impact(.3,{cause:'appui',silent:true})
+      return base
+    }
+    const u=Math.max(0,(age-IDLE_CROUCH)/IDLE_HOP_DUR)
     s.stateName=u>0?'IDLE_HOP':'IDLE_CROUCH'
     repos.lift=repos.h*4*u*(1-u)
     return repos.lift?{x:base.x,y:base.y-repos.lift}:base
@@ -3818,7 +3851,7 @@ function bornePoint41(p,r){
       const guide=p.appui!=null
       const coupe=guide&&(!dernierRelais||Math.abs(film2.time-dernierRelais.t)>.35||
         innerWidth!==dernierRelais.W||innerHeight!==dernierRelais.H||paused)
-      if (reduced2 || (p.rigid&&!guide) || coupe || film2.seeking) {
+      if (reduced2 || p.contact || (p.rigid&&!guide) || coupe || film2.seeking) {
         hop = null;
         off.x = off.y = off.vx = off.vy = 0;
         prevMove = 0;
@@ -3840,7 +3873,7 @@ function bornePoint41(p,r){
           const far = Math.hypot(p.x - s.x, p.y - s.y);
           if (far > Math.max(24, targetR * 3) && (a !== prevAnchor || moved > MOVE_HARD)) {
             off.x = off.y = off.vx = off.vy = 0;
-            startHop(p.x,p.y,guide?{limite:p.limite}:undefined);
+            startHop(p.x,p.y,guide?{limite:p.limite,settle:p.settle}:undefined);
           } else {
             off.x = s.x - p.x;
             off.y = s.y - p.y;
@@ -3929,7 +3962,7 @@ function bornePoint41(p,r){
     const u = Math.max(0, s.r);
     const opacity = p.o ?? fx.opacity;
     const plane = physicsProvider ? "top" : p.plane || "top";
-    const libre = !reduced2 && !film2.seeking && !paused && !p.contact && !(p.ring || p.blur > .05);
+    const libre = !reduced2 && !film2.seeking && !paused && !solidaire(p) && !(p.ring || p.blur > .05);
     const rayon = u * Math.max(sqSpring.x, 2 - sqSpring.x) + Math.abs(u * (1 - sqSpring.x));
     // Même pas de temps borné que le ressort et la lecture. Une image lente
     // ne doit ni effacer le contact ni relancer l'attente depuis le début.
@@ -4443,7 +4476,7 @@ function holdDurationForViewport(at, historicalDuration, width, height) {
   const neighbors = [];
   for (const [w, h2, seconds] of observations) {
     if (w < h2 !== width < height) continue;
-    if (w === width && h2 === height) return seconds;
+    if (w === width && h2 === height) return seconds * .16;
     const distance = Math.log(width / w) ** 2 + Math.log(height / h2) ** 2;
     neighbors.push({ distance, seconds });
   }
@@ -4454,7 +4487,7 @@ function holdDurationForViewport(at, historicalDuration, width, height) {
     weightedTime += weight * seconds;
     totalWeight += weight;
   }
-  return weightedTime / totalWeight;
+  return .16 * weightedTime / totalWeight;
 }
 function gearSequenceProgress(film2, range, hold) {
   const localTime = film2.time - range.t0;
@@ -4687,15 +4720,35 @@ function buildScore(timeline) {
     dialogueExit: migrate(82.017)
   };
 }
+// Secondes de montage. Les intervalles entre deux appuis restent libres
+// pour les vols, la marche, les zooms et les gestes de mesure.
+const plagesLecture43=[
+  [50.96,52.06,[51.42]],
+  [52.06,54.76,[54.286]],
+  [98.52,103.5,[101.24,103.21]],
+  [103.5,114.8,[106.64,110.22,112.38,114.23]],
+  [127.835,141.2,[132.19,136.52,140.28]],
+  [161,168.48,[163.36,166.04,167.88]],
+  [235.8,242.8,[239.452,242.14]],
+  [291.5,310.755,[293.01,294.96,298.89,301.73,304.49,306.94,309.20]],
+  [310.755,320.955,[311.62,312.33,313.98,315.48,317.04,318.94,320.23]],
+  [356.7,365.58,[358.31,359.63,362.64,364.24,365.09]]
+];
+function appuisLecture43(t){
+  return plagesLecture43.find(([debut,fin])=>t>=debut&&t<fin)?.[2];
+}
+// Le chapeau, la tasse au plafond, le panneau et le poteau.
+function contactRang43(t){
+  return ({36527:36.50,37777:37.32,39677:39.698,41077:42.09,
+    41947:42.09,42177:42.31})[Math.round(t*1000)]??t;
+}
 function createGestureTransport(timeline, reduced2) {
   const score = buildScore(timeline);
   // Les temps ci-dessous sont ceux du film monté (après les inserts).
-  // La fillette a déjà une pause de 450 ms. Le couple se stabilise à 309,62.
-  const ballon26=307.782, couple26=309.62;
   // R09 : arrêter le trajet entrant sur le premier plan, phrase complète.
   const diametre = timeline.inserts.find(c => c.codex === "R09");
   const premiereVue = diametre.f0 + .14, derniereVue = diametre.f1 - .16;
-  score.stops.push(ballon26,couple26,premiereVue);
+  score.stops.push(premiereVue);
   // Ajouter un temps de lecture aux plans qui n’avaient que des coupes.
   // Les positions dépendent du montage, jamais d’une hauteur d’écran fixe.
   for (const seq of timeline.sequences) {
@@ -4709,14 +4762,15 @@ function createGestureTransport(timeline, reduced2) {
   score.stops.push(144.7,148.8,151.9,155.4,158.8);
   // Même un geste livré en une seule fois montre les deux pieds de part et d’autre du cordon.
   score.stops.push(43.54);
-  score.stops.sort((a,b)=>a-b);
-  function allureBallon26(t) {
-    // Freinage progressif avant le pic de déplacement horizontal, plus tôt
-    // en portrait où la fillette traverse une plus grande fraction du cadre.
-    const portrait=innerWidth<innerHeight;
-    const u=Math.max(0,Math.min(1,(t-307.88)/(portrait?.44:.68),(couple26-t)/.46));
-    return 1-(portrait?.66:.5)*u*u*(3-2*u);
+  // Remplacer les anciennes butées qui coupaient les vols. Garder les
+  // entrées de plan, notamment celle qui intercepte une page sur R09.
+  score.stops=score.stops.filter(t=>!appuisLecture43(t)||t===premiereVue||
+    plagesLecture43.some(([a])=>t===a)).map(contactRang43);
+  for(const [a,b,appuis] of plagesLecture43) {
+    for(const t of score.phase.keys())if(t>=a&&t<b)score.phase.delete(t);
+    if(a!==50.96)score.stops.push(...appuis);
   }
+  score.stops=[...new Set(score.stops)].sort((a,b)=>a-b);
   let film2, present;
   let flight = null, speed = 0, last = 0, written = window.scrollY;
   let width = innerWidth, height = innerHeight;
@@ -4735,6 +4789,11 @@ function createGestureTransport(timeline, reduced2) {
     if (!film2.seeking) present(v, source);
   }
   const destination = (at) => at === film2.duration ? film2.length : film2.virtOf(at) + (score.phase.get(at) ?? 0);
+  function attenteLecture43(t){
+    if(!(t>=35.127&&t<50.96||appuisLecture43(t))||Math.abs(t-239.452)<.0001)return 0;
+    const h=film2.holds.find(h=>Math.abs(h.at-t)<1e-6);
+    return h&&!h.fns?.length?h.dur:0;
+  }
   function reflow() {
     if (doigt && (width !== innerWidth || height !== innerHeight || doigt.longueur !== film2.length)) finTactile(true);
     width = innerWidth;
@@ -4850,9 +4909,12 @@ function createGestureTransport(timeline, reduced2) {
       const finPause=Math.min(end,film2.virtOf(hold.at)+hold.dur)
       if(finPause>origin)publish(finPause,"intro-reprise")
     }
-    const distance = Math.abs(end - film2.v);
+    const attente=attenteLecture43(film2.time);
+    if(attente&&direction>0)publish(Math.min(end,film2.virtOf(film2.time)+attente),"gesture");
+    const retour43=direction<0?attenteLecture43(at):0;
+    const distance = Math.max(0,Math.abs(end - film2.v)-retour43);
     const allure = Math.max(direction > 0 ? 1.52 : 3.8, distance / (direction > 0 ? 3.1 : 2.45));
-    flight = { at, end, direction, geste:stamp, accel:0, allure, relance:1 };
+    flight = { at, end, direction, geste:stamp, accel:0, allure, relance:1, retour43 };
     if (at <= 8.29 && origin <= destination(8.29)+epsilon) {
       flight.cadence = partitionOuverture(film2.v, end);
     }
@@ -4914,7 +4976,10 @@ function createGestureTransport(timeline, reduced2) {
     natif = null;
     const {at,origin,epsilon} = prochainRepere(sens);
     const pas = fin ? 40 : .875 * innerHeight;
-    const v = film2.vOfY(film2.yOfV(origin) + sens * pas);
+    const lecture=attenteLecture43(t);
+    const depuis=lecture?film2.virtOf(t)+(avant?lecture:0):origin;
+    let v = film2.vOfY(film2.yOfV(depuis) + sens * pas);
+    if(!avant&&attenteLecture43(film2.timeOf(v)))v=film2.virtOf(film2.timeOf(v));
     // Garder le trajet des chaises et des ciseaux vers la phrase du diamètre.
     const raccord = !fin && approche && (avant
       ? rafale.origine >= destination(44.68) - epsilon
@@ -5077,20 +5142,29 @@ function createGestureTransport(timeline, reduced2) {
     // Calculer une fois le gain de la portion complète. Repartir du
     // reste à chaque petit geste ralentissait indéfiniment près du repère.
     if (g.amplitude == null) {
-      const restant = Math.abs(g.cible - g.origine);
+      // Au doigt, la lecture est libre sur l'appui. Le geste suivant
+      // reprend le mouvement sans traverser plusieurs écrans de pause.
+      const t=film2.timeOf(g.origine),attente=attenteLecture43(t);
+      g.depuis43=attente?film2.virtOf(t)+(g.sens>0?attente:0):g.origine;
+      g.vers43=g.cible+(g.sens<0?attenteLecture43(g.at):0);
+      if((g.vers43-g.depuis43)*g.sens<0)g.depuis43=g.vers43=g.cible;
+      if(g.pasFin)g.t43=t;
+      const restant = g.pasFin?Math.abs(g.at-t):Math.abs(g.vers43-g.depuis43);
       if (g.pasFin) {
         g.amplitude = Math.max(1, restant * Math.max(700, 1.18 * g.h));
       } else {
         const bord = g.sens < 0 && g.at === derniereVue ? destination(diametre.f1) : g.cible;
         const autre = destination(prochainRepere(-g.sens, bord).at);
-        const portion = Math.max(1e-6, Math.abs(g.cible - autre));
+        const voisin=autre+(g.sens>0?attenteLecture43(film2.timeOf(autre)):0);
+        const portion = Math.max(1e-6, Math.abs(g.vers43 - voisin));
         const pixels = Math.abs(film2.yOfV(g.cible) - film2.yOfV(autre));
         const course = Math.max(40, Math.min((film2.time<8.29?.32:.44) * g.h, pixels));
         g.amplitude = Math.max(1, course * restant / portion);
       }
     }
     const u = Math.max(0, Math.min(1, g.sens * dy / g.amplitude));
-    const v = u === 1 ? g.cible : g.origine + (g.cible - g.origine) * u;
+    const v = u===0?g.origine:u===1||g.cible===g.origine?g.cible:g.pasFin?
+      film2.virtOf(g.t43+(g.at-g.t43)*u):g.depuis43+(g.vers43-g.depuis43)*u;
     if (v !== film2.v) publish(v, "tactile");
   }
   window.addEventListener("touchstart", commencer, {passive:true});
@@ -5153,19 +5227,17 @@ function createGestureTransport(timeline, reduced2) {
       if (v===end) cancel();
       return;
     }
-    const remaining = Math.abs(end - film2.v);
+    const remaining = Math.max(0,Math.abs(end - film2.v)-(flight.retour43||0));
     const pace = score.pace.find(([a, b]) => film2.time >= a && film2.time < b)?.[2] ?? 1;
-    const traverse26=film2.time>=ballon26 && film2.time<=couple26;
     const pas = film2.time >= 42.8 && film2.time <= 44.36;
     const normale = flight.allure * flight.relance *
       (direction>0&&film2.time<21.25 ? 1 : Math.max(.78, pace));
-    const cruise = traverse26 ? allureBallon26(film2.time)*(direction<0?1.55:1.28)*flight.relance
-      : pas ? Math.min(normale, 1.45 * flight.relance) : normale;
+    const cruise = pas ? Math.min(normale, 1.45 * flight.relance) : normale;
     const vitesseIntro=film2.time>=8.28&&film2.time<29.306?Math.min(cruise,direction>0?1.8:2.15):cruise;
     const velocity = Math.min(vitesseIntro, Math.max(.15, remaining * 7.8));
     speed += (velocity - speed) * -Math.expm1(-dt / .065);
     const step = Math.min(remaining, speed * dt);
-    publish(film2.v + direction * step, "gesture");
+    publish(step>=remaining&&flight.retour43?end:film2.v + direction * step, "gesture");
     if (step >= remaining) cancel();
   }
   // Diagnostic facultatif sur appareil, sans envoi de données.
@@ -5252,11 +5324,7 @@ function createGestureTransport(timeline, reduced2) {
     get actionManuelle() { return actionManuelle; },
     lectureDiametre(dt) {
       if (film2.seeking || !versDiametre(1)) return null;
-      return Math.min(film2.virtOf(diametre.f1), film2.v + .25 * dt);
-    },
-    lectureBallon26(dt){
-      if(!enabled()||film2.seeking||film2.time<ballon26||film2.time>=couple26)return null;
-      return film2.v+allureBallon26(film2.time)*dt;
+      return Math.min(film2.virtOf(diametre.f1), film2.v + dt);
     },
     get isScrolling() {
       return Boolean(flight);
@@ -7408,7 +7476,7 @@ function createHud(film2, { onIndex, chapters, dot = null }) {
     const dt=document.hidden||pas43>=1?0:Math.min(.05,pas43);
     lastTs=ts;
     const temps25=(debut?film2.v+dt*(ouverture&&film2.time>=.8?.8:1):null) ??
-      lenis2?.lectureBallon26?.(dt) ?? lenis2?.lectureDiametre?.(dt);
+      lenis2?.lectureDiametre?.(dt);
     const y=temps25==null ? (lenis2 ? lenis2.targetScroll : scrollY) + speed()*dt : film2.yOfV(temps25);
     if (film2.time>=21.25 && y >= document.documentElement.scrollHeight - innerHeight - 1) {
       stopWatch();
@@ -9756,6 +9824,10 @@ function installerManivelle26(film,root,assets){
         const decalage=(P?-175:0)*entree+(x-906)*(k-1)
         film.debutDelai={x:X+s*(x+decalage),y:Y+s*(y-104+24*(1-u)+44)}
       }
+      if(i===4&&t>=18.84){
+        const base=Y+s*(y-104+(414-y)*sortie)
+        film.finDelai43={x:X+s*(x+47*taille),y:base-s*132*taille}
+      }
       g.drawImage(lettre(i),-81,-211,162,i===4?294:230);g.restore()
     }
     g.restore()
@@ -10022,7 +10094,9 @@ function pisteEscrime27(root){
   // visage et ne pas déplacer les fonds, les chaises ou les accessoires.
   const portraits43=new Map()
   let reprise43=null,phasePhoto43=-1
+  const carlin43=/^(?:(?:hub3(?:lo)?-)?sk1-pug-|ramasse$|foulee$|bond$|suspendu$)/
   function role43(nom){
+    if(carlin43.test(nom))return 1
     if(/^(mathieu-|pantalon|calecon|cape-|c1s-camcloth|c5-ride-|pr6-me-)/.test(nom))return 0
     if(/^(tir-|sk1-man-|hub3-hub4-archer|c1s-fig|sk4-cav-)/.test(nom))return 3
     if(/^c1s-pubs?\d$/.test(nom))return Number(nom.slice(-1))
@@ -11005,7 +11079,15 @@ function publishLayers(layers, t, width, height, edge, scene, ref) {
           // conservent leurs propres appuis pendant le rapport.
           const contact=image.dataset.asset==='sk1-man-draw'||image.dataset.asset==='tir-prend'
           const pivot=image.dataset.appui?+image.dataset.appui/image.width:.5
-          frisson43.pivoter(paint,x+w2*pivot,y+h3*.99,place,contact?.28:place===0?.6:.7)
+          const nom=image.dataset.asset, chien=carlin43.test(nom)
+          const gain=contact?.28:nom==='c1s-camcloth'?.4:/^c1s-pubs?/.test(nom)?.8:place===0||chien?.6:.7
+          // Suspendu à la flèche, le carlin pivote autour de la mâchoire.
+          // Au retour, atténuer la rotation autour des pattes au sol.
+          if(nom==='suspendu')frisson43.pivoter(paint,x+w2*68/96,y+h3*11/220,place,.5,true)
+          else {
+            const prise=chien&&ref>=54.396&&ref<55.648
+            frisson43.pivoter(paint,x+w2*pivot,y+h3*.99,place,prise?.28:gain,chien)
+          }
         }
         if(bottom>.995)contactPlancheRel(paint,image,x,y,w2,h3,mirrorX,solChien);
         if (scene === "S11") prolongerMancheS11(paint, image, x, y, w2, h3, mirrorX, width, dpr);
@@ -11683,6 +11765,7 @@ function theatre30(P,tr,s,at){
       const a=papier40(t)?null:bord40(P,"carnet",tr0,sample(pisteE[key],tr0,exposure));
       carnetD.hidden=!a||a[5]<=.004;
       if(!carnetD.hidden){
+        if(t>=29.306&&t<30.68)film2.carnetChoix43={t,x:ox+(a[1]+a[3]*.5)*rw*sc,y:oy+(a[2]+a[4]*.19)*rh*sc}
         carnetD.style.width=(a[3]*rw*sc)+"px";
         carnetD.style.transform="translate3d("+(ox+a[1]*rw*sc)+"px,"+(oy+a[2]*rh*sc)+"px,0)";
         carnetD.style.opacity=a[5];
@@ -11760,7 +11843,11 @@ function theatre30(P,tr,s,at){
       const el = tr.el || make(tr);
       if (!el) continue;
       let [, x, y, w, h2, , c0, c1, c2, bottom] = s;
-      if(!rame&&tr.a==='c5-engine')panache43(t,ox+(x+w*.737)*rw*sc,oy+(y+.064*h2)*rh*sc,w*rw*sc);
+      if(!rame&&tr.a==='c5-engine'){
+        const cx=ox+(x+w*.737)*rw*sc,cy=oy+(y+.064*h2)*rh*sc;
+        panache43(t,cx,cy,w*rw*sc);
+        film2.vapeurTrain={t,x:cx,y:cy};
+      }
       const roue43=/^c5-(?:ewheel-|bwheel-hub-|cwheel-hub)/.test(tr.a);
       if(roue43||tr.a==='c5-cwheel-rim'){
         let cx=x+.5*w,cy=y+.5*h2;
@@ -11830,6 +11917,10 @@ function theatre30(P,tr,s,at){
       if(tr.a==="sk4-box-back"){
         // Deux bords alpha adjacents laissaient entrevoir le mur sur une ligne.
         h2+=2/(rh*sc);
+      }
+      if(t>=29.306&&t<30.68&&tr.a==='skhub-mug'&&opacity>.1){
+        // Le bord du café est à 24 unités dans la tasse peinte sur 151.
+        film2.tasseChoix43={t,x:ox+(x+w*.352)*rw*sc,y:oy+(y+h2*(.997-.62*1.22*127/151))*rh*sc}
       }
       if(tr.a==="c1s-cast-cav"&&t>=252.2&&t<256.14){
         film2.colonne43={x:ox+(x+w/2)*rw*sc,y:oy+y*rh*sc-10}
@@ -14404,6 +14495,16 @@ function buildNativeCh01Btr({
     const g=ctx41;
     g.save();
     g.globalAlpha*=op;
+    // Un pivot par interprète. Le corps, le costume, le regard et le
+    // dossier bougent ensemble, indépendamment du mobilier et du cordon.
+    if(el.vivant43){
+      const {x,y,i,t,force}=el.vivant43;
+      if(i<0)frisson43.pivoter(g,x,y,0,force,true);
+      else {
+        const a=inclinaison(i,t);
+        if(a){g.translate(x,y);g.rotate(a*Math.PI/180);g.translate(-x,-y)}
+      }
+    }
     axe41(el);
     const f=val('clip-path');
     if(f==="url(#masque-regard)"&&el===surimpression){
@@ -14470,6 +14571,7 @@ function buildNativeCh01Btr({
     g.resetTransform();g.clearRect(0,0,W,H);
     g.setTransform(s,0,0,s,(W-w*s)/2,(H-h*s)/2);
     tirer41(plans);
+    plateau.pose43=frisson43.rang;
   }
   const capEl = root2.querySelector("#btr-v36-cap");
   const capLine = root2.querySelector("#btr-v36-line");
@@ -15300,12 +15402,11 @@ function buildNativeCh01Btr({
   const prises=['hat1','hat3','hat5']
   const atteint=(t,repere)=>t+1e-8>=repere
   function inclinaison(i,t){
-    if(reducedMotion||t>=7.75)return 0
+    if(reducedMotion||frisson43.rang<0)return 0
     const age=Math.round((t-levers[i])*1e6)/1e6
     const salut=age<-.09||age>.32?0:age<0?-.11:age<.08?.28:age<.19?-.15:.05
     // Micro-poses à douze images/seconde, pivotées entre les semelles.
-    const n=Math.floor((t+1e-8)*12)+i*7
-    return salut+.065*Math.sin(n*1.72)+.055*Math.sin(n*.48)
+    return salut+frisson43.pose(i*2+1)[2]*(t<9.55?.72:.48)
   }
   function calotte(i,pose,t){
     const [axe,semelle,cravate]=repere26[pose]
@@ -15666,10 +15767,7 @@ function buildNativeCh01Btr({
     camG.setAttribute("transform", `translate(${cam.x.toFixed(1)} ${(cam.y + joltY).toFixed(1)}) scale(${cam.s.toFixed(4)})`);
     for (let i = 0; i < 3; i++) {
       const s = avgState[i];
-      const angle=sitesReception?inclinaison(i,curTime):0
-      const plan=avgEls[i].stand.parentNode
-      if(angle)plan.setAttribute('transform','rotate('+angle+' '+PK[i]+' '+MK+')')
-      else plan.removeAttribute('transform')
+      if(sitesReception)avgEls[i].stand.parentNode.vivant43={x:PK[i],y:MK,i,t:curTime};
       if (s.mode === "stand") placeStandingAvg(i, s.pose, PK[i], s.y);
       else placeSittingAvg(i, s.phase, s.head, PK[i], curTime);
     }
@@ -15689,6 +15787,13 @@ function buildNativeCh01Btr({
       dernierPlan38 = dessus38;
     }
     const contact38 = herState.mode === "pose" ? herState.y : MK;
+    if(sitesReception){
+      const poche=herState.pose==='pocket', tasse=curTime>=2.25&&curTime<4.15;
+      const x=poche?FK+51:tasse?FK+8:herState.x??EKSTREM_X;
+      const y=poche?MK-280:tasse?CEIL_Y+302:contact38;
+      const force=poche||tasse?.38:herState.mode!=='pose'?.44:curTime>=7.75?.36:.62;
+      herImg.parentNode.vivant43={x,y,i:-1,force};
+    }
     // Seules les poses debout au sol et immobiles sont reprises ici.
     // Le cordon, les pas et la descente gardent leur calcul de profondeur.
     herImg.appuiStable=herState.mode==="pose" && !herState.rot &&
@@ -15816,6 +15921,9 @@ function buildNativeCh01Btr({
   });
   void mathieuFamily?.ready.then(() => {
     if (active) update(film2.time, false);
+  });
+  frisson43.abonner(()=>{
+    if(active&&sitesReception&&!root2.hidden&&plateau.pose43!==frisson43.rang)composer41();
   });
   if (window.gsap && dot) {
     window.gsap.ticker.add(() => {
@@ -17368,9 +17476,11 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
   function frissonActeur(nom,x,sol,h){
     const place=/^(A01|c9-girl|sm-r-ideas)/.test(nom)?3:
       /^(G01|sk4-ed|gardien)/.test(nom)?5:/^(F01|pr8-)/.test(nom)?1:0;
-    const gain=nom.startsWith('pr8-')?.48:h<240?.85:.7;
+    const fauteuil=nom.startsWith('pr8-'), chat=nom==='c7m-cat-sit';
+    const gain=fauteuil?.48:chat||nom.startsWith('c9-girl')?.5:
+      nom.startsWith('sm-r-')?.4:nom.startsWith('c9-man')?.6:h<240?.85:.7;
     activeCam.acteurs=true;
-    frisson43.pivoter(ctx,x,sol,place,gain);
+    frisson43.pivoter(ctx,x,sol,place,gain,fauteuil||chat);
   }
   function silhouette(nom,x,sol,h,miroir=false,alpha=1){
     const im=imgs[nom];
@@ -17628,7 +17738,13 @@ function buildV39CandidateScenes({ film: film2, stage, dot = null, enabled, mode
     ctx.save();
     const enMarche=marche40&&Boolean(pas40);
     if(!enMarche)frissonActeur(key,cx,footY,visH);
-    appuisRel.poser(ctx,im,cx-fx,footY-fy,dw,dh,enMarche,'pieds');
+    else {
+      // Même à défilement arrêté, conserver une impulsion autour de
+      // la semelle en appui sans avancer ni modifier la phase du pas.
+      activeCam.acteurs=true;
+      frisson43.pivoter(ctx,cx,footY,0,.53,true);
+    }
+    appuisRel.poser(ctx,im,cx-fx,footY-fy,dw,dh,enMarche&&pose40!=='repos','pieds');
     ctx.drawImage(prise30,cx-fx,footY-fy,dw,dh);
     ctx.restore();
     const box = { left: cx - fx, top: footY - fy, w: dw, h: dh, cx, footY };
@@ -18631,7 +18747,9 @@ function renderCh04Cadre(W,H,u,portrait,calme){
   const dy=calme?0:rampe(5.3,6.55)-rampe(9.8,11.45)
   const dx=W/2+zoom*(xC-fuite*approche-taille*21)
   const py=Y+zoom*taille*(-147+dy*110)-Math.sin(Math.PI*rampe(4.4,5.6))*H*.052
-  setSceneDot(dx,py,{subject:'tasse',plane:'top',idle:true})
+  // Seule la fuite interrompt le rythme régulier du tapis.
+  setSceneDot(dx,py,{subject:'tasse',plane:'top',idle:t>=6.55&&t<9.8})
+  if(activeDotTarget)activeDotTarget.bonds=2
   if(activeDotTarget){activeDotTarget.autoDrop=false;activeDotTarget.trajectoire=true;activeDotTarget.rigid=true;activeDotTarget.rigidR=true;activeDotTarget.r=Math.max(4,Math.min(dot.R||9,taille*12))}
   const titre=[["I’ve filled six cups","on the conveyor belt."],["One","leaks."],["Six cups filled,","five coffees to serve."]]
   const phase=t<4.6?0:t<10.25?1:2
@@ -19300,7 +19418,7 @@ function renderQuai(W,H,u,portrait,calme){
         chemin('quai effacé',[[0,marque(-1)],[202.15,marque(1),1.04,.094],
           [203.49,nom(1),.66],[204.58,nom(-1),.91,.044],[205.81,nom(1),1.18,.094],
           [207.8,marque(1),.81,.03],[209.34,nom(1),.71,.022],[210.32,nom(-1),1.06,.072],
-          [211.65,nom(0),.71,.047],[212.94,nom(-1),.65,.054],[213.88,nom(1),1.02,.079],
+          [211.65,nom(0),.47,.018],[212.94,nom(-1),.65,.054],[213.88,nom(1),1.02,.079],
           [215.28,entre(0),.8,.047]])
       }
       etat=confirmer?'Q2-P02':libelle?'1 / 2':'?';
@@ -19358,7 +19476,8 @@ function renderQuai(W,H,u,portrait,calme){
       const x0=xg-.32*l, x1=xd+l*(-.286+.548*d);
       const tx=mx-.166*outil,ty=my-.58*outil;
       chemin('essai',[[0,[tx,ty]],[177.59,[x0,cy+.13*f+l*.026],1.98,.104],
-        [181.78,[x1,cy+.13*f+l*.052*(d-.5)],2.49,.104]])
+        [181.78,[x1,cy+.13*f+l*.052*(d-.5)],2.49,.104],
+        [187.73,papiers[1]?.(2,-.34)||[x1,cy+.13*f],.5,.036]])
       etat='essai';
     }else if(id==='rel_stock'||id==='rel_fiche'){
       fond(id==='rel_stock'?'ch06_flux':'ch10_penser');
@@ -19463,9 +19582,14 @@ function renderQuai(W,H,u,portrait,calme){
       }
       if(a&&papiers[0]){
         const note=papiers[0]
-        chemin('instant du bruit',[[0,[xc+.138*largeur,yc]],[272.45,note(0),.96,.11],
+        // Mesurer le bord du roulement avant tout bornage à l’écran.
+        // En portrait, rester sur la ligne de la fiche tant que le palier
+        // sort du champ. Le seuil dépend de sa taille et fonctionne au retour.
+        const horsCadre=P&&xc-r<W*.06
+        const prise=horsCadre?0:272.45, retour=horsCadre?Infinity:282.67
+        chemin('instant du bruit',[[0,[xc+.138*largeur,yc]],[prise,note(0),.96,.11],
           [274.3,note(1),.58,.018],[275.24,note(2),.62,.01],[277.38,note(3),.69,.018],
-          [279.78,note(1),.82,.032],[281.38,note(3),.68,.017],[282.67,[xc+.138*largeur,yc],1.15,.104]])
+          [279.78,note(1),.82,.032],[281.38,note(3),.68,.017],[retour,[xc+.138*largeur,yc],1.15,.104]])
       }
       etat=fauteuil?'écoute':'roulement';
     }
@@ -19473,15 +19597,36 @@ function renderQuai(W,H,u,portrait,calme){
     point[1]=Math.max(H*.297,Math.min(H*.948,point[1]));
     // Rester au contact du crayon et du roulement tant qu'ils bougent.
     const auCrayon=point[2]==='ligne sautée'&&t<228.3
-    const enRotation=point[2]==='roulement'&&((t>=261.22&&t<264.67)||(t>=286.51&&t<289.58))
-    const libre=!enVol&&!auCrayon&&!enRotation;
+    const enRotation=point[2]==='roulement'&&((t>=261.22&&t<264.67)||(t>=286.50&&t<289.58))
+    // Le point rejoint la mine depuis le document, puis la suit sans rebond.
+    const contact=enRotation;
+    const libre=!enVol&&!contact&&!auCrayon;
     setSceneDot(point[0],point[1],{subject:point[2],plane:'top',idle:libre});
-    film2.releve={...activeDotTarget,t,enVol,frappe,force,appui,limite};
+    const bonds=id==='rel_essai'||id==='rel_doute'||id==='rel_axe'?2:undefined;
+    film2.releve={...activeDotTarget,t,enVol,frappe,force,appui,limite,contact,bonds,settle:!auCrayon};
     return {scene:id,etat,mode:curMode,repere:point[2],cast:presenceRel(id,W,H,t,pas)}
   }
   // La même fiche qu'au prologue. La collègue garde la main après le départ
   // de Mathieu. Les pieds et les appuis du point partagent le repère du nuage.
-  let tirageFinal43=null;
+  let tirageFinal43=null, appuiFinal43=null;
+  function terminerPas43(pas,t,W){
+    if(!pas||pas.x>W||frisson43.rang<0){
+      appuiFinal43=null;
+      return;
+    }
+    // Trois expositions immobiles avant de ramener le deuxième pied.
+    // Le prochain geste restitue immédiatement la pose du montage.
+    if(appuiFinal43?.t!==t||appuiFinal43.x!==pas.x)
+      appuiFinal43={t,x:pas.x,pose:frisson43.rang,n:0};
+    else if(appuiFinal43.pose!==frisson43.rang){
+      appuiFinal43.pose=frisson43.rang;
+      appuiFinal43.n++;
+    }
+    if(appuiFinal43.n===3){
+      const jointure={oppose:'leve',poussee:'leve',pas:'passage',avance:'amorce'}[pas.photo];
+      if(jointure&&mat40[jointure]?.naturalWidth)pas.photo=jointure;
+    }else if(appuiFinal43.n>=4&&mat40.repos?.naturalWidth)pas.photo='repos';
+  }
   function passation43(W,H,t,P,reduit){
     activeDotTarget=null;
     const info={scene:'passation',cast:[]};
@@ -19497,6 +19642,7 @@ function renderQuai(W,H,u,portrait,calme){
     const sol=H*(P?.755:.806)+(H*.28+h)*(1-lever+sortie);
     const xm=W*.5-.47*h, xc=W*.5+.47*h;
     const pas=present&&depart?pasSurSol40(depart,W-xm,W+.52*h,2*Math.ceil((xm+.52*h)/(.92*h)),sol,sol,h,h):null;
+    terminerPas43(pas,t,W);
     const vue=pas?.photo||'repos';
     if(sol>H+h*1.03||!mat40.nuage.naturalWidth||!mat40[pose].naturalWidth||
        present&&!mat40[vue]?.naturalWidth){
@@ -19548,8 +19694,8 @@ function renderQuai(W,H,u,portrait,calme){
       bond(363.14,.72,repere(a,.548,.391),.046);
       bond(364.43,.62,repere(a,.8,.36),.052);
     }
-    setSceneDot(...position,{subject:'passation',plane:'top',idle:!enVol});
-    if(activeDotTarget)Object.assign(activeDotTarget,{r,rigid:true,rigidR:true,enVol,frappe:vol?.frappe,force:vol?.force,trajectoire:true,autoDrop:false});
+    setSceneDot(...position,{subject:'passation',plane:'top',idle:false});
+    if(activeDotTarget)Object.assign(activeDotTarget,{r,rigid:true,rigidR:true,contact:!enVol,enVol,frappe:vol?.frappe,force:vol?.force,trajectoire:true,autoDrop:false});
     return info;
   }
   function renderCh06Flux(W,H2,u,isPortrait,reduced2){
@@ -19604,7 +19750,7 @@ function renderQuai(W,H,u,portrait,calme){
     setSceneDot(x+w*((.237+.132*Math.cos(arc))*(1-versCale)+(.735-.065*wedge)*versCale),
       y+.266*h+.132*w*Math.sin(arc)*(1-versCale)-.05*w*versCale,
       {plane:"top",subject:halted?"cale":"roue-motrice",idle:false});
-    film2.cale43=activeDotTarget;
+    film2.cale43=activeDotTarget&&{...activeDotTarget,contact:true};
     if(halted)fireSceneBeat("ch07-wedge-lock",()=>dot.impact(.55,{cause:"ch07-wedge-lock"}));
     return {scene:"ch07_engrenage",mode:curMode,cast,gearsMeshed:true,pose,wedge,driveAngle:angle,halted,cameraZoom:1,
       gearPhase:u<.4?"entraînement":u<.46?"insertion":u<.65?"arrêt":u<.78?"retrait":"relance"};
@@ -19913,13 +20059,18 @@ function renderQuai(W,H,u,portrait,calme){
       plane:"top",subject:"bille-sur-cale",idle:false
     });
     film2.appuiEssai09={x:dx,y:dy,t,contact:true,subject:'bille-sur-cale'};
+    if(t>=304.32&&!film2.essaiManuel09){
+      film2.appuiEssai09={x:dx,y:dy,t,appui:'palier',subject:'bille-sur-cale',
+        limite:H2*.063,idle:false,settle:false}
+    }
     if(t>304.66&&!film2.essaiManuel09&&mat40.rapport?.naturalWidth){
       // Rappel des deux formulaires effectivement soumis au second essai.
       const tirages=[["Original","Q2-P02","12 April"],["Copy","Q2-P02","Date"]];
       const l=Math.min(W*(isPortrait?.263:.14),H2*(isPortrait?.131:.173));
       const h=l*mat40.rapport.naturalHeight/mat40.rapport.naturalWidth;
       const retrait=1-doux(310.13,310.73);
-      const y=isPortrait?.316*H2:Math.min(.384*H2,topY-Math.max(.26*benchW,77)-h*.52);
+      // En portrait le texte du second essai peut prendre quatre lignes.
+      const y=isPortrait?.403*H2:Math.min(.402*H2,topY-Math.max(.26*benchW,77)-h*.52);
       for(let i=0;i<2;i++){
         const entree=doux(304.66+i*.42,305.16+i*.42);
         if(!entree)continue;
@@ -19934,6 +20085,14 @@ function renderQuai(W,H,u,portrait,calme){
         reporter05(ctx,ligne[1],0,-h*.122,l*.67,l*.109);
         reporter05(ctx,ligne[2],0,.013*h,l*.69,l*.111);
         ctx.restore()
+        // La bille a fini son essai. Elle montre ensuite la date sur l’original
+        // puis la zone laissée vide sur la copie, dans le repère des feuilles.
+        if(entree===1&&t>=(i?307.78:305.64)&&t<309.91){
+          const bas=.138*h,ang=signe*.056
+          const v=sceneToViewport(px+signe*l*.557-Math.sin(ang)*bas,hauteur+Math.cos(ang)*bas)
+          film2.appuiEssai09={...v,t,appui:'preuve-'+i,subject:'preuve-essai',idle:true,
+            limite:H2*(i?.038:.09),settle:false,bonds:1}
+        }
       }
     }
     if (u >= 0.82) fireSceneBeat("ch09-stable", () => dot.impact(0.55, { cause: "ch09-stable" }));
@@ -20095,7 +20254,7 @@ function renderQuai(W,H,u,portrait,calme){
       p10+=(x-p10)*f;q10+=(y-q10)*f-(vol10?.levee||0)
     }
     setSceneDot(p10,q10,{plane:'top',subject:'relève',idle:!enVol});
-    film2.transmission10={t:t10,...activeDotTarget,enVol,frappe:vol10?.frappe,force:vol10?.force};
+    film2.transmission10={t:t10,...activeDotTarget,enVol,bonds:1,frappe:vol10?.frappe,force:vol10?.force};
     if (lamp && table.w) {
       const tableScale = table.w / 840;
       const tableLeft = tabX - table.w / 2;
@@ -20559,12 +20718,22 @@ function buildV2({ film: film2, stage, dot, actions, artistic: artistic2 = null 
     film2.label(l.name, l.at, { crumb: isV43 ? V43_TITLES[l.name === "job" ? "file" : l.name] ?? crumb : crumb });
   }
   for (const hd of T.holds) {
-    if(hd.at===26.156){film2.hold(25.71,hd.dur);continue}
+    if(hd.at>=21.25&&hd.at<28.14){
+      film2.hold(hd.at===26.156?25.71:hd.at,Math.min(.38,hd.dur))
+      continue
+    }
     if(hd.at===2.05){film2.hold(1.89,.86);continue}
     if(hd.at===2.72){film2.hold(2.72,1.22);continue}
     if(hd.at===5.27){film2.hold(5.27,1.1);continue}
     if(hd.at===5.97){film2.hold(6.49,1.26);continue}
-    if(hd.at>=59.05 && hd.at<62.41) continue;film2.hold(Math.abs(hd.at-41.077)<1e-5?41.947:hd.at, (hd.at>=50.96&&hd.at<127.835||hd.at>=168.48&&hd.at<235.8||hd.at>=242.8&&hd.at<284||hd.at>=310.755&&hd.at<343.8)?Math.min(.42,hd.dur):hd.dur);}
+    if(hd.at>=59.05 && hd.at<62.41) continue;
+    if(appuisLecture43(hd.at)&&Math.abs(hd.at-239.452)>.0001)continue;
+    const rang=contactRang43(hd.at);
+    if(rang!==hd.at){
+      film2.hold(rang,Math.min(hd.dur,rang===42.09?1.32:1.04));
+      continue;
+    }
+    film2.hold(hd.at, (hd.at>=50.96&&hd.at<127.835||hd.at>=168.48&&hd.at<235.8||hd.at>=242.8&&hd.at<284||hd.at>=310.755&&hd.at<343.8)?Math.min(.42,hd.dur):hd.dur);}
   const lignesReleve={"0":["Handing over."],"4":["In the signal box at SNCF Réseau,","I learnt how to hand over to the next shift."],"10":["At 06:07 on 12 April,","a pump breaks down."],"23":["Even if he manages to halve that last hour,","I’ve saved thirty minutes."],"115":["Two records closed.","The first reports the breakdown."],"117":["The diameter is","*0.9 mm* below the nominal size on the drawing."],"0.8":["Mathieu Comtesse","Maintenance Methods Engineer"],"8.2":["Where does the time go?"],"12.2":["It took three days to","identify the part, order it and take delivery."],"17.2":["One hour to fit it","and test the pump."],"19.4":["I send *Einstein* up in a rocket."],"26.2":["Those *three days* are still there."],"29.6":["There are two possible part numbers.","Which one should I order?"],"51.05":["My colleague is still in the workshop."],"52.76":["I ask for a close-up of the scratch."],"55.36":["The *scratch* is in sharp focus."],"57.96":["And the plate?","Out of frame."],"60.66":["I aimed at the *wrong thing*."],"62.51":["‘Could you show me the plate?’"],"65.16":["I could have started by asking","who was missing from the meeting."],"69.16":["‘final’, ‘final 2’, ‘final 2 revised’.","Three files."],"73.15":["Three identical entries.","‘Pump 02’."],"75.34":["I open the files."],"76.94":["The same typo","in exactly the same place."],"79.74":["Platforms 1 and 2 each have a pump numbered 02."],"82.74":["If I merge their maintenance histories,"],"86.14":["I could make it look as though the same pump","had broken down twice."],"89.7":["Which pump’s history would you add","the 12 April breakdown to?"],"94.955":["Before I try to predict the next breakdown,","I’d like to know which pump had the last one."],"99.755":["The second photo arrives.","The plate reads *Q2-P02*."],"102.155":["Platform 2.","Drawing P-17  ·  25 mm"],"105.155":["The drawing says *25 mm*.","Tolerance of ±0.05 mm."],"108.805":["Where the bearing sits on the shaft,","I get a reading of *24.1 mm*."],"113.5":["My colleague measures the same spot.","Same reading."],"120.735":["The second describes the repair."],"123.535":["Same pump, same incident.","I count *one breakdown*."],"161.58":["The standby pump","kept the water out the whole time."],"164.18":["The underpass stays *dry*."],"166.78":["*73 hours* on a single pump."],"168.68":["She looks down at her *boots*.","Not a drop."],"173.2":["If that pump fails,","who can still get through?"],"177.57":["The invoice lists the replacement."],"181.24":["I’m still looking for the test result"],"184.91":["in the service report."],"186.69":["I check the invoice against","the order and service report."],"189.86":["Which checks do we repeat","across different systems?"],"194.055":["Checking maintenance records.","An estimated *154 hours a month*."],"197.15":["I watch a colleague read the report."],"199.855":["Where do they pause?","I give my prototype the same test."],"201.68":["Two pumps numbered 02."],"204.455":["I make a copy of the file","and delete the *platform* number."],"207.255":["My tool picks platform 2.","It gets the right answer."],"210.305":["It fails the test. It *guessed*."],"213.49":["Show me both possibilities","and what’s missing to tell them apart."],"217.855":["There’s an empty cell","in my spreadsheet."],"221.3":["Is the date missing from the PDF","or from the extracted data?"],"224.455":["I open the PDF."],"230.055":["There it is, 12 April,","one line further down."],"233.3":["I set that row aside."],"236.655":["I correct the extraction rule.","I check the same PDF again."],"241.45":["The date appears."],"243.835":["Then I try a form"],"246.635":["where the date really is missing."],"249.4":["This time the test passes"],"252.235":["only if the cell stays blank."],"257.42":["When the pump restarts,","the operator hears the bearing squeak."],"261.625":["He selects ‘unusual noise’ from the list."],"265.425":["Every required field is complete."],"267.425":["As he hands me the form, he adds…"],"269.425":["‘It lasts a second.","*At start-up.*’"],"273.6":["I look at the form I designed."],"276.8":["Where could he have written those two words?"],"279.71":["I’d left a box for the time."],"281.34":["I’d forgotten to ask him","when to listen."],"284.955":["Settle in and listen to the bearing."],"287.6":["Too late. The pump is already running."],"289.35":["On the test bench,","try landing the orange dot"],"294.155":["on the *left-hand bearing*."],"298.355":["A shim deflects the dot."],"301.5":["Align the shim","and make the same throw again."],"304.355":["After each change, I run both tests again.","One date to find. One box to leave blank."],"310.755":["For the pump, I leave the asset ID,","the measurement, the drawing and the time it came back into service."],"312.955":["And what about the tool I built?"],"314.755":["If they have to call me back","the first time a form changes,"],"318.355":["I may have saved them the trouble","of typing the same thing twice."],"320.955":["I’ve also made them dependent on *someone*."],"324.4":["Me."],"326.35":["So how do I prepare for someone to take over from me?"],"344.1":["I trim the handover note.","If I cut *‘at start-up’*,","when should you listen?"],"351.15":["Those *two words* stay."],"353.78":["What if the pump stops again?","Repair or replace?"],"357.1":["How long can the standby pump","keep the underpass dry?"],"360.58":["I weigh the costs and risks."],"362.78":["Next time it rains,","we’ll need to go back and check the water drains away."],"365.58":["All the passenger will see is a dry floor."]};
   function resolveLines(S) {
     if (!isV42 || !V42_SEQUENCE_CAPTIONS[S.id]) return S.lines;
@@ -20821,6 +20990,20 @@ function cadrer27(id,L){
       if (!/^list/.test(L.role)) {
         if (sitesReception || blk.ps.length > 1) film2.anchor(L.t0 + 0.02, () => smartTextAnchor(blk.ps[0], blk.box));
         const derniereLigne=blk.ps[blk.ps.length-1]
+        if(isV43&&tirage&&[166.78,194.055,324.4].includes(cleRel)){
+          const mot=blk.words.find(el=>/^(73|154)(?:\s|$)/.test(el.textContent))
+          const reperes=film2.reperesTexte43||={}
+          reperes[cleRel]=()=>{
+            if(Number(blk.box.style.opacity||1)<.7||blk.box.style.visibility==='hidden')return null
+            if(cleRel===324.4)return smartTextAnchor(derniereLigne,blk.box)
+            if(!mot||mot.style.visibility==='hidden'||Number(mot.style.opacity||1)<.7)return null
+            const rect=mot.getBoundingClientRect()
+            if(!rect.width)return null
+            const r=dot.R
+            // Le chiffre reste lisible même si le texte tient sur deux lignes.
+            return {x:rect.left+rect.width/2,y:rect.bottom+r+2,r,appui:mot,idle:false,settle:false}
+          }
+        }
         if(isV43 && ((S.id==='S04'&&cleRel===8.2)||(S.id==='S06' && [17.2,19.4,23,26.2].includes(cleRel)))){
           film2.finVol ||= {}
           film2.finVol[cleRel]=()=>smartTextAnchor(derniereLigne,blk.box,true)
@@ -20839,7 +21022,7 @@ function cadrer27(id,L){
       }
       if (/^list/.test(L.role)) film2.tl.set(blk.box, { autoAlpha: 0 }, seqEnd);
       else if (L.t1 < T.duration - 0.05) {
-        const to = Math.max(L.t0 + 0.4, L.t1 - 0.42);
+        const to = Math.max(L.t0 + 0.4, L.t1 - (question?.11:.42));
         if(plageRel||['S07','S12','S27','R13'].includes(S.id)||(S.id==='S13'&&L.t0===60.66)) {
           film2.tl.fromTo(blk.box,{autoAlpha:1},{autoAlpha:0,immediateRender:false,duration:.11},L.t1-.11)
         } else if (isV43 && S.id === "S06" && L.t0 === 17.2) {
@@ -20852,7 +21035,7 @@ function cadrer27(id,L){
         } else if (isV43 && S.id === "R09" || closing && L.t0 === S.lines[0].t0) {
           film2.tl.set(blk.box, { autoAlpha: 0 }, L.t1);
         } else if (closing || sitesReception && S.id === "I2" || integralReception && ["S23", "I4", "S30"].includes(S.id)) {
-          film2.tl.fromTo(blk.box, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -20, immediateRender: false, duration: 0.35, ease: "power2.in" }, to);
+          film2.tl.fromTo(blk.box, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -20, immediateRender: false, duration: question?.11:.35, ease: "power2.in" }, to);
         } else {
           film2.beat(to, () => gsap5.timeline().fromTo(blk.box, { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -20, immediateRender: false, duration: 0.35, ease: "power2.in" }));
           film2.tl.set(blk.box, { autoAlpha: 0 }, to + 0.38);
@@ -21019,6 +21202,7 @@ function cadrer27(id,L){
         }
       }
       // Un geste continu, avec une seule entrée et une seule sortie du bras.
+      film.lames43=null
       if(!fixe&&v>1.16&&v<7.64){
         const [gauche,milieu,droite]=plans
         const versGauche=pas(v,milieu[4]+.16,gauche[4]-.31)
@@ -21030,6 +21214,9 @@ function cadrer27(id,L){
         const py=y-u*(taille*entre(1)*.895+.15*levee+.22*retrait)
         const ouvert=plans.some(plan=>v>plan[4]-.93&&v<plan[4])
         geste(px+(W-px+5)*retrait,py,ouvert)
+        // Un seul accent sur la dernière coupe, à la pointe des lames.
+        if(!retrait&&v>=droite[4]-.74&&v<=droite[4]+.16&&px>.08*W&&px<.92*W)
+          film.lames43={t,x:px,y:py}
       }
       c.style.opacity=String(1-pas(v,fin-.21,fin))
     }
@@ -21594,9 +21781,7 @@ function buildFilmV2() {
   frisson43.abonner(t=>{
     if(t>=.47||intro.hidden)return
     const [x,y,a]=frisson43.pose(0)
-    // Mathieu est plus petit en portrait. Renforcer le dessin sous le
-    // pixel, sans augmenter la fréquence ni l'amplitude de respiration.
-    const gain=innerWidth<innerHeight?1.42:1.13
+    const gain=innerWidth<innerHeight?1.136:1.13
     buste42.style.transform=frisson43.rang<0?'':`translate3d(${x*.5*gain}px,${y*.4*gain}px,0) rotate(${a*.2*gain}deg) scaleY(${frisson43.souffle})`
   })
   tirage.alt=''
@@ -21806,7 +21991,7 @@ function pointEntree41(t){
   if(t>.80)return passagePoint41(t)
   if(t>0){
     const u=clamp((t-.14)/.66)
-    const vol=rebonds43(.14,.66,u,statique?0:.084*innerHeight)
+    const vol=rebonds43(.14,.66,u,statique?0:.084*innerHeight,2)
     const portrait=innerWidth<innerHeight
     const destinationX=innerWidth*(portrait?.12:.10)
     const destinationY=innerHeight*(portrait?.265:.278)
@@ -21814,7 +21999,7 @@ function pointEntree41(t){
     y=interp(y,destinationY,u)-vol.levee
     return {x,y,r:interp(r,dot.R,u),o:1,rigid:true,rigidR:true,idle:false,trajectoire:true,frappe:vol.frappe,force:vol.force}
   }
-  return {x,y,r,o:statique||age>=.25?1:0,subject:'titre',enVol:phase===1&&age<3.24,idle:phase===1&&age>=3.24,rigid:true,rigidR:true,hudGuard:false}
+  return {x,y,r,o:statique||age>=.25?1:0,subject:'titre',trajectoire:true,enVol:phase===1&&age<3.24,idle:phase===1&&age>=3.24,rigid:true,rigidR:true,hudGuard:false}
 }
 dot.registerOverride({id:"ponctuation41",t0:0,t1:7.67,priority:180,fn:pointEntree41})
 vignette41.addEventListener('click',()=>{
@@ -21848,14 +22033,14 @@ function passagePoint41(t){
     [.80,P?.12:.10,P?.265:.278,0],
     [1.12,P?.73:.396,P?.19:.18,.088],
     [1.44,P?.82:.444,P?.245:.244,.068],
-    [1.89,P?.82:.444,P?.245:.244,.072],
+    [1.89,P?.82:.444,P?.245:.244,.018],
     [2.72,P?.64:.706,.473,.104],
     [3.89,.50,.544,.098],
     [4.70,(xa+.032*taille)/W,(sol-.70*taille)/H,.072],
     [5.10,(xa-.38*taille)/W,(sol-.758*taille)/H,.051],
     [5.27,(xa-.38*taille)/W,(sol-.758*taille)/H,0],
     [5.61,(xm+appuiDossierRel.x*taille)/W,(sol-appuiDossierRel.y*taille)/H,.054],
-    [5.91,(xm+appuiDossierRel.x*taille)/W,(sol-appuiDossierRel.y*taille)/H,.023],
+    [5.91,(xm+appuiDossierRel.x*taille)/W,(sol-appuiDossierRel.y*taille)/H,0],
     [6.49,P?.77:.64,P?.461:.441,.083],
     [7.67,P?.77:.866,.652,.096]
   ]
@@ -21869,12 +22054,24 @@ function passagePoint41(t){
   }
   const i=Math.max(1,poses.findIndex(v=>v[0]>=t))
   const [a,x,y,,r0=dot.R]=poses[i-1],[b,u,v,h,r1=dot.R]=poses[i]
-  const p=clamp((t-a)/(b-a)),r=r0+(r1-r0)*p
+  // Une impulsion par mot. Pour les deux zooms, poser la bille puis
+  // amortir sur place, au lieu de multiplier les sauts en cours de vol.
+  const reprise=(i===5||i===12)&&!reduced.matches
+  const arrivee=reprise?b-.27:b
+  const p=clamp((t-a)/(arrivee-a)),r=r0+(r1-r0)*p
   const marge=Math.max(0,Math.min(y,v)*H-Math.max(58,H*.095)-r-7)
-  const vol=rebonds43(a,b-a,p,reduced.matches?0:Math.min(h*H,marge),.8)
-  const enVol=h>0&&p>0&&p<1
-  return {x:W*(x+(u-x)*p),y:H*(y+(v-y)*p)-vol.levee,r,o:1,rigid:true,rigidR:true,
-    trajectoire:true,idle:!enVol,enVol,frappe:vol.frappe,force:vol.force}
+  const haut=reduced.matches?0:Math.min(h*H,marge)
+  const retour=reprise&&t>=arrivee
+  const k=retour?clamp((t-arrivee)/(b-arrivee)):p
+  const levee=4*k*(1-k)*haut*(retour?.18:1)
+  const enVol=h>0&&t>a&&t<b
+  // Le dossier absorbe le choc et garde le point sur sa tranche.
+  // Pas d'impact supplémentaire lorsque le prochain saut démarre.
+  const tenu=t>=5.10&&t<=5.27||t>=5.61&&t<=5.91
+  const frappe=t>=b&&h?b:retour?arrivee:[5.27,5.91].includes(a)?undefined:a
+  const force=frappe===5.61?.17:frappe===5.10?.24:i===3||retour&&t>=b?.27:.56
+  return {x:W*(x+(u-x)*p),y:H*(y+(v-y)*p)-levee,r,o:1,rigid:true,rigidR:true,
+    trajectoire:true,idle:!enVol&&!tenu,enVol,frappe,force}
 }
   function decor41(t){
     document.body.classList.toggle('couverture41',t<.60)
@@ -21978,10 +22175,23 @@ function passagePoint41(t){
     return liaison43(appuiPompe43(W*.5,H*(P?.725:.798),w),f.debutDelai,t,15.7,.62)
   })
   trajet43('manivelle43',18.84,21.25,(t,f)=>{
-    if(t>=20.25||!f.levier43)return f.finVol?.[17.2]?.()
-    return {...f.levier43,appui:'manivelle',idle:true}
+    if(reduced.matches||t>=20.87||!f.levier43)return f.finVol?.[17.2]?.()
+    const lettre=t>=19.47&&f.finDelai43
+    return {...(lettre||f.levier43),appui:lettre?'fin-delai':'manivelle',
+      idle:false,settle:false,limite:GRAVITY*.38**2/8}
   })
   trajet43('hublot',21.25,28.14,(t,f)=>appuiVol43(t,f,reduced.matches))
+  // Une seule traversée entre les deux couverts. Rendre ensuite la main
+  // aux fins de phrase avant le panoramique sur la question.
+  function choixDebut43(t,f){
+    if(reduced.matches)return
+    const a=f.tasseChoix43,b=f.carnetChoix43
+    if(a?.t!==t||b?.t!==t||a.x<2*dot.R||b.x>innerWidth-2*dot.R||b.x-a.x<5*dot.R)return
+    const gauche=t<29.74,c=gauche?a:b
+    return {x:c.x,y:c.y-dot.R,appui:gauche?'cafe-choix':'carnet-choix',
+      idle:false,settle:false,limite:GRAVITY*.41**2/8}
+  }
+  trajet43('choix-debut',29.32,30.50,choixDebut43)
 
   trajet43('rayure43',64.857,68.38,(_,f)=>f?.rayure43);
 
@@ -22007,12 +22217,24 @@ function passagePoint41(t){
   trajet43('releve_panne',114.8,127.82499999999999,(_,f)=>f?.releve);
   trajet43('releve_secours',168.48,177.257,(_,f)=>f?.releve);
   trajet43('releve_essai',177.267,193.15,(_,f)=>f?.releve);
-  trajet43('releve_stock',193.15,201.59,(_,f)=>f?.releve);
+  trajet43('releve_stock',193.15,201.59,(t,f)=>
+    (t>=196.16&&t<196.81&&f?.reperesTexte43?.[194.055]?.())||f?.releve);
   trajet43('releve_doute',201.6,216.75,(_,f)=>f?.releve);
   trajet43('releve_lecture',216.76,235.79000000000002,(_,f)=>f?.releve);
   trajet43('releve_controle',242.8,261.1,(_,f)=>f?.releve);
   trajet43('releve_bruit',261.11,291.49,(_,f)=>f?.releve);
-  trajet43('releve_fiche',320.955,328.93,(_,f)=>f?.releve);
+  trajet43('releve_fiche',320.955,328.93,(t,f)=>
+    (t>=324.74&&t<326.23&&f?.reperesTexte43?.[324.4]?.())||f?.releve);
+  trajet43('depart-train',162.67,164.13,(t,f)=>{
+    const p=f?.vapeurTrain
+    if(p?.t!==t||p.x<dot.R*2||p.x>innerWidth-dot.R*2)return null
+    return {...p,y:p.y-dot.R,appui:'cheminee',idle:false,settle:false}
+  });
+  trajet43('duree-secours',166.78,167.48,(t,f)=>f?.reperesTexte43?.[166.78]?.());
+  trajet43('taille',344.1,350.82,(t,f)=>{
+    const p=f?.lames43
+    if(p?.t===t)return {...p,x:p.x-dot.R,appui:'lames',idle:false,settle:false}
+  });
   trajet43('cale43',236.1,242.68,(_,f)=>f?.cale43);
 
 
@@ -22403,6 +22625,13 @@ function passagePoint41(t){
   // Un ralenti est une suite de pauses de 1/30 s : l'image continue d'avancer.
   function ralentir(film,a,b,plus){
     if(!(plus>.05)||b<=a)return 0;
+    // Ne jamais fractionner un vol avec des micro-pauses de lecture.
+    // Les contacts sont indiqués en temps du film, valables dans les deux sens.
+    const appuis=appuisLecture43(a)?.filter(t=>t>=a&&t<=b);
+    if(appuis?.length){
+      for(const t of appuis)film.hold(t,plus/appuis.length);
+      return plus;
+    }
     const n=Math.ceil((b-a+plus)*30);
     for(let i=0;i<n;i++)film.holds.push({at:a+(i+.5)*(b-a)/n,dur:plus/n,baseDuration:plus/n,fns:[],p:-1});
     return plus;
@@ -22424,9 +22653,20 @@ function passagePoint41(t){
       const id=bloc.dataset.seq+L.t0;if(vus.has(id))continue;vus.add(id);
       const mots=L.mots??bloc.textContent.trim().split(/\s+/).length;
       const liste=/^list/.test(L.role);
-      const fin=L.t1-(liste?.05:.45),debut=L.t0+.1;
+      const appuis=appuisLecture43(L.t0);
+      const marge=L.t0===360.58?.12:appuis&&L.t0>=291.5&&L.t0<304.31?.14:liste?.05:.45;
+      const fin=L.t1-marge,debut=L.t0+.1;
       if(L.t0<finOuverture||fin<=debut)continue;
-      const veut=liste?2:besoin(mots);
+      // Réserver la lecture une seule fois à partir du texte affiché.
+      const resserrer=appuis&&L.t0>=98.52;
+      const veut=liste?2:resserrer?Math.max(2.6,1+.34*mots):besoin(mots);
+      if(L.t0===24.42){
+        // Déplier la deuxième phrase à vitesse régulière, en comptant les
+        // pauses déjà présentes jusqu'à sa sortie (y compris le gain).
+        const lecture=Math.max(4.5,1.05+.34*mots)
+        travaux.push([debut,fin,lecture-(film.virtOf(L.t1)-film.virtOf(L.t0))])
+        continue
+      }
       if(L.t0===59.1)continue; // La flèche part sans pause entre le lâcher et la cible.
       travaux.push([debut,fin,veut-(film.virtOf(fin)-film.virtOf(L.t0))]);
     }
@@ -22619,6 +22859,21 @@ const groupe=document.querySelector('dialog.collection'),ouvrir=document.querySe
 const menu=document.createElement('nav'),ess=document.createElement('dialog'),notes=document.createElement('div')
 menu.id='liens-rel';menu.setAttribute('aria-label',tr('Dans le récit','In the story'))
 notes.id='notes-rel'
+// Aligner la bille au-dessus du montant sur le bord du cartouche.
+// Mesurer la dernière ligne une fois par format, même en anglais.
+let dernierGain43
+film.gain43=()=>{
+  if(notes.hidden||notes.dataset.plan!=='heures'||!notes.firstChild)return
+  const W=innerWidth,H=innerHeight
+  if(dernierGain43?.W===W&&dernierGain43.H===H)return dernierGain43
+  const plage=document.createRange(),texte=notes.firstChild
+  plage.setStart(texte,Math.max(0,texte.length-6));plage.setEnd(texte,texte.length)
+  const fin=plage.getClientRects()
+  const chiffre=fin[fin.length-1],boite=notes.getBoundingClientRect()
+  if(!chiffre||!boite.width)return
+  return dernierGain43={W,H,x:Math.min(boite.right-14,Math.max(boite.left+14,chiffre.left+chiffre.width*.5)),
+    y:boite.top-(window.__BMD?.dot?.R||7)-1}
+}
 ess.id='essai-rel';ess.setAttribute('aria-labelledby','question-rel');ess.setAttribute('data-lenis-prevent','')
 document.body.append(menu,notes,ess)
 const lire=document.querySelector('.read-film'),article=document.getElementById('read')
@@ -24070,8 +24325,7 @@ if(new URLSearchParams(location.search).get('mesure')==='index'){
     ].map(([nom,x,axe,h,haut,z],i)=>{
       const el=div('convive',groupe);el.dataset.role=nom;
       el.style.zIndex=z;
-      el.style.setProperty('--cycle',(1.8+i%6*.14)+'s');
-      el.style.setProperty('--phase',(-i*.59)+'s');
+      el.style.transformOrigin='50% '+(haut/h*100)+'%';
       const im=image(poses[nom]||'end-z-'+nom,'dormeur',el);
       if(nom==='raincoat')image('hub3-sk3-specs-front','lunettes',el);
       const miroir=nom==='fauteuil'||nom==='tourist'||nom==='col';
@@ -24173,6 +24427,7 @@ if(new URLSearchParams(location.search).get('mesure')==='index'){
       groupe.style.transformOrigin=centre+'px '+y+'px';
       amplitude=H-y+unite*3.1
     }
+    let dernierePose=-1;
     function dessiner(t){
       const temps=film.time;
       if(!chargement&&temps>=284.95)charger();
@@ -24184,6 +24439,14 @@ if(new URLSearchParams(location.search).get('mesure')==='index'){
       groupe.style.transform='translate3d(0,'+dy+'px,0) scale('+zoom+')';
       scene.style.opacity=Math.min(1,u*5);
       scene.hidden=false;
+      const pose=Math.floor(t*.012);
+      if(!calme.matches&&pose!==dernierePose){
+        dernierePose=pose;
+        convives.forEach(({el},i)=>{
+          const respiration=.007*Math.sin(pose/12*2*Math.PI/(3.6+i%4*.45)+i*1.7);
+          el.style.setProperty('--souffle',1+respiration);
+        });
+      }
       const cycle=Math.floor(t/110)%62;
       chien.classList.toggle('reve',!calme.matches&&(cycle===9||cycle===11||cycle===39));
       return placeTasse
