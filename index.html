@@ -7520,8 +7520,14 @@ function createHud(film2, { onIndex, chapters, dot = null }) {
     if(watching && !raf)step(performance.now());
   },false,true);
   document.addEventListener("visibilitychange",()=>{lastTs=0});
+  const rotationMasquee = matchMedia("(orientation: landscape) and (max-height: 500px) and (pointer: coarse)");
   function step(ts) {
     if (!watching) return;
+    if (rotationMasquee.matches && document.documentElement.classList.contains("is-film")) {
+      lastTs = 0;
+      suite43();
+      return;
+    }
     ts=performance.now();
     if (lastTs && ts<=lastTs) { suite43(); return; }
     const pas43 = lastTs ? (ts-lastTs)/1000 : 0;
@@ -7574,10 +7580,10 @@ function createHud(film2, { onIndex, chapters, dot = null }) {
   };
   addEventListener("wheel", giveBack, { passive: true });
   addEventListener("touchstart", e => {
-    if (!watchBtn?.contains(e.target)&&!e.target.closest?.('[data-rel]')) giveBack();
+    if (!watchBtn?.contains(e.target)&&!e.target.closest?.('[data-rel],.hud-sound')) giveBack();
   }, { passive: true });
   addEventListener("pointerdown", e => {
-    if (watching && !watchBtn?.contains(e.target)&&!e.target.closest?.('[data-rel]')) giveBack();
+    if (watching && !watchBtn?.contains(e.target)&&!e.target.closest?.('[data-rel],.hud-sound')) giveBack();
   }, { passive:true });
   addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input,textarea,select,[contenteditable]")) return;
@@ -22987,7 +22993,7 @@ function actualiser(tm){
  menu.classList.toggle('fauteuil',tm>=284.95&&tm<291.5)
  menu.classList.toggle('fenetre',tm>=57.455&&tm<59.058)
  menu.classList.toggle('archer',tm>=59.058&&tm<62.408)
- const cle=id+'-'+l+'-'+jalon
+ const cle=id+'-'+l+'-'+jalon+'-'+(tm>=368.92)
  if(cle===precedente)return
  precedente=cle
  menu.dataset.plan=l||'texte'
@@ -23081,10 +23087,15 @@ function presenter(){
  }
 }
 function relire(id){
- if(body.classList.contains('is-reading')){article.querySelector('h1').focus();return}
+ if(body.classList.contains('is-reading')){
+   const debut=article.querySelector('#passage-0 h2')
+   debut?.focus({preventScroll:true})
+   debut?.scrollIntoView({block:'start'})
+   return
+ }
  retourLire={...etatInitial(),focus:document.activeElement}
  if(index.isOpen)index.toggle()
- setReading(true,{push:false});ancrer(location.pathname+'?view=read'+(retourLire.t?'&t='+retourLire.t.toFixed(5):''),true)
+ setReading(true,{push:false});ancrer(location.pathname+'?view=read'+(retourLire.t?'&t='+retourLire.t.toFixed(5):'')+'&passage='+encodeURIComponent(id),true)
  const h=article.querySelector('#passage-'+id+' :is(h1,h2,h3)')
  if(h&&id!=='accueil'){h.focus({preventScroll:true});h.scrollIntoView({block:'start'})}
 }
@@ -23217,7 +23228,11 @@ requestAnimationFrame(()=>{
  else if(cible==='index'||cible==='md'){
    if(!index.isOpen)index.toggle()
    if(cible==='md')index.openFileModal(document.querySelector('[data-slip-id="md"]'))
- }else if(cible==='read'||lectureInitiale)relire('accueil')
+ }else if(cible==='read'||lectureInitiale){
+   const passage=p.get('passage')
+   const connu=Array.from(article.querySelectorAll('section[data-section]')).some(s=>s.dataset.section===passage)
+   relire(connu?passage:chapitre(film.time))
+ }
  else if(['perso','pro','universite','essai'].includes(cible)){
    const f=p.get('fiche')
    ouvrirRel(cible+(f&&/^[a-z0-9-]+$/.test(f)&&cible!=='essai'?'&fiche='+f:''),null,true)
@@ -23489,6 +23504,15 @@ document.querySelector(".md-rel").href=carnetMarkdown;
   const u=new URL(lien.href), d=document.querySelector('.collection[open]')
   const view=document.querySelector("#essai-rel[open]")?"essai":d?.dataset.groupe||(body.classList.contains('is-reading')?'read':lien.closest('.cv42')?'cv':document.querySelector('.file-modal.is-open')?'md':body.classList.contains('index-open')?'index':'')
   if(view)u.searchParams.set('view',view)
+  if(view==='read'){
+    const limite=Math.max(108,innerHeight*.20)
+    let passage='accueil'
+    for(const section of document.querySelectorAll('#read section[data-section]')){
+      if(section.getBoundingClientRect().top>limite)break
+      passage=section.dataset.section
+    }
+    u.searchParams.set('passage',passage)
+  }
   const fiche=d?.querySelector('[role=tabpanel]:not([hidden]) details[open]')?.id
   if((view==='pro'||view==='universite')&&fiche)u.searchParams.set('fiche',fiche.slice(6))
   if(film?.time>0)u.searchParams.set('t',film.time.toFixed(4))
